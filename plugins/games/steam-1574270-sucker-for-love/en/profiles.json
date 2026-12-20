@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_sfl_english:windows-steam-1574270",
+      "version": "1.0.0",
+      "name": "Sucker for Love: First Date (English)",
+      "edition": "Windows Steam 1574270, exact local edition",
+      "engine": "GameMaker",
+      "description": "2264 editable text fields across CSV and 77 native display slots. Includes 56 promotional-scene slots of unverified runtime reachability, 46 atlases and one loose PNG. Native STRG edits must fit individual UTF-8 limits. Runtime fonts and playback unverified.",
+      "sources": [
+        {
+          "name": "Dialogue_LOC.csv",
+          "archive": {
+            "codec_id": "vn_sfl:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Dialogue_LOC.csv"
+            }
+          },
+          "sha256": "09fff99e983bc3c66c08defbc60b837e6f4b99bb8596b2c64a3edfdbb6ceed89",
+          "rules": [
+            {
+              "pattern": "Dialogue_LOC.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sfl:english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sfl-english-outer-csv-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data.win",
+          "archive": {
+            "codec_id": "vn_sfl:txtr16",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sfl-form-txtr16-audo897-v1"
+            }
+          },
+          "sha256": "3d5eeb5f53ce94babb02bf1ce787ced0171ccdcfa1f2811e785eaed2569da005",
+          "rules": [
+            {
+              "pattern": "textures/*.2zoq",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_sfl:atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sfl-2zoq-bzip2-fioq-tiles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "STRG.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sfl:display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sfl-77-native-strings-v1",
+                  "source_names": {
+                    "LnetaName": "Ln'eta",
+                    "EstirName": "Estir",
+                    "MissyName": "Missy",
+                    "NyanlathotepName": "Nyanlathotep",
+                    "DarlingName": "Darling"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Secret/logouse.png",
+          "archive": {
+            "codec_id": "vn_sfl:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "logouse.png"
+            }
+          },
+          "sha256": "475c3aa41f7230eb42273a6c4e315f5ffb479e993d758b4df945fced6fbf267a",
+          "rules": [
+            {
+              "pattern": "logouse.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_sfl:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

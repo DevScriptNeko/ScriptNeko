@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fault_one_dialogue:windows-exact-scenarios-v1",
+      "version": "1.0.0",
+      "name": "fault - milestone one — Japanese base, selected dialogue only (legacy subset)",
+      "engine": "Locally observed fault 6.99.13; bounded unlocked RPYC literals; exact runtime build unverified",
+      "edition": "Windows local build; exact archive SHA-256; distribution and runtime unverified",
+      "description": "4 exact scenario members; 3772 editable units in the tested source. Other files, runtime and fonts remain unqualified. Japanese base; source language is not enforced by this legacy profile.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

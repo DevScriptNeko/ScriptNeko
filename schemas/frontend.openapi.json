@@ -1,0 +1,2549 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko browser API",
+    "version": "1.0",
+    "description": "Versioned browser and host APIs. Settings commands have conditional revisions and atomic last-operation receipts. Plugin action scopes use separate global/project routes, with project IDs in the URL. No legacy host API aliases."
+  },
+  "paths": {
+    "/api/v1/settings/plugins": {
+      "get": {
+        "operationId": "readPluginSettings",
+        "description": "Current administrator session is checked before and after reading settings. Returns redacted values, per-plugin revisions and a separate default_revision. Settings migrations may run during read.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PluginSettings"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Rejected read: 401/403 for session or role, 503 for corrupt command state. Clients must also handle non-JSON framework failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugins/{pid}": {
+      "post": {
+        "operationId": "updatePluginSettings",
+        "description": "Current administrator session, same-origin and CSRF required. No query parameters. Plugin validation runs before fresh authorization at atomic config publication. Requires the read revision and a new operation_id. Retry the identical command after an uncertain response; only the last successful command per resource has a durable receipt. A later change yields 409 and requires explicit reload. Limits: 2 MiB raw HTTP body and 1 MiB decoded finite JSON command. See docs/development/PLUGIN_ADMINISTRATION.md.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atomic configuration publication or receipt replay; cleanup warnings can change on reconciliation.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PluginSettingsReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command/plugin validation, 401/403 revoked session/role, 404 missing plugin, 409 stale revision or conflicting operation, 413 oversized body/command, 415 unsupported media, 503 unavailable storage. No automatic rebase. Clients must handle non-JSON failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginSettingsCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/translation-provider": {
+      "post": {
+        "operationId": "setTranslationProvider",
+        "description": "Current administrator session, same-origin and CSRF required. No query parameters. Plugin validation runs before fresh authorization at atomic config publication. Requires the read revision and a new operation_id. Retry the identical command after an uncertain response; only the last successful command per resource has a durable receipt. A later change yields 409 and requires explicit reload. Limits: 2 MiB raw HTTP body and 1 MiB decoded finite JSON command. See docs/development/PLUGIN_ADMINISTRATION.md.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atomic configuration publication or receipt replay; cleanup warnings can change on reconciliation.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PluginSettingsReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command/plugin validation, 401/403 revoked session/role, 404 missing plugin, 409 stale revision or conflicting operation, 413 oversized body/command, 415 unsupported media, 503 unavailable storage. No automatic rebase. Clients must handle non-JSON failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DefaultProviderCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/appearance": {
+      "get": {
+        "operationId": "readAppearanceSettings",
+        "description": "Current administrator session required. Lists discovered packages, configured/effective selection, mode-specific palettes/local decoration image IDs, and a revision covering these settings and package manifests. Missing packages use Neko without rewriting configuration. No query parameters.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Appearance"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 unsupported query; 401/403 session/role; 503 unavailable configuration or damaged receipt. Clients must handle non-JSON failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "updateAppearanceSettings",
+        "description": "Current administrator session, same-origin and CSRF. Strict conditional command, fresh authorization at publication, atomic last-command receipt. Retry an identical command after uncertain response; 409 requires explicit reload. No query parameters, 4 KiB raw body limit. Other pages require refresh after success. See docs/development/APPEARANCE_SETTINGS.md.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppearanceReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command or unavailable package; 401/403 session/role; 409 stale revision or conflicting operation; 413 body limit; 415 media type; 503 unavailable storage. Clients must handle non-JSON failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppearanceCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/translation-memory/suggestions": {
+      "post": {
+        "operationId": "suggestTranslationMemoryEditor",
+        "description": "Read-only POST; current project session and CSRF required. Members/admins and authorized editor guests. Source never travels in a URL. No query parameters. Matching is exact, normalized, then conservative character similarity >= 0.80; not semantic confidence.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suggestions for the current project language pair",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TMResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request rejected; conditional writes include current on conflict. HTML errors must also be handled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TMRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/review/translation-memory/suggestions": {
+      "post": {
+        "operationId": "suggestTranslationMemoryReview",
+        "description": "Read-only POST; current project session and CSRF required. Members/admins only; guests denied. Source never travels in a URL. No query parameters. Matching is exact, normalized, then conservative character similarity >= 0.80; not semantic confidence.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suggestions for the current project language pair",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TMResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request rejected; conditional writes include current on conflict. HTML errors must also be handled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TMRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/translation-suggestions": {
+      "post": {
+        "operationId": "suggestDialogueTranslation",
+        "description": "Admin-only single provider attempt using a coherent project context. No entry or TM write. No automatic retry or receipt; each explicit call may incur a charge. Client abort does not guarantee provider cancellation. Source 1–10000 Unicode characters, response up to 100000. Provider selection: explicit, project, global. Current authority and configuration are rechecked before returning. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Translation suggestion and the configuration used",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid payload/provider; 401 account; 403 authority/CSRF; 404 project; 409 changed configuration; 503 provider/storage/configuration failure. No automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/translation-providers": {
+      "get": {
+        "operationId": "readTranslationProviders",
+        "description": "Current signed-in session required. Enabled translation providers only; no configuration secrets. This remains an unversioned host endpoint.",
+        "responses": {
+          "200": {
+            "description": "Enabled provider catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderCatalog"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Authentication or session failure; may include framework non-JSON errors."
+          }
+        }
+      }
+    },
+    "/api/v1/plugins/{pid}/actions/{action}": {
+      "post": {
+        "operationId": "invokeGlobalPluginAction",
+        "description": "Invoke a declared global action. Current session and declared role required, rechecked after plugin startup. Exact body {payload: object}; no query or project selectors. Same-origin and CSRF. 2 MiB raw body and 1 MiB decoded body limits. Arbitrary trusted callbacks run outside DB transactions: no host receipt, rollback or automatic retry. PluginError is HTTP 400 with its code/uncertain flag; unexpected callback/result failures are 500 with uncertain=true.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid body/scope or plugin rejection, 401/403 current session/role/ACL, 404 absent/disabled action or missing project, 413 size, 415 media, 500 uncertain callback/result. PluginError.code/current are extension-defined. No automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/plugins/{pid}/actions/{action}": {
+      "post": {
+        "operationId": "invokeProjectPluginAction",
+        "description": "Invoke a declared project action. Current session, existing project membership and declared role required, rechecked after plugin startup. Exact body {payload: object}; no query or project selectors. Same-origin and CSRF. 2 MiB raw body and 1 MiB decoded body limits. Arbitrary trusted callbacks run outside DB transactions: no host receipt, rollback or automatic retry. PluginError is HTTP 400 with its code/uncertain flag; unexpected callback/result failures are 500 with uncertain=true.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "pid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid body/scope or plugin rejection, 401/403 current session/role/ACL, 404 absent/disabled action or missing project, 413 size, 415 media, 500 uncertain callback/result. PluginError.code/current are extension-defined. No automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/appearance/images": {
+      "post": {
+        "operationId": "uploadAppearanceImage",
+        "description": "Administrator, same-origin and CSRF required. Exactly one multipart image and no other fields/query. Static JPEG/PNG/WEBP up to 8 MiB, 8192 px edge and 16 million pixel source budget. Re-encoded as metadata-free JPEG fitting 1920x1920. Content identity deduplicates retry; a separate settings command assigns the image. These are public decoration, not project attachments. Storage bounded to 128 images / 64 MiB.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "image"
+                ],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Optimized image ready; upload does not change saved appearance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppearanceImageReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid image; 401/403 authority/CSRF/origin; 413 upload/dimension/storage budget; 503 unavailable storage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/appearance/images/{identity}.jpg": {
+      "get": {
+        "operationId": "readAppearanceImage",
+        "description": "Public cosmetic raster only. Validated SHA-256 identity, contained local path, JPEG MIME, nosniff, ETag and long cache. No project media access.",
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Decorative JPEG",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Image unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/game-profiles": {
+      "get": {
+        "operationId": "listInstalledGameProfiles",
+        "description": "Declarative installed profile catalog. Administrator credentials are rechecked before and after the read. Search spans profile identity, title, engine, edition and plugin labels. Stable ordering by case-folded indexed title (identity when unindexed), then profile identity. Reads the optional plugin descriptor only; never loads plugins, runs migrations or invokes codec preflight. An absent descriptor is explicitly unindexed; invalid descriptors and known runtime failures are explicitly error. No query aliases, duplicates or unknown parameters. No independent enable state for profiles.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": ""
+            }
+          },
+          {
+            "in": "query",
+            "name": "plugin_id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|^[a-z][a-z0-9_-]{0,63}$",
+              "default": ""
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "enabled",
+                "disabled",
+                "error"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 12
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized administrator snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameProfileCatalog"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid selector, 401/403 session or role, 404 undeclared profile, 409 disabled/unavailable engine, 503 storage unavailable. Metadata errors stay visible in the catalog without initializing the engine.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/game-profiles/{profile_id}": {
+      "get": {
+        "operationId": "readInstalledGameProfile",
+        "description": "Explicit selected-profile details with the canonical native profile snapshot and codec availability. Can initialize only the selected profile owner and referenced codecs. Disabled owners fail closed; current credentials are rechecked after callbacks. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized administrator snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameProfileDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid selector, 401/403 session or role, 404 undeclared profile, 409 disabled/unavailable engine, 503 storage unavailable. Metadata errors stay visible in the catalog without initializing the engine.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugin-repositories/preview": {
+      "post": {
+        "operationId": "previewPluginRepository",
+        "description": "Fetch a bounded catalog JSON over pinned public HTTPS. Returns catalog_id, source_url and plugins. Does not download packages. Current administrator session, CSRF and same origin required; no query; JSON limit 8 KiB. See docs/development/PLUGIN_DISTRIBUTION.md.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation; success=true. Package previews include preview_id, sha256 and the actual plugin manifest declarations. Installations include plugin_id, enabled=false, replayed."
+          },
+          "default": {
+            "description": "400 invalid input/unsafe URL/hash or archive, 401/403 session or role, 404 expired preview/catalog, 409 already installed or preview limit, 413 size, 415 media, 503 download/storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugin-installations/from-repository": {
+      "post": {
+        "operationId": "previewRepositoryPluginPackage",
+        "description": "Download one server-cached catalog package; verify SHA-256, exact size and manifest identity/version. Returns a package preview, without executing code. Current administrator session, CSRF and same origin required; no query; JSON limit 8 KiB. See docs/development/PLUGIN_DISTRIBUTION.md.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "catalog_id",
+                  "plugin_id"
+                ],
+                "properties": {
+                  "catalog_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  },
+                  "plugin_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation; success=true. Package previews include preview_id, sha256 and the actual plugin manifest declarations. Installations include plugin_id, enabled=false, replayed."
+          },
+          "default": {
+            "description": "400 invalid input/unsafe URL/hash or archive, 401/403 session or role, 404 expired preview/catalog, 409 already installed or preview limit, 413 size, 415 media, 503 download/storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugin-installations": {
+      "post": {
+        "operationId": "installDisabledPluginPackage",
+        "description": "Publish an inspected package explicitly disabled. Never overwrite installed plugins or install dependencies. Preview IDs belong to the current administrator and expire after 15 minutes; exact retries have an in-process receipt. Current administrator session, CSRF and same origin required; no query; JSON limit 8 KiB. See docs/development/PLUGIN_DISTRIBUTION.md.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "preview_id"
+                ],
+                "properties": {
+                  "preview_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation; success=true. Package previews include preview_id, sha256 and the actual plugin manifest declarations. Installations include plugin_id, enabled=false, replayed."
+          },
+          "default": {
+            "description": "400 invalid input/unsafe URL/hash or archive, 401/403 session or role, 404 expired preview/catalog, 409 already installed or preview limit, 413 size, 415 media, 503 download/storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugin-installations/discard": {
+      "post": {
+        "operationId": "discardPluginPackagePreview",
+        "description": "Discard this administrator's staged package and its temporary files. Current administrator session, CSRF and same origin required; no query; JSON limit 8 KiB. See docs/development/PLUGIN_DISTRIBUTION.md.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "preview_id"
+                ],
+                "properties": {
+                  "preview_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation; success=true. Package previews include preview_id, sha256 and the actual plugin manifest declarations. Installations include plugin_id, enabled=false, replayed."
+          },
+          "default": {
+            "description": "400 invalid input/unsafe URL/hash or archive, 401/403 session or role, 404 expired preview/catalog, 409 already installed or preview limit, 413 size, 415 media, 503 download/storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/plugin-installations/preview": {
+      "post": {
+        "operationId": "previewUploadedPluginPackage",
+        "description": "Inspect one ZIP without executing code. Current administrator session, CSRF and same origin; no query. 64 MiB ZIP, 65 MiB multipart, 256 MiB expanded, 4096 entries. Reject traversal, links, Windows special names, collisions, invalid manifests and unsupported SDK. See docs/development/PLUGIN_DISTRIBUTION.md.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "success=true, preview_id, sha256 and plugin declarations; installation is a separate explicit command."
+          },
+          "default": {
+            "description": "400 invalid ZIP, 401/403 session/role/CSRF, 409 existing plugin or preview limit, 413 size, 415 media, 503 storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/game-profiles/{profile_id}/source.zip": {
+      "get": {
+        "operationId": "downloadSelectedGameProfileSource",
+        "description": "Administrator-only selected canonical profile source ZIP, without assets, provider code, settings or account state. Rebased stable data-only namespace; source LICENSE/notices retained verbatim. Disabled data-only owners do not execute code; executable owners must already be enabled. Normal ZIP preview/install validator checks the generated package. Credentials rechecked after building. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One inert source package, at most 32 MiB; attachment filename and no-store caching.",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid selector/query, 401/403 session or role, 404 undeclared profile, 409 disabled executable owner, 503 recipe/notices/storage unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/ai-gender-checks/config": {
+      "get": {
+        "operationId": "readCharacterGenderCheckSettings",
+        "description": "Administrator and Characters/Dialogue/Translation module checks. Returns registered output-bounded translation providers, configured models, shared account budget and login-bound paid-call approval. Makes no model call.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful authorized operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "providers",
+                    "configuration_revision",
+                    "cost_approved"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "providers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "configuration_revision": {
+                      "type": "string"
+                    },
+                    "cost_approved": {
+                      "type": "boolean"
+                    },
+                    "max_samples": {
+                      "const": 30
+                    },
+                    "budget": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Rejected session/role/module, stale data, invalid request, capacity or provider configuration. No automatic paid retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/ai-gender-checks": {
+      "post": {
+        "operationId": "startCharacterGenderCheck",
+        "description": "One private, durable, idempotent check for a saved canonical character. Up to30 random original speaker-matched dialogue rows; at mostone paid call with atomic shared quotas. Reusing the operation never silently repeats payment. Shared current-login approval can satisfy confirm_cost. No character write.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "operation_id",
+                  "character_id",
+                  "configuration_revision",
+                  "provider",
+                  "model",
+                  "confirm_cost"
+                ],
+                "properties": {
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "character_id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "configuration_revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "confirm_cost": {
+                    "type": "boolean"
+                  },
+                  "sample_limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30,
+                    "default": 30
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authorized operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "check"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "check": {
+                      "$ref": "#/components/schemas/CharacterGenderCheck"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Rejected session/role/module, stale data, invalid request, capacity or provider configuration. No automatic paid retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/ai-gender-checks/{check_id}": {
+      "get": {
+        "operationId": "readCharacterGenderCheck",
+        "description": "Private owner/admin-scoped status and structured suggestion/evidence. Saved configuration is not changed; stale context is marked.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "check_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful authorized operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "check"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "check": {
+                      "$ref": "#/components/schemas/CharacterGenderCheck"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Rejected session/role/module, stale data, invalid request, capacity or provider configuration. No automatic paid retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/ai-gender-checks/{check_id}/cancel": {
+      "post": {
+        "operationId": "cancelCharacterGenderCheck",
+        "description": "Idempotently stop queued work or cooperatively cancel the active request. An already dispatched provider call may still be charged; uncertain usage retains its reservation.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "check_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authorized operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "check"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "check": {
+                      "$ref": "#/components/schemas/CharacterGenderCheck"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Rejected session/role/module, stale data, invalid request, capacity or provider configuration. No automatic paid retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "document_id": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": "string"
+          },
+          "target_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "is_locked": {
+            "type": [
+              "boolean",
+              "integer"
+            ]
+          },
+          "entry_status": {
+            "enum": [
+              "untranslated",
+              "translated",
+              "edited",
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "unit_id",
+          "source_text",
+          "revision"
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "current": {
+            "description": "Current domain state on conflicts; plugin actions may return their own JSON state or null."
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ]
+      },
+      "Success": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
+      "EditRequest": {
+        "type": "object",
+        "required": [
+          "changes",
+          "expected_revision",
+          "operation_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "target_text": {
+                "type": "string",
+                "maxLength": 1000000
+              },
+              "lock_note": {
+                "type": "string",
+                "maxLength": 1000000
+              },
+              "is_locked": {
+                "type": "boolean"
+              },
+              "entry_status": {
+                "type": "string",
+                "enum": [
+                  "untranslated",
+                  "translated",
+                  "edited",
+                  "approved"
+                ]
+              }
+            }
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9223372036854775806
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        }
+      },
+      "EditReceipt": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          },
+          "operation_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "entries",
+          "operation_id"
+        ]
+      },
+      "TMRequest": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "TMResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_text": {
+                  "type": "string"
+                },
+                "target_text": {
+                  "type": "string"
+                },
+                "usage_count": {
+                  "type": "integer"
+                },
+                "match_type": {
+                  "enum": [
+                    "exact",
+                    "normalized",
+                    "fuzzy"
+                  ]
+                },
+                "similarity": {
+                  "type": "number",
+                  "minimum": 0.8,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "source_text",
+                "target_text",
+                "usage_count",
+                "match_type",
+                "similarity"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "source_locale": {
+            "type": "string"
+          },
+          "target_locale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "suggestions",
+          "project_id",
+          "source_locale",
+          "target_locale"
+        ],
+        "additionalProperties": false
+      },
+      "AIRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "speaker": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Source speaker label. Empty means narrator; omission means unknown."
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 128
+          }
+        }
+      },
+      "AIResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "provider",
+          "source_locale",
+          "target_locale",
+          "configuration_revision",
+          "request_id",
+          "translated"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "source_locale": {
+            "type": "string"
+          },
+          "target_locale": {
+            "type": "string"
+          },
+          "configuration_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "translated": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          }
+        }
+      },
+      "CommentRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "ActionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "payload"
+        ],
+        "properties": {
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "ActionResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "result": {}
+        },
+        "required": [
+          "success",
+          "result"
+        ]
+      },
+      "PluginSettings": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "revision",
+                "registrations"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "registrations": {
+                  "$ref": "#/components/schemas/PluginRegistrations"
+                }
+              }
+            }
+          },
+          "default_provider": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {}
+          },
+          "default_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "success",
+          "plugins",
+          "default_provider",
+          "errors",
+          "default_revision"
+        ]
+      },
+      "Appearance": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "selected": {
+            "type": "string"
+          },
+          "configured": {
+            "type": "string"
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {}
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "customization": {
+            "$ref": "#/components/schemas/AppearanceCustomization"
+          }
+        },
+        "required": [
+          "success",
+          "revision",
+          "selected",
+          "configured",
+          "templates",
+          "errors",
+          "customization"
+        ]
+      },
+      "EditConflict": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Failure"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "conflict"
+              },
+              "current": {
+                "$ref": "#/components/schemas/Entry"
+              }
+            },
+            "required": [
+              "code",
+              "current"
+            ]
+          }
+        ]
+      },
+      "ProviderCatalog": {
+        "type": "object",
+        "required": [
+          "providers",
+          "default_provider"
+        ],
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "default_provider": {
+            "type": "string",
+            "description": "Configured ID or first enabled provider; empty when none. A saved default may refer to a currently unavailable provider."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PluginSettingsCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "operation_id",
+          "values"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "values": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "settings": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "DefaultProviderCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "operation_id",
+          "values"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "provider": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "PluginSettingsReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "revision",
+          "operation_id",
+          "replayed",
+          "warnings"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AppearanceCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "operation_id",
+          "values"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "template"
+            ],
+            "properties": {
+              "template": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "customization": {
+                "$ref": "#/components/schemas/AppearanceCustomization",
+                "description": "Optional partial-update field; omission preserves saved customization. GUI submits it together with template."
+              }
+            }
+          }
+        }
+      },
+      "AppearanceReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "revision",
+          "operation_id",
+          "selected",
+          "replayed",
+          "customization"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "selected": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "customization": {
+            "$ref": "#/components/schemas/AppearanceCustomization"
+          }
+        }
+      },
+      "AppearancePalette": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "primary": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "bg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "sidebar": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "text-soft": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "border": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        }
+      },
+      "AppearanceCustomization": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "palettes",
+          "images"
+        ],
+        "properties": {
+          "palettes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "light",
+              "dark"
+            ],
+            "properties": {
+              "light": {
+                "$ref": "#/components/schemas/AppearancePalette"
+              },
+              "dark": {
+                "$ref": "#/components/schemas/AppearancePalette"
+              }
+            }
+          },
+          "images": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sidebar",
+              "topbar"
+            ],
+            "properties": {
+              "sidebar": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "topbar": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      },
+      "AppearanceImageReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "id",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1920
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1920
+          }
+        }
+      },
+      "PluginRegistrations": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "formats",
+          "archive_codecs",
+          "package_codecs",
+          "image_codecs",
+          "game_profiles"
+        ],
+        "properties": {
+          "formats": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "archive_codecs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "package_codecs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "image_codecs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "game_profiles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+            }
+          }
+        }
+      },
+      "GameProfileCatalogItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "plugin_id",
+          "plugin_name",
+          "plugin_version",
+          "enabled",
+          "catalog_state",
+          "platform",
+          "distribution"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"
+          },
+          "plugin_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "plugin_name": {
+            "type": "string"
+          },
+          "plugin_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "catalog_state": {
+            "enum": [
+              "indexed",
+              "unindexed",
+              "error"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+          },
+          "engine": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "vndb_id": {
+            "type": "string",
+            "pattern": "^v[1-9][0-9]*$(?![\\s\\S])"
+          },
+          "error": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "platform": {
+            "enum": [
+              "pc",
+              "windows",
+              "linux",
+              "macos",
+              "android",
+              "ios",
+              "console",
+              "other",
+              "unknown"
+            ]
+          },
+          "distribution": {
+            "enum": [
+              "steam",
+              "gog",
+              "epic",
+              "microsoft_store",
+              "itch_io",
+              "retail",
+              "standalone",
+              "other",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "GameProfileCatalog": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/GameProfileCatalogItem"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "GameProfileDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "item"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "item": {
+            "$ref": "game-assets.openapi.json#/components/schemas/Profile"
+          }
+        }
+      },
+      "CharacterGenderCheck": {
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "character_id",
+          "configuration_revision",
+          "state",
+          "sample_count",
+          "calls_used",
+          "tokens_used",
+          "result",
+          "stale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "character_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "configuration_revision": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled",
+              "uncertain"
+            ]
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "calls_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "tokens_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "usage_known": {
+            "type": "boolean"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "gender",
+                  "confidence",
+                  "reason",
+                  "evidence",
+                  "suggested_hint",
+                  "requires_review"
+                ],
+                "properties": {
+                  "gender": {
+                    "enum": [
+                      "male",
+                      "female",
+                      "nonbinary",
+                      "unknown"
+                    ]
+                  },
+                  "confidence": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "suggested_hint": {
+                    "enum": [
+                      "M",
+                      "F",
+                      "N",
+                      null
+                    ]
+                  },
+                  "requires_review": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ]
+}

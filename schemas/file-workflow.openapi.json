@@ -1,0 +1,647 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko file workflow",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/workflow/members": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getWorkflowMembers",
+        "description": "No query parameters. Current administrator/member or unlocked guest project grant. PATCH status is constrained by current rank; assignment requires admin and current eligible project member. Shared revision covers status and assignment. operation_id replay returns historical receipt without applying the operation again, after current actor authority. Resolve registers only matched unsynced sources, preserving existing document IDs; it does not parse/import source content.",
+        "security": [
+          {
+            "Session": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot or original committed receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, identity or unsupported query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/locked/revoked project grant or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF denied, current account/rank or assignee not permitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project/document/source not found in this project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database/source scan unavailable or server draining.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/workflow/resolve": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "post": {
+        "operationId": "resolveWorkflowSource",
+        "description": "No query parameters. Current administrator/member or unlocked guest project grant. PATCH status is constrained by current rank; assignment requires admin and current eligible project member. Shared revision covers status and assignment. operation_id replay returns historical receipt without applying the operation again, after current actor authority. Resolve registers only matched unsynced sources, preserving existing document IDs; it does not parse/import source content.",
+        "security": [
+          {
+            "Session": [],
+            "CSRF": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot or original committed receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Read"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, identity or unsupported query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/locked/revoked project grant or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF denied, current account/rank or assignee not permitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project/document/source not found in this project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision, changed source configuration or operation ID reused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database/source scan unavailable or server draining.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolve"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/documents/{document_id}/workflow": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        {
+          "name": "document_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readFileWorkflow",
+        "description": "No query parameters. Current administrator/member or unlocked guest project grant. PATCH status is constrained by current rank; assignment requires admin and current eligible project member. Shared revision covers status and assignment. operation_id replay returns historical receipt without applying the operation again, after current actor authority. Resolve registers only matched unsynced sources, preserving existing document IDs; it does not parse/import source content.",
+        "security": [
+          {
+            "Session": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot or original committed receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Read"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, identity or unsupported query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/locked/revoked project grant or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF denied, current account/rank or assignee not permitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project/document/source not found in this project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database/source scan unavailable or server draining.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateFileWorkflow",
+        "description": "No query parameters. Current administrator/member or unlocked guest project grant. PATCH status is constrained by current rank; assignment requires admin and current eligible project member. Shared revision covers status and assignment. operation_id replay returns historical receipt without applying the operation again, after current actor authority. Resolve registers only matched unsynced sources, preserving existing document IDs; it does not parse/import source content.",
+        "security": [
+          {
+            "Session": [],
+            "CSRF": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot or original committed receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, identity or unsupported query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing/locked/revoked project grant or expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF denied, current account/rank or assignee not permitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project/document/source not found in this project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision, changed source configuration or operation ID reused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database/source scan unavailable or server draining.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Workflow": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "file_key",
+          "pipeline_status",
+          "assigned_to",
+          "revision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_key": {
+            "type": "string"
+          },
+          "pipeline_status": {
+            "type": "string",
+            "enum": [
+              "untranslated",
+              "translated",
+              "edited",
+              "approved"
+            ]
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "username"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "user_id": {
+                    "type": ["integer", "null"]
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Member": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "is_active",
+          "roles",
+          "effective_roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "integer"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "effective_roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Read": {
+        "type": "object",
+        "required": [
+          "success",
+          "workflow",
+          "users"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/Workflow"
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            }
+          }
+        }
+      },
+      "Members": {
+        "type": "object",
+        "required": [
+          "success",
+          "users"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            }
+          }
+        }
+      },
+      "Saved": {
+        "type": "object",
+        "required": [
+          "success",
+          "workflow"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/Workflow"
+          }
+        }
+      },
+      "Resolve": {
+        "type": "object",
+        "required": [
+          "file_key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Relative / key; no empty, . or .. segments, backslash, colon or NUL. Must be a registered document or matched source."
+          }
+        }
+      },
+      "Update": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "revision",
+              "operation_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "untranslated",
+                  "translated",
+                  "edited",
+                  "approved"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775806
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{16,128}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "user_id",
+              "revision",
+              "operation_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "user_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775806
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{16,128}$"
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      },
+      "CSRF": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    }
+  }
+}

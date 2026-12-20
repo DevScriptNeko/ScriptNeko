@@ -1,0 +1,42 @@
+<script src="{{ url_for('static', filename='workspace-project-history.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-progress.js') }}" defer></script>
+{% if user_role|default('') == 'admin' or is_admin|default(false) %}<script src="{{ url_for('static', filename='module-access-settings.js') }}" defer></script>{% endif %}
+{% if folder is defined %}
+<script src="{{ url_for('static', filename='papaparse.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='glossary-csv.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-configuration.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-cover.js') }}" defer></script>
+{% if is_logged_in %}
+<script src="{{ url_for('static', filename='workspace-translator.js') }}" defer></script>
+{% if module_access is defined and module_access.get('movies') and not guest_link_only|default(false) %}
+<script src="{{ url_for('static', filename='movie-motion.js') }}" defer></script>
+<script src="{{ url_for('static', filename='movie-motion-editor.js') }}" defer></script>
+<script src="{{ url_for('static', filename='movie-subtitles.js') }}" defer></script>
+<script src="{{ url_for('static', filename='movie-profile-data.js') }}" defer></script>
+<script src="{{ url_for('static', filename='wizard-videos.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-movies.js') }}" defer></script>
+{% endif %}
+<script src="{{ url_for('static', filename='ai-team-presets.js') }}" defer></script>
+<script src="{{ url_for('static', filename='ai-team-demo-data.js') }}" defer></script>
+<script src="{{ url_for('static', filename='ai-team-workspace.js') }}" defer></script>
+<script src="{{ url_for('static', filename='ai-assistant.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-assets-export.js') }}" defer></script>
+{% if is_admin %}
+<script src="{{ url_for('static', filename='sha256.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-application.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-directory-store.js') }}" defer></script>
+<script src="{{ url_for('static', filename='native-game-application.js') }}" defer></script>
+<script src="{{ url_for('static', filename='editor-game-application.js') }}" defer></script>
+<script src="{{ url_for('static', filename='editor-game-launch.js') }}" defer></script>
+<script src="{{ url_for('static', filename='editor-game-patch.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-share.js') }}" defer></script>
+{% endif %}
+{% endif %}
+{% else %}
+<script src="{{ url_for('static', filename='workspace-projects.js') }}" defer></script>
+<script src="{{ url_for('static', filename='wizard-videos.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-intake.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-input-drop.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-library.js') }}" defer></script>
+<script src="{{ url_for('static', filename='game-assets.js') }}" defer></script>
+{% endif %}

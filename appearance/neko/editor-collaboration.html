@@ -1,0 +1,41 @@
+<!-- Contacts and group forms. Conversations are independent nonmodal dock windows. -->
+<div id="chat-widget" data-chat-view="contacts" style="display:none" role="dialog" aria-modal="false" aria-labelledby="chatw-title">
+    <div class="chatw-hd">
+        <button class="chatw-back" id="chatw-back" onclick="ScriptNekoEditor.actions.chatShowList()" style="display:none" title="Back" data-i18n-title="common.back"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button>
+        <span class="chatw-title" id="chatw-title"></span>
+        <button type="button" class="chatw-icon" data-chat-action="sound" aria-pressed="true" aria-label="Message sound on; click to mute" data-i18n-aria-label="chat.soundEnabled"></button>
+        {% if is_admin %}
+        <button class="chatw-icon" id="chatw-newgroup-btn" onclick="ScriptNekoEditor.actions.openNewGroupForm()" data-i18n-title="chat.newGroup" title="New group"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+        {% endif %}
+        <button class="chatw-icon" onclick="ScriptNekoEditor.actions.closeChat()" title="Close" data-i18n-title="common.close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="sn-chat-content">
+    <div class="chatw-users" id="chat-users">
+        <p class="chat-empty" data-i18n="chat.loading">Ładowanie…</p>
+    </div>
+    <div class="chatw-newgroup" id="chatw-newgroup" style="display:none">
+        <label class="sn-chat-name-field"><span data-i18n="chat.groupNamePlaceholder">Group name</span><input type="text" id="newgroup-name" class="gls-in" placeholder="Nazwa grupy" data-i18n-placeholder="chat.groupNamePlaceholder"></label>
+        <div id="newgroup-member-list" class="newgroup-member-list"></div>
+        <div class="newgroup-actions">
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.chatShowList()" data-i18n="common.cancel">Anuluj</button>
+            <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.submitNewGroup()" data-i18n="chat.createGroup">Utwórz grupę</button>
+        </div>
+    </div>
+    {% if is_admin %}
+    <div class="chatw-newgroup" id="chatw-managegroup" style="display:none">
+        <label class="sn-chat-name-field"><span data-i18n="chat.groupNamePlaceholder">Group name</span><input type="text" id="managegroup-name" class="gls-in" placeholder="Nazwa grupy" data-i18n-placeholder="chat.groupNamePlaceholder"></label>
+        <div class="chat-group-label" style="padding-left:0" data-i18n="chat.membersLabel">Members</div>
+        <div id="managegroup-member-list" class="newgroup-member-list"></div>
+        <div class="newgroup-danger-row">
+            <button class="btn-editor managegroup-delete-btn" id="managegroup-delete-btn" onclick="ScriptNekoEditor.actions.deleteCurrentGroup()" data-i18n="chat.deleteGroup">🗑️ Usuń grupę</button>
+        </div>
+        <div class="newgroup-actions">
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.chatShowList()" data-i18n="common.cancel">Anuluj</button>
+            <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.saveManageGroup()" data-i18n="common.saveChanges">Zapisz</button>
+        </div>
+    </div>
+    {% endif %}
+    </div>
+</div>
+<div id="chat-dock" class="sn-chat-dock" data-chat-admin="{{ 'true' if is_admin else 'false' }}"></div>
+

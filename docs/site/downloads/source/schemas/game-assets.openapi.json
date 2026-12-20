@@ -1,0 +1,1735 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko native game assets",
+    "version": "1.3.0",
+    "description": "Active administrators only. Canonical resumable native upload: JSON manifest bounded to 64 MiB, checksum-verified 8 MiB binary parts, explicit asynchronous seal, then SSE progress. WSGI retains its global 64 MiB transport limit. At most 16 GiB selected native archives; immutable originals and version-pinned game profiles. import_id equals operation_id; operations remain owner-bound. No writes to installed game paths. Native export freezes canonical project translations and approved graphics. Browser mutations require the application CSRF token. Native exports require an explicit immutable include_images boolean; false retains original image bytes inside the unchanged full source archive set. Selection always exposes this choice, including preparing and failed exports."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/game-assets/profiles": {
+      "get": {
+        "operationId": "listGameProfiles",
+        "responses": {
+          "200": {
+            "description": "Active profile snapshots, or required relative paths when discover=1.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "success",
+                        "items"
+                      ],
+                      "properties": {
+                        "success": {
+                          "const": true
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Profile"
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "success",
+                        "items"
+                      ],
+                      "properties": {
+                        "success": {
+                          "const": true
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "profile_id",
+                              "version",
+                              "anchor"
+                            ],
+                            "properties": {
+                              "profile_id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "version": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "anchor": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "discover",
+            "required": false,
+            "schema": {
+              "const": "1"
+            },
+            "description": "Request the small bundled folder index without loading codecs.",
+            "in": "query"
+          }
+        ]
+      }
+    },
+    "/api/v1/game-assets/profiles/candidates": {
+      "post": {
+        "operationId": "getFolderGameCandidates",
+        "description": "Get source names and SHA-256 fingerprints of bundled candidates without activating plugins. No local paths or game data are sent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "profile_ids"
+                ],
+                "properties": {
+                  "profile_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "uniqueItems": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "items"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "profile_id",
+                          "version",
+                          "name",
+                          "engine",
+                          "edition",
+                          "description",
+                          "availability",
+                          "auto_enable",
+                          "sources",
+                          "import_kinds"
+                        ],
+                        "properties": {
+                          "profile_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "engine": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "edition": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "availability": {
+                            "type": "object",
+                            "required": [
+                              "read",
+                              "write"
+                            ],
+                            "properties": {
+                              "read": {
+                                "type": "boolean"
+                              },
+                              "write": {
+                                "type": "boolean"
+                              },
+                              "reason": {
+                                "enum": [
+                                  "read_only",
+                                  "disabled",
+                                  "unavailable"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "auto_enable": {
+                            "type": "boolean"
+                          },
+                          "sources": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "name"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
+                          },
+                          "source_locales": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "import_kinds": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "dialogue",
+                                "image"
+                              ]
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Profile or plugin unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/profiles/resolve": {
+      "post": {
+        "operationId": "resolveFolderGameProfiles",
+        "description": "Apply the library succession rules independently to each confirmed folder. Send up to 4096 bundled profile IDs in total, in a JSON body up to 1 MiB. Matching versions and fingerprints are required. No local paths, file data or plugin changes are involved.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "groups"
+                ],
+                "properties": {
+                  "groups": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 4096,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One list of superseded IDs per input group, in input order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "suppressed"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "suppressed": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 256,
+                      "items": {
+                        "type": "array",
+                        "minItems": 0,
+                        "maxItems": 4096,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "413": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/profiles/activate": {
+      "post": {
+        "operationId": "activateFolderGameProfile",
+        "description": "Enable the bundled dependencies of one locally confirmed edition. An explicit administrative opt-out prevents activation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "profile_id",
+                  "profile_version"
+                ],
+                "properties": {
+                  "profile_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "profile_version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "items"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Profile"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Profile or plugin unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports": {
+      "post": {
+        "operationId": "importNativeGame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadManifest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "200": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "413": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "507": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports/{operation_id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "get": {
+        "operationId": "getNativeOperation",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports/{operation_id}/events": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "get": {
+        "operationId": "watchNativeOperation",
+        "responses": {
+          "200": {
+            "description": "progress events with canonical Operation JSON; terminal ready/failed/cancelled closes stream; revoked event ends unauthorized stream",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        }
+      ],
+      "get": {
+        "operationId": "getProjectNativeLineage",
+        "responses": {
+          "200": {
+            "description": "Native import metadata or absence for an ordinary project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/exports": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        }
+      ],
+      "post": {
+        "operationId": "exportNativeGame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operation_id",
+                  "include_images"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "operation_id": {
+                    "$ref": "#/components/schemas/Identity"
+                  },
+                  "include_images": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/exports/{operation_id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        },
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "post": {
+        "operationId": "cancelNativeExport",
+        "description": "Idempotent owner-bound cancellation of native export preparation. Authorizes the project and operation before parsing an exact empty JSON command; no query parameters. The durable cancelling receipt remains nonterminal until its codec worker has exited. A cancelled receipt acknowledges that no export work continues; a restart never resumes cancelled work. Ready, failed and cancelled exports return unchanged. Original imports and installed games are never modified. Observe the existing native operation status or SSE endpoint for the terminal acknowledgement.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "maxProperties": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/exports/{operation_id}/bundle": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        },
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "get": {
+        "operationId": "downloadNativeBundle",
+        "description": "Owner-bound ready export, active project administrator only. ZIP64 transport of the exact verified native output paths and bytes, with no project-package metadata. Bounded disk spool, space admission, integrity checks and final authorization precede publication; temporary output is closed on failure or response close. No query parameters.",
+        "responses": {
+          "200": {
+            "description": "Native files in a ZIP_STORED transport archive, attachment disposition, private/no-store and nosniff",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "413": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "507": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/exports/{operation_id}/files/{name}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        },
+        {
+          "$ref": "#/components/parameters/OperationId"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Exact output name declared by the profile, including nested directories"
+        }
+      ],
+      "get": {
+        "operationId": "downloadNativeArchive",
+        "responses": {
+          "200": {
+            "description": "Verified rebuilt native file with attachment disposition and SHA-256 ETag",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports/{operation_id}/sources/{source_name}/parts/{position}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        },
+        {
+          "name": "source_name",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Exact declared native archive name; each path component is percent encoded."
+        },
+        {
+          "name": "position",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "multipleOf": 8388608
+          },
+          "description": "Byte offset, always a multiple of8MiB."
+        },
+        {
+          "name": "X-Part-SHA256",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "uploadNativePart",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "description": "Exactly min(8MiB, declared_source_size-position) bytes."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compact acknowledgment of one durably committed part. Begin/status/seal return the complete upload availability snapshot; PUT never rescans unrelated sources. The exact operation, source, offset, size and SHA-256 identify an idempotent replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NativePartReceipt"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "413": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports/{operation_id}/seal": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "post": {
+        "operationId": "sealNativeUpload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "200": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/game-assets/imports/{operation_id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "post": {
+        "operationId": "cancelNativeImport",
+        "description": "Monotonic owner-bound cancellation of upload, local copying, sealing, inspection or extraction. Empty JSON command is idempotent. Active workers stop cooperatively; cancelling is nonterminal and cancelled is terminal. Private parts/inputs/workspace are removed after all workers stop; existing project drafts are preserved. Ready/failed/cancelled return their current receipt without reopening. A running publication returns 409 publication_started and continues unchanged.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "maxProperties": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Operation"
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/application-plan": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProjectId"
+        }
+      ],
+      "get": {
+        "operationId": "getNativeApplicationPlan",
+        "description": "Read-only administrator-scoped native source mapping. Requires a ready, correctly bound native import. Rejects query parameters and request bodies. Does not read or write installed game files. Browser write authority must be separately granted by the user through a directory picker.",
+        "responses": {
+          "200": {
+            "description": "Checksum-bound relative application plan. private,no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationPlan"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "404": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-assets/exports/{operation_id}/diagnostics": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read bounded redacted failure details without resuming the owned operation",
+        "responses": {
+          "200": {
+            "description": "Private no-store operation diagnostics; diagnostic is null unless state is failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailureDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "parameters": {
+      "OperationId": {
+        "name": "operation_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identity"
+        }
+      },
+      "ProjectId": {
+        "name": "project_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identity"
+        }
+      }
+    },
+    "schemas": {
+      "Selection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "translated_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "localized_frames": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "original_frames": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "include_images": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "include_images"
+        ]
+      },
+      "Identity": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{32}$"
+      },
+      "Profile": {
+        "type": "object",
+        "required": [
+          "profile_id",
+          "version",
+          "name",
+          "engine",
+          "edition",
+          "description",
+          "sources",
+          "plugin_id",
+          "availability",
+          "import_kinds"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "vndb_id": {
+            "type": "string",
+            "pattern": "^v[1-9][0-9]*$(?![\\s\\S])",
+            "description": "Optional canonical VNDB game ID from the immutable registered profile."
+          },
+          "source_locales": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 128
+            },
+            "description": "Optional canonical source tags required for selected dialogue; package codecs can impose additional language requirements on any import scope."
+          },
+          "description": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "plugin_id": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "object",
+            "required": [
+              "read",
+              "write",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "read": {
+                "type": "boolean"
+              },
+              "write": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "platform": {
+            "enum": [
+              "pc",
+              "windows",
+              "linux",
+              "macos",
+              "android",
+              "ios",
+              "console",
+              "other",
+              "unknown"
+            ]
+          },
+          "distribution": {
+            "enum": [
+              "steam",
+              "gog",
+              "epic",
+              "microsoft_store",
+              "itch_io",
+              "retail",
+              "standalone",
+              "other",
+              "unknown"
+            ]
+          },
+          "import_kinds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "dialogue",
+                "image"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Operation": {
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "import"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_locale",
+                "target_locale",
+                "import_kinds",
+                "can_cancel"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "export"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_import_id",
+                "selection",
+                "can_cancel"
+              ]
+            }
+          }
+        ],
+        "required": [
+          "success",
+          "import_id",
+          "kind",
+          "state",
+          "revision",
+          "requires_upload"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "import_id": {
+            "$ref": "#/components/schemas/Identity"
+          },
+          "kind": {
+            "enum": [
+              "import",
+              "export"
+            ]
+          },
+          "state": {
+            "enum": [
+              "receiving",
+              "preparing",
+              "ready",
+              "failed",
+              "cancelling",
+              "cancelled"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requires_upload": {
+            "type": "boolean"
+          },
+          "source_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "target_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "import_kinds": {
+            "$ref": "#/components/schemas/ImportKinds"
+          },
+          "progress": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "project": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "inspection": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "native_context",
+                  "import_kinds"
+                ],
+                "properties": {
+                  "native_context": {
+                    "$ref": "#/components/schemas/NativePackageContext"
+                  },
+                  "import_kinds": {
+                    "$ref": "#/components/schemas/ImportKinds"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "size",
+                "sha256"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          },
+          "upload": {
+            "$ref": "#/components/schemas/UploadStatus"
+          },
+          "source_transport": {
+            "enum": [
+              "browser",
+              "library"
+            ],
+            "description": "Library transport is host-owned; requires_upload is always false and public begin/part/seal may not reinterpret it."
+          },
+          "can_cancel": {
+            "type": "boolean",
+            "description": "True while an import or export can accept cancellation. False after cancellation or its durable publication boundary; cancelled operations never resume."
+          },
+          "source_import_id": {
+            "$ref": "#/components/schemas/Identity",
+            "description": "Export only. Required immutable source import binding for preparing, ready and failed receipts."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "$ref": "#/components/schemas/FailureDetails/properties/diagnostic/oneOf/1"
+          }
+        }
+      },
+      "UploadManifest": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "name",
+          "folder",
+          "profile_id",
+          "profile_version",
+          "source_locale",
+          "target_locale",
+          "files"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "$ref": "#/components/schemas/Identity"
+          },
+          "name": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "profile_id": {
+            "type": "string"
+          },
+          "profile_version": {
+            "type": "string"
+          },
+          "import_kinds": {
+            "$ref": "#/components/schemas/ImportKinds",
+            "description": "Editable kinds to publish. Omission selects both; every accepted operation freezes an explicit list. Unselected members remain immutable native passthrough and are retained in export."
+          },
+          "videos": {
+            "type": "boolean",
+            "description": "Controls whether the native media list includes verified standalone passthrough videos. True or omission enables them. False hides them. Repeat the original choice or omission on retry. This setting does not change the required source files or editable import kinds. Separate browser-local video files are outside this upload."
+          },
+          "source_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "target_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8192,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "size"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 17179869184
+                }
+              }
+            }
+          }
+        }
+      },
+      "ImportKinds": {
+        "type": "array",
+        "enum": [
+          [
+            "dialogue"
+          ],
+          [
+            "image"
+          ],
+          [
+            "dialogue",
+            "image"
+          ]
+        ],
+        "default": [
+          "dialogue",
+          "image"
+        ],
+        "description": "Nonempty selection in canonical dialogue, image order. Frozen with the import operation; retrying the same ID with a different scope conflicts."
+      },
+      "LanguageTag": {
+        "type": "string",
+        "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+        "description": "Explicit canonical project language tag, e.g. ja, en, de-DE or zh-Hans. The shared locale validator also checks subtag casing; no server language default is applied to native imports.",
+        "maxLength": 128
+      },
+      "UploadStatus": {
+        "type": "object",
+        "required": [
+          "part_size",
+          "total_bytes",
+          "received_bytes",
+          "sealed",
+          "sources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "part_size": {
+            "const": 8388608
+          },
+          "total_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "received_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sealed": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "size",
+                "received_bytes",
+                "parts"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "received_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "position",
+                      "size",
+                      "sha256"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "position": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "multipleOf": 8388608
+                      },
+                      "size": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8388608
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NativePartReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "import_id",
+          "kind",
+          "state",
+          "revision",
+          "part"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "import_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "kind": {
+            "const": "import"
+          },
+          "state": {
+            "enum": [
+              "receiving",
+              "preparing",
+              "ready"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "part": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_name",
+              "position",
+              "size",
+              "sha256"
+            ],
+            "properties": {
+              "source_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 17179869184
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8388608
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      },
+      "NativePackageContext": {
+        "type": "object",
+        "required": [
+          "source_locale",
+          "target_locale"
+        ],
+        "additionalProperties": false,
+        "description": "Frozen original native language intent. Exact canonical tags, no defaults, normalization or base-language fallback.",
+        "properties": {
+          "source_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "target_locale": {
+            "$ref": "#/components/schemas/LanguageTag"
+          }
+        }
+      },
+      "ApplicationFile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "size",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Portable original native export source name. Components must already be Unicode NFC; shared parent directories must use identical casing. Paths are never normalized or renamed silently."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Portable path relative to a separately user-selected folder. Never an absolute installation path. Unicode/case aliases, file/parent collisions and .scriptneko-prefixed components are rejected. Components must already be Unicode NFC; shared parent directories must use identical casing. Paths are never normalized or renamed silently."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 17179869184
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "ApplicationPlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "project_id",
+          "source_import_id",
+          "fingerprint",
+          "files"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "project_id": {
+            "$ref": "#/components/schemas/Identity"
+          },
+          "source_import_id": {
+            "$ref": "#/components/schemas/Identity"
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 of canonical JSON for this plan without fingerprint: sorted object keys, compact separators, UTF-8, unescaped Unicode."
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8192,
+            "items": {
+              "$ref": "#/components/schemas/ApplicationFile"
+            },
+            "description": "Complete source set sorted by native source name; aggregate original bytes are bounded to 16 GiB."
+          }
+        }
+      },
+      "FailureDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "project_id",
+          "state",
+          "diagnostic"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code",
+                  "phase",
+                  "exception",
+                  "message",
+                  "legacy"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "phase": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "exception": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "legacy": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "responses": {
+      "Operation": {
+        "description": "Canonical native operation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Operation"
+            }
+          }
+        }
+      },
+      "Failure": {
+        "description": "Explicit authorization, state, codec, archive or storage failure",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

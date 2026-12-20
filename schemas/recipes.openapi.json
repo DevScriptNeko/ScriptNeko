@@ -1,0 +1,1726 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko Recipes",
+    "version": "2.0.0",
+    "description": "Admin-only bounded catalog and CAS commands. See docs/development/RECIPES.md for storage, retry and migration."
+  },
+  "paths": {
+    "/api/v1/recipes": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recipes/item": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        ]
+      },
+      "delete": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteCommand"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Recipe": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ScriptNeko format recipe v2",
+        "type": "object",
+        "description": "Explicit schema_version=2. Built-in JSON uses one canonical tree mapping; XML uses canonical selectors; CSV requires gender_column. Plugin config remains extensible.",
+        "required": [
+          "schema_version",
+          "name",
+          "file_extension",
+          "template_type",
+          "config"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 2
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "file_extension": {
+            "type": "string",
+            "pattern": "^\\.[^/\\\\]*$"
+          },
+          "template_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "config": {
+            "type": "object",
+            "properties": {
+              "encoding": {
+                "type": "string"
+              },
+              "source_path": {
+                "type": "string"
+              },
+              "id_source": {
+                "type": "string"
+              },
+              "base_unit_xpath": {
+                "type": "string"
+              },
+              "target_path": {
+                "type": "string"
+              },
+              "gender_path": {
+                "type": "string"
+              },
+              "speaker_path": {
+                "type": "string"
+              },
+              "default_namespace_prefix": {
+                "type": "string"
+              },
+              "gender_xpath_queries": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "id_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "text_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "gender_column": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 16383,
+                "description": "Zero-based gender column; null disables gender extraction."
+              },
+              "target_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "write_target": {
+                "type": "boolean"
+              },
+              "has_header": {
+                "type": "boolean"
+              },
+              "skip_existing_targets": {
+                "type": "boolean"
+              },
+              "gender_map": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "namespace_map": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "delimiter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1,
+                "pattern": "^[^\\r\\n]$"
+              },
+              "id_mode": {
+                "type": "string",
+                "enum": [
+                  "column",
+                  "row"
+                ]
+              },
+              "speaker_column": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 16383,
+                "description": "Zero-based speaker column; missing or null means no speaker."
+              },
+              "sheet_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "header_row": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Physical one-based header row."
+              },
+              "start_row": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Physical one-based first data row."
+              }
+            },
+            "additionalProperties": true
+          },
+          "sample_content": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Literal text for text formats; canonical RFC 4648 base64 of raw bytes for xlsx/xls/ods. No data URL prefix. Null removes a stored sample."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "template_type": {
+                  "const": "json"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "type": "object",
+                  "required": [
+                    "mapping"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "mapping": {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "maxItems": 32,
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 8192
+                              },
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 999999
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "each": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "each"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "descendants": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "descendants"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "id": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "enum": [
+                                "path",
+                                "key",
+                                "field"
+                              ]
+                            },
+                            "value": {
+                              "type": "object",
+                              "properties": {
+                                "scope": {
+                                  "enum": [
+                                    "record",
+                                    "root",
+                                    "ancestor"
+                                  ]
+                                },
+                                "pointer": {
+                                  "type": "string",
+                                  "maxLength": 8192,
+                                  "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                },
+                                "levels": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 128
+                                }
+                              },
+                              "required": [
+                                "pointer"
+                              ],
+                              "additionalProperties": false,
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "required": [
+                                      "levels"
+                                    ]
+                                  },
+                                  "then": {
+                                    "required": [
+                                      "scope"
+                                    ],
+                                    "properties": {
+                                      "scope": {
+                                        "const": "ancestor"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "mode"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "mode": {
+                                    "const": "field"
+                                  }
+                                }
+                              },
+                              "then": {
+                                "required": [
+                                  "value"
+                                ]
+                              },
+                              "else": {
+                                "properties": {
+                                  "value": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "sources": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scope": {
+                                "enum": [
+                                  "record",
+                                  "root",
+                                  "ancestor"
+                                ]
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 8192,
+                                "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                              },
+                              "levels": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 128
+                              }
+                            },
+                            "required": [
+                              "pointer"
+                            ],
+                            "additionalProperties": false,
+                            "allOf": [
+                              {
+                                "if": {
+                                  "required": [
+                                    "levels"
+                                  ]
+                                },
+                                "then": {
+                                  "required": [
+                                    "scope"
+                                  ],
+                                  "properties": {
+                                    "scope": {
+                                      "const": "ancestor"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "maxItems": 32,
+                          "minItems": 1
+                        },
+                        "targets": {
+                          "type": "array",
+                          "maxItems": 32,
+                          "items": {
+                            "type": "string",
+                            "maxLength": 8192,
+                            "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                          },
+                          "uniqueItems": true
+                        },
+                        "speaker": {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "enum": [
+                                "record",
+                                "root",
+                                "ancestor"
+                              ]
+                            },
+                            "pointer": {
+                              "type": "string",
+                              "maxLength": 8192,
+                              "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                            },
+                            "levels": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 128
+                            }
+                          },
+                          "required": [
+                            "pointer"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "required": [
+                                  "levels"
+                                ]
+                              },
+                              "then": {
+                                "required": [
+                                  "scope"
+                                ],
+                                "properties": {
+                                  "scope": {
+                                    "const": "ancestor"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "gender": {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "enum": [
+                                "record",
+                                "root",
+                                "ancestor"
+                              ]
+                            },
+                            "pointer": {
+                              "type": "string",
+                              "maxLength": 8192,
+                              "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                            },
+                            "levels": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 128
+                            }
+                          },
+                          "required": [
+                            "pointer"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "required": [
+                                  "levels"
+                                ]
+                              },
+                              "then": {
+                                "required": [
+                                  "scope"
+                                ],
+                                "properties": {
+                                  "scope": {
+                                    "const": "ancestor"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "required": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scope": {
+                                "enum": [
+                                  "record",
+                                  "root",
+                                  "ancestor"
+                                ]
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 8192,
+                                "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                              },
+                              "levels": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 128
+                              }
+                            },
+                            "required": [
+                              "pointer"
+                            ],
+                            "additionalProperties": false,
+                            "allOf": [
+                              {
+                                "if": {
+                                  "required": [
+                                    "levels"
+                                  ]
+                                },
+                                "then": {
+                                  "required": [
+                                    "scope"
+                                  ],
+                                  "properties": {
+                                    "scope": {
+                                      "const": "ancestor"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "maxItems": 32
+                        },
+                        "filters": {
+                          "type": "array",
+                          "maxItems": 32,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "scope": {
+                                    "enum": [
+                                      "record",
+                                      "root",
+                                      "ancestor"
+                                    ]
+                                  },
+                                  "pointer": {
+                                    "type": "string",
+                                    "maxLength": 8192,
+                                    "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                  },
+                                  "levels": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 128
+                                  }
+                                },
+                                "required": [
+                                  "pointer"
+                                ],
+                                "additionalProperties": false,
+                                "allOf": [
+                                  {
+                                    "if": {
+                                      "required": [
+                                        "levels"
+                                      ]
+                                    },
+                                    "then": {
+                                      "required": [
+                                        "scope"
+                                      ],
+                                      "properties": {
+                                        "scope": {
+                                          "const": "ancestor"
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "equals": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "equals"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "characters": {
+                          "type": "object",
+                          "properties": {
+                            "records": {
+                              "type": "array",
+                              "maxItems": 32,
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "each": {
+                                        "const": true
+                                      }
+                                    },
+                                    "required": [
+                                      "each"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "descendants": {
+                                        "const": true
+                                      }
+                                    },
+                                    "required": [
+                                      "descendants"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
+                            "id": {
+                              "type": "object",
+                              "properties": {
+                                "mode": {
+                                  "enum": [
+                                    "path",
+                                    "key",
+                                    "field"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "scope": {
+                                      "enum": [
+                                        "record",
+                                        "root",
+                                        "ancestor"
+                                      ]
+                                    },
+                                    "pointer": {
+                                      "type": "string",
+                                      "maxLength": 8192,
+                                      "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                    },
+                                    "levels": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 128
+                                    }
+                                  },
+                                  "required": [
+                                    "pointer"
+                                  ],
+                                  "additionalProperties": false,
+                                  "allOf": [
+                                    {
+                                      "if": {
+                                        "required": [
+                                          "levels"
+                                        ]
+                                      },
+                                      "then": {
+                                        "required": [
+                                          "scope"
+                                        ],
+                                        "properties": {
+                                          "scope": {
+                                            "const": "ancestor"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "mode"
+                              ],
+                              "additionalProperties": false,
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "properties": {
+                                      "mode": {
+                                        "const": "field"
+                                      }
+                                    }
+                                  },
+                                  "then": {
+                                    "required": [
+                                      "value"
+                                    ]
+                                  },
+                                  "else": {
+                                    "properties": {
+                                      "value": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "link": {
+                              "type": "object",
+                              "properties": {
+                                "scope": {
+                                  "enum": [
+                                    "record",
+                                    "root",
+                                    "ancestor"
+                                  ]
+                                },
+                                "pointer": {
+                                  "type": "string",
+                                  "maxLength": 8192,
+                                  "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                },
+                                "levels": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 128
+                                }
+                              },
+                              "required": [
+                                "pointer"
+                              ],
+                              "additionalProperties": false,
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "required": [
+                                      "levels"
+                                    ]
+                                  },
+                                  "then": {
+                                    "required": [
+                                      "scope"
+                                    ],
+                                    "properties": {
+                                      "scope": {
+                                        "const": "ancestor"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "name": {
+                              "type": "object",
+                              "properties": {
+                                "scope": {
+                                  "enum": [
+                                    "record",
+                                    "root",
+                                    "ancestor"
+                                  ]
+                                },
+                                "pointer": {
+                                  "type": "string",
+                                  "maxLength": 8192,
+                                  "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                },
+                                "levels": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 128
+                                }
+                              },
+                              "required": [
+                                "pointer"
+                              ],
+                              "additionalProperties": false,
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "required": [
+                                      "levels"
+                                    ]
+                                  },
+                                  "then": {
+                                    "required": [
+                                      "scope"
+                                    ],
+                                    "properties": {
+                                      "scope": {
+                                        "const": "ancestor"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "gender": {
+                              "type": "object",
+                              "properties": {
+                                "scope": {
+                                  "enum": [
+                                    "record",
+                                    "root",
+                                    "ancestor"
+                                  ]
+                                },
+                                "pointer": {
+                                  "type": "string",
+                                  "maxLength": 8192,
+                                  "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+                                },
+                                "levels": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 128
+                                }
+                              },
+                              "required": [
+                                "pointer"
+                              ],
+                              "additionalProperties": false,
+                              "allOf": [
+                                {
+                                  "if": {
+                                    "required": [
+                                      "levels"
+                                    ]
+                                  },
+                                  "then": {
+                                    "required": [
+                                      "scope"
+                                    ],
+                                    "properties": {
+                                      "scope": {
+                                        "const": "ancestor"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "records",
+                            "id",
+                            "link"
+                          ],
+                          "additionalProperties": false,
+                          "anyOf": [
+                            {
+                              "required": [
+                                "name"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "gender"
+                              ]
+                            }
+                          ]
+                        },
+                        "target_mode": {
+                          "enum": [
+                            "separate",
+                            "overwrite"
+                          ],
+                          "description": "Separate translation fields or write original text in place; absent targets imply overwrite of the selected source."
+                        }
+                      },
+                      "required": [
+                        "records",
+                        "id",
+                        "sources"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "required": [
+                              "target_mode"
+                            ],
+                            "properties": {
+                              "target_mode": {
+                                "const": "separate"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "targets"
+                            ],
+                            "properties": {
+                              "targets": {
+                                "minItems": 1
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "encoding": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "gender_map": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "pattern": "^\\s*(?:[Mm]|[Ff]|[Mm][Aa][Ll][Ee]|[Ff][Ee][Mm][Aa][Ll][Ee]|[Uu][Nn][Kk][Nn][Oo][Ww][Nn])\\s*$"
+                      }
+                    },
+                    "skip_existing_targets": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_type": {
+                  "const": "xml"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "required": [
+                    "base_unit_xpath",
+                    "id_source",
+                    "source_path"
+                  ],
+                  "properties": {
+                    "id_attribute": false,
+                    "source_tag_path": false,
+                    "base_unit_xpath": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "id_source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_path": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_type": {
+                  "const": "csv"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "required": [
+                    "gender_column"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_type": {
+                  "enum": [
+                    "xlsx",
+                    "xls",
+                    "ods"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sheet_name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "has_header": {
+                      "type": "boolean"
+                    },
+                    "header_row": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Physical one-based header row.",
+                      "maximum": 100000
+                    },
+                    "start_row": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Physical one-based first data row.",
+                      "maximum": 100000
+                    },
+                    "id_mode": {
+                      "type": "string",
+                      "enum": [
+                        "column",
+                        "row"
+                      ]
+                    },
+                    "id_column": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16383
+                    },
+                    "text_column": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16383
+                    },
+                    "speaker_column": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "description": "Zero-based speaker column; missing or null means no speaker.",
+                      "maximum": 16383
+                    },
+                    "gender_column": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "description": "Missing means legacy column 1; null disables gender extraction.",
+                      "maximum": 16383
+                    },
+                    "target_column": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16383
+                    },
+                    "gender_map": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "skip_existing_targets": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "sheet_name",
+                    "text_column",
+                    "gender_column"
+                  ],
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "id_mode": {
+                            "const": "column"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "id_column"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_type": {
+                  "const": "xls"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "properties": {
+                    "id_column": {
+                      "maximum": 255
+                    },
+                    "text_column": {
+                      "maximum": 255
+                    },
+                    "speaker_column": {
+                      "maximum": 255
+                    },
+                    "gender_column": {
+                      "maximum": 255
+                    },
+                    "target_column": {
+                      "maximum": 255
+                    },
+                    "header_row": {
+                      "maximum": 65536
+                    },
+                    "start_row": {
+                      "maximum": 65536
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "$id": "urn:scriptneko:format-recipe:v2"
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "file_extension",
+          "template_type",
+          "schema_version",
+          "type",
+          "revision"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "file_extension": {
+            "type": "string"
+          },
+          "template_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "integer",
+            "const": 2
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Catalog": {
+        "type": "object",
+        "required": [
+          "success",
+          "templates"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "templates": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecipeResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "template",
+          "revision"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "template": {
+            "$ref": "#/components/schemas/Recipe"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Command": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "revision",
+          "recipe"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/Recipe"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeleteCommand": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "revision",
+          "name"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommandResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "name",
+          "revision",
+          "deleted"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_red_strings_local:windows-589780-en-table-v1",
+      "version": "1.1.0",
+      "name": "The Red Strings Club — EN source / EN game slot (limited)",
+      "engine": "GameMaker: percent-key tables / explicit TXTR8",
+      "edition": "Windows local build, exact source hashes; store and build unverified",
+      "description": "English source profile: project source language must be English. Includes 8,295 editable rows out of 8,451 English rows and 11 texture atlases. Export replaces the two files labelled English; game locale selection, target font rendering and runtime behavior are unverified, and no target-language menu entry is created. 156 entries with unknown markup are retained but omitted from editing. Another 954 scene keys are present only in Japanese and excluded here; their role is unknown. Edited PNG must fit its original fixed prefix. Full dialogue/image coverage is not certified. English and Japanese profiles may both match and require manual choice.",
+      "sources": [
+        {
+          "name": "lang_en.ini",
+          "package": {
+            "codec_id": "vn_gamemaker_red_strings:english-pair",
+            "version": "1.0.0",
+            "config": {
+              "variant": "en-percent-key-table-pair-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "lang_en.ini",
+              "sha256": "c7daaed3b645b153f1d59031524ed9ddce5c778358adb82448976fcdf484a845"
+            },
+            {
+              "name": "lang_extra_en.ini",
+              "sha256": "b082467058cf1fa04df8b77342f8fc9db10a440c6d2366d76be12fa7be9cc398"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "lang_en.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_gamemaker_red_strings:percent-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "utf8-percent-key-tab-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang_extra_en.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_gamemaker_red_strings:percent-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "utf8-percent-key-tab-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data.win",
+          "sha256": "1b8afa97e723cd711f9f1c3766f821ecbd0c275261fce2ff3f594bfbf5fc7189",
+          "archive": {
+            "codec_id": "vn_gamemaker_txtr:form-txtr8",
+            "version": "1.0.0",
+            "config": {
+              "variant": "form-gen8-15-declared1-0-0-505-txtr8-rgba8-fixed-prefix-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "textures/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_gamemaker_txtr:txtr-fixed-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rgba8-fixed-png-prefix-private-ancillary-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

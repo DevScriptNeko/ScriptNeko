@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_red_strings_japanese:windows-589780-ja-table-v1",
+      "version": "1.0.0",
+      "name": "The Red Strings Club — JA source / JA game slot (limited)",
+      "engine": "GameMaker: percent-key tables / explicit TXTR8",
+      "edition": "Windows local build, exact source hashes; store and build unverified",
+      "description": "Japanese source profile: project source language must be Japanese. Includes 9,305 editable rows out of 9,405 Japanese rows and 11 texture atlases. Export replaces the two files labelled Japanese; game locale selection, target font rendering and runtime behavior are unverified, and no target-language menu entry is created. 100 entries with unknown markup are retained but omitted from editing; edited PNG must fit its original fixed prefix. Full dialogue and image coverage remain unverified. English and Japanese profiles may both match and require manual choice.",
+      "sources": [
+        {
+          "name": "lang_jp.ini",
+          "package": {
+            "codec_id": "vn_gamemaker_red_strings:japanese-pair",
+            "version": "1.0.0",
+            "config": {
+              "variant": "ja-percent-key-table-pair-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "lang_jp.ini",
+              "sha256": "b1025a1885c18e62b5cbe41b9da0d1de69d501ec2ff556d296a202cc745f128d"
+            },
+            {
+              "name": "lang_extra_jp.ini",
+              "sha256": "70c06d6ff63ca804d76d8917c0edf02cbedd22dc8ee52987a427a192bb990914"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "lang_jp.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_gamemaker_red_strings:percent-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "utf8-percent-key-tab-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang_extra_jp.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_gamemaker_red_strings:percent-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "utf8-percent-key-tab-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data.win",
+          "sha256": "1b8afa97e723cd711f9f1c3766f821ecbd0c275261fce2ff3f594bfbf5fc7189",
+          "archive": {
+            "codec_id": "vn_gamemaker_txtr:form-txtr8",
+            "version": "1.0.0",
+            "config": {
+              "variant": "form-gen8-15-declared1-0-0-505-txtr8-rgba8-fixed-prefix-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "textures/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_gamemaker_txtr:txtr-fixed-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rgba8-fixed-png-prefix-private-ancillary-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

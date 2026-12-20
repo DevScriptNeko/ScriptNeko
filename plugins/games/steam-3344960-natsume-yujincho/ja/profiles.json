@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_natsume:steam-windows-ja",
+      "name": "Natsume Yujincho Japanese",
+      "version": "1.0.0",
+      "engine": "Unity 2022.3.51f1",
+      "edition": "Windows Steam 3344960 Japanese tables, exact local build",
+      "description": "Japanese StringTables, explicit talker references and fixed-layout textures. Requires vn_unity_container and vn_natsume.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "Natsume Yujincho_Data/StreamingAssets/aa/catalog.json",
+          "package": {
+            "codec_id": "vn_natsume:native",
+            "config": {
+              "variant": "natsume-ja-steam-2022-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "pattern": "tables/*.table",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_natsume:japanese",
+                "config": {
+                  "variant": "natsume-ja-steam-2022-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "pattern": "raw/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_natsume:raw",
+                "config": {
+                  "variant": "natsume-raw-v1",
+                  "unity_version": "2022.3.51f1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "pattern": "bc1/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_natsume:bc1",
+                "config": {
+                  "variant": "natsume-bc1-v1",
+                  "unity_version": "2022.3.51f1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "pattern": "bc3/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_natsume:bc3",
+                "config": {
+                  "variant": "natsume-bc3-v1",
+                  "unity_version": "2022.3.51f1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "pattern": "bc7/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_natsume:bc7",
+                "config": {
+                  "variant": "natsume-bc7-v1",
+                  "unity_version": "2022.3.51f1"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_adv_assets_adv_image.bundle",
+              "sha256": "9f092c4828b28edc04e6413ba565ffc20166e568ca7da689004058b26af9db56"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_adv_assets_adv_still.bundle",
+              "sha256": "3626f76bf155d12ca19a9815cc17cae9caa0215e58fd54080cdce7e65ea69cf3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_adv_character_assets_all.bundle",
+              "sha256": "db198b26b8cde64db83ec7724d8b4a125161c6a9d8ca6cf28f7a04c37ee15eb3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_assets_common_image.bundle",
+              "sha256": "6b129f2d66065b94b380f2ff3601b79d9e3890874b16bd3933995808fccf3020"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_assets_tutorial_image.bundle",
+              "sha256": "51adcd6a0233faafae4b2678229e9243ee98d873333c8ba4c63330688739ab73"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f01_a10.bundle",
+              "sha256": "a27328d92496dccc6444f9710d944d0d577b3f98aaea13d548c840a9b364c403"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f01_a20.bundle",
+              "sha256": "6a9b5d7d0d2debdc6e5d6d5b874dc9112f21a8dce360e417234e08cfa1b2ffd9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f01_a30.bundle",
+              "sha256": "9da684184b6b67d1ae538ff4e19d95b0855fae9caaa95bbdf75b02eb9fa95b23"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f01_a40.bundle",
+              "sha256": "96a9aeff0b936a6930cb35c8a60d9744586d7ce67074f540684de2f7dc340c34"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f02_a10.bundle",
+              "sha256": "a0d93fac20e3ae5e8a439fbff55a14196a54bc580d83bebc8010548ca346b31e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f02_a20.bundle",
+              "sha256": "120708d1cf4e6c17993d1679f4319edadc7f6972a15837d2c2e59282ff032ffa"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f02_a30.bundle",
+              "sha256": "bdea3e14de133c5748a205e1dd0b2fc522cfdd66e96dab2f7b94a35c34c6294e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f02_a40.bundle",
+              "sha256": "a9520df2ecbf2ba8a03ab2b067b0d53d06d32075862ca9f93163cc1092efb894"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a10.bundle",
+              "sha256": "aa49987182946a829b74a8ee12eaac474399cedcb73ced56a10751aefe156e7f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a20.bundle",
+              "sha256": "0affdf04a427f02f65a87de8d2f4c4809d2f752baf3ed949f8803a01709a3212"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a30.bundle",
+              "sha256": "e67b4ddf0925ba4b56672b4bedf1748c4839808c007206894c331ec46cd35d47"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a35.bundle",
+              "sha256": "39a4183472d41d78dacaf26b745495682c1c23691f020974ddcdd9e223a1a819"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a40.bundle",
+              "sha256": "aa8db0f7d8f9e8aca03183b424ffa008545b8ebe7126d5c7640ad167582cf950"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f03_a50.bundle",
+              "sha256": "f813ed2c75ba695930ed83c2562be537cf15f1beb8d27054935a6abc934cf1fe"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f04_a10.bundle",
+              "sha256": "4890dbe4b4a3fec094a379fd9d373e6b160b99391bc25f80e5e96cb26447c826"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f04_a30.bundle",
+              "sha256": "7d2e126fc7d4357bfd36e21fd31cfe1b2b9a46c206e58e5a268de2d091bddb0e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f04_a40.bundle",
+              "sha256": "a47c62cf25fa7e65a63beeb49cec69b93b7d459bc6ccb0f47d0138e247c26c3a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f05_a20.bundle",
+              "sha256": "f5e95b78d492883fecbf8ce5fbc646ca3fb0466cdb07a07e722318444f121973"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f05_a30.bundle",
+              "sha256": "295cea78145c3d7ada25b00ab7a279967e5b7e6b10917456f74c5417f5931d7f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f05_a40.bundle",
+              "sha256": "5df9299647e1388a5c1721d1adace6d25d6fdc7c57fd0ca918fcfb345f80b550"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f05_a50.bundle",
+              "sha256": "0a8532afd8dad863601e7d5a6929b69576b711734be4125611eba1e2c5f0c235"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f05_a60.bundle",
+              "sha256": "f123eb564b24a01dc7ad6df817773cad8a6f56d8d217769b064f51257df0f9de"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a10.bundle",
+              "sha256": "9d82365bd1218f474c9f74fd4d75050b5818d7d784f681b540ebd2c981ddfad3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a20.bundle",
+              "sha256": "9333a33d190431e189021e24015b73c6ad8a419253bc38cc01b443c76736cc10"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a30.bundle",
+              "sha256": "672c0dbc702eb50dc431cc6569f4297397792ef50c912fb1632bd232f30b6ceb"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a40.bundle",
+              "sha256": "7f1024c6dd496c5982b1639aa030e3fbb56dfd6b7ac4d872495e502671ddeccd"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a50.bundle",
+              "sha256": "5d88195846971dfad0dc71995b88a967bfbe469da013e24a74c0336a4686b556"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a55.bundle",
+              "sha256": "bf1b7912234d5a248ed3ae80d7afd9ba98a83572f7c4c89508610ecf8e969d6b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a60.bundle",
+              "sha256": "5cda260ebe21df5e4463dfe6dfccb3cfc36d893003f9f1ebfefffa2db9bc5050"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a65.bundle",
+              "sha256": "46460b32ab2e35327bc4bc3dde5f8b2b4b98666e49e39e47b7934cadf51c85c4"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a70.bundle",
+              "sha256": "7d0e673984d3c4eb91a5e51f8ec6e6d648b53ccbafb0ade2e185546438db6fbb"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a75.bundle",
+              "sha256": "c44251566f88801717e570dd8668f0596b73ca75f7b5325edc7dc503b5cf37cc"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a80.bundle",
+              "sha256": "f90b8cf29587e8a8a479e3ad075fb5c8f7779d19a5cfac9839157d3328168c2d"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f06_a85.bundle",
+              "sha256": "f95d2db6443b50bad6c90ba9ea391c6732d5cad5e2ee789856eeae408d3dd999"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f07_a20.bundle",
+              "sha256": "2a48093d819461a5cf146f5f0e48c7e5a476a0ee79a3b6829c4d4d9b716457fa"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f07_a30.bundle",
+              "sha256": "6a0c8f0076d415592d62ef5d738442d50979543f04543e3a9ffbee5807f969ca"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f07_a40.bundle",
+              "sha256": "e73d756514ed716ccddfe7bffea43ae5364fc16e9082eda1e6e1165f85e75233"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f07_a50.bundle",
+              "sha256": "2d69f7a84952167486814a208dc95a0a8588dedc217d9fe4fefea625fe8abc93"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f07_a60.bundle",
+              "sha256": "d8adc530a103900360fa68443ac2a473142f273ebcdba1ea2a70fd9bb96b5f54"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f08_a10.bundle",
+              "sha256": "49299253c2524590b055d322a1ca160d8f009249bd875c04ae568668d2c439df"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f08_a20.bundle",
+              "sha256": "a024e92cc91aa1828c69cc3fec24ba921d9caba9d2e97b618655271e932d75d3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f08_a30.bundle",
+              "sha256": "417e1006b415c7af9df9bbd52272c2fdee47e7a528bf12c13768224515a54c29"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f08_a40.bundle",
+              "sha256": "f2e60c746b3887e289599ef1a1e0b3644b2e5e90e40c6438e2f86d510ff4baf9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f09_a10.bundle",
+              "sha256": "72a31fc36b2fb924641377867a8bd43307abb34d3c309ff25f03900f92b1149e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f09_a20.bundle",
+              "sha256": "78f528667a7a30876bd03fc341f987f4fde5e4f6dcf8707b5420d5596c36323f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f09_a30.bundle",
+              "sha256": "e215a80edd2ec7a75768a5daac4bccff16fc09b9c07854d545e4c24afac06461"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f09_a50.bundle",
+              "sha256": "5bbae7895c4eed1d87204551f89d7f38f51a72f88f22299e381ca1ee4fdad7a4"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f10_a10.bundle",
+              "sha256": "b986d79020f4106dac1b33ff5f9fa491cc82948f3f0f0b6586441ade8d0e10e9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f10_a20.bundle",
+              "sha256": "ccda37f9c7249ddf2ffef159b029207ef086bdbbcf14cf297f9a956fef3a2dad"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f10_a30.bundle",
+              "sha256": "85f57cf1bd21cd2f8b57fc6cb1c49ec99b1e5bda78ef082578d109a92d295849"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f10_a40.bundle",
+              "sha256": "d42de02277ca763ef1667e169dd3a1e25e5dcf035433f32d40992df204bc6aed"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_assets_field_area_background_f10_a50.bundle",
+              "sha256": "d6ab89629d17814cab8854a0e7c222bb713a94f647524d9bcd8af4ff5e3ba65c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_background_extra_assets_all.bundle",
+              "sha256": "58568b02640d9e5f5181fcb70acf0c656295e95ce32532ac209d9087afa0f4ca"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0001.bundle",
+              "sha256": "94eae2b78aacae9947aeafa92994e80b495214aa80a7fa5aceb4733e7d228724"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0003.bundle",
+              "sha256": "0495751ef9a6cb973ef5b7834a1ab697b79d2a00abf184416c6f067ca9eeee2f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0004.bundle",
+              "sha256": "06d70be328b49da82c2b3c2f8f712cdf56909f4fb2a7ff229ad968ce30bd1a33"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0005.bundle",
+              "sha256": "14afb27027f7a39740d5aeea8b81f067029fde35290ffa0d346be3a2047d74de"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0006.bundle",
+              "sha256": "302a5ddc65595621e36d2c3c438ede2a9c23d7d99749e9368e0ca99541321276"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0007.bundle",
+              "sha256": "4309d6a5e6c6228e691ef4842e8cfbd90d7af6d059be54c51ff4a79d763c9a6e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0008.bundle",
+              "sha256": "70f170a60d17ad52dba82cd1682d539fc538d557f513baf665ef07cf8615069c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0009.bundle",
+              "sha256": "a42b92b4898cd6281c593e17be72d213e24c36c8a07a7a5a7711edd95ed4bba3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0011.bundle",
+              "sha256": "51dc860bd3287647232b81a9fd5416000dd893515ea171d6c26a6f015b7b8c97"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0012.bundle",
+              "sha256": "b6e09e1d7751ad0237ea2f6c260cadad9f2a5018c8aafb76f35261563856ef1d"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0013.bundle",
+              "sha256": "d14723f67d7ab8ab2ce00364ab2f46e370065a22a5a8eb170564319f6e7c34bf"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0014.bundle",
+              "sha256": "6ee0de91a3670e211764bb3a06f2bd6feb2fbb65d5d639ff0209f87a6ea0b936"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0015.bundle",
+              "sha256": "ed5d524113cca3b521fee5ecbe764fb436442bb9cab6a806ac715f828fbecc77"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0016.bundle",
+              "sha256": "6e27535fb50cd18945140bd6c3900a5ef92ad2f585616de96484d294132affa2"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0017.bundle",
+              "sha256": "6f22575d9bbb389838a97d4650938a34aa813a74091b4a439dd9b6558c453cf8"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0018.bundle",
+              "sha256": "0dd8f036c0da2a2f986019e4693235f1385de49049d17ddd4e1e1f4be66e3b05"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0019.bundle",
+              "sha256": "87438c1e0f8708f0f01a0a47acd63c457d776b16fbc95b4037fd133cc29f27aa"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0020.bundle",
+              "sha256": "2bed9c5253a1abb3741ed176822c45416739f0c23abedcdae2887ddd6c2e131b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0022.bundle",
+              "sha256": "167e9e587cb6c944a532b4d40678c48d45d23d26eeeb067058e4e220656061ea"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0023.bundle",
+              "sha256": "68fc656d7764d5ed0323d2fda2e4a431e34e25112c071f3e2dd2f16775e1c3c0"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0024.bundle",
+              "sha256": "d747f051894ee36fb046a6e6af36a6be48a4363675f9a46f2ec2bd5b364f0469"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0025.bundle",
+              "sha256": "1ff8e5eb83215d0adadf43d53f10538ae65764988818f5abe17aaa55b2827926"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0026.bundle",
+              "sha256": "c9523d57ae3408b5cda5ba3a05bf79fbb9c7cdd3087ad8cc8a6c611c5db0e75a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0027.bundle",
+              "sha256": "bb09ba041f2f0e4d415a70d42b78fd720262ded34f9ef00b6f9a4a3e7f83b93f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0028.bundle",
+              "sha256": "c44c7562018f33eb64a339ccf7c1c822cfa6f797d42b5a66b6719a29ac9c5957"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0029.bundle",
+              "sha256": "e2861724da4dc22d71d4435763170551eb39e3034775b82ed8d5c65002f00a6e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0030.bundle",
+              "sha256": "d7e89905601364bcf8962fa74ac417375ae57b065fd11494c7205b8e1808873c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0031.bundle",
+              "sha256": "6e8b658e5de921c3d53de52d3d8e02a6ef5faf2d5d0892e29424832baf347101"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0032.bundle",
+              "sha256": "0e5b117d091b7f9867f1739e8e58d2eee6d173cc1dd83ecb10e75cdf90910351"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0033.bundle",
+              "sha256": "faf76af2af58b10d5d00a331409e1843e9a6f3877df0ab625e2f13706a6476dc"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0034.bundle",
+              "sha256": "28d4aaacc40f42851b116c59e960307c0b4a87dc8b58986f19a7bdf52a8afbea"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0035.bundle",
+              "sha256": "6c5675a19b2becd1c8092e147b8f28983b0e50d226f218cca66fd77f0f922ad4"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0036.bundle",
+              "sha256": "ad65d234a90e94f8eef2ae19101dee155fd2b2be399487ad1a45685bcd5e372a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0037.bundle",
+              "sha256": "2110c7d1f27f5b7703e60650c056b6b980a5c87ff1d78f811a6b68e146d47355"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0038.bundle",
+              "sha256": "ae9c5dbbec830c513c74ed78a3a47176bb21dd0281c28b5bec0bf4d43588b0f8"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0039.bundle",
+              "sha256": "9c8b74e728ff72e1c9e19c585ccbfb7c2730d6f4ace83ff866682528d73455f7"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0040.bundle",
+              "sha256": "e01fd874d34aabc9a48ef22b7d226fa8c7abb6dcab15e15b1783fb84144c9bd7"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0041.bundle",
+              "sha256": "ef4c56d5792cc0658da41a74a4648763175eef93803e9384cd3c95ebd457485a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0042.bundle",
+              "sha256": "66c43911597d630d704d4b4255f4801952d7a801b8a607cd21c51b09cac2fbe6"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0043.bundle",
+              "sha256": "4f2b8282a58eebf4a18ec7f015131104e221a0a0a991829de6d85833e84ad0e9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0044.bundle",
+              "sha256": "6815b6f667e7d4393d60386dab159a457660ecb8e55895b28277a0413660133d"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0045.bundle",
+              "sha256": "675580393d9d0c85d7f84eb3d45e17a86e4bfb428cb5bf21d512bffb9f43453a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0046.bundle",
+              "sha256": "46dea989a074285d9466d3ac644cc4e45c8fc84cf7c74eec23c6896620d0f40c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0047.bundle",
+              "sha256": "f2c1bcf36d07b6d852bbca9a813929259e2c0010025612bcc4a20c00595b2a15"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0049.bundle",
+              "sha256": "525761fdeae8f1e489062bfabf7922c0c9dfb6070b22ef67009d57f2d9c8a023"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0050.bundle",
+              "sha256": "3002429578303c10a2354d18e48fa379c233aed44818e598109c578e9a8f148f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0051.bundle",
+              "sha256": "8499b049bcd9e2b5c8053935560b96ccdd97a0920be835520e198bb7b7cf344a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0052.bundle",
+              "sha256": "10c6ee85c43b03c216d2d54145f4284ad12ef32c2ae037172ac40309a624a454"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0053.bundle",
+              "sha256": "1c9472ec81dc74fd3dd4d180c15d03d98599e18e69ffa51337ff82737725431f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0054.bundle",
+              "sha256": "d9795db0f86427cf7953cecd0bd96206260c1b9d013cdb5bd2137a3d73551b4c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0055.bundle",
+              "sha256": "74489483fd2b9008f35d7769d56c3fec13a9170d8033207140f1a57209d9fb10"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_0056.bundle",
+              "sha256": "61a713684842db010136d37d0756a5363016674b3b129c9faca0d00377692060"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7003.bundle",
+              "sha256": "e8bc809c740aab5b8f0fb7773461cd9c4b9c607aa14ea24eebb90894efb79648"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7006.bundle",
+              "sha256": "d8a0a128bf4684add64e38ff43c477cead60a38eefbc9a4caa5a50b7756937cd"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7011.bundle",
+              "sha256": "1cfce3cbad52aeb8bb9e9083bd6f7c03579365585a43484785c28a89e72e9ec9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7013.bundle",
+              "sha256": "2349b982bbf291f7eb00a6e56c177f01445f93398e03c625d5d6ae6785dabb50"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7015.bundle",
+              "sha256": "a28b5464e2e08a5aec197c9cdc6428d54257504e4d76b95b17ed601223336415"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7031.bundle",
+              "sha256": "f9de8bdd89b9ac1638cf140ff07bac0be5a32ed664d48a02e7baeefe4878a1d0"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7038.bundle",
+              "sha256": "6ac6a989711a126ccac856a02d1e5ec15a14c3b78c2d163cfd8508951c50cf68"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7039.bundle",
+              "sha256": "92e915406d12250dabe92ac062f70f1c76d7207adb3d47045a0a4c189fab3a68"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7042.bundle",
+              "sha256": "25096b8e9de22bff3a59185e0d8e7632206d727b7e6faa90bb4c535f73297da0"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7046.bundle",
+              "sha256": "ee3d30de94eb4c3ae3a5b364d5e1e5503d2f31ac87f0f6fa933310c52c11c5ae"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7055.bundle",
+              "sha256": "3db0b913394e4db7e4ee76b6f793206e5c8feaa446e757edd7cf0f709913f92a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_7056.bundle",
+              "sha256": "28185f88de8bf4cef9c419e5757b52406818fa7db2fe5fd6323239dbdc283205"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_8001.bundle",
+              "sha256": "381a30102e1f057c76dc84cef041cd238c097fc6a4f7c45699f746dc11dde8ee"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_9001.bundle",
+              "sha256": "5959844e9531565c66eb883a62cb111aa0491e76e660f3a5e8504fe96de3cf2f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_area_content_assets_field_area_prefab_9002.bundle",
+              "sha256": "388696e8b581c02d3dadcc7600df5a02d04e6b5f374110ed6f4cb111908d1799"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_assets_field_area_cloud.bundle",
+              "sha256": "22f70e3fd8e463d4102ed47c1d69a0e72b8d456c0f47a525bddc03b24bb03d0d"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_field_character_assets_all.bundle",
+              "sha256": "ef778146286412a09568317b16463c854a1b6ed1c9ebed34570b6564ae8a5469"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_font_ja_assets_all.bundle",
+              "sha256": "2afb1fe7002192efa1c57f038c88406bbcbaa8364b04d6abb07d5af9ee8f4898"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_font_zhhans_assets_all.bundle",
+              "sha256": "98d73377159881238f5bcab862dca36665547facd7fe7fb113d9eb354257011c"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_font_zhhant_assets_all.bundle",
+              "sha256": "3f2f16c6f3f1ed5367b1ea9a27c2a7fc59e74cc3593209e6025caec0ede3e2f0"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_gallery_icon.bundle",
+              "sha256": "a520dca2a1715afb63d83f26245025b92d5657298f43ff577f66e20a432bd400"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_gallery_image.bundle",
+              "sha256": "5df79b3d05492c4eb606d993e6663028c93f5264cb608560c7a9a78f18b961e8"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_icon.bundle",
+              "sha256": "88404c2dc707a7282ef5be51713be92060af27a6088b889920ac4c1cac3b2074"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_10.bundle",
+              "sha256": "52a229113368c88792f39df84a163808c3ab60b3f1c4506b0014c5a4eee22200"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_11.bundle",
+              "sha256": "d3ab6700a0a04e20448bf5258531b4e7555854be572a4f0f366a06822ccd0999"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_20.bundle",
+              "sha256": "d26f063db78d73d460462c176264161f179137d365775bca7f8fa0743b47ba1b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_21.bundle",
+              "sha256": "dde40518f6c2745a44493c8e78e15e47f4d239033e2ab74f95fc25da5b794f72"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_30.bundle",
+              "sha256": "7d41f4f31bd590ae06579c6fb247b42376001be94f24bb32aafb5a820624d365"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_31.bundle",
+              "sha256": "18fccce890c77356d7ecc495fe780adff2ce5673878221f89ad157162f5f24fd"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_40.bundle",
+              "sha256": "9563af373fa70d31cc73403c13a5d43024434e3d8b97b13f730bb9852791163b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_41.bundle",
+              "sha256": "2f08a15b2b80776bd82aef4a5e9f89eb7708fcb4db0c4c1ade691b6f4f4ee98d"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_50.bundle",
+              "sha256": "760544c0cccaa2220b9c4355abec2fb326a47ad4a1ebd6dccb3e63ff19c0cd9b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_51.bundle",
+              "sha256": "c4dad5540344e647b1fee0fd6f259a0a0c6b0c0f0afed85c86634fa4537982ce"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_60.bundle",
+              "sha256": "bab76be2dd15887e0e6e7b197857b5a264a79f755acc13fb9725874a0d504fa2"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_61.bundle",
+              "sha256": "b552676a557ba84d6fd55102354a9a571b6fe7af741763c968f997918f416b06"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_70.bundle",
+              "sha256": "e642d7c6e72e408ec1085982c3880fa1e73b56a44ffe62c31870a42ac234e0de"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_memory_image_71.bundle",
+              "sha256": "5eb4d2884e48815a8def3369b7cbf5ec4c32332cb33a945af5aedd529d2f8ccf"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_gallery_resource_assets_gallery_profile_icon.bundle",
+              "sha256": "60e02275249c1d7f6b76166543b4f1baf5426cf6df1a1e8b146ac074862a01dd"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_timeline_prefab_assets_all.bundle",
+              "sha256": "047089ba7f791e1f9a34e5fcf1c59456548fd684c201781761a126ce89612dcd"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_timeline_resource_assets_all.bundle",
+              "sha256": "e4a803bae43c28520542d5ae7d73a2ace55c0fb3e672abadca11481d6a87bc87"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_timeline_resource_scenes_all.bundle",
+              "sha256": "74e6a9eac3083ae496601b2e26ce775eefa25e87499384e536fbe9752c33cdc3"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/gamedata_timeline_still_assets_all.bundle",
+              "sha256": "ad0e59ea1e87f6a9d640aa792f025e8671f0f0d5d8efb5d070d9beced2113146"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-chinese(simplified)(zh-hans)_assets_all.bundle",
+              "sha256": "407e446ad531cacf8d0eb0faf10c8888e516e9952cbc8d4ad9ff5c3e7849779f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-chinese(traditional)(zh-hant)_assets_all.bundle",
+              "sha256": "cc075096eed7a649248e4ebe53f3a19391ddaec3f8f510b2ed880a62c5f965f9"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle",
+              "sha256": "ff89a26156f74fa3722f1ae9cce6001b45666576517cd0aaade94899dff0862f"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-japanese(ja)_assets_all.bundle",
+              "sha256": "014550ea9177d5a07d54e6be812dbc14aa12d3f0c43dbcf28155c1bbe3661188"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-japanese(ja)_assets_all.bundle",
+              "sha256": "a89054cc523a774058f296114f2f6f431c41e1f0bc88e8bf0cbedbd5ce7290b4"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/StandaloneWindows64/uisprites_assets_all.bundle",
+              "sha256": "a26f582c203c222e87f430bac1f3ba51090a6337bc3dbe1efc11d09e14ff321b"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/catalog.json",
+              "sha256": "fd3fab786bfbb7336eb48f1a8a54f3b68310f1148b39e6f045e428490c36346a"
+            },
+            {
+              "name": "Natsume Yujincho_Data/StreamingAssets/aa/settings.json",
+              "sha256": "18f19476dfbec4e56aa97b27a292b92982539c28a9940aeabdc5d5208d8b9a8e"
+            },
+            {
+              "name": "Natsume Yujincho_Data/data.unity3d",
+              "sha256": "f4509273fd1a5fd8edcb2857166175c03d844aef9171e3253934d1ab6f68d92c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

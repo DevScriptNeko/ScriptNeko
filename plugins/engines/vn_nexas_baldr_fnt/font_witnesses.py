@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+FONTS = {'system10.fnt': {'byte_length': 1572370,
+                  'immutable_normalized_sha256': 'e4049aac550850b684280628782009d28dbb61594286a4fc032675cfff2dc2cf',
+                  'native_header': '464e54760100000070230000',
+                  'supported_mask_symbols': '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'},
+ 'system16.fnt': {'byte_length': 3676136,
+                  'immutable_normalized_sha256': '9544c2ccbc2a849bfd823ad04e6216003e429829f3e28a08ca998dedc90883bd',
+                  'native_header': '464e54000100000070230000',
+                  'supported_mask_symbols': '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'},
+ 'systemascii08.fnt': {'byte_length': 7054,
+                       'immutable_normalized_sha256': 'e56072c0fdfc71d169217817f105ca65854f85faecc25fb9a116f57ce25f9de1',
+                       'native_header': '464e5400010000005f000000',
+                       'supported_mask_symbols': '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'},
+ 'systemascii10.fnt': {'byte_length': 11220,
+                       'immutable_normalized_sha256': '3d8571cfa9ac182b01b19d0b3d1b83ad7eeffc9b319c7c0c0d04f243bff0e719',
+                       'native_header': '464e5400010000005f000000',
+                       'supported_mask_symbols': '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'},
+ 'systemascii10v.fnt': {'byte_length': 7976,
+                        'immutable_normalized_sha256': '9650b1dff26316d52d5af436ff4cbfc045dd6afd7e482f4ace87185c937c58e3',
+                        'native_header': '464e5400010000005f000000',
+                        'supported_mask_symbols': '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'}}

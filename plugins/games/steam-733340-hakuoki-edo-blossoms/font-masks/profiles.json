@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_hakuoki_edo_font_masks:windows-steam-733340-en-system-lang-font-masks",
+      "version": "1.0.0",
+      "vndb_id": "v1715",
+      "source_locales": [
+        "en"
+      ],
+      "name": "Hakuoki: Edo Blossoms — English SYSTEM_LANG font masks",
+      "engine": "DW_PACK / FFU format 3",
+      "edition": "Exact Windows Steam app 733340",
+      "description": "Edit the existing mask-index atlas of three named fonts. A separate exact SYSTEM_LANG index is required.",
+      "sources": [
+        {
+          "name": "data/SYSTEM_LANG00000.pac",
+          "sha256": "b722af74e822ddbaf9399fc7d6748dc7d8dbc33525f068f56cc1b1fbe173cacb",
+          "archive": {
+            "codec_id": "vn_dwpack:archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dw-pack-divide-huffman-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "window/font/advfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/advfont2.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/sysfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/SYSTEM_LANG.cpk",
+          "sha256": "396faba5339d37f94e0ed83b7fb2a45f59eb6373af74cfdae6153692f0d94d8d",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "SYSTEM_LANG.cpk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "SYSTEM_LANG.cpk",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

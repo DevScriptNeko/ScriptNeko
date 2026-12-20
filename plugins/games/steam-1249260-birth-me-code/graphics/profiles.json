@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_birth_me_code_graphics:windows-local-1249260-one-canvas-v1",
+      "version": "1.1.0",
+      "name": "Birth ME Code — 70 texture atlases (graphics only)",
+      "engine": "GameMaker: explicit FORM/TXTR PNG subset",
+      "edition": "Windows local build, exact data.win fingerprint; store and build unverified",
+      "description": "70 native RGBA atlas pages (187 spatial views) in the exact fingerprinted data.win; no dialogue, cropped sprite semantics, fonts or game runtime certification. All pages passed unchanged and single-pixel edit/re-read checks; the actual host passed 70-page import, byte-identical unchanged export, one edited export and fresh reimport. Each edited PNG must fit its original fixed-size prefix; larger edits are refused. A source containing the private snPD chunk cannot be edited because its origin is ambiguous. Other native data stays opaque; no game resources are included.",
+      "sources": [
+        {
+          "name": "data.win",
+          "sha256": "75c93fb237e0c857925b76c830848ce4239079b81095e9d6c1d7b0aac7f74af2",
+          "archive": {
+            "codec_id": "vn_gamemaker_txtr:form-txtr12",
+            "version": "1.0.0",
+            "config": {
+              "variant": "form-gen8-17-declared2-txtr12-rgba8-fixed-prefix-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "textures/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_gamemaker_txtr:txtr-fixed-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rgba8-fixed-png-prefix-private-ancillary-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

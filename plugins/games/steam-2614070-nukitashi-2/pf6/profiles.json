@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_nukitashi2_pf6:steam-2614070-english",
+      "name": "NUKITASHI2 - trial-marked PF6 subset",
+      "version": "1.0.0",
+      "engine": "Artemis PF6 / AST 2.0",
+      "edition": "Windows Steam App 2614070, plain trial-marked pack only",
+      "description": "Partial English profile. Plain AST English lines and English name labels plus native PNG. No encoded archives, runtime certification, system code, other languages or complete game claim.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "root.pfs.003",
+          "sha256": "0a53b9f919dee24d2e882985f3772ce68571f9a4f56c8ac9a43e364a56e69c65",
+          "archive": {
+            "codec_id": "vn_artemis_pf6_plain:pfs",
+            "config": {
+              "variant": "pf6-plain-ast20-en-cn"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "*.ast",
+              "codec": {
+                "codec_id": "vn_artemis_pf6_plain:english",
+                "config": {
+                  "variant": "pf6-plain-ast20-en-cn"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_artemis_pf6_plain:png",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

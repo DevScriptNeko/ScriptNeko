@@ -1,0 +1,9 @@
+# Presets, run previews and MCP tunnel: 13 October 2026
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/AI_TEAM_PRESETS_DEMO_MCP_VALIDATION_2026-10-13.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `9eea03ba990142d23aa419333261d2fc3885e66777dc1d7af322e6ee1ae6c134`. This records the dated implementation, not new release acceptance.
+
+Preset UI exposed three descriptions/default stage counts/active variant; optional coordinator stayed separate. Read-only examples used authorized real file/character/key/source/target reads but simulated dates/status/usage/exchanges. Synthetic IDs never reached APIs, mutations were blocked even through forced events, new real history closed preview and returning restored history. The historical auto-preview behavior on initially empty admin history was session-bound and never replaced drafts/pending work/prepared files.
+
+Cloudflare controls appeared only with active Quick Tunnel, reused existing actions/current app port and required explicit Use for MCP plus normal settings save. No automatic tunnel/model startup occurred.
+
+Targeted follow-up recorded 11/11 preview GUI, 4/4 generator, 12/12 realtime and three existing team regressions passing; nine durable-command cases remained green. Coverage included 403/500/empty sources/stale read cancellation/themes/mobile/window events and canonical revision 0. Two test setups were corrected to leave the preview before configuring the real team; product safety was not weakened. A broader locale audit retained pre-existing missing text-reference/unused-key findings rather than claiming them fixed. No model/tunnel ran. Later UI choices should follow current implementation, not this demo-era behavior.

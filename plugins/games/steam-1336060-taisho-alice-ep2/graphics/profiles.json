@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_taisho_alice_ep2_graphics:windows-steam-1336060-graphics-v1",
+      "version": "1.0.0",
+      "name": "TAISHO x ALICE episode 2 — common and English UI graphics",
+      "engine": "PJADV: plain PAC2 and strict mode1 BGR/BGRA EPA",
+      "edition": "Windows Steam app 1336060; exact graphic.dat and archivesyse.dat fingerprints; depot/build unverified",
+      "description": "1640 fully qualified native images from common graphics and English UI archives; 31 unsupported candidates explicitly excluded. Full decode and empty/equal no-op passed for every selection. Native pixel edits and append-only PAC2 rebuilds retain all original body bytes and unselected records. Indexed/16-bit/mode2 or unknown EPA variants are not selected. Graphics only: no scenario/textdata transform, dialogue, animation/BNM/DEF semantics, audio/video, font or game-runtime certification. Runtime UI language selection unchanged; no assets bundled.",
+      "sources": [
+        {
+          "name": "graphic.dat",
+          "sha256": "805ecf173cfefc4084da6c592beb3f1ad3297ca9a8b7f08d6029d0947b7ac76c",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-ordinal-collisions-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "__pac2_member_001113/bdk_yami1.EPA",
+                "__pac2_member_001114/bdk_yami2.EPA",
+                "__pac2_member_001115/bdk_yami3.EPA",
+                "WP_BRUSH01x.EPA",
+                "__pac2_member_001513/bdk_yami1.EPA",
+                "__pac2_member_001516/bdk_yami2.EPA",
+                "__pac2_member_001519/bdk_yami3.EPA",
+                "sys_00_base_pos.EPA",
+                "EF_FIRE01.EPA",
+                "EF_FIRE01a.EPA",
+                "EF_FIRE02.EPA",
+                "EF_FIRE02a.EPA",
+                "EF_FIRE02_01.EPA",
+                "EF_FIRE02_01a.EPA",
+                "EF_FIRE02_02.EPA",
+                "EF_FIRE02_02a.EPA",
+                "EF_FIRE02_07.EPA",
+                "EF_FIRE02_07a.EPA",
+                "EF_FIRE03.EPA",
+                "EF_FIRE04.EPA",
+                "EF_FIRE05.EPA",
+                "EF_FIRE06.EPA",
+                "EF_FIRE07.EPA",
+                "EF_FIRE07a.EPA",
+                "EF_FIRE08.EPA",
+                "EF_FIRE09.EPA",
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivesyse.dat",
+          "sha256": "16dfab1ee3277da8b1594177b09d9aaf5cb9fff6ba4463f23ddf92a936819a7d",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

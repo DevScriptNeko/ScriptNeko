@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ons_christmas_special:windows-en",
+      "version": "1.0.0",
+      "name": "Plain Song Christmas Special — English",
+      "engine": "ONScripter",
+      "edition": "Windows · al|together 2005 · English",
+      "source_locales": [
+        "en"
+      ],
+      "description": "English story with source-backed speaker labels. Use original 0.txt and arc.nsa.",
+      "sources": [
+        {
+          "name": "0.txt",
+          "sha256": "60d769684196337c4c00a60f8370d88a62adc363edc80ca5e9eccd549c226a02",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.txt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ons_english:plain-story",
+                "version": "1.0.0",
+                "config": {
+                  "edition": "christmas-special"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "d882fdb5ac23bf6ec809aad4899b753a24c7db3d04b4339b7ee0bcb50cff0055",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-spb-lzss",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-spb-lzss-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

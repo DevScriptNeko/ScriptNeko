@@ -1,0 +1,63 @@
+'use strict';
+const {test,expect}=require('./editor_ui_public.cjs');
+const {openGlobalSettings,globalSection}=require('./settings_ui_public.cjs');
+const {installProjectFixtures}=require('./project_identity_ui_helpers.cjs');
+const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN||'http://127.0.0.1:20394';
+for(const width of [1440,390])test('independent AI chat settings and icon at '+width,async({page})=>{
+    await installProjectFixtures(page);
+    await page.setViewportSize({width,height:900});
+    await page.addInitScript(()=>localStorage.setItem('gtr_lang','en'));
+    await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.fallback():route.abort());
+    const providers=[{id:'fixture_chat',name:'Fixture chat',model_default:'plugin-default',model_editable:true,output_token_limit:true,image_input:null},{id:'other-chat',name:'Other chat',model_default:'other-default',model_editable:true,output_token_limit:true,image_input:null}];
+    await page.route('**/api/v1/settings/global/ai-chat/providers',route=>route.fulfill({json:{success:true,providers}}));
+    await page.route('**/api/v1/projects/*/ai-assistant/config',async route=>{const response=await route.fetch();await route.fulfill({response,json:{...await response.json(),providers}});});
+    const errors=[],paid=[];page.on('pageerror',error=>errors.push(error.message));
+    page.on('request',request=>{if(request.method()==='POST' && /\/ai-assistant\/turns$/.test(request.url()))paid.push(request.url());});
+    await page.goto(origin+'/__fixture_login?user=1');await page.goto(origin+'/');
+    await openGlobalSettings(page);await globalSection(page,'translation');
+    await page.locator('[data-global-translation-tab="ai-assistant"]').click();
+    const before=await page.evaluate(()=>scriptNekoApi.request('/api/v1/settings/global'));
+    await expect(page.locator('#ai-chat-enabled')).toBeEnabled();
+    await expect(page.locator('#ai-chat-default-provider')).toBeEnabled();
+    await page.locator('#ai-chat-default-provider').selectOption('other-chat');
+    await expect(page.locator('#ai-chat-default-model')).toHaveAttribute('placeholder','other-default');
+    await page.locator('#ai-chat-default-model').fill('chosen-chat-model');
+    await page.locator('#ai-chat-enabled').check();await page.locator('#ai-chat-settings-save').click();
+    await expect(page.locator('#ai-chat-settings-status')).toHaveText('AI chat settings saved.');
+    const after=await page.evaluate(()=>scriptNekoApi.request('/api/v1/settings/global'));
+    expect(after.values.MCP).toEqual(before.values.MCP);expect(after.values.AI_CHAT_ENABLED).toBe(true);
+    expect(after.values.AI_CHAT_DEFAULTS).toEqual({provider:'other-chat',model:'chosen-chat-model'});
+    await page.locator('#ai-chat-configure-providers').click();
+    await expect(page.locator('#settings-translation-providers')).toBeVisible();
+    await page.locator('[data-global-translation-tab="ai-assistant"]').click();
+    await expect(page.locator('#ai-chat-default-provider')).toHaveValue('other-chat');
+    await expect(page.locator('#ai-chat-default-model')).toHaveValue('chosen-chat-model');
+
+    const route=await page.evaluate(async()=>'/editor/Fixture/?project_id='+await fixtureProjectId('Fixture'));
+    await page.goto(origin+route);
+    await page.evaluate(()=>scriptNekoTestDOM.ready());
+    if(width<600)await page.locator('#mobile-tools-toggle').click();
+    await expect(page.locator('#ai-assistant-toggle')).toBeVisible();
+    await page.locator('#ai-assistant-toggle').click();await expect(page.locator('#ai-assistant-panel')).toBeVisible();
+    await expect(page.locator('#ai-assistant-provider')).toHaveValue('other-chat');
+    await expect(page.locator('#ai-assistant-model')).toHaveValue('chosen-chat-model');
+    await page.locator('#ai-assistant-options>summary').click();
+    await page.locator('#ai-assistant-provider').selectOption('fixture_chat');
+    await expect(page.locator('#ai-assistant-model')).toHaveValue('');
+    await expect(page.locator('#ai-assistant-model')).toHaveAttribute('placeholder','plugin-default');
+    providers.splice(0,1);
+    for(let reopening=0;reopening<2;reopening++){
+        await page.locator('#ai-assistant-close').click();
+        if(!await page.locator('#ai-assistant-toggle').isVisible())await page.locator('#mobile-tools-toggle').click();
+        await page.locator('#ai-assistant-toggle').click();
+        await expect(page.locator('#ai-assistant-provider')).toHaveValue('');
+        await expect(page.locator('#ai-assistant-provider')).toContainText('Configured provider unavailable');
+        await expect(page.locator('#ai-assistant-send')).toBeDisabled();
+    }
+    await page.locator('#ai-assistant-provider').selectOption('other-chat');
+    await expect(page.locator('#ai-assistant-model')).toHaveAttribute('placeholder','other-default');
+
+    expect(paid).toEqual([]);expect(errors).toEqual([]);
+    const config=await page.evaluate(()=>scriptNekoApi.request('/api/v1/settings/global'));
+    await page.evaluate(config=>scriptNekoApi.request('/api/v1/settings/global',{method:'PATCH',json:{operation_id:scriptNekoApi.operationId(),revision:config.revision,values:{AI_CHAT_ENABLED:false}}}),config);
+});

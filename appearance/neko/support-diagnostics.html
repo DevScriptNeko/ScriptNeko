@@ -1,0 +1,24 @@
+<section id="support-diagnostics" class="sn-support" aria-label="Support diagnostics" data-i18n-aria-label="support.title">
+    <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('server') }}</span><div><h3 data-i18n="support.title">Support diagnostics</h3><p data-i18n="support.intro">Create a private support report when something does not work.</p></div></header>
+    <div class="sn-support-layout">
+        <form id="support-diagnostics-form" class="sn-settings-card">
+            <h4 data-i18n="support.checksTitle">Choose checks</h4>
+            <p class="form-help" data-i18n="support.passive">The report checks application versions, database integrity, the worker, safe temporary storage and installed plugins.</p>
+            <label class="sn-support-check"><input type="checkbox" id="support-local-port"><span><strong data-i18n="support.localPort">Check the local application port</strong><small data-i18n="support.localPortHint">Checks this server on loopback only. It cannot verify public HTTPS or your router.</small></span></label>
+            <label class="sn-support-check"><input type="checkbox" id="support-translation"><span><strong data-i18n="support.translation">Test a translation provider</strong><small data-i18n="support.translationHint">Optional: sends one synthetic “Hello.” in the translation format. No project text is sent. The provider may charge for this call.</small></span></label>
+            <div id="support-provider-options" hidden>
+                <label class="sn-settings-field" for="support-provider"><span data-i18n="support.provider">Translation provider</span><select id="support-provider" class="form-select" disabled></select></label>
+                <label class="sn-support-check"><input type="checkbox" id="support-confirm-cost"><span data-i18n="support.confirmCost">I agree to the possible cost of this single API test.</span></label>
+            </div>
+            <p id="support-diagnostics-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+            <div class="sn-settings-actions"><button type="submit" id="support-create" class="btn btn-primary" disabled data-i18n="support.create">Create report</button><button type="button" id="support-refresh" class="btn btn-secondary" data-i18n="support.refresh">Refresh</button><button type="button" id="support-dismiss" class="btn btn-secondary" hidden data-i18n="support.dismiss">Discard pending retry</button></div>
+        </form>
+        <div class="sn-settings-card sn-support-report">
+            <div class="sn-support-report-head"><h4 data-i18n="support.reportTitle">Report preview</h4><button type="button" id="support-download" class="btn btn-secondary" disabled data-i18n="support.download">Download ZIP</button></div>
+            <p class="form-help" data-i18n="support.privacy">No keys, passwords, cookies, account data, file paths, raw logs, chat messages or game text. Review the preview before manually sharing the ZIP with support.</p>
+            <ul id="support-check-results" class="sn-support-results" hidden></ul>
+            <details id="support-report-details" hidden><summary data-i18n="support.fullReport">Report details</summary><pre id="support-report-preview"></pre></details>
+            <p id="support-report-empty" class="form-help" data-i18n="support.empty">Your report will appear here. Nothing is uploaded automatically.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_taisho_alice_ep1_graphics:windows-steam-1056570-graphics-v1",
+      "version": "1.0.0",
+      "name": "TAISHO x ALICE episode 1 — common and English UI graphics",
+      "engine": "PJADV: plain PAC2 and strict mode1 BGR/BGRA EPA",
+      "edition": "Windows Steam app 1056570; exact graphic.dat and archivesyse.dat fingerprints; depot/build unverified",
+      "description": "683 fully qualified native images from common graphics and English UI archives; 5 unsupported candidates explicitly excluded. Full decode and empty/equal no-op passed for every selection. Native pixel edits and append-only PAC2 rebuilds retain all original body bytes and unselected records. Indexed/16-bit/mode2 or unknown EPA variants are not selected. Graphics only: no scenario/textdata transform, dialogue, animation/BNM/DEF semantics, audio/video, font or game-runtime certification. Runtime UI language selection unchanged; no assets bundled.",
+      "sources": [
+        {
+          "name": "graphic.dat",
+          "sha256": "b78bec2bb076da46f191a154c333a7ac8661b0e28741c9967deca6b635e56fec",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA",
+                "sys_00_base_pos.EPA"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivesyse.dat",
+          "sha256": "ffb3ff071a627ad1aac3ce6d1d2e5f18482751f528d587caa3198598c0e16dc6",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScriptNeko presence Socket.IO v1",
+  "description": "Command/ACK types are defined in $defs. presence.v1.wave uses Wave as its command and WaveEvent for its server event. Session cookies, current project authority and live subscriptions are required; no payload supplies identity. See docs/development/PRESENCE.md. No legacy event aliases.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "presence.v1.join"
+        },
+        "data": {
+          "$ref": "#/$defs/Join"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "presence.v1.select"
+        },
+        "data": {
+          "$ref": "#/$defs/Selection"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "account.v1.subscribe"
+        },
+        "data": {
+          "$ref": "#/$defs/SubscribeAccount"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "presence.v1.snapshot"
+        },
+        "data": {
+          "$ref": "#/$defs/Snapshot"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "account.v1.status"
+        },
+        "data": {
+          "$ref": "#/$defs/AccountStatus"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "presence.v1.wave"
+        },
+        "data": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Wave"
+            },
+            {
+              "$ref": "#/$defs/WaveEvent"
+            }
+          ]
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "translation_changed"
+        },
+        "data": {
+          "$ref": "#/$defs/TranslationChanged"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "dialogue_tags_changed"
+        },
+        "data": {
+          "$ref": "#/$defs/DialogueTagsChanged"
+        }
+      },
+      "required": [
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "Participant": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HumanParticipant"
+        },
+        {
+          "$ref": "#/$defs/AiParticipant"
+        }
+      ]
+    },
+    "Join": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "additionalProperties": false
+    },
+    "Selection": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selection_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "project_id",
+        "subscription_id",
+        "document_id",
+        "entry_id",
+        "selection_revision"
+      ],
+      "additionalProperties": false
+    },
+    "Wave": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "to_participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        }
+      },
+      "required": [
+        "project_id",
+        "subscription_id",
+        "to_participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "SubscribeAccount": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Participant"
+          }
+        }
+      },
+      "required": [
+        "project_id",
+        "subscription_id",
+        "stream_id",
+        "revision",
+        "users"
+      ],
+      "additionalProperties": false
+    },
+    "JoinAck": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "const": true
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        }
+      },
+      "required": [
+        "success",
+        "project_id",
+        "subscription_id",
+        "stream_id",
+        "participant_id",
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "SelectionAck": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "const": true
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "selection_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "success",
+        "project_id",
+        "subscription_id",
+        "selection_revision"
+      ],
+      "additionalProperties": false
+    },
+    "WaveAck": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "const": true
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "to_participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        }
+      },
+      "required": [
+        "success",
+        "project_id",
+        "subscription_id",
+        "to_participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "WaveEvent": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "from_participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        },
+        "from_name": {
+          "type": "string"
+        },
+        "to_participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        }
+      },
+      "required": [
+        "project_id",
+        "subscription_id",
+        "stream_id",
+        "from_participant_id",
+        "from_name",
+        "to_participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "AccountAck": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "const": true
+        },
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      },
+      "required": [
+        "success",
+        "user_id",
+        "stream_id",
+        "subscription_id"
+      ],
+      "additionalProperties": false
+    },
+    "AccountStatus": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      },
+      "required": [
+        "user_id",
+        "online",
+        "revision",
+        "stream_id",
+        "subscription_id"
+      ],
+      "additionalProperties": false
+    },
+    "Failure": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "const": false
+        },
+        "error": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "success",
+        "error",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "TranslationChanged": {
+      "description": "Post-commit invalidation hint, delivered only to joined current administrators. REST remains authoritative; no prompt, response or credentials.",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "job_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "batch_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "area": {
+          "enum": [
+            "logs",
+            "workspace"
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "job_id",
+        "batch_id",
+        "area"
+      ],
+      "additionalProperties": false
+    },
+    "NotificationChanged": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_id",
+        "revision",
+        "stream_id",
+        "subscription_id"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      }
+    },
+    "DialogueTagsChanged": {
+      "description": "Post-commit invalidation for authorized joined project members. Uses the same stream/subscription envelope as other project hints. Reload REST; carries no names, text or credentials.",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "entry_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "project_id",
+        "entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "HumanParticipant": {
+      "type": "object",
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "pattern": "^(user:[1-9][0-9]{0,15}|guest:[a-f0-9]{64})$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-f0-9]{6}$"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_admin": {
+          "type": "boolean"
+        },
+        "file_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "participant_id",
+        "name",
+        "color",
+        "user_id",
+        "is_admin",
+        "file_key",
+        "document_id",
+        "entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "AiDialogueParticipant": {
+      "type": "object",
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "pattern": "^ai:[a-f0-9]{32}:(translator|proofreader|lore|coordinator|graphic_detector|graphic_editor|graphic_quality)$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-f0-9]{6}$"
+        },
+        "user_id": {
+          "type": "null"
+        },
+        "is_admin": {
+          "const": false
+        },
+        "file_key": {
+          "type": "string"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "ai"
+        },
+        "role": {
+          "enum": [
+            "translator",
+            "proofreader",
+            "lore",
+            "coordinator",
+            "graphic_detector",
+            "graphic_editor",
+            "graphic_quality"
+          ]
+        },
+        "entry_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true
+        },
+        "resource_kind": {
+          "const": "dialogues"
+        }
+      },
+      "required": [
+        "participant_id",
+        "name",
+        "color",
+        "user_id",
+        "is_admin",
+        "file_key",
+        "document_id",
+        "entry_id",
+        "kind",
+        "role",
+        "entry_ids",
+        "resource_kind"
+      ],
+      "additionalProperties": false
+    },
+    "AiGraphicParticipant": {
+      "type": "object",
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "pattern": "^ai:[a-f0-9]{32}:(translator|proofreader|lore|coordinator|graphic_detector|graphic_editor|graphic_quality)$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-f0-9]{6}$"
+        },
+        "user_id": {
+          "type": "null"
+        },
+        "is_admin": {
+          "const": false
+        },
+        "file_key": {
+          "const": ""
+        },
+        "document_id": {
+          "type": "null"
+        },
+        "entry_id": {
+          "type": "null"
+        },
+        "kind": {
+          "const": "ai"
+        },
+        "role": {
+          "enum": [
+            "translator",
+            "proofreader",
+            "lore",
+            "coordinator",
+            "graphic_detector",
+            "graphic_editor",
+            "graphic_quality"
+          ]
+        },
+        "entry_ids": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "resource_kind": {
+          "const": "graphics"
+        },
+        "graphic_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graphic_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      },
+      "required": [
+        "participant_id",
+        "name",
+        "color",
+        "user_id",
+        "is_admin",
+        "file_key",
+        "document_id",
+        "entry_id",
+        "kind",
+        "role",
+        "entry_ids",
+        "resource_kind",
+        "graphic_id",
+        "graphic_ids"
+      ],
+      "additionalProperties": false
+    },
+    "AiParticipant": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/AiDialogueParticipant"
+        },
+        {
+          "$ref": "#/$defs/AiGraphicParticipant"
+        }
+      ]
+    }
+  }
+}

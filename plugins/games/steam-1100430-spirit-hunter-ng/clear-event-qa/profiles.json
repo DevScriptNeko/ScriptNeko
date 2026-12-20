@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_spirit_hunter_ng_clear_event_qa:windows-1100430-en-clear-system-text",
+      "version": "1.0.0",
+      "source_locales": [
+        "en"
+      ],
+      "name": "Spirit Hunter: NG — clear system text (EN)",
+      "engine": "Experience NG system event table",
+      "edition": "Windows Steam app 1100430",
+      "description": "Exact-width editing of structural clear text in two system event members.",
+      "sources": [
+        {
+          "name": "System.bra",
+          "sha256": "3856bbbc08c37c4adf5208b1d417b334ad5c4c1301fdfe78a7d84e373fa4f08f",
+          "archive": {
+            "codec_id": "vn_spirit_hunter_ng_bra:clear-event-system",
+            "version": "1.0.0",
+            "config": {
+              "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "event_script.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_spirit_hunter_ng_bra:clear-event-cp932",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+                }
+              }
+            },
+            {
+              "pattern": "event_mazeevent.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_spirit_hunter_ng_bra:clear-event-cp932",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_spirit_hunter_ng_clear_event_qa:windows-1100430-ja-clear-system-text",
+      "version": "1.0.0",
+      "source_locales": [
+        "ja"
+      ],
+      "name": "Spirit Hunter: NG — clear system text (JA)",
+      "engine": "Experience NG system event table",
+      "edition": "Windows Steam app 1100430",
+      "description": "Exact-width editing of structural clear text in two system event members.",
+      "sources": [
+        {
+          "name": "SystemJP.bra",
+          "sha256": "dd9aea461cfa2d63ee4a74fbb1ed785880688def2eb4f46f2692a4fad44574ca",
+          "archive": {
+            "codec_id": "vn_spirit_hunter_ng_bra:clear-event-system",
+            "version": "1.0.0",
+            "config": {
+              "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "event_script.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_spirit_hunter_ng_bra:clear-event-cp932",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+                }
+              }
+            },
+            {
+              "pattern": "event_mazeevent.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_spirit_hunter_ng_bra:clear-event-cp932",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "spirit-hunter-ng-clear-event-byte-preserving-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

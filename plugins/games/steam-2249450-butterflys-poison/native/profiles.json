@@ -1,0 +1,939 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_butterfly_native:steam-2249450-en",
+      "version": "1.0.0",
+      "name": "Butterfly's Poison (Steam EN)",
+      "engine": "LUCA",
+      "edition": "Windows Steam 2249450",
+      "vndb_id": "v5127",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Dialogue and choices with native speaker labels. Requires vn_luca and vn_butterfly_pak. Fixed byte lengths and append-only image replacement apply.",
+      "sources": [
+        {
+          "name": "files/image/BGCG.PAK",
+          "sha256": "85aedb9711502409eb3beaab4fcfe50d02939ec84a36e9e58f29776e75f5e095",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "BGCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "sha256": "046e1bf2a180aacb55a922baf01c26df485cec8e85f0dd035ec06df9ca57d366",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "CHARCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "sha256": "2afd99acda5ace8019ce50b9d497990c6d6216d0c2ae7bda2f3284e4a89bdefe",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "EVENTCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/GENCG.PAK",
+          "sha256": "b12c396543461e3f519626c23280821c7f6166421d36e01def5838c17e4a7c19",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "GENCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "sha256": "6948b748c62fcc8cd068c3e55cb30a53dd75ca88330ac9261ebe623529008a4d",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "MANUAL.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "sha256": "73c637f2bc0b122b0cf8402a0c8d8114cc459ae08d31501f6ef9512a333be05f",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "OTHCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "loopers512-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG2.PAK",
+          "sha256": "a8a9d84e9b7843eee90b08789eddb3ff70d1727960395ff84f6eee22b369be26",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "OTHCG2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "sha256": "c2b9613c397bc1efff8102263888e47e129fb2e2b3edb4be886d0668e7de0214",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS2.PAK",
+          "sha256": "5dbd910436adc6c5ae45b100623b6b9814a529809a21399a67fe4f7736378202",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS3.PAK",
+          "sha256": "00d2330ddaebcc40175ac1ca0dad47c10026ec658ba70ed8c53de1ede82a72c5",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS3.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SCRIPT.PAK",
+          "sha256": "627c2267cfd7351e7d4a2b9248cb4600440e09b81429a402ada92a7b9c52e6be",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SCRIPT.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scene-*.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "sha256": "6454d61bc473a6fa807bac3c40a7c3dc9225bda869032f04a561bfc003a96841",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "loopers512-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            },
+            {
+              "pattern": "rgba-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:rgba",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "sha256": "e3858d1f91618abf21b97973579b35669443127ca7b6d40038b841c173a4f27a",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG3.PAK",
+          "sha256": "2e7721223c3d84cc40e4d978d7c3adc87b46bdb7573a2a7a4f0bce31be814479",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG3.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "rgba-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:rgba",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_butterfly_native:steam-2249450-ja",
+      "version": "1.0.0",
+      "name": "Butterfly's Poison (Steam JA)",
+      "engine": "LUCA",
+      "edition": "Windows Steam 2249450",
+      "vndb_id": "v5127",
+      "source_locales": [
+        "ja"
+      ],
+      "description": "Dialogue and choices with native speaker labels. Requires vn_luca and vn_butterfly_pak. Fixed byte lengths and append-only image replacement apply.",
+      "sources": [
+        {
+          "name": "files/image/BGCG.PAK",
+          "sha256": "85aedb9711502409eb3beaab4fcfe50d02939ec84a36e9e58f29776e75f5e095",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "BGCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "sha256": "046e1bf2a180aacb55a922baf01c26df485cec8e85f0dd035ec06df9ca57d366",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "CHARCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "sha256": "2afd99acda5ace8019ce50b9d497990c6d6216d0c2ae7bda2f3284e4a89bdefe",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "EVENTCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/GENCG.PAK",
+          "sha256": "b12c396543461e3f519626c23280821c7f6166421d36e01def5838c17e4a7c19",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "GENCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "sha256": "6948b748c62fcc8cd068c3e55cb30a53dd75ca88330ac9261ebe623529008a4d",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "MANUAL.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "sha256": "73c637f2bc0b122b0cf8402a0c8d8114cc459ae08d31501f6ef9512a333be05f",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "OTHCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "loopers512-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG2.PAK",
+          "sha256": "a8a9d84e9b7843eee90b08789eddb3ff70d1727960395ff84f6eee22b369be26",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "OTHCG2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "sha256": "c2b9613c397bc1efff8102263888e47e129fb2e2b3edb4be886d0668e7de0214",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS2.PAK",
+          "sha256": "5dbd910436adc6c5ae45b100623b6b9814a529809a21399a67fe4f7736378202",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS3.PAK",
+          "sha256": "00d2330ddaebcc40175ac1ca0dad47c10026ec658ba70ed8c53de1ede82a72c5",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "PARTS3.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SCRIPT.PAK",
+          "sha256": "627c2267cfd7351e7d4a2b9248cb4600440e09b81429a402ada92a7b9c52e6be",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SCRIPT.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scene-*.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "ja"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "sha256": "6454d61bc473a6fa807bac3c40a7c3dc9225bda869032f04a561bfc003a96841",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "loopers512-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            },
+            {
+              "pattern": "rgba-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:rgba",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "sha256": "e3858d1f91618abf21b97973579b35669443127ca7b6d40038b841c173a4f27a",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG2.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG3.PAK",
+          "sha256": "2e7721223c3d84cc40e4d978d7c3adc87b46bdb7573a2a7a4f0bce31be814479",
+          "archive": {
+            "codec_id": "vn_butterfly_pak:bank",
+            "version": "1.0.0",
+            "config": {
+              "bank": "SYSCG3.PAK"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4-v1-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "rgba-*.bin",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_butterfly_pak:rgba",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fatal_twelve_combined:windows-local-scenarios-graphics-v1",
+      "version": "1.0.1",
+      "name": "Fatal Twelve — Japanese scenario and graphics subset",
+      "engine": "Ren'Py: RPA-3.0 Python 2, PNG/JPEG and explicit 7.3.5.606 RPYC literals",
+      "edition": "Windows local build, exact four source fingerprints; store/build unverified",
+      "description": "Qualified graphics and editable scenario literals; excludes opaque or unsupported assets. Japanese source only. This legacy29-member subset is superseded for new projects by profile_fatal_twelve_graphics, which admits all18213selectedJapanese fields. Japanese source only. This legacy 29-member subset is superseded for new projects by profile_fatal_twelve_graphics, which admits all 18,213 selected Japanese fields.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "7d156f5f932b25812791438965f005902c2bcd3b760374af11ebf59831e9a9aa",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/system.rpa",
+          "sha256": "7b9e8d8164105dc597d6fd7b4c2d9ea0edcaf6b2f5f89e8f8ce36e033f04c7c7",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl.rpa",
+          "sha256": "124e950280bbeb38fb38922c9af7b75b53ee0df23d327f9f13d32fd1f91aad16",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "03fac5bbc8426e1710151888c36da8e8395e71e2fb8c011f8601ccb7d6555fdd",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scenario/001.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/002.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/003.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/004.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/005_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/005_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/006.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/007_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/007_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/008.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/009.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/010.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_01.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_01F.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_01G.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_01H.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/011_02GH.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/012_01F.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/012_01GH.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/012_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/BAD_END_01.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/BAD_END_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/BAD_END_03.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/BAD_END_04.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/MIHARU_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/NG_plus.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/TRUE_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scenario/UNHAPPY_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ja"
+      ]
+    }
+  ]
+}

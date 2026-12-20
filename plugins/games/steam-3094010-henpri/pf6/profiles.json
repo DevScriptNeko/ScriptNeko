@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_henpri_pf6:steam-3094010-english",
+      "name": "HENPRI - trial-marked PF6 subset",
+      "version": "1.0.0",
+      "engine": "Artemis PF6 / AST 2.0",
+      "edition": "Windows Steam App 3094010, plain trial-marked pack only",
+      "description": "Partial English profile. Plain AST English lines and English name labels plus native PNG. No encoded archives, runtime certification, system code, other languages or complete game claim.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "HENPRI.pfs",
+          "sha256": "51fa802b3c33a61a428c3edd941c6de2483e73ea52ae60028bc1c27d3e27d18f",
+          "archive": {
+            "codec_id": "vn_artemis_pf6_plain:pfs",
+            "config": {
+              "variant": "pf6-plain-ast20-en-cn"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "*.ast",
+              "codec": {
+                "codec_id": "vn_artemis_pf6_plain:english",
+                "config": {
+                  "variant": "pf6-plain-ast20-en-cn"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_artemis_pf6_plain:png",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

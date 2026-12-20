@@ -1,0 +1,56 @@
+<!-- Attachment gallery / lightbox -->
+<div class="modal-overlay" id="attach-gallery-modal" role="dialog" aria-modal="true" aria-label="Image gallery" data-i18n-aria-label="editor.imageGallery" style="display:none" onclick="if(event.target===this)ScriptNekoEditor.actions.closeAttachmentGallery()">
+    <div class="attach-gallery-box sn-editor-media">
+        <div class="sn-image-preview-header">
+        <strong data-i18n="editor.imageGallery">Image gallery</strong>
+        <div class="sn-image-preview-actions">
+        {% if is_admin %}
+        <button class="attach-gallery-delete" onclick="ScriptNekoEditor.actions.deleteCurrentGalleryAttachment()" data-i18n-title="editor.deleteImage" title="Delete this image"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+        {% endif %}
+        <button class="modal-close" onclick="ScriptNekoEditor.actions.closeAttachmentGallery()" aria-label="Close" data-i18n-aria-label="common.close"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div></div>
+        <div class="sn-image-viewport"><img id="attach-gallery-img" alt=""></div>
+        <div class="sn-image-preview-footer">
+        <div class="sn-image-controls"></div>
+        <div class="attach-gallery-nav">
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.attachGalleryStep(-1)" data-i18n-title="editor.previousImage" title="Previous image"><span aria-hidden="true">‹</span></button>
+            <span id="attach-gallery-counter" role="status" aria-live="polite"></span>
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.attachGalleryStep(1)" data-i18n-title="editor.nextImage" title="Next image"><span aria-hidden="true">›</span></button>
+        </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image draw/annotate modal (shown before an attachment upload completes) -->
+<div class="modal-overlay" id="draw-modal" style="display:none">
+    <div class="modal-box draw-modal-box sn-editor-media">
+        <div class="modal-hd">
+            <h3 data-i18n="editor.drawTitle">Draw on image</h3>
+            <button class="modal-close" onclick="ScriptNekoEditor.actions.cancelDraw()" aria-label="Close" data-i18n-aria-label="common.close"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="modal-body draw-modal-body">
+            <div class="draw-toolbar">
+                <button class="btn-editor draw-tool-btn active" id="draw-tool-pen" onclick="ScriptNekoEditor.actions.setDrawTool('pen')" data-i18n-title="editor.drawPenTool" title="Pen"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6ZM14 5l5 5"/></svg><span data-i18n="editor.drawPenTool">Pen</span></button>
+                <button class="btn-editor draw-tool-btn" id="draw-tool-text" onclick="ScriptNekoEditor.actions.setDrawTool('text')" data-i18n-title="editor.drawTextTool" title="Text"><span aria-hidden="true">T</span><span data-i18n="editor.drawTextTool">Text</span></button>
+                <label class="sn-draw-control"><span data-i18n="editor.drawColor">Color</span><input type="color" id="draw-color" value="#ff0000" data-i18n-title="editor.drawColor" title="Color"></label>
+                <label class="sn-draw-control"><span data-i18n="editor.drawSize">Brush size</span><input type="range" id="draw-size" min="1" max="30" value="4" data-i18n-title="editor.drawSize" title="Brush size"></label>
+                <label class="sn-draw-control"><span data-i18n="editor.drawFontSize">Text size</span><input type="number" id="draw-font-size" min="8" max="400" value="32" class="draw-font-size-input" data-i18n-title="editor.drawFontSize" title="Font size (px)"></label>
+                <button type="button" class="btn-editor" id="draw-zoom" aria-pressed="false" data-i18n="media.zoomIn">Zoom in</button>
+                <button class="btn-editor" onclick="ScriptNekoEditor.actions.undoDraw()" data-i18n-title="editor.undo" title="Undo"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h12a6 6 0 0 1 0 12M3 10l5-5M3 10l5 5"/></svg> <span data-i18n="editor.undo">Undo</span></button>
+            </div>
+            <div class="draw-canvas-wrap" id="draw-canvas-wrap">
+                <canvas id="draw-canvas"
+                    onpointerdown="ScriptNekoEditor.actions.drawPointerDown(event)"
+                    onpointermove="ScriptNekoEditor.actions.drawPointerMove(event)"
+                    onpointerup="ScriptNekoEditor.actions.drawPointerUp(event)"
+                    onpointercancel="ScriptNekoEditor.actions.drawPointerUp(event)"
+                    onpointerleave="ScriptNekoEditor.actions.drawPointerUp(event)"></canvas>
+            </div>
+        </div>
+        <div class="draw-modal-footer">
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.cancelDraw()" data-i18n="common.cancel">Cancel</button>
+            <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.saveDrawing()" ><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg><span data-i18n="editor.uploadImage">Upload image</span></button>
+        </div>
+    </div>
+</div>
+

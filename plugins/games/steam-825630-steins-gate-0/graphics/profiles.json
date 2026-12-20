@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_steins_gate0_graphics:png-build-12814074",
+      "version": "1.0.0",
+      "name": "STEINS;GATE 0 — verified MPK PNG subset",
+      "engine": "MAGES MPK 2.0 / standard PNG only",
+      "edition": "Windows local folder 825631/12814074; distribution unverified",
+      "description": "Only fingerprinted raw MPK archives and native standard PNG members checked locally. Other members remain opaque passthrough. No scripts, character tables, DDS, WebP, LAY/MVL, fonts or runtime certification.",
+      "sources": [
+        {
+          "name": "USRDIR/bg.mpk",
+          "sha256": "5097e7078c95e91f01a89e67732b7e7dbbe8dff62a634bcc6334b447f0149591",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "USRDIR/chara.mpk",
+          "sha256": "b7c59233719ad6bd480e1a976cab6505588637820e261f421bb153f52eee3fe8",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "USRDIR/mask.mpk",
+          "sha256": "b2962b7b8520ec3e752ad1d7d7bc1a07363ee80dfb47a2cda3bdd23f1128980a",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v17102"
+    }
+  ]
+}

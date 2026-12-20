@@ -1,0 +1,11 @@
+{
+  "events": [
+    {"type": "background", "asset": "beach.png", "duration": 400},
+    {"type": "dialogue", "id": "d1", "source": "Welcome to the island!", "speaker": "Karen", "gender": "female"},
+    {"type": "audio", "id": "track1", "asset": "theme.ogg"},
+    null,
+    {"type": "choice", "id": "choice1", "source": "Follow her", "speaker": "player", "gender": "male", "next": 42},
+    {"type": "script", "code": "state[\"affection\"] += 2"}
+  ],
+  "checksum": "script-data-preserved"
+}

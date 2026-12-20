@@ -1,0 +1,34 @@
+{
+  "id": "vn_softpal",
+  "name": "Softpal — independent native codecs",
+  "version": "1.4.0",
+  "api_version": 2,
+  "min_sdk": "2.24.0",
+  "entrypoint": "plugin.py",
+  "description": "Explicit stored PAC with additive footer, plain Sv20 literal dialogue and native GE with explicit original-chroma mode 2, PGD3, TGA and PNG.",
+  "enabled_by_default": false,
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_softpal:sv20-dialogue",
+    "vn_softpal:clockwork-sample-text"
+  ],
+  "archive_codecs": [
+    "vn_softpal:pac",
+    "vn_softpal:loose",
+    "vn_softpal:clockwork-disjoint-shared-ge-pac"
+  ],
+  "image_codecs": [
+    "vn_softpal:raster",
+    "vn_softpal:ge-pgd",
+    "vn_softpal:tga",
+    "vn_softpal:ge-mode2",
+    "vn_softpal:ge-mode3-preserved-suffix",
+    "vn_softpal:clockwork-rank-png",
+    "vn_softpal:clockwork-detached-pgd-crop"
+  ],
+  "settings": {}
+}

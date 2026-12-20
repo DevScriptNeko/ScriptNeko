@@ -1,0 +1,14 @@
+# The Cosmic Wheel Sisterhood
+
+Windows Steam 1340480. English localization and graphics. API 2, SDK 2.25.0, GPL-3.0-only. Disabled by default.
+
+Enable vn_cosmic_wheel 1.0.0 and profile_cosmic_wheel_english 1.0.0 together. Choose the [Steam](https://store.steampowered.com/app/1340480/) installation root. Use an unmodified, fingerprint-matched copy, keep backups and export into a separate directory. Use English as the source language. The supplied profile includes the observed deck.ini and exported deck PNG files. A modified personal deck can differ from these fingerprints.
+
+* Select the complete 441-file story package together. It contains lang_en.ini and the 440 UTE scripts. English.ute is a virtual editor document. Export recreates each individual file in its native format. Ten scripts contain additional literal text. The other scripts serve as name, choice and reference context.
+* Keep all $variables, %placeholders% and asterisks in order. Never insert UTE brackets, option separators or line breaks. One pure alias for the back button is preserved automatically. Edit the target label instead.
+* A name is attached where the incoming UTE paths agree. The names come from GameMaker narrative format registrations and the English table. The original dynamic %Nova% and deliberately anonymous ??? are retained. The interpreter is never executed. Some labels at branches or unknown narrator tags stay empty.
+* Separate editable documents cover card descriptions, spread labels and readings, credit strings and a small set of native interface fields. STRG keys show maximum UTF-8 bytes. Names in the credits are included for review. Avoid changing proper names unnecessarily. The source credit slots are shared across languages.
+* The 138 embedded 2zoq texture pages and 10 separate PNG images retain their original dimensions. Editing a shared atlas can affect multiple sprites. The optional Numba dependency accelerates bounded image loops. A Python fallback is provided. The GameMaker archive writer checks noneditable chunks, relative audio pointers and the unmodified final audio payload before completing.
+* In-game fonts, availability of individual scenes, modified deck behavior and game startup were not tested. No movies were found.
+
+Format research used the GPL-3.0 [UndertaleModTool project](https://github.com/UnderminersTeam/UndertaleModTool), including [texture descriptor fields](https://github.com/UnderminersTeam/UndertaleModTool/blob/master/UndertaleModLib/Models/UndertaleEmbeddedTexture.cs), [BZip2 wrapper](https://github.com/UnderminersTeam/UndertaleModTool/blob/master/UndertaleModLib/Util/GMImage.cs) and [GameMaker QOI packets](https://github.com/UnderminersTeam/UndertaleModTool/blob/master/UndertaleModLib/Util/QoiConverter.cs). The independent local GPL-3.0-only vn_sfl implementation was adapted for 28-byte descriptors and a 12-byte image envelope. No third-party code or game resources are bundled.

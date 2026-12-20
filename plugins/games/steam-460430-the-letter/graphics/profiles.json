@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_the_letter_graphics:windows-steam-460430-native-v1",
+      "version": "1.0.0",
+      "name": "The Letter — qualified native graphics",
+      "engine": "Unity Windows player; explicit plain native raw Texture2D subset",
+      "edition": "Steam Windows app 460430; exact local SHA-256 source edition; depot/build unverified",
+      "description": "122 qualified images; graphics only, no dialogue. Every image passed full native decode and empty/equal no-op. Source bytes are pinned; representative native edits/rebuilds retain complete original opaque bodies and resource sidecars. Loose native raw textures only. Every supplied CRC/hash-bound bundle is withheld; no scenario or spine animation support. Fixed geometry only; fonts, animation, complete localization and game runtime acceptance are unverified. No game code, keys, protected transform, payload or database is included.",
+      "sources": [
+        {
+          "name": "The Letter_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2019.3.6f1",
+              "asset_file": "The Letter_Data/resources.assets",
+              "resource_files": [
+                "The Letter_Data/resources.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2019.3.6f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "The Letter_Data/resources.assets",
+              "sha256": "3b5c08da7fda4adc9759cb799e31ad26df1956d6cbdad514ab1cb2532e64bef0"
+            },
+            {
+              "name": "The Letter_Data/resources.assets.resS",
+              "sha256": "1af367550b13a4be21394cab7fc551c9c1542a44db56c1888c37c487f30f82d8"
+            }
+          ]
+        },
+        {
+          "name": "The Letter_Data/sharedassets0.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2019.3.6f1",
+              "asset_file": "The Letter_Data/sharedassets0.assets",
+              "resource_files": [
+                "The Letter_Data/sharedassets0.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2019.3.6f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "The Letter_Data/sharedassets0.assets",
+              "sha256": "f7aeb2dfb2a81533366d2dad432ebf217df9c3746ebe764c5d4ae1f0b6b81e74"
+            },
+            {
+              "name": "The Letter_Data/sharedassets0.assets.resS",
+              "sha256": "886ca40385ac9501804be592de76923e9727aec063fa1feedb12f3253832c65f"
+            }
+          ]
+        },
+        {
+          "name": "The Letter_Data/sharedassets1.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2019.3.6f1",
+              "asset_file": "The Letter_Data/sharedassets1.assets",
+              "resource_files": [
+                "The Letter_Data/sharedassets1.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2019.3.6f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "The Letter_Data/sharedassets1.assets",
+              "sha256": "dde59766fa676b2d75ef54648db46a4eb468ad397ef286b71204514da75f2b30"
+            },
+            {
+              "name": "The Letter_Data/sharedassets1.assets.resS",
+              "sha256": "e6c92470786aba55809ecf4441cd98403130f735fa991fe8ac6661c648a43dd8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

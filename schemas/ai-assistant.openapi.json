@@ -1,0 +1,6570 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko private AI assistant",
+    "version": "3.0.0",
+    "description": "Independent global AI_CHAT_ENABLED switch, default off. Default administrator-only; each non-admin needs current project membership with explicit allow_ai_chat permission. Current account, membership grant, feature, provider and roles are rechecked before context reads, each paid dispatch, result/review and plugin scope. One active turn/account and at most two bounded calls/turn. Every call reserves conservative UTF-8 input bytes plus 4096 framing tokens and provider-enforced max_output_tokens atomically against installation, account-across-all-projects and member budgets. Known provider usage settles the reservation; unknown outcomes retain it even after deleting chat history. Limits roll over in UTC and all accounts including administrators are capped. Only providers declaring enforced output limits are offered. Read tools cover dialogue lookup, details, tasks and replies, history, glossary and tags; no arbitrary SQL/path/URL tools. Explicit apply command uses canonical editing roles, revisions, locks, validators, history/outbox and durable receipts in one transaction. Chat permission never grants write roles. Private conversation, permissions and paid-call ledger are not project ZIP/support-report data. Unknown outcomes never auto retry. Optional enabled Graphics module adds bounded metadata/text/versions/comments tools and explicit selected immutable image evidence. Verified plugin/model vision capability includes a conservative input token bound reserved for each dispatch. Private image bytes remain in the owning turn journal, not public facts, project archives or support diagnostics. Explicitly confirmed graphic text proposals use canonical graphics role/source/localization revisions and one atomic caller transaction. An answer may supply one optional typed navigation target from project evidence or the host module allowlist. The host resolves canonical project/file identity and rechecks current permissions and resource ownership. The browser automatically navigates only once for a newly completed current turn after a read-only owner preflight; history/replays never navigate. No arbitrary URLs or write approval are accepted. list_documents accepts optional literal case-insensitive q and limit1–10 and returns only current-project imported document identities/file keys and dialogue counts, including empty files. It has no file contents or filesystem path authority."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/ai-assistant/config": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getAiAssistantConfiguration",
+        "summary": "Read independent assistant enablement and enabled provider models",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listPrivateAiAssistantTurns",
+        "summary": "Read only the authenticated owner's conversation",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "startPrivateAiAssistantTurn",
+        "summary": "Confirm at most two model calls and queue a private bounded turn",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Admission"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getPrivateAiAssistantTurn",
+        "summary": "Read own response, read-only evidence and saved exchanges",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/cancel": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "cancelPrivateAiAssistantTurn",
+        "summary": "Cancel without automatically retrying uncertain provider calls",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cancel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/tags": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "applyAiAssistantTags",
+        "summary": "Human applies complete suggested tag sets with canonical lock/revision guards",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reviewed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/history/clear": {
+      "parameters": [
+        {
+          "in": "path",
+          "required": true,
+          "name": "project_id",
+          "schema": {
+            "pattern": "^[a-f0-9]{32}$",
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "clearPrivateAiAssistantHistory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cleared"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "409": {
+            "description": "Cancel active turn first"
+          }
+        },
+        "summary": "Erase only the current account private project conversation after explicit human confirmation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/apply": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "applyAiAssistantDialogueChanges",
+        "summary": "Apply explicitly confirmed dialogue suggestions with canonical editing policy",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplyResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyCommand"
+              }
+            }
+          }
+        },
+        "description": "Select only displayed suggestion indexes. Current chat grant and canonical editor roles are rechecked in the writer transaction. All edits and the exact operation receipt commit atomically; stale source/target/revision, active locks or validators reject the command. Chat does not grant edit roles."
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/apply-graphics": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "applyAiAssistantGraphicsChanges",
+        "summary": "Approve a concrete frozen graphics action bundle; paid image editing requires separate cost confirmation",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphicsApplyResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphicsApplyCommand"
+              }
+            }
+          }
+        },
+        "description": "Select only displayed suggestion indexes. Current chat grant and canonical editor roles are rechecked in the writer transaction. All edits and the exact operation receipt commit atomically; stale source/target/revision, active locks or validators reject the command. Chat does not grant edit roles."
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/model": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getAiAssistantModelInput",
+        "summary": "Read registered input image capability for one configured model; no paid call",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/image-edits/{job_id}/apply": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "job_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "in": "path"
+        }
+      ],
+      "post": {
+        "operationId": "approveAssistantGeneratedGraphicVersion",
+        "summary": "Approve ready generated pixels from a private job belonging to this turn; preserve the original",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageEditApplyResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageEditApplyCommand"
+              }
+            }
+          }
+        },
+        "description": "Select only displayed suggestion indexes. Current chat grant and canonical editor roles are rechecked in the writer transaction. All edits and the exact operation receipt commit atomically; stale source/target/revision, active locks or validators reject the command. Chat does not grant edit roles."
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-assistant/turns/{turn_id}/navigation": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "turn_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getAiAssistantNavigation",
+        "summary": "Revalidate a completed private turn navigation target before automatic project navigation",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "error": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "Provider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model_default": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model_suggestions": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 32,
+            "items": { "type": "string", "maxLength": 128 }
+          },
+          "model_editable": {
+            "type": "boolean"
+          },
+          "output_token_limit": {
+            "const": true
+          },
+          "image_input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageInputCapability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "model_default",
+          "model_editable",
+          "output_token_limit",
+          "image_input"
+        ],
+        "additionalProperties": false
+      },
+      "Config": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "can_chat": {
+            "type": "boolean"
+          },
+          "cost_approved": {
+            "type": "boolean",
+            "description": "The current authenticated browser login has already approved bounded chat costs. It is not an account setting and resets with a new login. Per-command cost confirmation and all quotas remain mandatory."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Provider"
+            },
+            "maxItems": 100
+          },
+          "max_calls": {
+            "const": 2
+          },
+          "max_message": {
+            "const": 4000
+          },
+          "supports_tags": {
+            "type": "boolean"
+          },
+          "supports_apply": {
+            "type": "boolean"
+          },
+          "can_apply": {
+            "type": "boolean"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Budget"
+          },
+          "supports_graphics": {
+            "type": "boolean"
+          },
+          "can_apply_graphics": {
+            "type": "boolean"
+          },
+          "graphics_capabilities": {
+            "type": "object",
+            "properties": {
+              "can_edit": {
+                "type": "boolean"
+              },
+              "can_review": {
+                "type": "boolean"
+              },
+              "can_comment": {
+                "type": "boolean"
+              },
+              "can_purge": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "can_edit",
+              "can_review",
+              "can_comment",
+              "can_purge"
+            ],
+            "additionalProperties": false
+          },
+          "can_start_image_edits": {
+            "type": "boolean"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/ChatDefaults"
+          }
+        },
+        "required": [
+          "success",
+          "enabled",
+          "can_chat",
+          "cost_approved",
+          "providers",
+          "max_calls",
+          "max_message",
+          "supports_tags",
+          "supports_apply",
+          "can_apply",
+          "budget",
+          "supports_graphics",
+          "can_apply_graphics",
+          "graphics_capabilities",
+          "can_start_image_edits",
+          "defaults"
+        ],
+        "additionalProperties": false
+      },
+      "Proposal": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "target_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "entry_id",
+          "expected_revision",
+          "target_text",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "TagSuggestion": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "entry_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_tag_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tag_ids": {
+            "type": "array",
+            "items": {
+              "pattern": "^[a-f0-9]{32}$",
+              "type": "string"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "document_id",
+          "entry_id",
+          "expected_tag_revision",
+          "tag_ids"
+        ],
+        "additionalProperties": false
+      },
+      "Period": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "Command": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        "required": [
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "Start": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "confirm_cost": {
+            "const": true
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "quick_action": {
+            "enum": [
+              "recent_dialogues",
+              "weekly_progress"
+            ]
+          },
+          "graphic_image": {
+            "type": "object",
+            "properties": {
+              "graphic_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "version_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            },
+            "required": [
+              "graphic_id",
+              "version_id"
+            ],
+            "additionalProperties": false
+          },
+          "graphic_upload": {
+            "type": "object",
+            "properties": {
+              "upload_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            },
+            "required": [
+              "upload_id"
+            ],
+            "additionalProperties": false
+          },
+          "selected_dialogue": {
+            "type": "object",
+            "description": "Canonical editor selection at send time. The server reads saved dialogue evidence and validates project, document and current dialogue access; editor drafts are not accepted.",
+            "required": [
+              "document_id",
+              "entry_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "document_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "entry_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              }
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "message",
+          "provider",
+          "model",
+          "confirm_cost"
+        ],
+        "additionalProperties": false
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document_id": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "target_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "speaker": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "file_key": {
+            "type": "string"
+          },
+          "last_modified": {
+            "type": "string"
+          },
+          "entry_status": {
+            "type": "string"
+          },
+          "tags_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tag_ids": {
+            "type": "array",
+            "items": {
+              "pattern": "^[a-f0-9]{32}$",
+              "type": "string"
+            },
+            "maxItems": 20
+          },
+          "is_locked": {
+            "minimum": 0,
+            "type": "integer",
+            "maximum": 1
+          },
+          "source_truncated": {
+            "type": "boolean"
+          },
+          "target_truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "document_id",
+          "source_text",
+          "target_text",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "Facts": {
+        "type": "object",
+        "properties": {
+          "recent_dialogues": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "recent_dialogues"
+              },
+              "ordering": {
+                "const": "last_modified_desc"
+              },
+              "dialogues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "maxItems": 10
+              }
+            },
+            "required": [
+              "kind",
+              "ordering",
+              "dialogues"
+            ],
+            "additionalProperties": false
+          },
+          "weekly_progress": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "weekly_progress"
+                  },
+                  "timezone": {
+                    "const": "UTC"
+                  },
+                  "period": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "maxLength": 26
+                      },
+                      "end": {
+                        "type": "string",
+                        "maxLength": 26
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "edit_events": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "distinct_dialogues": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "new_translation_events": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status_events": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "timezone",
+                  "period",
+                  "edit_events",
+                  "distinct_dialogues",
+                  "new_translation_events",
+                  "status_events"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "weekly_progress"
+                  },
+                  "unavailable": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "kind",
+                  "unavailable"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "project_summary": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "project_summary"
+              },
+              "total_dialogues": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "saved_translations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approved_dialogues": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "total_dialogues",
+              "saved_translations",
+              "approved_dialogues"
+            ],
+            "additionalProperties": false
+          },
+          "glossary": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "glossary"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "term": {
+                      "type": "string"
+                    },
+                    "trans": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "term",
+                    "trans"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "kind",
+              "entries"
+            ],
+            "additionalProperties": false
+          },
+          "tag_catalog": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "tag_catalog"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "color": {
+                      "type": "string",
+                      "maxLength": 7
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "entry_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "project_id": {
+                      "pattern": "^[a-f0-9]{32}$",
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "number"
+                    },
+                    "updated_at": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "color"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "kind",
+              "tags"
+            ],
+            "additionalProperties": false
+          },
+          "query_tagged_entries": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "query_tagged_entries"
+              },
+              "tag": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "pattern": "^[a-f0-9]{32}$",
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 7
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "entry_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "project_id": {
+                    "pattern": "^[a-f0-9]{32}$",
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "number"
+                  },
+                  "updated_at": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dialogues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Entry"
+                },
+                "maxItems": 10
+              }
+            },
+            "required": [
+              "kind",
+              "tag",
+              "total",
+              "dialogues"
+            ],
+            "additionalProperties": false
+          },
+          "list_graphics": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "list_graphics"
+              },
+              "graphics": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "$ref": "#/components/schemas/GraphicFact"
+                }
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "members": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "username": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "graphics",
+              "total",
+              "truncated"
+            ],
+            "additionalProperties": false
+          },
+          "graphic_details": {
+            "$ref": "#/components/schemas/GraphicDetailFact"
+          },
+          "selected_graphic": {
+            "$ref": "#/components/schemas/GraphicDetailFact"
+          },
+          "graphic_upload_details": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "graphic_upload_details"
+              },
+              "upload": {
+                "$ref": "#/components/schemas/GraphicUpload"
+              }
+            },
+            "required": [
+              "kind",
+              "upload"
+            ],
+            "additionalProperties": false
+          },
+          "selected_graphic_upload": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "graphic_upload_details"
+              },
+              "upload": {
+                "$ref": "#/components/schemas/GraphicUpload"
+              }
+            },
+            "required": [
+              "kind",
+              "upload"
+            ],
+            "additionalProperties": false
+          },
+          "graphic_image_edit_configuration": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "graphic_image_edit_configuration"
+              },
+              "providers": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "kind",
+              "providers"
+            ],
+            "additionalProperties": false
+          },
+          "list_graphic_image_edits": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "list_graphic_image_edits"
+              },
+              "jobs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GraphicImageEditJob"
+                },
+                "maxItems": 10
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "jobs",
+              "total"
+            ],
+            "additionalProperties": false
+          },
+          "get_graphic_image_edit": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "get_graphic_image_edit"
+              },
+              "job": {
+                "$ref": "#/components/schemas/GraphicImageEditJob"
+              }
+            },
+            "required": [
+              "kind",
+              "job"
+            ],
+            "additionalProperties": false
+          },
+          "graphic_tag_catalog": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "graphic_tag_catalog"
+              },
+              "tags": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object"
+                }
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "tags",
+              "total"
+            ],
+            "additionalProperties": false
+          },
+          "list_documents": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "documents",
+                  "total",
+                  "truncated"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "list_documents"
+                  },
+                  "documents": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "$ref": "#/components/schemas/DocumentFact"
+                    }
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "truncated": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "unavailable",
+                  "unavailable_code"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "list_documents"
+                  },
+                  "unavailable": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "unavailable_code": {
+                    "const": "module_forbidden"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "ReviewItem": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document_id": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "enum": [
+              "created",
+              "applied",
+              "conflict"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "ReviewResult": {
+        "type": "object",
+        "properties": {
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "maxItems": 10
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "maxItems": 10
+          },
+          "changes": {
+            "type": "object",
+            "properties": {
+              "proposal_indexes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                }
+              },
+              "entries": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "$ref": "#/components/schemas/AppliedEntry"
+                }
+              }
+            },
+            "required": [
+              "proposal_indexes",
+              "entries"
+            ],
+            "additionalProperties": false
+          },
+          "graphics_actions": {
+            "$ref": "#/components/schemas/GraphicsReviewed"
+          },
+          "image_edits": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "version_id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "operation_id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              },
+              "required": [
+                "version_id",
+                "operation_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Exchange": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "state": {
+            "enum": [
+              "dispatching",
+              "received",
+              "completed",
+              "uncertain",
+              "failed"
+            ]
+          },
+          "request": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string",
+                    "maxLength": 393216
+                  },
+                  "user": {
+                    "type": "string",
+                    "maxLength": 393216
+                  }
+                },
+                "required": [
+                  "system",
+                  "user"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "response": {
+            "description": "Exact raw provider reply. Local decoding normalizes each absent proposals or tag_suggestions collection to an empty array, including when another collection contains suggestions. Supplied collection types and evidence remain strictly validated. Canonical Turn suggestion arrays remain required; no extra model call or retry is performed.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 262144
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usage_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "turn_id",
+          "number",
+          "state",
+          "request",
+          "response",
+          "usage_tokens",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "Turn": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "uncertain",
+              "failed",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Proposal"
+            },
+            "maxItems": 10
+          },
+          "tag_suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagSuggestion"
+            },
+            "maxItems": 10
+          },
+          "calls_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "tokens_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "usage_known": {
+            "type": "boolean"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "facts": {
+            "$ref": "#/components/schemas/Facts"
+          },
+          "graphics_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphicAction"
+            },
+            "maxItems": 10
+          },
+          "navigation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Navigation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional compatible field; null for old/noncompleted/unavailable targets. Navigation is read-only and never confirms edits."
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "message",
+          "state",
+          "answer",
+          "proposals",
+          "tag_suggestions",
+          "calls_used",
+          "tokens_used",
+          "usage_known",
+          "error_code",
+          "review_result",
+          "created_at",
+          "updated_at",
+          "provider",
+          "model",
+          "facts",
+          "graphics_actions"
+        ],
+        "additionalProperties": false
+      },
+      "Page": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "maxItems": 20
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "success",
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "Admission": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "turn": {
+            "$ref": "#/components/schemas/Turn"
+          }
+        },
+        "required": [
+          "success",
+          "turn"
+        ],
+        "additionalProperties": false
+      },
+      "Detail": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "turn": {
+            "$ref": "#/components/schemas/Turn"
+          },
+          "exchanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Exchange"
+            },
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "success",
+          "turn",
+          "exchanges"
+        ],
+        "additionalProperties": false
+      },
+      "Cancel": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "const": "cancelled"
+          }
+        },
+        "required": [
+          "success",
+          "turn_id",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "Reviewed": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "kind": {
+            "enum": [
+              "proposals",
+              "tags"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "success",
+          "kind",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "Cleared": {
+        "required": [
+          "success",
+          "deleted"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "deleted": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "AccountLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "daily_tokens",
+          "daily_calls",
+          "monthly_tokens"
+        ],
+        "properties": {
+          "daily_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "daily_calls": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "monthly_tokens": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "InstallationLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "daily_tokens",
+          "daily_calls",
+          "monthly_tokens",
+          "max_output_tokens",
+          "account_daily_tokens",
+          "account_daily_calls",
+          "account_monthly_tokens"
+        ],
+        "properties": {
+          "daily_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "daily_calls": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "monthly_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_output_tokens": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 8192
+          },
+          "account_daily_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "account_daily_calls": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "account_monthly_tokens": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "BudgetUsage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "daily_tokens",
+          "daily_calls",
+          "monthly_tokens",
+          "retained_tokens"
+        ],
+        "properties": {
+          "daily_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "daily_calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "monthly_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retained_tokens": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AccountBudget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "limits",
+          "used"
+        ],
+        "properties": {
+          "limits": {
+            "$ref": "#/components/schemas/AccountLimits"
+          },
+          "used": {
+            "$ref": "#/components/schemas/BudgetUsage"
+          }
+        }
+      },
+      "InstallationBudget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "limits",
+          "used",
+          "unreconciled_calls"
+        ],
+        "properties": {
+          "limits": {
+            "$ref": "#/components/schemas/InstallationLimits"
+          },
+          "used": {
+            "$ref": "#/components/schemas/BudgetUsage"
+          },
+          "unreconciled_calls": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Budget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "installation",
+          "account",
+          "membership",
+          "reset_timezone"
+        ],
+        "properties": {
+          "installation": {
+            "$ref": "#/components/schemas/InstallationBudget"
+          },
+          "account": {
+            "$ref": "#/components/schemas/AccountBudget"
+          },
+          "membership": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccountBudget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reset_timezone": {
+            "const": "UTC"
+          }
+        }
+      },
+      "ApplyCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "proposal_indexes",
+          "confirm"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "proposal_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            }
+          },
+          "confirm": {
+            "const": true
+          }
+        }
+      },
+      "AppliedEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "document_id",
+          "revision",
+          "target_text"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "target_text": {
+            "type": "string"
+          }
+        }
+      },
+      "ApplyResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "turn_id",
+          "operation_id",
+          "edit_operation_id",
+          "proposal_indexes",
+          "entries"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "edit_operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "proposal_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppliedEntry"
+            }
+          }
+        }
+      },
+      "ImageInputCapability": {
+        "type": "object",
+        "properties": {
+          "max_images": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 131072
+          },
+          "max_edge": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "input_token_bound": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          },
+          "mime_types": {
+            "const": [
+              "image/png",
+              "image/jpeg"
+            ]
+          }
+        },
+        "required": [
+          "max_images",
+          "max_bytes",
+          "max_edge",
+          "input_token_bound",
+          "mime_types"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicsApplyResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "kind": {
+            "const": "graphics_actions"
+          },
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "action_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphicCanonicalAction"
+            },
+            "maxItems": 10
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphicActionResult"
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "success",
+          "kind",
+          "turn_id",
+          "operation_id",
+          "action_indexes",
+          "actions",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicFact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "current_source_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 30,
+            "enum": [
+              "not_started",
+              "todo",
+              "in_progress",
+              "in_review",
+              "approved"
+            ]
+          },
+          "localization": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "locale": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "enum": [
+                      "not_started",
+                      "todo",
+                      "in_progress",
+                      "in_review",
+                      "approved"
+                    ]
+                  },
+                  "current_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{32}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "approved_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{32}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stale": {
+                    "type": "boolean"
+                  },
+                  "target_text": {
+                    "type": "string",
+                    "maxLength": 16000
+                  },
+                  "target_text_truncated": {
+                    "type": "boolean"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "notes_truncated": {
+                    "type": "boolean"
+                  },
+                  "current_review_state": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      null,
+                      "draft",
+                      "in_review",
+                      "approved",
+                      "changes_requested"
+                    ]
+                  },
+                  "current_review_revision": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "locale",
+                  "revision",
+                  "status",
+                  "stale",
+                  "target_text",
+                  "notes",
+                  "current_review_state",
+                  "current_review_revision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "color": {
+                  "type": "string",
+                  "maxLength": 20
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "name_truncated": {
+            "type": "boolean"
+          },
+          "game_path": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "game_path_truncated": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "description_truncated": {
+            "type": "boolean"
+          },
+          "source_text": {
+            "type": "string",
+            "maxLength": 16000
+          },
+          "source_text_truncated": {
+            "type": "boolean"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creator_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "open_task_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assignee_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "category",
+          "current_source_version_id",
+          "status",
+          "localization",
+          "tags",
+          "name",
+          "name_truncated",
+          "game_path",
+          "game_path_truncated",
+          "description",
+          "description_truncated",
+          "source_text",
+          "source_text_truncated",
+          "created_by",
+          "created_at",
+          "creator_username",
+          "assigned_to",
+          "open_task_count",
+          "updated_at",
+          "assignee_username"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicVersionFact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "graphic_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creator_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "graphic_id",
+          "kind",
+          "locale",
+          "filename",
+          "mime",
+          "sha256",
+          "source_version_id",
+          "review_state",
+          "number",
+          "size",
+          "width",
+          "height",
+          "review_revision",
+          "stale",
+          "created_by",
+          "created_at",
+          "creator_username"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicDetailFact": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "graphic_details"
+          },
+          "graphic": {
+            "$ref": "#/components/schemas/GraphicFact"
+          },
+          "versions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/GraphicVersionFact"
+            }
+          },
+          "comments": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "created_at": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "author": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "username": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "user_id": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "body": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "body_truncated": {
+                  "type": "boolean"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "version_id",
+                "created_at",
+                "author",
+                "username",
+                "user_id",
+                "body",
+                "body_truncated"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "comments_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "versions_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "comments_offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "versions_offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "comments_next_offset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versions_next_offset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_evidence": {
+            "type": "object",
+            "properties": {
+              "graphic_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "version_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "graphic_revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "original_sha256": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "mime": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "resized_preview": {
+                "const": true
+              }
+            },
+            "required": [
+              "graphic_id",
+              "version_id",
+              "graphic_revision",
+              "original_sha256",
+              "mime",
+              "width",
+              "height",
+              "sha256",
+              "resized_preview"
+            ],
+            "additionalProperties": false
+          },
+          "members": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "username": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "id",
+                "username"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "graphic",
+          "versions",
+          "comments",
+          "comments_total",
+          "versions_total",
+          "comments_offset",
+          "versions_offset",
+          "comments_next_offset",
+          "versions_next_offset"
+        ],
+        "additionalProperties": false
+      },
+      "ModelInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "provider",
+          "model",
+          "image_input"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "image_input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageInputCapability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "GraphicAction": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_metadata"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changes": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "game_path": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 1024
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 10000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 80
+                      },
+                      "source_text": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 20000
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "changes"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_text"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 32,
+                        "maxLength": 32,
+                        "pattern": "^[a-f0-9]{32}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "expected_review_revision": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "target_text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 11,
+                    "enum": [
+                      "not_started",
+                      "todo",
+                      "in_progress",
+                      "in_review",
+                      "approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "locale",
+                  "expected_revision",
+                  "expected_graphic_revision",
+                  "expected_source_version_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0,
+                "dependentRequired": {
+                  "status": [
+                    "expected_version_id",
+                    "expected_review_revision"
+                  ],
+                  "expected_version_id": [
+                    "status"
+                  ],
+                  "expected_review_revision": [
+                    "status"
+                  ]
+                }
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "add_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "edit_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "comment_id",
+                  "expected_revision",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "body": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 16000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 12,
+                        "enum": [
+                          "typo",
+                          "code",
+                          "story",
+                          "ingame",
+                          "other",
+                          "translation",
+                          "proofreading",
+                          "testing"
+                        ]
+                      },
+                      "priority": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 6,
+                        "enum": [
+                          "low",
+                          "normal",
+                          "high",
+                          "urgent"
+                        ]
+                      },
+                      "due_date": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 10,
+                            "maxLength": 10,
+                            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "progress": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "assign_everyone": {
+                        "type": "boolean"
+                      },
+                      "labels": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "checklist": {
+                        "type": "array",
+                        "maxItems": 50,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 16,
+                              "maxLength": 128,
+                              "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "done": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "done"
+                          ],
+                          "additionalProperties": false,
+                          "minProperties": 0
+                        }
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ],
+                    "additionalProperties": false,
+                    "minProperties": 0
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "link_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_tag"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "color": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 6,
+                    "enum": [
+                      "purple",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "red",
+                      "pink",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "assign_graphic_tags"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "tag_ids": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": {
+                      "type": "string",
+                      "minLength": 32,
+                      "maxLength": 32,
+                      "pattern": "^[a-f0-9]{32}$"
+                    }
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "tag_ids"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "review_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 17,
+                    "enum": [
+                      "in_review",
+                      "approved",
+                      "changes_requested"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_revision",
+                  "expected_source_version_id",
+                  "state"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "archive_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "archived"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "purge_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "confirm"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "import_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "upload_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "game_path": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 1024
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 10000
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 80
+                  },
+                  "source_text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "assigned_to": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "upload_id",
+                  "name"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "upload_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "upload_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 9,
+                    "enum": [
+                      "source",
+                      "localized"
+                    ]
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "upload_id",
+                  "expected_revision",
+                  "kind"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "request_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                  },
+                  "preserve_dimensions": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_graphic_revision",
+                  "expected_source_version_id",
+                  "provider",
+                  "model",
+                  "instruction"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "apply_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "job_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "job_id",
+                  "confirm"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "name",
+              "arguments",
+              "rationale"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "GraphicCanonicalAction": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_metadata"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changes": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "game_path": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 1024
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 10000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 80
+                      },
+                      "source_text": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 20000
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "changes"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_text"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_version_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 32,
+                        "maxLength": 32,
+                        "pattern": "^[a-f0-9]{32}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "expected_review_revision": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "target_text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 11,
+                    "enum": [
+                      "not_started",
+                      "todo",
+                      "in_progress",
+                      "in_review",
+                      "approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "locale",
+                  "expected_revision",
+                  "expected_graphic_revision",
+                  "expected_source_version_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0,
+                "dependentRequired": {
+                  "status": [
+                    "expected_version_id",
+                    "expected_review_revision"
+                  ],
+                  "expected_version_id": [
+                    "status"
+                  ],
+                  "expected_review_revision": [
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "add_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "edit_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "comment_id",
+                  "expected_revision",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "body": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 16000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 12,
+                        "enum": [
+                          "typo",
+                          "code",
+                          "story",
+                          "ingame",
+                          "other",
+                          "translation",
+                          "proofreading",
+                          "testing"
+                        ]
+                      },
+                      "priority": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 6,
+                        "enum": [
+                          "low",
+                          "normal",
+                          "high",
+                          "urgent"
+                        ]
+                      },
+                      "due_date": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 10,
+                            "maxLength": 10,
+                            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "progress": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "assign_everyone": {
+                        "type": "boolean"
+                      },
+                      "labels": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "checklist": {
+                        "type": "array",
+                        "maxItems": 50,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 16,
+                              "maxLength": 128,
+                              "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "done": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "done"
+                          ],
+                          "additionalProperties": false,
+                          "minProperties": 0
+                        }
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ],
+                    "additionalProperties": false,
+                    "minProperties": 0
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "link_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_tag"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "color": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 6,
+                    "enum": [
+                      "purple",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "red",
+                      "pink",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "assign_graphic_tags"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "tag_ids": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": {
+                      "type": "string",
+                      "minLength": 32,
+                      "maxLength": 32,
+                      "pattern": "^[a-f0-9]{32}$"
+                    }
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "tag_ids"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "review_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 17,
+                    "enum": [
+                      "in_review",
+                      "approved",
+                      "changes_requested"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_revision",
+                  "expected_source_version_id",
+                  "state"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "archive_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "archived"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "purge_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "confirm"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "import_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "upload_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "game_path": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 1024
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 10000
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 80
+                  },
+                  "source_text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "assigned_to": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "upload_id",
+                  "name"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "upload_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "upload_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 9,
+                    "enum": [
+                      "source",
+                      "localized"
+                    ]
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "upload_id",
+                  "expected_revision",
+                  "kind"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "request_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                  },
+                  "preserve_dimensions": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_graphic_revision",
+                  "expected_source_version_id",
+                  "provider",
+                  "model",
+                  "instruction"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "apply_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "job_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "job_id",
+                  "confirm"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "GraphicsApplyCommand": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "action_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "confirm": {
+            "const": true
+          },
+          "confirm_cost": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operation_id",
+          "action_indexes",
+          "confirm"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicActionResult": {
+        "type": "object",
+        "description": "Canonical graphics command result. Never interpreted as executable instructions."
+      },
+      "GraphicsReviewed": {
+        "type": "object",
+        "properties": {
+          "action_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "minItems": 0,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "result": {
+                  "$ref": "#/components/schemas/GraphicActionResult"
+                }
+              },
+              "required": [
+                "action_index",
+                "result"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "retired_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "minItems": 0,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "retired_reason": {
+            "const": "evidence_unavailable"
+          }
+        },
+        "required": [
+          "action_indexes",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicUpload": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "upload_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "enum": [
+              "receiving",
+              "ready",
+              "consumed",
+              "cancelled"
+            ]
+          },
+          "received_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expires_at": {
+            "type": "number"
+          },
+          "chunk_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "pinned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "upload_id",
+          "state",
+          "received_bytes",
+          "total_bytes",
+          "sha256",
+          "expires_at",
+          "chunk_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicImageEditJob": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "version_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "received",
+              "ready",
+              "applied",
+              "uncertain",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "instruction": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "reserved_tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "tokens_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "usage_known": {
+            "type": "boolean"
+          },
+          "preserve_dimensions": {
+            "type": "boolean"
+          },
+          "input_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_version_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "graphic_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "applied_version_id": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "graphic_id",
+          "version_id",
+          "state",
+          "revision",
+          "provider",
+          "model",
+          "instruction",
+          "reserved_tokens",
+          "tokens_used",
+          "usage_known",
+          "preserve_dimensions",
+          "input_sha256",
+          "source_version_id",
+          "graphic_revision",
+          "applied_version_id",
+          "output",
+          "warnings",
+          "error_code",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "ImageEditApplyCommand": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "confirm": {
+            "const": true
+          }
+        },
+        "required": [
+          "operation_id",
+          "confirm"
+        ],
+        "additionalProperties": false
+      },
+      "ImageEditApplyResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "kind": {
+            "const": "graphic_image_edit"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "job_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "action": {
+            "$ref": "#/components/schemas/GraphicCanonicalAction"
+          },
+          "result": {
+            "$ref": "#/components/schemas/GraphicActionResult"
+          }
+        },
+        "required": [
+          "success",
+          "kind",
+          "operation_id",
+          "turn_id",
+          "job_id",
+          "action",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "ChatDefaults": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^(?:[a-z][a-z0-9_-]{0,63})?$"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "provider",
+          "model"
+        ],
+        "additionalProperties": false,
+        "description": "No credentials. Blank provider retains the first available choice; blank model uses the provider setting. A model override requires a provider."
+      },
+      "NavigationTarget": {
+        "description": "Optional single model answer navigation. Exact known evidence identities only; no model URL, path or project authority. Module must occur in host project.navigation_modules.",
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "document_id",
+              "entry_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "dialogue"
+              },
+              "document_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "entry_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "document_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "document"
+              },
+              "document_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "graphic_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "graphic"
+              },
+              "graphic_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "task_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "task"
+              },
+              "task_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "module"
+            ],
+            "properties": {
+              "kind": {
+                "const": "module"
+              },
+              "module": {
+                "enum": [
+                  "dialogues",
+                  "tasks",
+                  "translation",
+                  "characters",
+                  "glossary",
+                  "statistics",
+                  "graphics"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "Navigation": {
+        "description": "Host-resolved current-project target. Revalidated on emission and by the owner-scoped navigation preflight immediately before one-time automatic execution of a newly completed current turn. Never replay history or discard unsaved drafts.",
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "document_id",
+              "entry_id",
+              "project_id",
+              "file_key"
+            ],
+            "properties": {
+              "kind": {
+                "const": "dialogue"
+              },
+              "document_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "entry_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "project_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "file_key": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "document_id",
+              "project_id",
+              "file_key"
+            ],
+            "properties": {
+              "kind": {
+                "const": "document"
+              },
+              "document_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "project_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "file_key": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "graphic_id",
+              "project_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "graphic"
+              },
+              "graphic_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "project_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "task_id",
+              "project_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "task"
+              },
+              "task_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "project_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "module",
+              "project_id"
+            ],
+            "properties": {
+              "kind": {
+                "const": "module"
+              },
+              "module": {
+                "enum": [
+                  "dialogues",
+                  "tasks",
+                  "translation",
+                  "characters",
+                  "glossary",
+                  "statistics",
+                  "graphics"
+                ]
+              },
+              "project_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            }
+          }
+        ]
+      },
+      "NavigationResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "navigation"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "navigation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Navigation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DocumentFact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "file_key",
+          "file_key_truncated",
+          "dialogue_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "file_key": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "file_key_truncated": {
+            "type": "boolean"
+          },
+          "dialogue_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

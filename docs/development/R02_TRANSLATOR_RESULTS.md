@@ -1,0 +1,19 @@
+# R02/F06 — translator list on mobile and tablet
+
+> **Historical checkpoint — reviewed 27 October 2026.** Dates, versions, counts and acceptance results below describe the original recorded scope. They are preserved as history and do not certify the current package, provider availability or every platform. Where an execution date was not recorded, this review date does not supply one. Use current implementation files and release-specific evidence for present behavior.
+
+Historical trial 2026-09-30, existing Windows x64, Neko, 161 actual synthetic files plus a project with an empty subdirectory. Translator-list F06, not wizard file selector F10. The 2026-10-03 [F06.1 follow-up](R02_SCALE_RESULTS.md) covers 3000 synthetic files/three engines and scan/stable-DOM improvements; physical-device limits still apply. Exact original retained in the maintainer's 2026-10-26 documentation archive.
+
+## Fixes
+
+Rows show complete project-relative paths, distinguishing chapter-a/scene.json from chapter-b/scene.json without hover; safe textContent insertion/action keys unchanged. Empty project shows localized text instead of a useless empty-table checkbox. Mobile progress has its own flexible row instead of fixed 120 px squeezing filenames; checkbox top-aligned/name full-width. Cards/statistics-above-list apply through 1100 px; old 844 px side-table clipped actions. Desktop action column grows 120→160 px to fit 139 px content. Top buttons/breadcrumbs wrap so 320 px Settings is not clipped despite valid document width. Dashboard refresh preserves full-key selections/master-checkbox state; removed files leave selection, page reload still clears it. Existing Neko CSS only, no new stylesheet/API/DOM/application layer/data migration; host still owns actions.
+
+## Actual-file behavior and failures
+
+Private test-only fixture creates 160 separate-path files+one long Unicode/apostrophe/ampersand filename. Actual scan/API/preview, not mocked list; same corpus reused. Checks 320/390/844/1280 px, light/dark, full paths, row bounds, preview, select-all/unselect-one/indeterminate, two distinct file previews, explicit refresh retention, empty-list reload/no checkbox/zero files, and bounds of every top button. Initial run preceded accepted dashboard initialization/missing empty text; test now waits for accepted snapshot rather than document load. Diagnostics reproduced path clipping/table overflow: row 745 px versus scrollWidth 763 px, action cell 120 px versus 139 px content. Measurements use DOM rectangles rather than nonportable tr.clientWidth. WebKit exposed row replacement during scrolling; test reacquires/validates visibility without disabling updates or increasing suite timeouts.
+
+## Accepted evidence and limits
+
+**9 distinct PASS, no skip/flaky**: three-engine new list 6 PASS 126.233 s (Chromium 153.0.8010.12, Firefox 155.0, WebKit 26.6, Playwright 1.63.0); dependent translator/uncertain-mobile-job 3 PASS 15.8 s. Realtime selection retention/project-removal clearing checked. Private r02-list-selection-final/r02-list-regression logs, JSON and screenshots; earlier diagnostic/fixed/table/browser runs retained. Earlier browsers-final was 5 PASS/1 FAIL, leading to selection-loss fix, not final acceptance. Repetitions are not added. Checkpoint/restoration 807 source files byte-matched; r02-translator-finalize confirms checks/port release.
+
+Only list/translator/Jobs dependent regression; full backend/Node/UI/ZIP installation not repeated. Web validator/syntax checked; backend/API unchanged.320 px light/dark and 844 px screenshots visually reviewed. Not a benchmark/capacity guarantee: whole list remains DOM, dashboard scans projects, no power failure, long multiclient session, physical touch/keyboard or Safari/iOS simulation. No 20133, owner data, paid model, tunnel or game.

@@ -1,0 +1,43 @@
+{
+  "profiles": [
+    {
+      "description": "One exact Steam English scenario source with named dialogue and supplemental text.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista SN",
+      "name": "Root Double — English Dialogue and Supplemental Text",
+      "profile_id": "profile_root_double_complete_text:windows-steam-438130-en-scenario-with-extra-text",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_complete_text:root-double-combined-sn",
+            "config": {
+              "variant": "root-double-1035581-combined-text-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_complete_text:root-double-combined-scene",
+                "config": {
+                  "variant": "root-double-1035581-combined-text-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        }
+      ],
+      "version": "1.0.0",
+      "vndb_id": "v5000"
+    }
+  ],
+  "schema_version": 1
+}

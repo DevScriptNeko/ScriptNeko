@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_steam_prison_en:windows-steam-977460",
+      "name": "Steam Prison (English)",
+      "engine": "RenPy 7.5.3",
+      "edition": "Windows Steam 977460, exact local sources",
+      "version": "1.0.0",
+      "source_locales": [
+        "en"
+      ],
+      "description": "English script with 43,242 spoken or narrative fragments and 354 choice options. Explicit roles on 29,882 lines. 2,687 PNGs and 40 indexed BMPs. Requires vn_renpy_container and vn_prison.",
+      "sources": [
+        {
+          "name": "game/base.rpa",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "sha256": "f3f091f0243a7dded6588dfd3b5a7293e3215e402d0f087db415562ed9067e2a",
+          "rules": [
+            {
+              "pattern": "tl/english/scenario/*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_prison:english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-prison-english-753-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "sha256": "96974ab16b3e6048eaac5293f4aa0d6cd65223488a2bf87ea12aeea1f216c43a",
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_prison:bitmap",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

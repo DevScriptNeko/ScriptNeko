@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_somnium2_graphics:windows-steam-1449200-native-v1",
+      "version": "1.0.0",
+      "name": "AI: THE SOMNIUM FILES - nirvanA Initiative — qualified native graphics",
+      "engine": "Unity Windows player; explicit plain native raw Texture2D subset",
+      "edition": "Steam Windows app 1449200; exact local SHA-256 source edition; depot/build unverified",
+      "description": "456 qualified images; graphics only, no dialogue. Every image passed full native decode and empty/equal no-op. Source bytes are pinned; representative native edits/rebuilds retain complete original opaque bodies and resource sidecars. Loose native raw textures only. All catalog-referenced and explicitly manifest-bound bundles are withheld. Download completeness and loader/runtime behavior are unverified. Fixed geometry only; fonts, animation, complete localization and game runtime acceptance are unverified. No game code, keys, protected transform, payload or database is included.",
+      "sources": [
+        {
+          "name": "AI_TheSomniumFiles2_Data/globalgamemanagers.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2020.3.30f1",
+              "asset_file": "AI_TheSomniumFiles2_Data/globalgamemanagers.assets",
+              "resource_files": [
+                "AI_TheSomniumFiles2_Data/globalgamemanagers.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.30f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "AI_TheSomniumFiles2_Data/globalgamemanagers.assets",
+              "sha256": "88df87639683daa7261a32877737161307b3eaa760f2bbd51d2217c56f56c0c2"
+            },
+            {
+              "name": "AI_TheSomniumFiles2_Data/globalgamemanagers.assets.resS",
+              "sha256": "5be6467e4676d13e1464e1c38b7dea15eb3c2d79ad467fce700aecfabb1ae8d8"
+            }
+          ]
+        },
+        {
+          "name": "AI_TheSomniumFiles2_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2020.3.30f1",
+              "asset_file": "AI_TheSomniumFiles2_Data/resources.assets",
+              "resource_files": [
+                "AI_TheSomniumFiles2_Data/resources.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.30f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "AI_TheSomniumFiles2_Data/resources.assets",
+              "sha256": "ee01507bee5f3d8adda22795c2236be686a9b1352b4bfa8d99da4c6668cec98a"
+            },
+            {
+              "name": "AI_TheSomniumFiles2_Data/resources.assets.resS",
+              "sha256": "c578d6b819b4f7b3b0b25a9feccacb6a7bcc0e04494ef06e5aab8c0b00678752"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_eliza_windows_shell:windows-steam-716500-stock-icons",
+      "version": "1.0.0",
+      "name": "Eliza — Windows launcher icons",
+      "engine": "Windows PE32+ DIB24 icon resources",
+      "edition": "Exact Windows Steam app 716500 launcher",
+      "vndb_id": "v26262",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Eliza.exe",
+          "sha256": "461051c8e8d1c52ec56caae16e2aa21ba45fb9e71a3b2b1fa79372592cd81793",
+          "archive": {
+            "codec_id": "vn_eliza_windows_shell:pe64-launcher-icon-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "eliza-exact-pe64-dib24-icons-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*/0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_eliza_windows_shell:opaque-dib24",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "eliza-opaque-square-dib24-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

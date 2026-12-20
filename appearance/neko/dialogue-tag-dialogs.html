@@ -1,0 +1,23 @@
+<dialog id="dialogue-tag-picker" class="sn-tag-dialog" aria-labelledby="dialogue-tag-picker-title">
+    <form method="dialog" class="sn-tag-dialog-header"><h2 id="dialogue-tag-picker-title" data-i18n="dialogueTags.edit">Edit tags</h2><button type="submit" class="btn-editor" data-i18n-aria-label="common.close" aria-label="Close">×</button></form>
+    <input id="dialogue-tag-search" type="search" maxlength="80" data-i18n-placeholder="dialogueTags.search" placeholder="Find a tag">
+    <div id="dialogue-tag-options" class="sn-tag-options"></div>
+    <button id="dialogue-tag-more" class="btn-editor" type="button" hidden data-i18n="dialogueTags.more">Load more</button>
+    <form id="dialogue-tag-create" class="sn-tag-create">
+        <label for="dialogue-tag-name" data-i18n="dialogueTags.new">New tag</label>
+        <div><input id="dialogue-tag-name" maxlength="80" required autocomplete="off"><select id="dialogue-tag-color" data-i18n-aria-label="dialogueTags.color" aria-label="Tag color">
+            <option value="#a78bfa" data-i18n="dialogueTags.purple">Purple</option><option value="#60a5fa" data-i18n="dialogueTags.blue">Blue</option>
+            <option value="#34d399" data-i18n="dialogueTags.green">Green</option><option value="#fbbf24" data-i18n="dialogueTags.yellow">Yellow</option>
+            <option value="#fb7185" data-i18n="dialogueTags.pink">Pink</option><option value="#94a3b8" data-i18n="dialogueTags.gray">Gray</option>
+        </select><button type="submit" class="btn-editor" data-i18n="dialogueTags.add">Add</button></div>
+    </form>
+    <div class="sn-tag-dialog-footer"><span id="dialogue-tag-picker-message" role="status"></span><button id="dialogue-tag-apply" type="button" class="btn-editor primary" data-i18n="dialogueTags.apply">Apply tags</button></div>
+</dialog>
+<dialog id="dialogue-tag-browser" class="sn-tag-dialog sn-tag-browser" aria-labelledby="dialogue-tag-browser-title">
+    <form method="dialog" class="sn-tag-dialog-header"><h2 id="dialogue-tag-browser-title" data-i18n="dialogueTags.browse">Browse tags</h2><button type="submit" class="btn-editor" data-i18n-aria-label="common.close" aria-label="Close">×</button></form>
+    <div class="sn-tag-browser-layout">
+        <aside><input id="dialogue-tag-browser-search" type="search" maxlength="80" data-i18n-placeholder="dialogueTags.search" placeholder="Find a tag"><div id="dialogue-tag-browser-list" class="sn-tag-options"></div><button id="dialogue-tag-browser-more" class="btn-editor" type="button" hidden data-i18n="dialogueTags.more">Load more</button></aside>
+        <section><h3 id="dialogue-tag-browser-selected" data-i18n="dialogueTags.choose">Choose a tag</h3><input id="dialogue-tag-entry-search" type="search" maxlength="200" data-i18n-placeholder="dialogueTags.searchEntries" placeholder="Search tagged dialogues"><div id="dialogue-tag-entries" class="sn-tag-entries"></div><button id="dialogue-tag-entry-more" class="btn-editor" type="button" hidden data-i18n="dialogueTags.more">Load more</button></section>
+    </div>
+    <div class="sn-tag-dialog-footer"><span id="dialogue-tag-browser-message" role="status"></span></div>
+</dialog>

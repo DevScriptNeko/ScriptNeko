@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "profiles": [{
+    "profile_id": "profile_buried_bc3:windows-source-0445335aeb5d",
+    "version": "1.0.0",
+    "name": "Buried Stars — one BC3 image (experimental)",
+    "engine": "Unity 2017.4.36f1; exact BC3/DXT5 original-palette subset",
+    "edition": "Windows; exact source SHA-256; distribution not independently verified",
+    "description": "One exact native image in one bundle; only existing per-block BC3 colours are representable. No dialogue, other graphics, game runtime or external integrity acceptance is claimed.",
+    "sources": [{
+      "name": "BuriedStars_Data/StreamingAssets/AssetBundles/Windows/image/collect_image/00_han_trauma",
+      "sha256": "0445335aeb5da6bd0d9154000a96cd768cd24bb8b523fff6fa27da800eb96c52",
+      "archive": {
+        "codec_id": "vn_unity_container:bundle-bc3-textures",
+        "version": "1.0.0",
+        "config": {"variant": "unityfs-native-dxt5-texture-objects-palette-v1"}
+      },
+      "rules": [{
+        "pattern": "node-000000/class-28/path-p2494037319327350013.texture2d",
+        "kind": "image",
+        "codec": {
+          "codec_id": "vn_unity_container:texture2d-bc3-palette",
+          "version": "1.0.0",
+          "config": {"variant": "texture2d-dxt5-player-inline-palette-v1", "unity_version": "2017.4.36f1"}
+        }
+      }]
+    }]
+  }]
+}

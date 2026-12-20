@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_katawa_shoujo_graphics:rpa-build-22296932",
+      "version": "1.0.0",
+      "name": "Katawa Shoujo — verified packed PNG/JPEG subset",
+      "engine": "RenPy 6.16.5.525 / RPA-3.0 protocol2 / standard raster subset",
+      "edition": "Windows local folder 3068301 / build 22296932; distribution unverified",
+      "description": "Only 1646 qualified packed standard images (1156 PNG and 490 JPEG) in the two exact fingerprinted RPA sources. Full public SDK decoding and byte-exact empty/equal-view no-op passed for every image. Same-canvas PNG edits use native SDK reconstruction; JPEG changes require exact pixel representability and may be refused. Owned synthetic PNG/JPEG changes and a small real host import/export/delta proof passed. RenPy RPYC scripts, dialogue, fonts, audio, video, other language archives, engine UI and complete runtime support are excluded. No executable is run, no game contents are bundled and fingerprints grant no redistribution rights.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "3f4f9c13f5f77552af4b332fe3908d7d950b19a6673cf24448b48e5b2da91b73",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/lang-pl.rpa",
+          "sha256": "71c83261814c9763f4bb82832d41b928a7446d224684a15a06aae664fd5fb042",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

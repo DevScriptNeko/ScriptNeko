@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_silver_case_face_names:windows-steam-476650-contact-labels",
+      "version": "1.0.0",
+      "name": "The Silver Case \u2014 English face-contact names (stock archive only)",
+      "engine": "Exact Unity 5.4.1p4 FaceManager components",
+      "edition": "Windows Steam app 476650",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v20032",
+      "sources": [
+        {
+          "name": "TheSilverCase_Data/resources.assets",
+          "sha256": "259bba03121c9be5f2a01501edf4bca975533d70602d3d173ea1b8a800f0a875",
+          "archive": {
+            "codec_id": "vn_silver_case_face_names:linked-chapter-contact-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "steam-476650-english-face-contact-14-prefabs-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Visible-contact-names.json",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_silver_case_face_names:linked-face-json",
+                "version": "1.0.0",
+                "config": {
+                  "mapping": {
+                    "records": [
+                      {
+                        "each": true
+                      }
+                    ],
+                    "id": {
+                      "mode": "field",
+                      "value": {
+                        "pointer": "/id"
+                      }
+                    },
+                    "sources": [
+                      {
+                        "pointer": "/name"
+                      }
+                    ],
+                    "targets": [
+                      "/name"
+                    ],
+                    "target_mode": "overwrite"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Use unmodified Windows Steam app 476650 resources.assets. This separate patch replaces the same file as other Silver Case translation recipes. Restore the original archive before applying it. This recipe edits only the 62 linked contact-menu labels and leaves story, graphics and films outside its scope."
+    }
+  ]
+}

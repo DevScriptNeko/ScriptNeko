@@ -1,0 +1,25 @@
+{
+  "id": "vn_drv3",
+  "name": "Danganronpa V3 — clear CPK/SPC and native text and graphics",
+  "version": "1.0.0",
+  "api_version": 2,
+  "min_sdk": "2.27.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Exact clear native data; no game binaries or original resource payloads.",
+  "capabilities": [
+    "archive_codecs",
+    "formats",
+    "image_codecs"
+  ],
+  "archive_codecs": [
+    "vn_drv3:cpk-spc-mixed-nested"
+  ],
+  "formats": [
+    "vn_drv3:stx",
+    "vn_drv3:wrd-inline-text"
+  ],
+  "image_codecs": [
+    "vn_drv3:srd-packed-mips"
+  ]
+}

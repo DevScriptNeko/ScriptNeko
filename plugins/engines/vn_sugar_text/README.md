@@ -1,0 +1,9 @@
+# Sugar*Style English text
+
+This optional format extension requires the existing GPL-3.0-only vn_bgi plugin. Select the matching Steam 1540220 English files. The archive transport remains the host's ARC20 and DSC1 implementation. No game binary, game script or external implementation is included.
+
+The English text scope comprises 151 story documents and seven additional members. It covers every nonempty ShowMessage occurrence in the selected main archive. Inline italic and bold markers, LF breaks, brackets, numeric percent operands, ampersands and existing terminal markers stay in their original byte sequence. Edit the separate prose runs. Keep target strings in CP932 and do not add control syntax. The host can reject characters outside the source code page. Story names are read-only source context. Multiple names written together in a native role field remain a single group label.
+
+The existing Making*Lovers choice-array validator qualifies 20 direct choice labels. Three additional fields belong to the prologue prompt and options in op_skip. Four map labels are pinned at exact string operands in function2. That helper also contains an unsupported instruction, so general parsing of the helper is not admitted. Other auxiliary fields are 79 direct AutoSaveRange labels. The engine can use an autosave label as internal metadata. Runtime visibility, line wrapping and code-page display are untested. The writer redirects only verified string operands and appends the changed literals. It retains all other original instruction bytes.
+
+This separate provider relies on the existing BGI format references documented in plugins/engines/vn_bgi/SCENARIO_FORMAT_FACTS.md, including the MIT-licensed [VNTranslationTools project](https://github.com/arcusmaximus/VNTranslationTools/tree/36fbe909d02f2e9bb187443e03e2df595f56bfec). It does not interpret unsupported system programs or run scripts.

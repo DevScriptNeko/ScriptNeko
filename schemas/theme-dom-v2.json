@@ -1,0 +1,3488 @@
+{
+  "version": 2,
+  "theme_api": 4,
+  "assets": [
+    "theme.css",
+    "overlay-editor.css"
+  ],
+  "tokens": [
+    "--primary",
+    "--primary-soft",
+    "--primary-line",
+    "--surface",
+    "--bg",
+    "--bg-soft",
+    "--text",
+    "--text-soft",
+    "--muted",
+    "--border",
+    "--border-str",
+    "--ring"
+  ],
+  "components": {
+    "modal": ".modal-overlay > .modal-box; hidden via display:none; host manages focus and Escape",
+    "translation": "#tgt-ta and #tgt-backdrop: identical font, line-height, padding and scroll geometry",
+    "mobile": "#mobile-files-toggle/#mobile-tools-toggle: aria-controls and aria-expanded owned by host"
+  },
+  "pages": {
+    "appearance_settings.html": {
+      "elements": {
+        "settings-appearance": {
+          "tag": "div"
+        },
+        "appearance-form": {
+          "tag": "form"
+        },
+        "appearance-select": {
+          "tag": "select"
+        },
+        "appearance-description": {
+          "tag": "p"
+        },
+        "appearance-status": {
+          "tag": "p"
+        }
+      },
+      "slots": [
+        "theme-settings"
+      ],
+      "host_includes": [],
+      "scripts": []
+    },
+    "editor.html": {
+      "elements": {
+        "editor-project-tools": {
+          "tag": "div"
+        },
+        "presence-avatars": {
+          "tag": "div"
+        },
+        "download-files-btn": {
+          "tag": "button"
+        },
+        "editor-download-choice": {
+          "tag": "div"
+        },
+        "editor-download-choice-title": {
+          "tag": "div"
+        },
+        "editor-download-status": {
+          "tag": "p"
+        },
+        "tasks-badge": {
+          "tag": "span"
+        },
+        "chat-bell": {
+          "tag": "button"
+        },
+        "chat-badge": {
+          "tag": "span"
+        },
+        "notif-wrap": {
+          "tag": "div"
+        },
+        "notif-bell": {
+          "tag": "button"
+        },
+        "notif-badge": {
+          "tag": "span"
+        },
+        "notif-dropdown": {
+          "tag": "div"
+        },
+        "notif-list": {
+          "tag": "div"
+        },
+        "user-avatar-wrap": {
+          "tag": "div"
+        },
+        "user-avatar-btn": {
+          "tag": "button"
+        },
+        "user-dropdown": {
+          "tag": "div"
+        },
+        "mobile-files-toggle": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "editor-files"
+        },
+        "mobile-current-file": {
+          "tag": "span"
+        },
+        "mobile-notes-toggle": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "sticky-notes-panel"
+        },
+        "mobile-tools-toggle": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "editor-project-tools"
+        },
+        "mobile-unread": {
+          "tag": "span"
+        },
+        "editor-files": {
+          "tag": "div"
+        },
+        "sidebar-info-wrap": {
+          "tag": "div"
+        },
+        "sidebar-info-chevron": {
+          "tag": "span"
+        },
+        "sidebar-info-body": {
+          "tag": "div"
+        },
+        "sync-btn": {
+          "tag": "button"
+        },
+        "import-review-btn": {
+          "tag": "button"
+        },
+        "adv-filter-panel": {
+          "tag": "div"
+        },
+        "af-unapproved": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "af-comments": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "af-charlimit": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "af-attachments": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "af-being-edited": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "editor-file-mine": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "af-reset": {
+          "tag": "button",
+          "type": "button"
+        },
+        "af-apply": {
+          "tag": "button",
+          "type": "button"
+        },
+        "af-editedby-user": {
+          "tag": "select"
+        },
+        "af-match-info": {
+          "tag": "div"
+        },
+        "assign-dropdown": {
+          "tag": "div"
+        },
+        "groups-sidebar": {
+          "tag": "div"
+        },
+        "file-list": {
+          "tag": "div"
+        },
+        "search-input": {
+          "tag": "input",
+          "name": "dialogue-search",
+          "type": "text"
+        },
+        "clear-search-btn": {
+          "tag": "button"
+        },
+        "mobile-options-toggle": {
+          "tag": "button",
+          "type": "button"
+        },
+        "editor-nav": {
+          "tag": "div"
+        },
+        "btn-prev": {
+          "tag": "button"
+        },
+        "dlg-counter": {
+          "tag": "span"
+        },
+        "btn-next": {
+          "tag": "button"
+        },
+        "entry-editing-badge": {
+          "tag": "span"
+        },
+        "hook-toolbar-badge": {
+          "tag": "button",
+          "type": "button"
+        },
+        "hook-toolbar-dot": {
+          "tag": "span"
+        },
+        "hook-toolbar-text": {
+          "tag": "span"
+        },
+        "overlay-quick-btn": {
+          "tag": "button"
+        },
+        "pipeline-controls": {
+          "tag": "div"
+        },
+        "pipeline-select": {
+          "tag": "select"
+        },
+        "entry-tasks": {
+          "tag": "details"
+        },
+        "entry-tasks-count": {
+          "tag": "span"
+        },
+        "entry-tasks-panel": {
+          "tag": "div"
+        },
+        "entry-tasks-status": {
+          "tag": "div"
+        },
+        "entry-tasks-list": {
+          "tag": "div"
+        },
+        "entry-tasks-pages": {
+          "tag": "nav"
+        },
+        "btn-forward": {
+          "tag": "button"
+        },
+        "queue-banner": {
+          "tag": "div"
+        },
+        "queue-banner-text": {
+          "tag": "span"
+        },
+        "search-panel": {
+          "tag": "div"
+        },
+        "search-panel-title": {
+          "tag": "h3"
+        },
+        "scope-src": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "scope-tgt": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "open-queue-btn": {
+          "tag": "button"
+        },
+        "search-results-list": {
+          "tag": "div"
+        },
+        "search-loading-indicator": {
+          "tag": "div"
+        },
+        "history-panel": {
+          "tag": "div"
+        },
+        "history-panel-title": {
+          "tag": "h3"
+        },
+        "history-edits-list": {
+          "tag": "div"
+        },
+        "history-loading-indicator": {
+          "tag": "div"
+        },
+        "dialogue-view": {
+          "tag": "div"
+        },
+        "lock-note-bar": {
+          "tag": "div"
+        },
+        "lock-note-text": {
+          "tag": "span"
+        },
+        "dlg-avatar": {
+          "tag": "img"
+        },
+        "dlg-speaker": {
+          "tag": "div"
+        },
+        "entry-attach-thumb": {
+          "tag": "img"
+        },
+        "lock-btn": {
+          "tag": "button"
+        },
+        "tgt-backdrop": {
+          "tag": "div"
+        },
+        "tgt-ta": {
+          "tag": "textarea"
+        },
+        "char-limit-input": {
+          "tag": "input",
+          "type": "number"
+        },
+        "tgt-char-count": {
+          "tag": "span"
+        },
+        "save-indicator": {
+          "tag": "span"
+        },
+        "src-ta": {
+          "tag": "div"
+        },
+        "meta-key": {
+          "tag": "code"
+        },
+        "meta-file": {
+          "tag": "span"
+        },
+        "meta-last-edited": {
+          "tag": "span"
+        },
+        "src-char-count": {
+          "tag": "span"
+        },
+        "v2-tab-glossary": {
+          "tag": "button",
+          "aria-controls": "v2-pane-glossary"
+        },
+        "glossary-count": {
+          "tag": "span"
+        },
+        "v2-tab-tm": {
+          "tag": "button"
+        },
+        "tm-count": {
+          "tag": "span"
+        },
+        "v2-tab-ai": {
+          "tag": "button"
+        },
+        "v2-tab-comments": {
+          "tag": "button"
+        },
+        "comments-count": {
+          "tag": "span"
+        },
+        "v2-tab-history": {
+          "tag": "button"
+        },
+        "history-count": {
+          "tag": "span"
+        },
+        "v2-tab-attach": {
+          "tag": "button"
+        },
+        "attach-count": {
+          "tag": "span"
+        },
+        "tag-highlight-chk": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "btn-focus-mode": {
+          "tag": "button"
+        },
+        "v2-pane-glossary": {
+          "tag": "div"
+        },
+        "inline-glossary-list": {
+          "tag": "div"
+        },
+        "v2-pane-tm": {
+          "tag": "div"
+        },
+        "tm-inline": {
+          "tag": "div"
+        },
+        "v2-pane-ai": {
+          "tag": "div"
+        },
+        "ai-ta": {
+          "tag": "textarea"
+        },
+        "editor-ai-provider": {
+          "tag": "select"
+        },
+        "btn-ai-translate": {
+          "tag": "button"
+        },
+        "btn-ai-copy": {
+          "tag": "button"
+        },
+        "v2-pane-comments": {
+          "tag": "div"
+        },
+        "comments-list": {
+          "tag": "div"
+        },
+        "comment-input": {
+          "tag": "textarea"
+        },
+        "v2-pane-history": {
+          "tag": "div"
+        },
+        "history-list": {
+          "tag": "div"
+        },
+        "v2-pane-attach": {
+          "tag": "div"
+        },
+        "attach-list": {
+          "tag": "div"
+        },
+        "attach-file-input": {
+          "tag": "input",
+          "type": "file"
+        },
+        "placeholder-area": {
+          "tag": "div"
+        },
+        "mobile-backdrop": {
+          "tag": "button",
+          "type": "button"
+        },
+        "presence-menu": {
+          "tag": "div"
+        },
+        "presence-menu-chat": {
+          "tag": "button",
+          "type": "button"
+        },
+        "wave-fx-layer": {
+          "tag": "div"
+        },
+        "attach-gallery-modal": {
+          "tag": "div"
+        },
+        "attach-gallery-img": {
+          "tag": "img"
+        },
+        "attach-gallery-counter": {
+          "tag": "span"
+        },
+        "draw-modal": {
+          "tag": "div"
+        },
+        "draw-tool-pen": {
+          "tag": "button"
+        },
+        "draw-tool-text": {
+          "tag": "button"
+        },
+        "draw-color": {
+          "tag": "input",
+          "type": "color"
+        },
+        "draw-size": {
+          "tag": "input",
+          "type": "range"
+        },
+        "draw-font-size": {
+          "tag": "input",
+          "type": "number"
+        },
+        "draw-canvas-wrap": {
+          "tag": "div"
+        },
+        "draw-canvas": {
+          "tag": "canvas"
+        },
+        "tasks-modal": {
+          "tag": "div"
+        },
+        "tasks-list-view": {
+          "tag": "div"
+        },
+        "tasks-search": {
+          "tag": "input",
+          "type": "text"
+        },
+        "tasks-new-btn": {
+          "tag": "button"
+        },
+        "tasks-filter-pills": {
+          "tag": "div"
+        },
+        "tasks-category-filter": {
+          "tag": "select"
+        },
+        "tasks-list-body": {
+          "tag": "div"
+        },
+        "tasks-summary": {
+          "tag": "section"
+        },
+        "tasks-summary-disclosure": {
+          "tag": "details"
+        },
+        "tasks-pagination": {
+          "tag": "div"
+        },
+        "tasks-new-view": {
+          "tag": "div"
+        },
+        "tasks-new-context": {
+          "tag": "div"
+        },
+        "tasks-new-title": {
+          "tag": "input",
+          "type": "text"
+        },
+        "tasks-new-body": {
+          "tag": "textarea"
+        },
+        "tasks-new-category": {
+          "tag": "select"
+        },
+        "tasks-new-assignee": {
+          "tag": "select"
+        },
+        "tasks-detail-view": {
+          "tag": "div"
+        },
+        "tasks-detail-delete-btn": {
+          "tag": "button"
+        },
+        "tasks-detail-title": {
+          "tag": "h2"
+        },
+        "tasks-detail-meta": {
+          "tag": "div"
+        },
+        "tasks-detail-cat-pills": {
+          "tag": "div"
+        },
+        "tasks-detail-status-pills": {
+          "tag": "div"
+        },
+        "tasks-detail-body": {
+          "tag": "div"
+        },
+        "tasks-detail-context": {
+          "tag": "div"
+        },
+        "tasks-comments-list": {
+          "tag": "div"
+        },
+        "tasks-comments-pagination": {
+          "tag": "nav"
+        },
+        "tasks-activity-date-panel": {
+          "tag": "div"
+        },
+        "tasks-comment-input": {
+          "tag": "textarea"
+        },
+        "chat-widget": {
+          "tag": "div"
+        },
+        "chatw-back": {
+          "tag": "button"
+        },
+        "chatw-title": {
+          "tag": "span"
+        },
+        "chatw-newgroup-btn": {
+          "tag": "button"
+        },
+        "chat-users": {
+          "tag": "div"
+        },
+        "chatw-newgroup": {
+          "tag": "div"
+        },
+        "newgroup-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "newgroup-member-list": {
+          "tag": "div"
+        },
+        "chatw-managegroup": {
+          "tag": "div"
+        },
+        "managegroup-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "managegroup-member-list": {
+          "tag": "div"
+        },
+        "managegroup-delete-btn": {
+          "tag": "button"
+        },
+        "chat-dock": {
+          "tag": "div"
+        },
+        "glossary-modal": {
+          "tag": "section"
+        },
+        "glossary-list": {
+          "tag": "div"
+        },
+        "glossary-pagination": {
+          "tag": "nav"
+        },
+        "gls-term": {
+          "tag": "input"
+        },
+        "gls-trans": {
+          "tag": "input"
+        },
+        "gls-notes": {
+          "tag": "textarea"
+        },
+        "gls-cancel-edit-btn": {
+          "tag": "button"
+        },
+        "gls-submit-btn": {
+          "tag": "button"
+        },
+        "settings-modal": {
+          "tag": "div"
+        },
+        "settings-pane-access": {
+          "tag": "div"
+        },
+        "guest-edit-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "guest-password-input": {
+          "tag": "input",
+          "type": "password"
+        },
+        "guest-password-status": {
+          "tag": "p"
+        },
+        "editor-public-link-section": {
+          "tag": "section"
+        },
+        "btn-tunnel-toggle": {
+          "tag": "button",
+          "type": "button"
+        },
+        "tunnel-status": {
+          "tag": "span"
+        },
+        "tunnel-link-row": {
+          "tag": "div"
+        },
+        "tunnel-link-input": {
+          "tag": "input",
+          "type": "text"
+        },
+        "stats-public-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "user-uploads-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "chat-enabled-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "download-allow-user-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "download-allow-guest-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "settings-pane-avatars": {
+          "tag": "div"
+        },
+        "avatar-list": {
+          "tag": "div"
+        },
+        "settings-pane-groups": {
+          "tag": "div"
+        },
+        "new-group-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "group-file-selector": {
+          "tag": "div"
+        },
+        "groups-settings-list": {
+          "tag": "div"
+        },
+        "settings-pane-bulk": {
+          "tag": "div"
+        },
+        "bulk-find": {
+          "tag": "input",
+          "type": "text"
+        },
+        "bulk-replace": {
+          "tag": "input",
+          "type": "text"
+        },
+        "bulk-case-sensitive": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "bulk-whole-word": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "bulk-use-regex": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "bulk-apply-btn": {
+          "tag": "button"
+        },
+        "bulk-result": {
+          "tag": "div"
+        },
+        "copy-src-only-empty": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "copy-src-result": {
+          "tag": "div"
+        },
+        "settings-pane-info": {
+          "tag": "div"
+        },
+        "project-info-ta": {
+          "tag": "textarea"
+        },
+        "project-info-status": {
+          "tag": "span"
+        },
+        "hook-settings-modal": {
+          "tag": "div"
+        },
+        "hook-enabled-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "hook-match-source": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "hook-match-target": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "hook-host": {
+          "tag": "input",
+          "type": "text"
+        },
+        "hook-port": {
+          "tag": "input",
+          "type": "number"
+        },
+        "hook-status-dot": {
+          "tag": "span"
+        },
+        "hook-status-text": {
+          "tag": "span"
+        },
+        "hook-last-text": {
+          "tag": "div"
+        },
+        "hook-match-status": {
+          "tag": "div"
+        },
+        "overlay-toggle-btn": {
+          "tag": "button"
+        },
+        "overlay-native-btn": {
+          "tag": "button"
+        },
+        "settings-spellcheck-toggle": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "launch-luna-path": {
+          "tag": "input",
+          "type": "text"
+        },
+        "launch-luna-exec": {
+          "tag": "input",
+          "type": "text"
+        },
+        "launch-open-overlay": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "launch-native-overlay-row": {
+          "tag": "label"
+        },
+        "launch-open-native-overlay": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "stats-modal": {
+          "tag": "div"
+        },
+        "stats-modal-body": {
+          "tag": "div"
+        },
+        "ed-toast": {
+          "tag": "div"
+        },
+        "tag-warn-overlay": {
+          "tag": "div"
+        },
+        "tag-warn-box": {
+          "tag": "div"
+        },
+        "lock-note-modal": {
+          "tag": "div"
+        },
+        "lock-note-input": {
+          "tag": "textarea"
+        },
+        "gls-tooltip": {
+          "tag": "div"
+        },
+        "focus-exit-btn": {
+          "tag": "button"
+        },
+        "sticky-backdrop": {
+          "tag": "div"
+        },
+        "sticky-notes-panel": {
+          "tag": "div"
+        },
+        "sticky-clear": {
+          "tag": "button",
+          "type": "button"
+        },
+        "sticky-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "sticky-text-hint": {
+          "tag": "span"
+        },
+        "sticky-count": {
+          "tag": "span"
+        },
+        "sticky-done": {
+          "tag": "button",
+          "type": "button"
+        },
+        "sticky-tab": {
+          "tag": "button"
+        },
+        "sticky-body": {
+          "tag": "div"
+        },
+        "sticky-inner": {
+          "tag": "div"
+        },
+        "sticky-maximize-btn": {
+          "tag": "button"
+        },
+        "sticky-ta": {
+          "tag": "textarea"
+        },
+        "sticky-links": {
+          "tag": "div"
+        },
+        "sticky-ft": {
+          "tag": "div"
+        },
+        "gls-export-format": {
+          "tag": "select"
+        },
+        "gls-import-mode": {
+          "tag": "select"
+        },
+        "gls-transfer-status": {
+          "tag": "p"
+        },
+        "gls-import-reload-btn": {
+          "tag": "button"
+        },
+        "v3-translator-panel": {
+          "tag": "section"
+        },
+        "v3-translator-primary": {
+          "tag": "button"
+        },
+        "v3-translator-pause": {
+          "tag": "button"
+        },
+        "v3-translator-refresh": {
+          "tag": "button"
+        },
+        "v3-translator-permissions": {
+          "tag": "p"
+        },
+        "v3-translator-status": {
+          "tag": "div"
+        },
+        "v3-translator-pending": {
+          "tag": "div"
+        },
+        "v3-translator-files-heading": {
+          "tag": "h3"
+        },
+        "v3-translator-filter-count": {
+          "tag": "span"
+        },
+        "v3-translator-search": {
+          "tag": "input"
+        },
+        "v3-translator-filter": {
+          "tag": "select"
+        },
+        "v3-translator-files": {
+          "tag": "div"
+        },
+        "v3-translator-select-page": {
+          "tag": "input"
+        },
+        "v3-translator-file-rows": {
+          "tag": "tbody"
+        },
+        "v3-translator-empty": {
+          "tag": "p"
+        },
+        "v3-translator-selection": {
+          "tag": "div"
+        },
+        "v3-translator-selected-count": {
+          "tag": "span"
+        },
+        "v3-translator-selected-start": {
+          "tag": "button"
+        },
+        "v3-translator-selected-pause": {
+          "tag": "button"
+        },
+        "v3-translator-selection-clear": {
+          "tag": "button"
+        },
+        "v3-translator-page-size": {
+          "tag": "select"
+        },
+        "v3-translator-page-prev": {
+          "tag": "button"
+        },
+        "v3-translator-page-label": {
+          "tag": "span"
+        },
+        "v3-translator-page-next": {
+          "tag": "button"
+        },
+        "v3-translator-logs-panel": {
+          "tag": "section"
+        },
+        "v3-translator-logs-heading": {
+          "tag": "h3"
+        },
+        "v3-translator-logs-refresh": {
+          "tag": "button"
+        },
+        "v3-translator-log-file": {
+          "tag": "select"
+        },
+        "v3-translator-log-filter": {
+          "tag": "select"
+        },
+        "v3-translator-log-status": {
+          "tag": "div"
+        },
+        "v3-translator-log-entries": {
+          "tag": "div"
+        },
+        "v3-translator-log-prev": {
+          "tag": "button"
+        },
+        "v3-translator-log-page": {
+          "tag": "span"
+        },
+        "v3-translator-log-next": {
+          "tag": "button"
+        },
+        "gls-search": {
+          "tag": "input"
+        },
+        "gls-import-btn": {
+          "tag": "button"
+        },
+        "gls-import-file": {
+          "tag": "input"
+        },
+        "gls-export-btn": {
+          "tag": "button"
+        },
+        "gls-bulk-delete-btn": {
+          "tag": "button"
+        },
+        "gls-retry-save-btn": {
+          "tag": "button"
+        },
+        "gls-select-all": {
+          "tag": "input"
+        },
+        "gls-list-count": {
+          "tag": "span"
+        },
+        "gls-reload-btn": {
+          "tag": "button"
+        },
+        "gls-sort": {
+          "tag": "select"
+        },
+        "gls-sort-help": {
+          "tag": "p"
+        },
+        "gls-list-status": {
+          "tag": "p"
+        },
+        "gls-empty-state": {
+          "tag": "div"
+        },
+        "gls-empty-title": {
+          "tag": "h3"
+        },
+        "gls-empty-description": {
+          "tag": "p"
+        },
+        "gls-empty-add-btn": {
+          "tag": "button"
+        },
+        "gls-empty-import-btn": {
+          "tag": "button"
+        },
+        "gls-clear-search-btn": {
+          "tag": "button"
+        },
+        "gls-form": {
+          "tag": "form"
+        },
+        "gls-form-hint": {
+          "tag": "p"
+        },
+        "tasks-status-filter": {
+          "tag": "select"
+        },
+        "tasks-assignee-filter": {
+          "tag": "select"
+        },
+        "tasks-label-filter": {
+          "tag": "input"
+        },
+        "tasks-known-labels": {
+          "tag": "datalist"
+        },
+        "tasks-more-filters": {
+          "tag": "details"
+        },
+        "tasks-priority-filter": {
+          "tag": "select"
+        },
+        "tasks-due-filter": {
+          "tag": "select"
+        },
+        "tasks-sort": {
+          "tag": "select"
+        },
+        "tasks-refresh-btn": {
+          "tag": "button"
+        },
+        "tasks-view-list": {
+          "tag": "button"
+        },
+        "tasks-view-board": {
+          "tag": "button"
+        },
+        "tasks-new-priority": {
+          "tag": "select"
+        },
+        "tasks-new-due": {
+          "tag": "input"
+        },
+        "tasks-new-labels": {
+          "tag": "input"
+        },
+        "tasks-new-add-label": {
+          "tag": "button"
+        },
+        "tasks-new-label-list": {
+          "tag": "div"
+        },
+        "tasks-new-progress": {
+          "tag": "input"
+        },
+        "tasks-new-checklist": {
+          "tag": "textarea"
+        },
+        "tasks-new-add-checklist": {
+          "tag": "button"
+        },
+        "tasks-new-checklist-list": {
+          "tag": "div"
+        },
+        "tasks-detail-hero-badges": {
+          "tag": "div"
+        },
+        "tasks-detail-hero-labels": {
+          "tag": "div"
+        },
+        "tasks-detail-edit-btn": {
+          "tag": "button"
+        },
+        "tasks-activity-content": {
+          "tag": "div"
+        },
+        "tasks-activity-heading": {
+          "tag": "h3"
+        },
+        "tasks-activity-search": {
+          "tag": "input"
+        },
+        "tasks-activity-user": {
+          "tag": "select"
+        },
+        "tasks-activity-dates": {
+          "tag": "details"
+        },
+        "tasks-activity-date-caption": {
+          "tag": "span"
+        },
+        "tasks-activity-from": {
+          "tag": "input"
+        },
+        "tasks-activity-to": {
+          "tag": "input"
+        },
+        "tasks-activity-date-error": {
+          "tag": "p"
+        },
+        "tasks-activity-date-clear": {
+          "tag": "button"
+        },
+        "tasks-activity-date-apply": {
+          "tag": "button"
+        },
+        "tasks-activity-status": {
+          "tag": "p"
+        },
+        "tasks-activity-list": {
+          "tag": "tbody"
+        },
+        "tasks-activity-range": {
+          "tag": "span"
+        },
+        "tasks-activity-pagination": {
+          "tag": "nav"
+        },
+        "tasks-activity-first": {
+          "tag": "button"
+        },
+        "tasks-activity-prev": {
+          "tag": "button"
+        },
+        "tasks-activity-page": {
+          "tag": "span"
+        },
+        "tasks-activity-next": {
+          "tag": "button"
+        },
+        "tasks-activity-last": {
+          "tag": "button"
+        },
+        "tasks-activity-limit": {
+          "tag": "select"
+        },
+        "tasks-activity-refresh": {
+          "tag": "button"
+        },
+        "tasks-detail-properties": {
+          "tag": "div"
+        },
+        "tasks-detail-context-section": {
+          "tag": "section"
+        },
+        "tasks-detail-checklist": {
+          "tag": "div"
+        },
+        "tasks-edit-view": {
+          "tag": "div"
+        },
+        "tasks-edit-title": {
+          "tag": "input"
+        },
+        "tasks-edit-body": {
+          "tag": "textarea"
+        },
+        "tasks-edit-category": {
+          "tag": "select"
+        },
+        "tasks-edit-status": {
+          "tag": "select"
+        },
+        "tasks-edit-priority": {
+          "tag": "select"
+        },
+        "tasks-edit-due": {
+          "tag": "input"
+        },
+        "tasks-edit-assignee": {
+          "tag": "select"
+        },
+        "tasks-edit-progress": {
+          "tag": "input"
+        },
+        "tasks-edit-labels": {
+          "tag": "input"
+        },
+        "tasks-edit-add-label": {
+          "tag": "button"
+        },
+        "tasks-edit-label-list": {
+          "tag": "div"
+        },
+        "tasks-edit-checklist": {
+          "tag": "textarea"
+        },
+        "tasks-edit-add-checklist": {
+          "tag": "button"
+        },
+        "tasks-edit-checklist-list": {
+          "tag": "div"
+        },
+        "tasks-edit-message": {
+          "tag": "p"
+        },
+        "tasks-edit-cancel": {
+          "tag": "button"
+        },
+        "tasks-edit-reload": {
+          "tag": "button"
+        },
+        "tasks-edit-save": {
+          "tag": "button"
+        },
+        "project-import-tools": {
+          "tag": "section"
+        },
+        "import-review-count": {
+          "tag": "span"
+        },
+        "v3-characters-workspace": {
+          "tag": "section"
+        },
+        "v3-characters-form": {
+          "tag": "form"
+        },
+        "v3-characters-fields": {
+          "tag": "div"
+        },
+        "v3-characters-title": {
+          "tag": "h1"
+        },
+        "v3-characters-status": {
+          "tag": "p"
+        },
+        "v3-characters-section-select": {
+          "tag": "select"
+        },
+        "v3-characters-tab-list": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-characters-tab-mapping": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-characters-tab-story": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-characters-list": {
+          "tag": "section"
+        },
+        "v3-characters-mapping-pane": {
+          "tag": "section"
+        },
+        "v3-characters-story": {
+          "tag": "section"
+        },
+        "v3-characters-save": {
+          "tag": "button",
+          "type": "submit"
+        },
+        "v3-characters-reload": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-characters-retry": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-character-mapping": {
+          "tag": "div"
+        },
+        "v3-character-mapping-summary": {
+          "tag": "p"
+        },
+        "v3-character-mapping-status": {
+          "tag": "p"
+        },
+        "v3-character-mapping-scan": {
+          "tag": "button",
+          "type": "button"
+        },
+        "v3-character-mapping-warning": {
+          "tag": "div"
+        },
+        "v3-character-mapping-unknown": {
+          "tag": "p"
+        },
+        "v3-character-mapping-acknowledge": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "v3-config-story-context": {
+          "tag": "textarea"
+        },
+        "v3-config-context-fields": {
+          "tag": "fieldset"
+        },
+        "v3-config-characters": {
+          "tag": "div"
+        },
+        "v3-config-character-list": {
+          "tag": "div"
+        },
+        "v3-dialogue-character-list": {
+          "tag": "div"
+        },
+        "v3-dialogue-character-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "v3-dialogue-character-count": {
+          "tag": "p"
+        },
+        "v3-config-character-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "v3-config-character-add": {
+          "tag": "button",
+          "type": "button"
+        },
+        "editor-file-status": {
+          "tag": "select"
+        },
+        "editor-file-total": {
+          "tag": "span"
+        },
+        "editor-file-filter-toggle": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "adv-filter-panel"
+        },
+        "inline-glossary-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "inline-glossary-summary": {
+          "tag": "span"
+        },
+        "inline-glossary-status": {
+          "tag": "p"
+        },
+        "inline-glossary-reload": {
+          "tag": "button"
+        },
+        "inline-glossary-empty": {
+          "tag": "p"
+        },
+        "inline-glossary-pagination": {
+          "tag": "nav"
+        },
+        "inline-glossary-prev": {
+          "tag": "button"
+        },
+        "inline-glossary-page": {
+          "tag": "span"
+        },
+        "inline-glossary-next": {
+          "tag": "button"
+        },
+        "inline-glossary-detail": {
+          "tag": "aside"
+        },
+        "editor-files-content": {
+          "tag": "div"
+        },
+        "editor-files-collapse": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "editor-files-content"
+        },
+        "editor-resources": {
+          "tag": "section"
+        },
+        "editor-resources-content": {
+          "tag": "div"
+        },
+        "editor-resources-collapse": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "editor-resources-content"
+        },
+        "tasks-reply-media": {
+          "tag": "div"
+        },
+        "tasks-new-media": {
+          "tag": "div"
+        },
+        "tasks-root-attachments": {
+          "tag": "div"
+        },
+        "tasks-root-reactions": {
+          "tag": "div"
+        },
+        "tasks-edit-media": {
+          "tag": "div"
+        },
+        "tasks-detail-tabs": {
+          "tag": "div"
+        },
+        "tasks-detail-attachment-count": {
+          "tag": "span"
+        },
+        "tasks-detail-assignee": {
+          "tag": "div"
+        },
+        "tasks-detail-due": {
+          "tag": "span"
+        },
+        "tasks-detail-set-due": {
+          "tag": "button"
+        },
+        "tasks-detail-progress": {
+          "tag": "div"
+        },
+        "tasks-detail-progress-value": {
+          "tag": "strong"
+        },
+        "tasks-detail-progress-bar": {
+          "tag": "progress"
+        },
+        "tasks-composer-avatar": {
+          "tag": "div"
+        },
+        "tasks-attachments-status": {
+          "tag": "p"
+        },
+        "tasks-attachments-refresh": {
+          "tag": "button"
+        },
+        "tasks-root-attachments-heading": {
+          "tag": "h4"
+        },
+        "tasks-root-attachments-download": {
+          "tag": "a"
+        },
+        "tasks-reply-attachments": {
+          "tag": "div"
+        },
+        "tasks-detail-links": {
+          "tag": "div"
+        },
+        "tasks-detail-add-checklist": {
+          "tag": "button"
+        },
+        "tasks-checklist-summary": {
+          "tag": "div"
+        },
+        "tasks-detail-tab-discussion": {
+          "tag": "button"
+        },
+        "tasks-detail-panel-discussion": {
+          "tag": "section"
+        },
+        "tasks-detail-tab-attachments": {
+          "tag": "button"
+        },
+        "tasks-detail-panel-attachments": {
+          "tag": "section"
+        },
+        "tasks-detail-tab-history": {
+          "tag": "button"
+        },
+        "tasks-detail-panel-history": {
+          "tag": "section"
+        },
+        "tasks-detail-tab-links": {
+          "tag": "button"
+        },
+        "tasks-detail-panel-links": {
+          "tag": "section"
+        },
+        "game-launch": {"tag": "div"},
+        "game-launch-toggle": {"tag": "button"},
+        "game-launch-menu": {"tag": "section"},
+        "game-launch-name": {"tag": "span"},
+        "game-launch-choose": {"tag": "button"},
+        "game-launch-confirm": {"tag": "button"},
+        "game-launch-forget": {"tag": "button"},
+        "game-launch-reconcile": {"tag": "button"},
+        "game-launch-status": {"tag": "p"},
+        "game-apply": {
+          "tag": "div"
+        },
+        "game-apply-toggle": {
+          "tag": "button"
+        },
+        "game-apply-menu": {
+          "tag": "section"
+        },
+        "game-apply-folder-name": {
+          "tag": "span"
+        },
+        "game-apply-folder": {
+          "tag": "button"
+        },
+        "game-apply-backup": {
+          "tag": "input"
+        },
+        "game-apply-images": {
+          "tag": "input"
+        },
+        "game-apply-images-help": {
+          "tag": "small"
+        },
+        "game-apply-launch": {
+          "tag": "input"
+        },
+        "game-apply-launch-option": {
+          "tag": "label"
+        },
+        "game-apply-confirm": {
+          "tag": "button"
+        },
+        "game-apply-recover": {
+          "tag": "button"
+        },
+        "game-apply-status": {
+          "tag": "p"
+        },
+        "game-apply-meter": {
+          "tag": "div"
+        },
+        "game-apply-cancel": {
+          "tag": "button",
+          "type": "button"
+        },
+        "game-apply-progress": {
+          "tag": "progress"
+        },
+        "game-apply-progress-text": {
+          "tag": "small"
+        }
+      },
+      "slots": [
+        "dialogue-navigation",
+        "file-tree",
+        "project-settings",
+        "project-tools",
+        "tasks",
+        "translation-input"
+      ],
+      "host_includes": [
+        "@host/runtime/editor_1.html",
+        "@host/runtime/editor_2.html",
+        "@host/runtime/localization.html",
+        "@host/plugin_assets.html",
+        "@host/appearance_assets.html",
+        "@host/runtime/project-configuration.html",
+        "@host/runtime/editor_4.html",
+        "@host/runtime/workspace.html"
+      ],
+      "scripts": [
+        "socket.io.min.js",
+        "i18n.js",
+        "workspace-i18n.js",
+        "theme-toggle.js",
+        "project-packages.js"
+      ]
+    },
+    "editor_access.html": {
+      "elements": {
+        "access-status": {
+          "tag": "p"
+        },
+        "error-msg": {
+          "tag": "div"
+        },
+        "access-form": {
+          "tag": "form"
+        },
+        "password-input": {
+          "tag": "input",
+          "type": "password"
+        },
+        "submit-btn": {
+          "tag": "button",
+          "type": "submit"
+        }
+      },
+      "slots": [],
+      "host_includes": [
+        "@host/appearance_assets.html",
+        "@host/runtime/editor_access_1.html"
+      ],
+      "scripts": [
+        "editor-access.js",
+        "theme-toggle.js"
+      ]
+    },
+    "editor_stats.html": {
+      "elements": {
+        "sp-body-wrap": {
+          "tag": "main"
+        },
+        "sp-loading-msg": {
+          "tag": "div"
+        }
+      },
+      "slots": [],
+      "host_includes": [
+        "@host/runtime/editor_stats_1.html",
+        "@host/runtime/localization.html",
+        "@host/appearance_assets.html",
+        "@host/runtime/editor_stats_2.html"
+      ],
+      "scripts": [
+        "i18n.js",
+        "theme-toggle.js"
+      ]
+    },
+    "index.html": {
+      "elements": {
+        "project-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "projects-container": {
+          "tag": "div"
+        },
+        "logs-modal": {
+          "tag": "div"
+        },
+        "modal-filename": {
+          "tag": "div"
+        },
+        "translation-logs": {
+          "tag": "div"
+        },
+        "error-logs": {
+          "tag": "div"
+        },
+        "settings-modal": {
+          "tag": "div"
+        },
+        "settings-plugins-tab": {
+          "tag": "button",
+          "type": "button"
+        },
+        "settings-general": {
+          "tag": "div"
+        },
+        "language-select": {
+          "tag": "select"
+        },
+        "max-parallel": {
+          "tag": "input",
+          "type": "number"
+        },
+        "batch-size": {
+          "tag": "input",
+          "type": "number"
+        },
+        "max-retries": {
+          "tag": "input",
+          "type": "number"
+        },
+        "timeout-seconds": {
+          "tag": "input",
+          "type": "number"
+        },
+        "batch-delay": {
+          "tag": "input",
+          "type": "number"
+        },
+        "server-port": {
+          "tag": "input",
+          "type": "number"
+        },
+        "btn-restart-server": {
+          "tag": "button"
+        },
+        "restart-status": {
+          "tag": "span"
+        },
+        "settings-users": {
+          "tag": "div"
+        },
+        "users-tab-list": {
+          "tag": "div"
+        },
+        "settings-templates": {
+          "tag": "div"
+        },
+        "templates-management-list": {
+          "tag": "div"
+        },
+        "association-list": {
+          "tag": "div"
+        },
+        "settings-presets": {
+          "tag": "div"
+        },
+        "presets-list-view": {
+          "tag": "div"
+        },
+        "presets-management-list": {
+          "tag": "div"
+        },
+        "presets-form-view": {
+          "tag": "div"
+        },
+        "preset-edit-id": {
+          "tag": "input",
+          "type": "hidden"
+        },
+        "preset-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "preset-prompt": {
+          "tag": "textarea"
+        },
+        "new-project-wizard": {
+          "tag": "div"
+        },
+        "np-step-indicator-1": {
+          "tag": "div"
+        },
+        "np-step-indicator-2": {
+          "tag": "div"
+        },
+        "np-step-indicator-3": {
+          "tag": "div"
+        },
+        "np-step-indicator-4": {
+          "tag": "div"
+        },
+        "np-recover-draft": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-step-1": {
+          "tag": "div"
+        },
+        "np-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-name-error": {
+          "tag": "div"
+        },
+        "np-folder": {
+          "tag": "input",
+          "type": "hidden"
+        },
+        "np-zip-filename": {
+          "tag": "div"
+        },
+        "np-step-2": {
+          "tag": "div"
+        },
+        "np-files-info": {
+          "tag": "div"
+        },
+        "np-template": {
+          "tag": "div"
+        },
+        "np-step-3": {
+          "tag": "div"
+        },
+        "np-preset-select": {
+          "tag": "select"
+        },
+        "np-prompt": {
+          "tag": "textarea"
+        },
+        "np-step-4": {
+          "tag": "div"
+        },
+        "np-engine": {
+          "tag": "select"
+        },
+        "np-btn-back": {
+          "tag": "button"
+        },
+        "np-btn-next": {
+          "tag": "button"
+        },
+        "np-btn-finish": {
+          "tag": "button"
+        },
+        "template-editor-modal": {
+          "tag": "div"
+        },
+        "step-indicator-1": {
+          "tag": "button",
+          "type": "button"
+        },
+        "step-indicator-2": {
+          "tag": "button",
+          "type": "button"
+        },
+        "step-indicator-3": {
+          "tag": "button",
+          "type": "button"
+        },
+        "editor-step-1": {
+          "tag": "section"
+        },
+        "editor-server-selector": {
+          "tag": "section"
+        },
+        "editor-project-list": {
+          "tag": "select"
+        },
+        "editor-file-list": {
+          "tag": "select"
+        },
+        "sample-file-input": {
+          "tag": "input",
+          "type": "file"
+        },
+        "editor-step-2": {
+          "tag": "section"
+        },
+        "file-structure-tree": {
+          "tag": "div"
+        },
+        "template-recipe-form": {
+          "tag": "form"
+        },
+        "preview-dialog": {
+          "tag": "dd"
+        },
+        "editor-step-3": {
+          "tag": "section"
+        },
+        "recipe-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "recipe-description": {
+          "tag": "input",
+          "type": "text"
+        },
+        "recipe-extension": {
+          "tag": "input",
+          "type": "text"
+        },
+        "generated-recipe-json": {
+          "tag": "textarea"
+        },
+        "editor-footer": {
+          "tag": "footer"
+        },
+        "review-modal": {
+          "tag": "div"
+        },
+        "review-filename": {
+          "tag": "div"
+        },
+        "btn-save-review": {
+          "tag": "button"
+        },
+        "review-content-body": {
+          "tag": "tbody"
+        },
+        "user-mgmt-modal": {
+          "tag": "div"
+        },
+        "user-table-body": {
+          "tag": "tbody"
+        },
+        "project-access-modal": {
+          "tag": "div"
+        },
+        "access-project-name": {
+          "tag": "span"
+        },
+        "access-user-list": {
+          "tag": "div"
+        },
+        "download-choice-modal": {
+          "tag": "div"
+        },
+        "settings-plugins": {
+          "tag": "div"
+        },
+        "plugin-default": {
+          "tag": "select"
+        },
+        "plugin-default-save": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-settings-status": {
+          "tag": "p"
+        },
+        "plugin-settings-list": {
+          "tag": "div"
+        },
+        "settings-appearance": {
+          "tag": "div"
+        },
+        "appearance-form": {
+          "tag": "form"
+        },
+        "appearance-select": {
+          "tag": "select"
+        },
+        "appearance-description": {
+          "tag": "p"
+        },
+        "appearance-status": {
+          "tag": "p"
+        },
+        "settings-translation": {
+          "tag": "div"
+        },
+        "settings-translation-defaults": {
+          "tag": "div"
+        },
+        "settings-translation-providers": {
+          "tag": "div"
+        },
+        "plugin-translation-list": {
+          "tag": "div"
+        },
+        "translation-settings-status": {
+          "tag": "div"
+        },
+        "np-members": {
+          "tag": "div"
+        },
+        "np-members-panel": {
+          "tag": "div"
+        },
+        "np-member-filter": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-finish-status": {
+          "tag": "div"
+        },
+        "np-mode-manual": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-mode-ai": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-access-private": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-access-team": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "recipe-pane-tabs": {
+          "tag": "nav"
+        },
+        "recipe-source-pane": {
+          "tag": "section"
+        },
+        "recipe-fields-pane": {
+          "tag": "section"
+        },
+        "recipe-preview-pane": {
+          "tag": "section"
+        },
+        "recipe-back": {
+          "tag": "button",
+          "type": "button"
+        },
+        "recipe-validate": {
+          "tag": "button",
+          "type": "button"
+        },
+        "recipe-save": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-step-indicator-5": {
+          "tag": "div"
+        },
+        "np-step-5": {
+          "tag": "div"
+        },
+        "np-character-mapping": {
+          "tag": "div"
+        },
+        "np-mapping-summary": {
+          "tag": "p"
+        },
+        "np-mapping-status": {
+          "tag": "p"
+        },
+        "np-mapping-warning": {
+          "tag": "div"
+        },
+        "np-mapping-unknown": {
+          "tag": "p"
+        },
+        "np-mapping-acknowledge": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "np-step-6": {
+          "tag": "div"
+        },
+        "np-step-indicator-6": {
+          "tag": "div"
+        },
+        "np-new-user-panel": {
+          "tag": "details"
+        },
+        "np-new-user-form": {
+          "tag": "form"
+        },
+        "np-new-user-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-new-user-password": {
+          "tag": "input",
+          "type": "password"
+        },
+        "np-new-user-submit": {
+          "tag": "button"
+        },
+        "np-new-user-refresh": {
+          "tag": "button"
+        },
+        "np-new-user-status": {
+          "tag": "p"
+        },
+        "np-step-8": {
+          "tag": "div"
+        },
+        "np-step-indicator-8": {
+          "tag": "div"
+        },
+        "np-glossary-heading": {
+          "tag": "h3"
+        },
+        "np-glossary-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-glossary-add": {
+          "tag": "button"
+        },
+        "np-glossary-import": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-glossary-import-status": {
+          "tag": "p"
+        },
+        "np-glossary-entries": {
+          "tag": "div"
+        },
+        "np-glossary-pages": {
+          "tag": "nav"
+        },
+        "np-step-7": {
+          "tag": "div"
+        },
+        "np-step-indicator-7": {
+          "tag": "div"
+        },
+        "np-characters-heading": {
+          "tag": "h3"
+        },
+        "np-characters-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-characters-add": {
+          "tag": "button"
+        },
+        "np-characters-import": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-characters-import-status": {
+          "tag": "p"
+        },
+        "np-characters-entries": {
+          "tag": "div"
+        },
+        "np-characters-pages": {
+          "tag": "nav"
+        },
+        "np-access-link": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-link-options": {
+          "tag": "div"
+        },
+        "np-link-days": {
+          "tag": "select"
+        },
+        "np-members-summary-panel": {
+          "tag": "div"
+        },
+        "np-members-summary": {
+          "tag": "p"
+        },
+        "np-members-open": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-members-dialog": {
+          "tag": "dialog"
+        },
+        "np-members-dialog-title": {
+          "tag": "h2"
+        },
+        "np-members-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-members-apply": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-dialog": {
+          "tag": "dialog"
+        },
+        "np-result-title": {
+          "tag": "h2"
+        },
+        "np-result-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-status": {
+          "tag": "p"
+        },
+        "np-result-link-panel": {
+          "tag": "div"
+        },
+        "np-result-link": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-result-copy": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-expiry": {
+          "tag": "p"
+        },
+        "np-result-link-retry": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-tunnel": {
+          "tag": "section"
+        },
+        "np-result-tunnel-status": {
+          "tag": "p"
+        },
+        "np-result-tunnel-retry": {
+          "tag": "button",
+          "type": "button"
+        },
+        "default-project-prompt": {
+          "tag": "textarea"
+        },
+        "technical-prompt": {
+          "tag": "textarea"
+        },
+        "np-source-locale": {
+          "tag": "select"
+        },
+        "np-target-locale": {
+          "tag": "select"
+        },
+        "recipe-tabular-settings": {
+          "tag": "div"
+        },
+        "settings-spellcheck": {
+          "tag": "div"
+        },
+        "spelling-form": {
+          "tag": "form"
+        },
+        "spelling-enabled": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "spelling-language": {
+          "tag": "select"
+        },
+        "spelling-refresh": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-download": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-reload": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-save": {
+          "tag": "button",
+          "type": "submit"
+        },
+        "spelling-status": {
+          "tag": "p"
+        },
+        "spelling-native-state": {
+          "tag": "p"
+        },
+        "spelling-dictionaries": {
+          "tag": "ul"
+        },
+        "np-input-controls": {
+          "tag": "div"
+        },
+        "np-import-kinds": {
+          "tag": "fieldset"
+        },
+        "np-import-dialogue": {
+          "tag": "input"
+        },
+        "np-import-image": {
+          "tag": "input"
+        },
+        "np-import-directory": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-import-files": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-game-detection-status": {
+          "tag": "div"
+        },
+        "np-choose-input": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "np-input-picker"
+        },
+        "np-input-picker": {
+          "tag": "div"
+        },
+        "np-input-pick-files": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-pick-directory": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-reading": {
+          "tag": "div"
+        },
+        "np-game-library": {
+          "tag": "dialog"
+        },
+        "np-library-title": {
+          "tag": "h2"
+        },
+        "np-library-help": {
+          "tag": "p"
+        },
+        "np-library-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-library-store": {
+          "tag": "select"
+        },
+        "np-library-refresh": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-status": {
+          "tag": "p"
+        },
+        "np-library-error": {
+          "tag": "p"
+        },
+        "np-library-list": {
+          "tag": "div"
+        },
+        "np-library-more": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-progress": {
+          "tag": "section"
+        },
+        "np-library-progress-title": {
+          "tag": "h3"
+        },
+        "np-library-meter": {
+          "tag": "progress"
+        },
+        "np-library-candidates": {
+          "tag": "div"
+        },
+        "np-library-notes": {
+          "tag": "details"
+        },
+        "np-library-diagnostics": {
+          "tag": "ul"
+        },
+        "np-library-count": {
+          "tag": "span"
+        },
+        "np-library-back": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-cancel": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-pick-library": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-utilities": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-engines": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-profiles": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-catalog-panel": {
+          "tag": "section"
+        },
+        "plugin-catalog-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "plugin-catalog-state": {
+          "tag": "select"
+        },
+        "plugin-profile-owner-field": {
+          "tag": "label"
+        },
+        "plugin-profile-owner": {
+          "tag": "select"
+        },
+        "plugin-catalog-hint": {
+          "tag": "p"
+        },
+        "plugin-profile-status": {
+          "tag": "p"
+        },
+        "plugin-catalog-pager": {
+          "tag": "div"
+        },
+        "np-step-10": {
+          "tag": "div"
+        },
+        "np-step-indicator-10": {
+          "tag": "div"
+        },
+        "np-files-title": {
+          "tag": "h3"
+        }
+      },
+      "slots": [
+        "global-settings",
+        "projects",
+        "theme-settings"
+      ],
+      "host_includes": [
+        "@host/runtime/index_1.html",
+        "@host/runtime/localization.html",
+        "@host/runtime/index_2.html",
+        "@host/plugin_assets.html",
+        "@host/appearance_assets.html",
+        "@host/runtime/index_3.html",
+        "@host/runtime/workspace.html"
+      ],
+      "scripts": [
+        "socket.io.min.js",
+        "papaparse.min.js",
+        "i18n.js",
+        "workspace-i18n.js",
+        "script.js",
+        "script2.js",
+        "editor.js",
+        "advanced_features.js",
+        "theme-toggle.js",
+        "plugin-settings.js",
+        "appearance-settings.js",
+        "project-packages.js"
+      ]
+    },
+    "login.html": {
+      "elements": {},
+      "slots": [],
+      "host_includes": [
+        "@host/runtime/localization.html",
+        "@host/appearance_assets.html"
+      ],
+      "scripts": [
+        "i18n.js",
+        "theme-toggle.js"
+      ]
+    },
+    "my_projects.html": {
+      "elements": {
+        "language-select": {
+          "tag": "select"
+        },
+        "settings-spellcheck": {
+          "tag": "div"
+        },
+        "spelling-form": {
+          "tag": "form"
+        },
+        "spelling-enabled": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "spelling-language": {
+          "tag": "select"
+        },
+        "spelling-refresh": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-download": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-reload": {
+          "tag": "button",
+          "type": "button"
+        },
+        "spelling-save": {
+          "tag": "button",
+          "type": "submit"
+        },
+        "spelling-status": {
+          "tag": "p"
+        },
+        "spelling-native-state": {
+          "tag": "p"
+        },
+        "spelling-dictionaries": {
+          "tag": "ul"
+        }
+      },
+      "slots": [
+        "global-settings"
+      ],
+      "host_includes": [
+        "@host/runtime/my_projects_1.html",
+        "@host/runtime/localization.html",
+        "@host/appearance_assets.html",
+        "@host/runtime/workspace.html"
+      ],
+      "scripts": [
+        "i18n.js",
+        "workspace-i18n.js",
+        "personal-settings.js",
+        "member-projects.js",
+        "project-packages.js"
+      ]
+    },
+    "plugins.html": {
+      "elements": {
+        "settings-plugins": {
+          "tag": "div"
+        },
+        "plugin-settings-list": {
+          "tag": "div"
+        },
+        "plugin-category-utilities": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-engines": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-profiles": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-catalog-panel": {
+          "tag": "section"
+        },
+        "plugin-catalog-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "plugin-catalog-state": {
+          "tag": "select"
+        },
+        "plugin-profile-owner-field": {
+          "tag": "label"
+        },
+        "plugin-profile-owner": {
+          "tag": "select"
+        },
+        "plugin-catalog-hint": {
+          "tag": "p"
+        },
+        "plugin-profile-status": {
+          "tag": "p"
+        },
+        "plugin-catalog-pager": {
+          "tag": "div"
+        }
+      },
+      "slots": [],
+      "host_includes": [],
+      "scripts": []
+    },
+    "translator.html": {
+      "elements": {
+        "global-start-stop-btn": {
+          "tag": "button"
+        },
+        "projects-container": {
+          "tag": "div"
+        },
+        "translator-stats-sidebar": {
+          "tag": "aside"
+        },
+        "ts-ring-fill": {
+          "tag": "circle"
+        },
+        "ts-pct": {
+          "tag": "div"
+        },
+        "ts-processing": {
+          "tag": "span"
+        },
+        "ts-completed": {
+          "tag": "span"
+        },
+        "ts-errors": {
+          "tag": "span"
+        },
+        "ts-total": {
+          "tag": "span"
+        },
+        "logs-modal": {
+          "tag": "div"
+        },
+        "modal-filename": {
+          "tag": "div"
+        },
+        "translation-logs": {
+          "tag": "div"
+        },
+        "error-logs": {
+          "tag": "div"
+        },
+        "settings-modal": {
+          "tag": "div"
+        },
+        "settings-plugins-tab": {
+          "tag": "button",
+          "type": "button"
+        },
+        "settings-general": {
+          "tag": "div"
+        },
+        "language-select": {
+          "tag": "select"
+        },
+        "server-port": {
+          "tag": "input",
+          "type": "number"
+        },
+        "max-parallel": {
+          "tag": "input",
+          "type": "number"
+        },
+        "batch-size": {
+          "tag": "input",
+          "type": "number"
+        },
+        "max-retries": {
+          "tag": "input",
+          "type": "number"
+        },
+        "timeout-seconds": {
+          "tag": "input",
+          "type": "number"
+        },
+        "settings-templates": {
+          "tag": "div"
+        },
+        "templates-management-list": {
+          "tag": "div"
+        },
+        "association-list": {
+          "tag": "div"
+        },
+        "settings-presets": {
+          "tag": "div"
+        },
+        "presets-list-view": {
+          "tag": "div"
+        },
+        "presets-management-list": {
+          "tag": "div"
+        },
+        "presets-form-view": {
+          "tag": "div"
+        },
+        "preset-edit-id": {
+          "tag": "input",
+          "type": "hidden"
+        },
+        "preset-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "preset-prompt": {
+          "tag": "textarea"
+        },
+        "new-project-wizard": {
+          "tag": "div"
+        },
+        "np-step-indicator-1": {
+          "tag": "div"
+        },
+        "np-step-indicator-2": {
+          "tag": "div"
+        },
+        "np-step-indicator-3": {
+          "tag": "div"
+        },
+        "np-step-indicator-4": {
+          "tag": "div"
+        },
+        "np-recover-draft": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-step-1": {
+          "tag": "div"
+        },
+        "np-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-folder": {
+          "tag": "input",
+          "type": "hidden"
+        },
+        "np-zip-filename": {
+          "tag": "div"
+        },
+        "np-step-2": {
+          "tag": "div"
+        },
+        "np-files-info": {
+          "tag": "div"
+        },
+        "np-template": {
+          "tag": "div"
+        },
+        "np-step-3": {
+          "tag": "div"
+        },
+        "np-preset-select": {
+          "tag": "select"
+        },
+        "np-prompt": {
+          "tag": "textarea"
+        },
+        "np-step-4": {
+          "tag": "div"
+        },
+        "np-btn-back": {
+          "tag": "button"
+        },
+        "np-btn-next": {
+          "tag": "button"
+        },
+        "np-btn-finish": {
+          "tag": "button"
+        },
+        "template-editor-modal": {
+          "tag": "div"
+        },
+        "step-indicator-1": {
+          "tag": "button",
+          "type": "button"
+        },
+        "step-indicator-2": {
+          "tag": "button",
+          "type": "button"
+        },
+        "step-indicator-3": {
+          "tag": "button",
+          "type": "button"
+        },
+        "editor-step-1": {
+          "tag": "section"
+        },
+        "editor-server-selector": {
+          "tag": "section"
+        },
+        "editor-project-list": {
+          "tag": "select"
+        },
+        "editor-file-list": {
+          "tag": "select"
+        },
+        "sample-file-input": {
+          "tag": "input",
+          "type": "file"
+        },
+        "editor-step-2": {
+          "tag": "section"
+        },
+        "file-structure-tree": {
+          "tag": "div"
+        },
+        "template-recipe-form": {
+          "tag": "form"
+        },
+        "preview-dialog": {
+          "tag": "dd"
+        },
+        "editor-step-3": {
+          "tag": "section"
+        },
+        "recipe-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "recipe-description": {
+          "tag": "input",
+          "type": "text"
+        },
+        "recipe-extension": {
+          "tag": "input",
+          "type": "text"
+        },
+        "generated-recipe-json": {
+          "tag": "textarea"
+        },
+        "editor-footer": {
+          "tag": "footer"
+        },
+        "review-modal": {
+          "tag": "div"
+        },
+        "review-filename": {
+          "tag": "div"
+        },
+        "btn-save-review": {
+          "tag": "button"
+        },
+        "review-content-body": {
+          "tag": "tbody"
+        },
+        "user-mgmt-modal": {
+          "tag": "div"
+        },
+        "user-table-body": {
+          "tag": "tbody"
+        },
+        "project-access-modal": {
+          "tag": "div"
+        },
+        "access-project-name": {
+          "tag": "span"
+        },
+        "access-user-list": {
+          "tag": "div"
+        },
+        "settings-plugins": {
+          "tag": "div"
+        },
+        "plugin-default": {
+          "tag": "select"
+        },
+        "plugin-default-save": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-settings-status": {
+          "tag": "p"
+        },
+        "plugin-settings-list": {
+          "tag": "div"
+        },
+        "settings-appearance": {
+          "tag": "div"
+        },
+        "appearance-form": {
+          "tag": "form"
+        },
+        "appearance-select": {
+          "tag": "select"
+        },
+        "appearance-description": {
+          "tag": "p"
+        },
+        "appearance-status": {
+          "tag": "p"
+        },
+        "settings-translation": {
+          "tag": "div"
+        },
+        "settings-translation-defaults": {
+          "tag": "div"
+        },
+        "settings-translation-providers": {
+          "tag": "div"
+        },
+        "plugin-translation-list": {
+          "tag": "div"
+        },
+        "translation-settings-status": {
+          "tag": "div"
+        },
+        "np-members": {
+          "tag": "div"
+        },
+        "np-members-panel": {
+          "tag": "div"
+        },
+        "np-member-filter": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-finish-status": {
+          "tag": "div"
+        },
+        "np-mode-manual": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-mode-ai": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-access-private": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-access-team": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "recipe-pane-tabs": {
+          "tag": "nav"
+        },
+        "recipe-source-pane": {
+          "tag": "section"
+        },
+        "recipe-fields-pane": {
+          "tag": "section"
+        },
+        "recipe-preview-pane": {
+          "tag": "section"
+        },
+        "recipe-back": {
+          "tag": "button",
+          "type": "button"
+        },
+        "recipe-validate": {
+          "tag": "button",
+          "type": "button"
+        },
+        "recipe-save": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-step-indicator-5": {
+          "tag": "div"
+        },
+        "np-step-5": {
+          "tag": "div"
+        },
+        "np-character-mapping": {
+          "tag": "div"
+        },
+        "np-mapping-summary": {
+          "tag": "p"
+        },
+        "np-mapping-status": {
+          "tag": "p"
+        },
+        "np-mapping-warning": {
+          "tag": "div"
+        },
+        "np-mapping-unknown": {
+          "tag": "p"
+        },
+        "np-mapping-acknowledge": {
+          "tag": "input",
+          "type": "checkbox"
+        },
+        "np-step-6": {
+          "tag": "div"
+        },
+        "np-step-indicator-6": {
+          "tag": "div"
+        },
+        "np-new-user-panel": {
+          "tag": "details"
+        },
+        "np-new-user-form": {
+          "tag": "form"
+        },
+        "np-new-user-name": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-new-user-password": {
+          "tag": "input",
+          "type": "password"
+        },
+        "np-new-user-submit": {
+          "tag": "button"
+        },
+        "np-new-user-refresh": {
+          "tag": "button"
+        },
+        "np-new-user-status": {
+          "tag": "p"
+        },
+        "np-step-8": {
+          "tag": "div"
+        },
+        "np-step-indicator-8": {
+          "tag": "div"
+        },
+        "np-glossary-heading": {
+          "tag": "h3"
+        },
+        "np-glossary-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-glossary-add": {
+          "tag": "button"
+        },
+        "np-glossary-import": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-glossary-import-status": {
+          "tag": "p"
+        },
+        "np-glossary-entries": {
+          "tag": "div"
+        },
+        "np-glossary-pages": {
+          "tag": "nav"
+        },
+        "np-step-7": {
+          "tag": "div"
+        },
+        "np-step-indicator-7": {
+          "tag": "div"
+        },
+        "np-characters-heading": {
+          "tag": "h3"
+        },
+        "np-characters-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-characters-add": {
+          "tag": "button"
+        },
+        "np-characters-import": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-characters-import-status": {
+          "tag": "p"
+        },
+        "np-characters-entries": {
+          "tag": "div"
+        },
+        "np-characters-pages": {
+          "tag": "nav"
+        },
+        "np-access-link": {
+          "tag": "input",
+          "type": "radio"
+        },
+        "np-link-options": {
+          "tag": "div"
+        },
+        "np-link-days": {
+          "tag": "select"
+        },
+        "np-members-summary-panel": {
+          "tag": "div"
+        },
+        "np-members-summary": {
+          "tag": "p"
+        },
+        "np-members-open": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-members-dialog": {
+          "tag": "dialog"
+        },
+        "np-members-dialog-title": {
+          "tag": "h2"
+        },
+        "np-members-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-members-apply": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-dialog": {
+          "tag": "dialog"
+        },
+        "np-result-title": {
+          "tag": "h2"
+        },
+        "np-result-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-status": {
+          "tag": "p"
+        },
+        "np-result-link-panel": {
+          "tag": "div"
+        },
+        "np-result-link": {
+          "tag": "input",
+          "type": "text"
+        },
+        "np-result-copy": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-expiry": {
+          "tag": "p"
+        },
+        "np-result-link-retry": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-result-tunnel": {
+          "tag": "section"
+        },
+        "np-result-tunnel-status": {
+          "tag": "p"
+        },
+        "np-result-tunnel-retry": {
+          "tag": "button",
+          "type": "button"
+        },
+        "default-project-prompt": {
+          "tag": "textarea"
+        },
+        "technical-prompt": {
+          "tag": "textarea"
+        },
+        "np-source-locale": {
+          "tag": "select"
+        },
+        "np-target-locale": {
+          "tag": "select"
+        },
+        "recipe-tabular-settings": {
+          "tag": "div"
+        },
+        "np-input-controls": {
+          "tag": "div"
+        },
+        "np-import-kinds": {
+          "tag": "fieldset"
+        },
+        "np-import-dialogue": {
+          "tag": "input"
+        },
+        "np-import-image": {
+          "tag": "input"
+        },
+        "np-import-directory": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-import-files": {
+          "tag": "input",
+          "type": "file"
+        },
+        "np-game-detection-status": {
+          "tag": "div"
+        },
+        "np-choose-input": {
+          "tag": "button",
+          "type": "button",
+          "aria-controls": "np-input-picker"
+        },
+        "np-input-picker": {
+          "tag": "div"
+        },
+        "np-input-pick-files": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-pick-directory": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-reading": {
+          "tag": "div"
+        },
+        "np-game-library": {
+          "tag": "dialog"
+        },
+        "np-library-title": {
+          "tag": "h2"
+        },
+        "np-library-help": {
+          "tag": "p"
+        },
+        "np-library-close": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "np-library-store": {
+          "tag": "select"
+        },
+        "np-library-refresh": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-status": {
+          "tag": "p"
+        },
+        "np-library-error": {
+          "tag": "p"
+        },
+        "np-library-list": {
+          "tag": "div"
+        },
+        "np-library-more": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-progress": {
+          "tag": "section"
+        },
+        "np-library-progress-title": {
+          "tag": "h3"
+        },
+        "np-library-meter": {
+          "tag": "progress"
+        },
+        "np-library-candidates": {
+          "tag": "div"
+        },
+        "np-library-notes": {
+          "tag": "details"
+        },
+        "np-library-diagnostics": {
+          "tag": "ul"
+        },
+        "np-library-count": {
+          "tag": "span"
+        },
+        "np-library-back": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-library-cancel": {
+          "tag": "button",
+          "type": "button"
+        },
+        "np-input-pick-library": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-utilities": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-engines": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-category-profiles": {
+          "tag": "button",
+          "type": "button"
+        },
+        "plugin-catalog-panel": {
+          "tag": "section"
+        },
+        "plugin-catalog-search": {
+          "tag": "input",
+          "type": "search"
+        },
+        "plugin-catalog-state": {
+          "tag": "select"
+        },
+        "plugin-profile-owner-field": {
+          "tag": "label"
+        },
+        "plugin-profile-owner": {
+          "tag": "select"
+        },
+        "plugin-catalog-hint": {
+          "tag": "p"
+        },
+        "plugin-profile-status": {
+          "tag": "p"
+        },
+        "plugin-catalog-pager": {
+          "tag": "div"
+        },
+        "np-step-10": {
+          "tag": "div"
+        },
+        "np-step-indicator-10": {
+          "tag": "div"
+        },
+        "np-files-title": {
+          "tag": "h3"
+        }
+      },
+      "slots": [
+        "theme-settings"
+      ],
+      "host_includes": [
+        "@host/runtime/translator_1.html",
+        "@host/runtime/localization.html",
+        "@host/runtime/translator_2.html",
+        "@host/plugin_assets.html",
+        "@host/appearance_assets.html",
+        "@host/runtime/translator_3.html",
+        "@host/runtime/translator_4.html"
+      ],
+      "scripts": [
+        "socket.io.min.js",
+        "papaparse.min.js",
+        "i18n.js",
+        "workspace-i18n.js",
+        "script.js",
+        "script2.js",
+        "editor.js",
+        "advanced_features.js",
+        "theme-toggle.js",
+        "plugin-settings.js",
+        "appearance-settings.js",
+        "project-packages.js"
+      ]
+    }
+  },
+  "editor_actions": [
+    "advancePipeline",
+    "aiTranslate",
+    "applyAdvFilters",
+    "applyBulkReplace",
+    "attachGalleryStep",
+    "cancelDraw",
+    "cancelEditGlossaryTerm",
+    "cancelGroupEdit",
+    "changeFontSize",
+    "chooseLunaFolder",
+    "chatShowList",
+    "clearGuestPassword",
+    "clearTM",
+    "closeAttachmentGallery",
+    "closeChat",
+    "closeActiveChat",
+    "closeFileAssignment",
+    "closeGlossary",
+    "closeHistoryPanel",
+    "closeHookSettings",
+    "closeOverlaySettings",
+    "closeLockModal",
+    "closeNewTaskForm",
+    "closeNotifDropdown",
+    "closeSearch",
+    "closeSettingsModal",
+    "closeStatsModal",
+    "closeStickyMaximize",
+    "closeTaskDetail",
+    "closeTasks",
+    "closeUserMenu",
+    "confirmLock",
+    "copySourceToTarget",
+    "copyTunnelLink",
+    "createGroup",
+    "deleteCurrentGalleryAttachment",
+    "deleteCurrentGroup",
+    "deleteCurrentTask",
+    "downloadEditorFiles",
+    "downloadGameLauncher",
+    "downloadSelfbuildSnippet",
+    "drawPointerDown",
+    "drawPointerMove",
+    "drawPointerUp",
+    "exitQueue",
+    "groupSelectAll",
+    "insertChatEmoji",
+    "launchNativeOverlay",
+    "loadMoreHistory",
+    "loadMoreSearch",
+    "markAllNotifsRead",
+    "markCommentsSeen",
+    "navigateToEntry",
+    "nextDialogue",
+    "onSearchInput",
+    "onTargetInput",
+    "openAttachmentGallery",
+    "openChat",
+    "openFile",
+    "openFileAssignment",
+    "openGlossary",
+    "openHistoryPanel",
+    "openHookSettings",
+    "openOverlaySettings",
+    "openImportReview",
+    "openManageGroup",
+    "openNewGroupForm",
+    "openNewTaskForm",
+    "openNotification",
+    "openSearchAsQueue",
+    "openSelectedOverlay",
+    "openSettingsModal",
+    "openStandaloneOverlayWindow",
+    "openStatsModal",
+    "openTaskFromEntry",
+    "openTasks",
+    "postComment",
+    "postTaskComment",
+    "presenceMenuChat",
+    "presenceMenuWave",
+    "prevDialogue",
+    "previewBulkReplace",
+    "refreshAttachments",
+    "refreshComments",
+    "refreshEntryHistory",
+    "refreshFileGroups",
+    "refreshFiles",
+    "refreshNotifications",
+    "refreshProjectUsers",
+    "refreshTM",
+    "revokeLocalCredentials",
+    "saveDrawing",
+    "saveLunaHookSettings",
+    "saveManageGroup",
+    "saveProjectInfo",
+    "searchDialogues",
+    "selectChatGroup",
+    "selectChatUser",
+    "sendChatMessage",
+    "setDrawTool",
+    "setGuestPassword",
+    "setHookMatchField",
+    "setLauncherOverlayMode",
+    "setFileStatusFilter",
+    "setPipelineStatus",
+    "setTagHighlight",
+    "setTasksCategoryFilter",
+    "setTasksSearch",
+    "setTasksStatusFilter",
+    "submitGlossaryTerm",
+    "submitNewGroup",
+    "submitNewTask",
+    "switchEditorSettingsTab",
+    "switchV2Tab",
+    "syncAll",
+    "syncTagBackdrop",
+    "toggleChatEmoji",
+    "toggleChatEnabled",
+    "toggleDownloadAccess",
+    "toggleFilterPanel",
+    "toggleFocusMode",
+    "toggleGuestEdit",
+    "toggleLock",
+    "toggleLunaHook",
+    "toggleNotifDropdown",
+    "toggleOverlay",
+    "toggleSidebarInfo",
+    "toggleSpellcheck",
+    "toggleStatsPublic",
+    "toggleStickyMaximize",
+    "toggleStickyNotes",
+    "toggleTunnel",
+    "toggleUserMenu",
+    "toggleUserUploads",
+    "undoDraw",
+    "updateCharCounters",
+    "uploadAttachment",
+    "useAiTranslation",
+    "setCharacterLimit",
+    "openTask",
+    "refreshTasks",
+    "goToTasksPage",
+    "refreshGlossary"
+  ]
+}

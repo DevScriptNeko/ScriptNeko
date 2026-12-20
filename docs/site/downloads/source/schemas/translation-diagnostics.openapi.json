@@ -1,0 +1,780 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko TranslationDiagnostics",
+    "version": "1.1.0"
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/translation-attempts": {
+      "get": {
+        "description": "Current administrator only. Omit file_key for project-wide history, or supply a portable relative key for a file-scoped page. Each item identifies its current document key, or the frozen source key of a detached historical job. Current document identity owns file-scoped history; replacement files do not inherit detached attempts. Credentials, project, count and rows share one SQLite snapshot per live page; new attempts can move records between pages. No disk access or import.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "file_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "description": "Optional portable relative key. Omit for all files; an empty value is invalid. A registered key filters its current document identity. Without a registered document, detached historical jobs retain their frozen key."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "error",
+                "success"
+              ],
+              "default": "all"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated, sanitized attempt history for the requested project or file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Invalid session"
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Revision changed"
+          },
+          "413": {
+            "description": "Command exceeds 2 KiB"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/operations/diagnostic-files": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Verified result. A clear receipt may report a partial filesystem failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticFiles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Invalid session"
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Revision changed"
+          },
+          "413": {
+            "description": "Command exceeds 2 KiB"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/operations/diagnostic-files/clear": {
+      "post": {
+        "description": "Same-origin CSRF required. Clear only active host-owned API/error streams, retain rotations and jobs. Revision/operation pair must be persisted before sending. Replays never clear newer messages; changed instance/revision returns 409.",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClearCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result. A clear receipt may report a partial filesystem failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClearReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Invalid session"
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Revision changed"
+          },
+          "413": {
+            "description": "Command exceeds 2 KiB"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/translation-batches": {
+      "get": {
+        "description": "Administrator metadata-only history with one row per real batch that has attempts. Retries update latest_attempt/state rather than adding duplicate rows. total counts batches. success requires applied batch; received means saving. error includes latest failed/uncertain or received with application error. Uses canonical document identity for renames and detached history. No private snapshots, prompts, source/target or raw responses are decoded.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "file_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "description": "Optional portable relative key. Omit for all files; an empty value is invalid. A registered key filters its current document identity. Without a registered document, detached historical jobs retain their frozen key."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "error",
+                "success"
+              ],
+              "default": "all"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated, sanitized attempt history for the requested project or file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract"
+          },
+          "401": {
+            "description": "Invalid session"
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Revision changed"
+          },
+          "413": {
+            "description": "Command exceeds 2 KiB"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "operationId": "readTranslationBatchPage"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "ClearCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "operation_id"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        }
+      },
+      "DiagnosticFiles": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "scope",
+          "files",
+          "rotations_preserved",
+          "history_preserved",
+          "available"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "scope": {
+            "const": "active_files"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "api",
+                "errors"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "rotations_preserved": {
+            "const": true
+          },
+          "history_preserved": {
+            "const": true
+          },
+          "available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ClearReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "outcome",
+          "revision",
+          "previous_revision",
+          "operation_id",
+          "replayed",
+          "files"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "outcome": {
+            "enum": [
+              "cleared",
+              "partial"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "previous_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "state"
+              ],
+              "properties": {
+                "name": {
+                  "enum": [
+                    "api",
+                    "errors"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "cleared",
+                    "failed"
+                  ]
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "Attempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "job_id",
+          "file_key",
+          "batch_position",
+          "number",
+          "state",
+          "started_at",
+          "finished_at",
+          "provider",
+          "error_code"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "batch_position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "enum": [
+              "dispatched",
+              "received",
+              "failed",
+              "uncertain"
+            ]
+          },
+          "started_at": {
+            "type": "number"
+          },
+          "finished_at": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.:-]{0,127}$"
+          },
+          "error_code": {
+            "enum": [
+              null,
+              "unknown",
+              "timeout",
+              "network",
+              "rate_limit",
+              "unavailable",
+              "invalid",
+              "input",
+              "conflict",
+              "locked",
+              "forbidden",
+              "source_changed",
+              "provider_changed",
+              "uncertain",
+              "provider"
+            ]
+          },
+          "file_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Current document key, or frozen source key for a detached historical job."
+          }
+        }
+      },
+      "AttemptPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "file_key",
+          "page",
+          "per_page",
+          "filter",
+          "total",
+          "items"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "file_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Echo of the requested file filter; null for project-wide history."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "filter": {
+            "enum": [
+              "all",
+              "error",
+              "success"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/Attempt"
+            }
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchAttempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "job_id",
+          "file_key",
+          "batch_position",
+          "number",
+          "state",
+          "started_at",
+          "finished_at",
+          "provider",
+          "error_code"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "batch_position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "enum": [
+              "dispatched",
+              "received",
+              "failed",
+              "uncertain"
+            ]
+          },
+          "started_at": {
+            "type": "number"
+          },
+          "finished_at": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.:-]{0,127}$"
+          },
+          "error_code": {
+            "enum": [
+              null,
+              "unknown",
+              "timeout",
+              "network",
+              "rate_limit",
+              "unavailable",
+              "invalid",
+              "input",
+              "conflict",
+              "locked",
+              "forbidden",
+              "source_changed",
+              "provider_changed",
+              "uncertain",
+              "provider"
+            ]
+          },
+          "file_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Current document key, or frozen source key for a detached historical job."
+          }
+        }
+      },
+      "TranslationBatch": {
+        "type": "object",
+        "required": [
+          "batch_id",
+          "batch_number",
+          "batch_position",
+          "job_id",
+          "file_key",
+          "provider",
+          "state",
+          "unit_count",
+          "attempts_total",
+          "latest_attempt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "batch_id": {
+            "type": "string"
+          },
+          "batch_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740990
+          },
+          "batch_position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "file_key": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "sent",
+              "saving",
+              "translated",
+              "error",
+              "uncertain"
+            ]
+          },
+          "unit_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempts_total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "latest_attempt": {
+            "$ref": "#/components/schemas/BatchAttempt"
+          }
+        }
+      },
+      "BatchPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "file_key",
+          "page",
+          "per_page",
+          "filter",
+          "total",
+          "items"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "file_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Echo of the requested file filter; null for project-wide history."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "filter": {
+            "enum": [
+              "all",
+              "error",
+              "success"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/TranslationBatch"
+            }
+          }
+        }
+      }
+    }
+  }
+}

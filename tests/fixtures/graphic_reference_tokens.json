@@ -1,0 +1,222 @@
+{
+  "source_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "destination_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cases": [
+    {
+      "name": "canonical",
+      "text": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "punctuation",
+      "text": "($aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa), [$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] :$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "($bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb), [$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb] :$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 3
+    },
+    {
+      "name": "left_ascii_blocked",
+      "text": "x$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 1$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa _$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa $$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \\$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "x$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 1$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa _$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa $$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \\$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "left_unicode_blocked",
+      "text": "漢$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Ω$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ١$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Ⅳ$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ½$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 𝒜$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "漢$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Ω$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ١$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Ⅳ$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ½$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 𝒜$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "left_combining_and_emoji_allowed",
+      "text": "́$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 😀$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "́$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 😀$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 2
+    },
+    {
+      "name": "right_ascii_blocked",
+      "text": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0 $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_ $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaF",
+      "expected": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0 $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_ $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaF",
+      "count": 0
+    },
+    {
+      "name": "right_unicode_allowed",
+      "text": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa漢 $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa١",
+      "expected": "$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb漢 $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb١",
+      "count": 2
+    },
+    {
+      "name": "uppercase_is_literal",
+      "text": "$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expected": "$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "count": 0
+    },
+    {
+      "name": "short_is_literal",
+      "text": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "long_is_literal",
+      "text": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "unknown_is_literal",
+      "text": "$cccccccccccccccccccccccccccccccc $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "$cccccccccccccccccccccccccccccccc $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_code",
+      "text": "`$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "`$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_multiple_run",
+      "text": "``$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`inside`` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "``$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`inside`` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_unclosed",
+      "text": "` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_multiline",
+      "text": "`start\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nend` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "`start\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nend` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_escaped_opener",
+      "text": "\\`$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "\\`$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 2
+    },
+    {
+      "name": "inline_even_backslashes",
+      "text": "\\\\`$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "\\\\`$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "inline_closer_backslash",
+      "text": "``$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\`` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "``$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\`` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "backtick_fence",
+      "text": "```python\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```python\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_info_backtick",
+      "text": "```lang`info\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```lang`info\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "tilde_fence_long_closer",
+      "text": "~~~txt\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n~~~~\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "~~~txt\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n~~~~\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_indented_three",
+      "text": "   ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n   ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "   ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n   ```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "four_spaces_not_fence",
+      "text": "    ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "    ```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_unclosed",
+      "text": "```python\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```python\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "fence_wrong_marker",
+      "text": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n~~~\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n~~~\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_short_closer",
+      "text": "````\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "````\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "fence_trailing_text_not_closer",
+      "text": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n``` nope\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n``` nope\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "fence_tab_closer_crlf",
+      "text": "```\r\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n```\t \r\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\r\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n```\t \r\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_cr_only",
+      "text": "~~~\r$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r~~~\r$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "~~~\r$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r~~~\r$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_nonascii_space_not_closer",
+      "text": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n``` \n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n``` \n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "span_does_not_cross_fence",
+      "text": "` $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa `",
+      "expected": "` $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb `",
+      "count": 2
+    },
+    {
+      "name": "literal_html_text",
+      "text": "<code>$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code> $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "<code>$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code> $bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 2
+    },
+    {
+      "name": "unicode_line_separator_is_not_fence_boundary",
+      "text": "prefix ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "prefix ```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "unicode_paragraph_separator_is_not_fence_boundary",
+      "text": "prefix ```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "prefix ```\n$bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    {
+      "name": "fence_bom_not_closer",
+      "text": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```﻿\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```﻿\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    },
+    {
+      "name": "fence_ideographic_space_not_closer",
+      "text": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```　\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "```\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n```　\n$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "count": 0
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "openai",
+  "name": "OpenAI / ChatGPT",
+  "version": "1.4.0",
+  "api_version": 2,
+  "entrypoint": "plugin.py",
+  "enabled_by_default": true,
+  "priority": 10,
+  "capabilities": [
+    "translation",
+    "vision",
+    "image_edit"
+  ],
+  "x-translation-models": [
+    "gpt-6.3-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6-astra",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna"
+  ],
+  "settings": {
+    "api_key": {
+      "type": "secret",
+      "label": "API key",
+      "default": ""
+    },
+    "model": {
+      "type": "string",
+      "label": "Model",
+      "default": "gpt-5.6-terra",
+      "required": true
+    },
+    "temperature": {
+      "type": "number",
+      "label": "Temperature",
+      "default": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    "max_output_tokens": {
+      "type": "integer",
+      "label": "Response token limit (0 = model limit)",
+      "default": 0,
+      "min": 0,
+      "max": 1048576
+    },
+    "send_temperature": {
+      "type": "boolean",
+      "label": "Send temperature parameter (disable for models that do not support it)",
+      "default": true
+    },
+    "image_model": {
+      "type": "string",
+      "label": "Image editing model",
+      "default": "gpt-image-2.5-sunburst",
+      "required": true
+    }
+  },
+  "dependencies": {
+    "requests": "2.34.2",
+    "Pillow": "12.3.0"
+  },
+  "min_sdk": "2.8.0"
+}

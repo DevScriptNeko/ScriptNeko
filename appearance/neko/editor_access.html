@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html class="neko-base neko-workspace" data-neko-page="editor_access" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# First blocking script: erase capability fragments before any other scripts. #}
+    <script src="{{ url_for('static', filename='editor-access.js') }}"></script>
+    <title data-i18n="guest.title" data-i18n-values='{{ {"project":project_name} | tojson }}'>Project access — {{ project_name }}</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+    <script src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="sn-auth-page">
+{% from 'brand-mark.html' import brand_mark %}
+<main class="sn-auth-layout">
+    <section class="sn-auth-story" aria-labelledby="auth-story-title">
+        <a class="sn-auth-brand" href="{{ login_url }}">{{ brand_mark('auth-desktop') }}<strong>Script<span>Neko</span></strong></a>
+        <div class="sn-auth-story-content">
+            <p class="sn-auth-eyebrow" data-i18n="v3.design.auth.eyebrow">TRANSLATE · REVIEW · COLLABORATE</p>
+            <h1 id="auth-story-title" data-i18n="v3.design.auth.storyTitle">Every dialogue matters.</h1>
+        </div>
+        <small data-i18n="login.description">Game translation workspace</small>
+    </section>
+    <section class="login-box sn-auth-form" aria-labelledby="project-name">
+    <div class="sn-auth-mobile-brand">{{ brand_mark('auth-mobile') }}<strong>Script<span>Neko</span></strong></div>
+    <span class="sn-auth-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg></span>
+    <div class="login-logo">
+        <h2 id="project-name" data-i18n="v3.design.auth.projectWelcome" data-i18n-values='{{ {"project":project_name} | tojson }}'>Welcome to {{ project_name }}</h2>
+        {% if password_available %}<p data-i18n="guest.required">This project requires a password to edit dialogues.</p>{% else %}<p data-i18n="guest.linkRequired">Open the complete guest link shared by the project administrator.</p>{% endif %}
+    </div>
+
+    <div class="error-msg" id="error-msg" role="alert"></div>
+
+    <p id="access-status" role="status" data-i18n="guest.checking" hidden>Checking…</p>
+    {% if password_available %}<form id="access-form" aria-labelledby="project-name">
+        <div class="form-group">
+            <label for="password-input" data-i18n="v3.design.auth.projectPassword">Project password</label>
+            <input type="password" id="password-input" required autocomplete="current-password" autofocus>
+        </div>
+        <div class="sn-auth-challenge">{{ auth_challenge_html }}</div>
+        <button type="submit" class="btn-login" id="submit-btn" data-i18n="guest.enter">Enter</button>
+    </form>{% endif %}
+
+    <p class="hint"><span data-i18n="guest.accountHint">Have a full account instead?</span> <a href="{{ login_url }}" tabindex="0" data-i18n="login.signIn">Sign in</a></p>
+    <div class="sn-auth-preferences"><label class="sn-auth-language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18"/></svg><select data-ui-language-select aria-label="Interface language" data-i18n-aria-label="settings.language">{% for locale in localization_bootstrap.languages %}<option value="{{ locale.language }}">{{ locale.native_name }}</option>{% endfor %}</select></label><button type="button" class="rail-icon-btn btn-theme-toggle" onclick="toggleTheme()" data-i18n-aria-label="v3.shell.changeTheme" aria-label="Change theme">◐</button></div>
+    </section>
+</main>
+
+{% include '@host/runtime/editor_access_1.html' %}
+</body>
+</html>

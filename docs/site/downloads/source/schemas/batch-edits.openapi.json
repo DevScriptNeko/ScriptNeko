@@ -1,0 +1,702 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko batch edit plans",
+    "version": "1.1.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/batch-edits/{kind}/preview": {
+      "post": {
+        "operationId": "previewBatchEdits",
+        "description": "No query or extra fields. kind=replace requires every replacement option and accepts optional document_id and entry_status filters; kind=copy-source requires only_empty. Apply uses exactly the reviewed edits, never recalculates. Admin checked again before receipt; copy source validation follows receipt/CAS. Limits: 100000 selected entries, 8000000 source+target characters, 10000 changes, 1000000 per target, 8000000 result characters; worker deadline 5s and 2 concurrent workers.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "replace",
+                "copy-source"
+              ]
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preview"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read-only plan or original committed receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, pattern or replacement; regex deadline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Administrator login required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current account authority or CSRF rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project or entry outside document scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or operation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input/output/plan exceeds limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Unlock before changing text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Expected revision required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database or bounded worker unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/batch-edits/{kind}/apply": {
+      "post": {
+        "operationId": "applyBatchEdits",
+        "description": "No query or extra fields. kind=replace requires every replacement option; kind=copy-source requires only_empty. Apply uses exactly the reviewed edits, never recalculates. Admin checked again before receipt; copy source validation follows receipt/CAS. Limits: 100000 project entries, 8000000 source+target characters, 10000 changes, 1000000 per target, 8000000 result characters; worker deadline 5s and 2 concurrent workers.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "replace",
+                "copy-source"
+              ]
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Apply"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read-only plan or original committed receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, pattern or replacement; regex deadline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Administrator login required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current account authority or CSRF rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project or entry outside document scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or operation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input/output/plan exceeds limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Unlock before changing text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Expected revision required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database or bounded worker unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Preview": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ReplacePreview"
+          },
+          {
+            "$ref": "#/components/schemas/CopyPreview"
+          }
+        ]
+      },
+      "ReplacePreview": {
+        "type": "object",
+        "properties": {
+          "find_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "replace_with_text": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "case_sensitive": {
+            "type": "boolean"
+          },
+          "whole_word": {
+            "type": "boolean"
+          },
+          "use_regex": {
+            "type": "boolean"
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Optional document in this project; omission selects the whole project."
+          },
+          "entry_status": {
+            "type": "string",
+            "enum": [
+              "untranslated",
+              "translated",
+              "edited",
+              "approved"
+            ],
+            "description": "Optional exact entry workflow status; omission selects every status."
+          }
+        },
+        "required": [
+          "find_text",
+          "replace_with_text",
+          "case_sensitive",
+          "whole_word",
+          "use_regex"
+        ],
+        "additionalProperties": false
+      },
+      "CopyPreview": {
+        "type": "object",
+        "properties": {
+          "only_empty": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "only_empty"
+        ],
+        "additionalProperties": false
+      },
+      "Apply": {
+        "type": "object",
+        "properties": {
+          "edits": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "$ref": "#/components/schemas/PlannedEdit"
+            }
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        },
+        "required": [
+          "edits",
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "PlannedEdit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9223372036854775806
+          },
+          "new_text": {
+            "type": "string",
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "document_id",
+          "expected_revision",
+          "new_text"
+        ],
+        "additionalProperties": false
+      },
+      "PreviewItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9223372036854775806
+          },
+          "new_text": {
+            "type": "string",
+            "maxLength": 1000000
+          },
+          "file_key": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "old_text": {
+            "type": "string"
+          },
+          "is_locked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "document_id",
+          "expected_revision",
+          "new_text",
+          "file_key",
+          "unit_id",
+          "old_text",
+          "is_locked"
+        ],
+        "additionalProperties": false
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "replace",
+              "copy-source"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "edits": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "$ref": "#/components/schemas/PlannedEdit"
+            }
+          },
+          "preview": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/PreviewItem"
+            }
+          }
+        },
+        "required": [
+          "success",
+          "project_id",
+          "kind",
+          "count",
+          "edits",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "Entry": {
+        "type": "object",
+        "required": [
+          "id",
+          "unit_id",
+          "source_text",
+          "target_text",
+          "speaker",
+          "unit_order",
+          "last_edited_by",
+          "last_modified",
+          "is_locked",
+          "last_edited_ip",
+          "lock_note",
+          "entry_status",
+          "revision",
+          "project_id",
+          "document_id",
+          "file_key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "speaker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit_order": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_edited_by": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_modified": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_locked": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "last_edited_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lock_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entry_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_key": {
+            "type": "string"
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "success",
+          "entries",
+          "operation_id",
+          "count"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error",
+          "code"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "current": {
+            "$ref": "#/components/schemas/Entry"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    }
+  },
+  "security": [
+    {
+      "Session": []
+    }
+  ]
+}

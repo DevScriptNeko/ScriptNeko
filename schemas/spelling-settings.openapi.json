@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "ScriptNeko account spelling settings", "version": "1.0.0"},
+  "paths": {
+    "/api/v1/settings/spelling": {
+      "get": {
+        "operationId": "readSpellingSettings",
+        "description": "Every active signed-in account may read its own account-wide preferences. Local Windows dictionaries are enumerated only for direct loopback requests in a local profile; remote/team reads have an empty dictionary list. Unknown query parameters rejected.",
+        "security": [{"sessionCookie": []}],
+        "responses": {"200": {"description": "Preferences and local capability", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Snapshot"}}}}, "401": {"description": "Current session required"}, "503": {"description": "Preferences unavailable"}}
+      },
+      "patch": {
+        "operationId": "saveSpellingSettings",
+        "description": "Current account only. Same-origin CSRF required. Conditional revision and idempotent operation identity prevent overwrites and duplicate publication. Text is never sent to a spelling provider.",
+        "security": [{"sessionCookie": []}],
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Command"}}}},
+        "responses": {"200": {"description": "Saved preferences", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Saved"}}}}, "400": {"description": "Invalid command"}, "401": {"description": "Current session required"}, "403": {"description": "Origin or CSRF denied"}, "409": {"description": "Preferences or operation conflict"}, "413": {"description": "Body exceeds 8 KiB"}, "503": {"description": "Save unavailable; retry the same operation"}}
+      }
+    },
+    "/api/v1/settings/spelling/dictionaries/download": {
+      "post": {
+        "operationId": "openWindowsDictionarySettings",
+        "description": "Opens the fixed Windows language-settings URI. Requires an active browser session, same-origin CSRF, local profile and direct loopback without any forwarding headers. Does not silently install packages; Windows manages dictionary download. Never executes for remote/team users.",
+        "security": [{"sessionCookie": []}],
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": false}}}},
+        "responses": {"200": {"description": "Windows settings opened", "content": {"application/json": {"schema": {"type": "object", "required": ["success"], "additionalProperties": false, "properties": {"success": {"const": true}}}}}}, "400": {"description": "Empty JSON body required"}, "401": {"description": "Current session required"}, "403": {"description": "Local connection, origin or CSRF denied"}, "503": {"description": "Windows settings unavailable"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"sessionCookie": {"type": "apiKey", "in": "cookie", "name": "session"}},
+    "schemas": {
+      "Values": {"type": "object", "required": ["enabled", "language"], "additionalProperties": false, "properties": {"enabled": {"type": "boolean"}, "language": {"type": "string", "maxLength": 63, "pattern": "^$|^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$", "description": "Empty uses the current project's target language."}}},
+      "Revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "OperationId": {"type": "string", "pattern": "^[A-Za-z0-9_-]{16,128}$"},
+      "Native": {"type": "object", "required": ["local", "available", "platform", "reason", "dictionaries"], "additionalProperties": false, "properties": {
+        "local": {"type": "boolean"}, "available": {"type": "boolean"}, "platform": {"enum": ["windows", "other"]}, "reason": {"enum": ["", "remote", "platform", "unavailable"]},
+        "dictionaries": {"type": "array", "items": {"type": "object", "required": ["language", "name"], "additionalProperties": false, "properties": {"language": {"type": "string"}, "name": {"type": "string"}}}}
+      }},
+      "Command": {"type": "object", "required": ["revision", "operation_id", "values"], "additionalProperties": false, "properties": {
+        "revision": {"$ref": "#/components/schemas/Revision"}, "operation_id": {"$ref": "#/components/schemas/OperationId"},
+        "values": {"type": "object", "minProperties": 1, "additionalProperties": false, "properties": {"enabled": {"type": "boolean"}, "language": {"type": "string", "maxLength": 63, "pattern": "^$|^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"}}}
+      }},
+      "Snapshot": {"type": "object", "required": ["success", "values", "revision", "native"], "additionalProperties": false, "properties": {
+        "success": {"const": true}, "values": {"$ref": "#/components/schemas/Values"}, "revision": {"$ref": "#/components/schemas/Revision"}, "native": {"$ref": "#/components/schemas/Native"}
+      }},
+      "Saved": {"type": "object", "required": ["success", "values", "revision", "native", "operation_id", "replayed"], "additionalProperties": false, "properties": {
+        "success": {"const": true}, "values": {"$ref": "#/components/schemas/Values"}, "revision": {"$ref": "#/components/schemas/Revision"}, "native": {"$ref": "#/components/schemas/Native"}, "operation_id": {"$ref": "#/components/schemas/OperationId"}, "replayed": {"type": "boolean"}
+      }},
+      "Failure": {"type": "object", "required": ["success", "code", "error"], "additionalProperties": false, "properties": {"success": {"const": false}, "code": {"type": "string"}, "error": {"type": "string"}}}
+    }
+  }
+}

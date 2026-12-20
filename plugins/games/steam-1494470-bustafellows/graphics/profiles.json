@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_bustafellows_graphics:windows-steam-1494470-native-v1",
+      "version": "1.0.0",
+      "name": "BUSTAFELLOWS — qualified native graphics",
+      "engine": "Unity Windows player; explicit plain native raw Texture2D subset",
+      "edition": "Steam Windows app 1494470; exact local SHA-256 source edition; depot/build unverified",
+      "description": "66 qualified images; graphics only, no dialogue. Every image passed full native decode and empty/equal no-op. Source bytes are pinned; representative native edits/rebuilds retain complete original opaque bodies and resource sidecars. Only the 66 qualified raw textures in data.unity3d. Other bundles, DXT/BC/ASTC data and scenario code remain opaque. No relevant supplied loader manifest relationship was observed; loader/runtime acceptance remains unverified. Fixed geometry only; fonts, animation, complete localization and game runtime acceptance are unverified. No game code, keys, protected transform, payload or database is included.",
+      "sources": [
+        {
+          "name": "BUSTAFELLOWS_Data/data.unity3d",
+          "archive": {
+            "codec_id": "vn_unity_container:bundle-raw-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "unityfs-native-raw-texture-objects-v1"
+            }
+          },
+          "sha256": "8a063dd33532ae50c1c3d8116efa78b6c5a5cadf240251c2e0c02fcdce0352d5",
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2022.3.32f1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

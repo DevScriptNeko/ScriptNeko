@@ -1,0 +1,472 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko local overlay windows",
+    "version": "1.0.0",
+    "description": "Windows, local profile and direct loopback only. Current active project member/admin and the registering browser session own each ephemeral window ID. No arbitrary HWND/title. Registration expires after 300 seconds until bound; max 16 per owner and 128 per runtime. Commands are serialized; only window_pending discovery may be retried. close is asynchronous WM_CLOSE, not confirmation that the browser exited; release restores original styling. No durable receipts or DB migration."
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/local-overlay-windows": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "registerLocalOverlayWindow",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed command or idempotent disposal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, ID or non-Windows host",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required or expired account session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF/origin, direct local profile or membership denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown project, ownership, lost window or pending discovery (code window_pending)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ambiguous system window",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping, database, window limit or OS unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/local-overlay-windows/{window_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "window_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "commandLocalOverlayWindow",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed command or idempotent disposal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, ID or non-Windows host",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required or expired account session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF/origin, direct local profile or membership denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown project, ownership, lost window or pending discovery (code window_pending)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ambiguous system window",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping, database, window limit or OS unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      },
+      "csrfHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    },
+    "schemas": {
+      "Empty": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "Command": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "style"
+              },
+              "opacity": {
+                "type": "integer",
+                "minimum": 40,
+                "maximum": 100
+              },
+              "frameless": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "action",
+              "opacity",
+              "frameless"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "move"
+              },
+              "x": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              }
+            },
+            "required": [
+              "action",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "close"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "release"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Registration": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "window_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "^ScriptNeko Overlay \\[[a-f0-9]{32}\\]$"
+          }
+        },
+        "required": [
+          "success",
+          "window_id",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "Result": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "success": {
+                "const": true
+              },
+              "window_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "action": {
+                "const": "style"
+              },
+              "opacity": {
+                "type": "integer",
+                "minimum": 40,
+                "maximum": 100
+              },
+              "frameless": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "success",
+              "window_id",
+              "action",
+              "opacity",
+              "frameless"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "success": {
+                "const": true
+              },
+              "window_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "action": {
+                "const": "move"
+              },
+              "x": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              }
+            },
+            "required": [
+              "success",
+              "window_id",
+              "action",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "success": {
+                "const": true
+              },
+              "window_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "action": {
+                "const": "close"
+              }
+            },
+            "required": [
+              "success",
+              "window_id",
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "success": {
+                "const": true
+              },
+              "window_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "action": {
+                "const": "release"
+              }
+            },
+            "required": [
+              "success",
+              "window_id",
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

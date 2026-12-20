@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html class="neko-base neko-workspace neko-tools" data-neko-page="my_projects" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="v3.projects.title">Projekty — ScriptNeko V3</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+
+    {% include '@host/runtime/my_projects_1.html' %}
+{% include '@host/runtime/localization.html' %}
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='workspace-i18n.js') }}"></script>
+    
+{% include '@host/appearance_assets.html' %}
+    <script src="{{ url_for('static', filename='personal-settings.js') }}" defer></script>
+</head>
+<body class="v3-app" data-v3-scope="global">
+{% include "workspace-sidebar.html" %}
+<main class="v3-main">
+<section class="v3-page-panel" data-v3-panel="projects">
+    <div class="v3-topbar"><button type="button" class="v3-menu-toggle btn-editor" aria-controls="v3-sidebar" aria-expanded="false" aria-label="Otwórz nawigację" data-i18n-aria-label="v3.shell.openNavigation">☰</button><div class="topbar-search"><input id="project-search" type="search" placeholder="Szukaj projektu…" data-i18n-placeholder="v3.projects.search" aria-label="Szukaj projektu" data-i18n-aria-label="v3.projects.searchLabel"></div><div class="v3-topbar-actions"><button type="button" class="rail-icon-btn btn-theme-toggle" onclick="toggleTheme()" title="Zmień motyw" data-i18n-title="v3.shell.changeTheme">◐</button>{% with account_language_select=true %}{% include 'workspace-account.html' %}{% endwith %}</div></div>
+        <div class="v3-page-heading">
+          <div>
+            <h1 data-i18n="v3.projects.heading">Projekty</h1>
+            <p data-i18n="myprojects.hint">Wybierz projekt, aby otworzyć edytor dialogów.</p>
+          </div>
+        </div>
+        {% from 'project-card.html' import project_card with context %}
+        {% include 'project-list-controls.html' %}
+        <template id="v3-project-card-template">{{ project_card() }}</template>
+        <script id="v3-member-projects" type="application/json">{{ {'projects': projects, 'providers': plugin_providers|default([])}|tojson }}</script>
+        <script src="{{ url_for('static', filename='member-projects.js') }}" defer></script>
+        <div class="mp-list files-grid" id="projects-container" data-layout="list">
+            {% for p in projects %}
+            {% set provider = plugin_providers|default([])|selectattr('id','equalto',p.engine)|first %}
+            {{ project_card(p, provider.name|default(p.engine)) }}
+            {% else %}
+            <div class="mp-empty" data-i18n="myprojects.none">Nie przydzielono Ci jeszcze żadnego projektu. Skontaktuj się z administratorem.</div>
+            {% endfor %}
+        </div>
+        <footer class="sn-project-page-footer"><span><span data-i18n="v3.projects.heading">Projects</span> · <strong data-project-count="all">{{ projects|length }}</strong></span><span data-i18n="v3.design.projects.footer">Your team's work in one place</span></footer>
+</section>
+{% with global_settings_docked=true %}{% include 'global-settings-workspace.html' %}{% endwith %}
+</main>
+{% include "@host/runtime/workspace.html" %}
+</body>
+</html>

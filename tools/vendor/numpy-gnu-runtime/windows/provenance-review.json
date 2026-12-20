@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_WINDOWS_COMBINED_TARGET_CODE_ROUTE",
+  "review_date": "2026-10-26",
+  "artifact": {
+    "file": "Lib/site-packages/numpy.libs/libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+    "sha256": "ed4f167a5330424524f45258e7ca2c8d7f03c0cba1f30ee4985553ac1f88ecf8",
+    "byte_identical_to_upstream_wheel": true
+  },
+  "wheel": {
+    "url": "https://files.pythonhosted.org/packages/0c/17/ffc91653b566011d7c790116759266ec0a588fdd0e2f839d0343f3f79e0e/scipy_openblas64-0.3.34.106.0-py3-none-win_amd64.whl",
+    "bytes": 7027050,
+    "sha256": "ea34bf76b8427ac2eca7a99334cbd8937a040303fa8364f9ed8e667d7c8e2c7d"
+  },
+  "publication": {
+    "verified": true,
+    "repository_commit": "78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3",
+    "predicate": "https://docs.pypi.org/attestations/publish/v1",
+    "receipt": "attestation-verification.json"
+  },
+  "toolchain": {
+    "compiler_package": "mingw-w64-ucrt-x86_64-gcc-10.3.0-9804",
+    "fortran_package": "mingw-w64-ucrt-x86_64-gcc-fortran-10.3.0-9804",
+    "winpthreads_package": "mingw-w64-ucrt-x86_64-winpthreads-git-9.0.0.6214.acc9b9d9e-1",
+    "receipt": "rtools-exact-payload-review.json",
+    "installer_sha512": "e8fcf261b20a92ef05c6ce5c6fc7cd1cc40770ba2f27f717fb8c52e2f4164760c300355202b3e19c0bcac24513153c9fc1bd138595f84069e19126fc92f21ce5"
+  },
+  "distribution_route": {
+    "gcc": "GCC Runtime Library Exception3.1 section1 for Target Code combining runtime with Independent Modules through Eligible Compilation Processes. This is a scoped assessment of the evidenced ordinary GCC C/Fortran build of independent BSD OpenBLAS/LAPACK.",
+    "independent_modules": [
+      "OpenBLAS BSD-3-Clause",
+      "LAPACK BSD-3-Clause-Open-MPI"
+    ],
+    "winpthreads": "Exact MIT/BSD notices supplied, with source-specific rwlock copyright.",
+    "libquadmath": "Upstream build rejects libquadmath.a contributions; exact DLL has no separate quadmath import. No LGPL quadmath distribution route asserted for this Windows artifact.",
+    "separate_gnu_binary_distributed": false,
+    "full_compiler_source_delivery_required_by_selected_combined_target_code_route": false,
+    "bit_identical_rebuild_required_by_selected_route": false
+  },
+  "eligible_compilation_evidence": [
+    "Pinned upstream workflow selects exact Rtools UCRT GCC/Fortran compiler.",
+    "Pinned build-steps.sh compiles human-written independent OpenBLAS C and LAPACK Fortran through GCC/make and ordinary binutils; no non-GPL intermediate-representation optimizer is used in the recipe.",
+    "Exact compiler and static runtime package records are inspected; machine-code spans in the exact static archives match incorporated DLL target code.",
+    "GPLv3+GCC-exception3.1 notices are retained in LICENSE_win32.txt and COPYING.RUNTIME.",
+    "The upstream wheel publication digest/identity is independently cryptographically verified; this corroborates publication and does not itself certify execution of the build recipe."
+  ],
+  "limits": [
+    "This is bounded technical/license-route acceptance for the exact reviewed DLL and included required notices, not a guarantee of legality for all releases.",
+    "No full bit-identical rebuild or complete instruction/source reconstruction is claimed.",
+    "Publication attestation is not a SLSA build attestation.",
+    "Changing wheel/DLL/toolchain/source recipe or component licenses invalidates this acceptance and requires review.",
+    "Do not add the private Rtools installer or static libraries to the product; separately distributing GNU objects creates separate source-delivery duties."
+  ],
+  "runtime_bytes_changed": false,
+  "public_redistribution_legal_guarantee": false
+}

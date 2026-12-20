@@ -1,0 +1,235 @@
+name: Development checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: python -m pip install uv==0.13.0
+      - run: npm install --global pnpm@11.19.0
+      - name: Match Windows patcher DLLs to the reviewed license manifest
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'patcher-cpython.tar.gz'
+          $runtime = Join-Path $env:RUNNER_TEMP 'patcher-cpython'
+          New-Item -ItemType Directory -Path $runtime | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.14.8%2B20261009-x86_64-pc-windows-msvc-install_only_stripped.tar.gz' -OutFile $archive -TimeoutSec 180
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '5B6FA7DDEABE23AE83D7B54E5043EB4FA1CCB10A73FA4C6B0F541DEA8160D505') { throw 'Unexpected patcher Python archive' }
+          tar -xf $archive -C $runtime
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "UV_PYTHON=$runtime/python/python.exe" >> $env:GITHUB_ENV
+      - run: uv sync --locked --extra mcp --extra game-assets
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm vendor:check
+      - run: pnpm test:inventory
+      - name: Browser driver for Node controller regressions
+        run: pnpm exec playwright install --with-deps chromium
+      - run: uv run --locked python tools/check_locales.py
+      - run: uv run --locked python tools/check_manual.py
+      - name: Build optional Crunch helper for Windows tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $PWD 'tools/vendor/native-crunch/unity-crunch-source-8708900.zip'
+          $work = Join-Path $env:RUNNER_TEMP 'native-crunch-work'
+          $output = Join-Path $env:RUNNER_TEMP 'native-crunch-output'
+          uv run --locked python tools/build_native_crunch.py --archive $archive --work-dir $work --output-dir $output --crt dynamic --exact-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $receipt = Get-Content -LiteralPath (Join-Path $output 'crunch-build-receipt.json') -Raw | ConvertFrom-Json
+          $dll = Join-Path $output 'scriptneko_crunch_md.dll'
+          if ($receipt.upstream_commit -ne '8708900eca8ec609d279270e72936258f81ddfb7' -or
+              $receipt.upstream_archive_sha256 -ne '0701b1dd76d254698ad0cea4a19efee1deab9966487305afdd724d0f2f5ed32b' -or
+              $receipt.platform -ne 'windows-x86_64' -or -not $receipt.exact_only -or
+              (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant() -ne $receipt.dll_sha256) {
+            throw 'Unexpected native Crunch build receipt'
+          }
+          $target = Join-Path $PWD 'plugins/engines/vn_unity_container/native/scriptneko_crunch.dll'
+          Copy-Item -LiteralPath $dll -Destination $target
+      - name: All Python tests including Windows patcher notices
+        if: runner.os == 'Windows'
+        run: uv run --locked --extra mcp --extra game-assets --with-requirements tools/game-patcher/requirements.txt python -m pytest -q tests
+      - name: All Python tests on Linux
+        if: runner.os == 'Linux'
+        run: uv run --locked --extra mcp --extra game-assets python -m pytest -q tests
+      - run: node --run test
+      - run: uv run --locked python tools/check_plugins.py --load
+      - run: uv run --locked --extra game-assets python tools/build_folder_discovery.py --check
+      - run: uv run --locked python tools/check_native_overlay_themes.py
+      - run: uv run --locked python tools/check_themes.py --require-contract
+      - run: uv run --locked python tools/check_themes.py --root examples/themes --require-contract
+      - run: uv run --locked python tools/check_native_overlay_themes.py --root examples/themes
+      - run: uv run --locked ruff check tools src plugins *.py
+      - run: uv run --locked python tools/check_architecture.py
+      - run: uv run --locked python tools/check_http_surface.py
+      - run: uv run --locked python tools/release_smoke.py .artifacts/ci-release-smoke
+  release-installation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Allocate paths outside the checkout
+        run: |
+          "RELEASE_ROOT=$env:RUNNER_TEMP/ScriptNeko release" >> $env:GITHUB_ENV
+          "REPORT_ROOT=$env:RUNNER_TEMP/ScriptNeko reports" >> $env:GITHUB_ENV
+      - name: Build and extract the actual distribution
+        run: |
+          New-Item -ItemType Directory -Path $env:REPORT_ROOT | Out-Null
+          python tools/build_release.py "$env:RUNNER_TEMP/scriptneko.zip" *> "$env:REPORT_ROOT/build.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import os, shutil; shutil.unpack_archive(os.path.join(os.environ['RUNNER_TEMP'], 'scriptneko.zip'), os.environ['RELEASE_ROOT'])"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $applicationRoot = Join-Path $env:RELEASE_ROOT 'system/app'
+          "APP_ROOT=$applicationRoot" >> $env:GITHUB_ENV
+          python "$applicationRoot/tools/distribution_layout.py" "$env:RELEASE_ROOT" --pristine
+          exit $LASTEXITCODE
+      - name: Install packaged Windows desktop and Gemini
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          # Keep native stderr as a log stream, not PowerShell 5.1 error records.
+          $arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + "$env:RELEASE_ROOT/Install.ps1" + '" -Profile desktop -Gemini'
+          $installer = Start-Process -FilePath "$env:WINDIR/System32/WindowsPowerShell/v1.0/powershell.exe" -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru -WorkingDirectory $env:RELEASE_ROOT -RedirectStandardOutput "$env:REPORT_ROOT/install.log" -RedirectStandardError "$env:REPORT_ROOT/install.stderr.log"
+          exit $installer.ExitCode
+      - name: Install packaged Linux server without provider SDK
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install uv==0.13.0 *> "$env:REPORT_ROOT/uv.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Set-Location -LiteralPath $env:APP_ROOT
+          $env:UV_PYTHON_INSTALL_DIR = "$env:APP_ROOT/.runtime/python"
+          $env:UV_CACHE_DIR = "$env:APP_ROOT/.runtime/cache"
+          $env:UV_PYTHON_PREFERENCE = 'only-managed'
+          uv sync --locked --no-dev --extra server --python 3.14.8 *> "$env:REPORT_ROOT/install.log"
+          exit $LASTEXITCODE
+      - name: Verify installed Windows package
+        if: runner.os == 'Windows'
+        run: '& "$env:APP_ROOT/.venv/Scripts/python.exe" -I "$env:APP_ROOT/tools/verify_installation.py" --profile desktop --gemini --output "$env:REPORT_ROOT/checks"'
+      - name: Verify installed Linux package
+        if: runner.os == 'Linux'
+        run: '& "$env:APP_ROOT/.venv/bin/python" -I "$env:APP_ROOT/tools/verify_installation.py" --profile server --output "$env:REPORT_ROOT/checks"'
+      - name: Preserve acceptance evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-receipt-${{ matrix.os }}
+          path: |
+            ${{ env.REPORT_ROOT }}/*.log
+            ${{ env.REPORT_ROOT }}/checks/*.log
+            ${{ env.REPORT_ROOT }}/checks/receipt.json
+            ${{ env.REPORT_ROOT }}/checks/restart-local/receipt.json
+            ${{ env.REPORT_ROOT }}/checks/restart-local/server.log
+            ${{ env.REPORT_ROOT }}/checks/restart-team/receipt.json
+            ${{ env.REPORT_ROOT }}/checks/restart-team/server.log
+          if-no-files-found: warn
+          retention-days: 14
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: python -m pip install uv==0.13.0
+      - run: npm install --global pnpm@11.19.0
+      - run: uv sync --locked --extra mcp --extra game-assets
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:types
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Full V3 regression with fresh fixtures for each browser engine
+        run: pnpm test:ui:matrix --reporter=list,json
+      - name: First installation and project automation
+        run: |
+          pnpm exec playwright test --config playwright.setup.config.cjs
+          pnpm exec playwright test --config playwright.automation.config.cjs
+      - name: Native folder intake on desktop and mobile
+        run: pnpm test:native:ui
+      - name: Native import cancellation and recovery
+        run: pnpm test:native:cancel
+      - name: Project wizard basics, files, recovery and responsive layouts
+        run: |
+          pnpm test:wizard:redesign
+          pnpm test:wizard:draft-identity
+          pnpm test:prompt-default:ui
+      - name: Verified game-folder application and recovery on synthetic files
+        run: |
+          pnpm test:game:application
+          pnpm test:game:application:ui
+      - name: Local game-launch controls with synthetic native operations
+        run: pnpm test:game:launch:ui
+      - name: Remembered game directory and native application with synthetic data
+        run: |
+          pnpm test:game:directory:ui
+          pnpm test:game:native-application:ui
+      - name: Plugin catalog scale, drafts and responsive layouts
+        run: pnpm test:plugins:catalog
+      - name: Cached VNDB panel, real host import and wizard integration
+        run: |
+          pnpm test:vndb:panel
+          pnpm test:vndb:ui
+          pnpm test:wizard:enrichment
+      - name: AI assistant, settings, diagnostic reports and dialogue tags
+        run: |
+          pnpm exec playwright test --config tests/playwright.ai-assistant.config.cjs
+          pnpm exec playwright test --config tests/playwright.ai-assistant-settings.config.cjs
+          pnpm exec playwright test --config tests/playwright.ai-member-permissions.config.cjs
+          pnpm exec playwright test --config tests/playwright.ai-team.config.cjs
+          pnpm exec playwright test --config tests/playwright.support-diagnostics.config.cjs
+          pnpm exec playwright test --config tests/playwright.dialogue-tags.config.cjs
+          pnpm exec playwright test --config tests/playwright.project-graphics.config.cjs
+      - name: Preserve browser regression evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-regression
+          path: |
+            .artifacts/browser-matrix/
+            .artifacts/native-sdk-tests/wizard-*.png
+            .artifacts/native-import-cancel-ui/
+            .artifacts/wizard-redesign-ui/
+            .artifacts/wizard-draft-identity-ui/
+            .artifacts/default-prompt-preset/
+            .artifacts/game-application-ui/
+            .artifacts/game-launch-ui/
+            .artifacts/game-directory-store/
+            .artifacts/native-game-application-ui/
+            .artifacts/plugin-catalog-ui/playwright/
+            .artifacts/vndb-ui/
+            .artifacts/ai-assistant-ui/
+            .artifacts/ai-assistant-ui-results.json
+            .artifacts/ai-assistant-settings-ui/
+            .artifacts/ai-assistant-settings-ui-acceptance.json
+            .artifacts/ai-member-permissions-ui/
+            .artifacts/ai-member-permissions-ui-acceptance.json
+            .artifacts/ai-team-ui/
+            .artifacts/support-diagnostics-ui/
+            .artifacts/support-diagnostics-ui-results.json
+            .artifacts/dialogue-tags-ui/
+            .artifacts/dialogue-tags-ui-acceptance.json
+            .artifacts/project-graphics-gui/
+          if-no-files-found: warn
+          retention-days: 14

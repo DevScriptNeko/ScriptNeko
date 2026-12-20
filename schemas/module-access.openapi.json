@@ -1,0 +1,353 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko module access ceilings",
+    "version": "1.1.0",
+    "description": "Administrator management only. Effective access also requires existing membership, action roles, and AI grants/budgets. Account and project ceilings intersect. Administrators bypass account ceilings only. No query parameters; body <=16 KiB; no-store responses. Exact operation retries are durable; no mutation creates membership. See docs/development/MODULE_ACCESS.md."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/settings/module-access/accounts/{user_id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "user_id",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readaccountsModuleAccess",
+        "responses": {
+          "200": {
+            "description": "Current complete module policy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scope, complete map, body or revision."
+          },
+          "401": {
+            "description": "Session required."
+          },
+          "403": {
+            "description": "Current active administrator and CSRF required."
+          },
+          "404": {
+            "description": "Subject absent or project retired."
+          },
+          "409": {
+            "description": "Stale revision or reused operation ID."
+          },
+          "413": {
+            "description": "Body exceeds 16 KiB."
+          },
+          "503": {
+            "description": "Policy storage unavailable."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateaccountsModuleAccess",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current complete module policy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scope, complete map, body or revision."
+          },
+          "401": {
+            "description": "Session required."
+          },
+          "403": {
+            "description": "Current active administrator and CSRF required."
+          },
+          "404": {
+            "description": "Subject absent or project retired."
+          },
+          "409": {
+            "description": "Stale revision or reused operation ID."
+          },
+          "413": {
+            "description": "Body exceeds 16 KiB."
+          },
+          "503": {
+            "description": "Policy storage unavailable."
+          }
+        }
+      }
+    },
+    "/api/v1/settings/module-access/projects/{project_id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readprojectsModuleAccess",
+        "responses": {
+          "200": {
+            "description": "Current complete module policy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scope, complete map, body or revision."
+          },
+          "401": {
+            "description": "Session required."
+          },
+          "403": {
+            "description": "Current active administrator and CSRF required."
+          },
+          "404": {
+            "description": "Subject absent or project retired."
+          },
+          "409": {
+            "description": "Stale revision or reused operation ID."
+          },
+          "413": {
+            "description": "Body exceeds 16 KiB."
+          },
+          "503": {
+            "description": "Policy storage unavailable."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateprojectsModuleAccess",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current complete module policy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scope, complete map, body or revision."
+          },
+          "401": {
+            "description": "Session required."
+          },
+          "403": {
+            "description": "Current active administrator and CSRF required."
+          },
+          "404": {
+            "description": "Subject absent or project retired."
+          },
+          "409": {
+            "description": "Stale revision or reused operation ID."
+          },
+          "413": {
+            "description": "Body exceeds 16 KiB."
+          },
+          "503": {
+            "description": "Policy storage unavailable."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Modules": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dialogues",
+          "tasks",
+          "translation",
+          "characters",
+          "glossary",
+          "statistics",
+          "graphics",
+          "movies",
+          "chat",
+          "ai_chat",
+          "notes"
+        ],
+        "properties": {
+          "dialogues": {
+            "type": "boolean"
+          },
+          "tasks": {
+            "type": "boolean"
+          },
+          "translation": {
+            "type": "boolean"
+          },
+          "characters": {
+            "type": "boolean"
+          },
+          "glossary": {
+            "type": "boolean"
+          },
+          "statistics": {
+            "type": "boolean"
+          },
+          "graphics": {
+            "type": "boolean"
+          },
+          "movies": {
+            "type": "boolean"
+          },
+          "chat": {
+            "type": "boolean"
+          },
+          "ai_chat": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Policy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "kind",
+          "subject_id",
+          "revision",
+          "modules"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "kind": {
+            "enum": [
+              "account",
+              "project"
+            ]
+          },
+          "subject_id": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4503599627370495
+          },
+          "modules": {
+            "$ref": "#/components/schemas/Modules"
+          }
+        }
+      },
+      "Update": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "revision",
+          "modules"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4503599627370495
+          },
+          "modules": {
+            "$ref": "#/components/schemas/Modules"
+          }
+        }
+      }
+    }
+  }
+}

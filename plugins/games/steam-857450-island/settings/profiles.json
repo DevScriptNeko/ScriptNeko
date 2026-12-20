@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_island_settings:windows-menu-only",
+      "version": "1.0.0",
+      "name": "ISLAND - Settings and icon only (no story)",
+      "engine": "External menu data and DIB icon",
+      "edition": "Windows Steam app 857450 depot 857451 build 3508164",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Limited utility profile. 292 standalone system and menu labels, plus RGB editing of four icon sizes. No scenario, speaker or in-game image support.",
+      "sources": [
+        {
+          "name": "language.txt",
+          "sha256": "5c367929dac0782020969a4d232a1d580466462910bcaf2ec9994dc97252a6e5",
+          "archive": {
+            "codec_id": "vn_island_settings:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "language.txt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "language.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_island_settings:menu",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "island-3508164-settings-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "icon.ico",
+          "sha256": "b33315db70782e3d51143040eacdd7a99e09bfb10612d34a34170000fe29f9ba",
+          "archive": {
+            "codec_id": "vn_island_settings:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon.ico"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_island_settings:icon-rgb",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "island-3508164-settings-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

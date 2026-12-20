@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_little_busters_en:windows-steam-2932384-en-v1",
+      "version": "1.0.0",
+      "vndb_id": "v5",
+      "name": "Little Busters! English Edition — dialogue, choices and graphics",
+      "engine": "LUCA clear PAK, UTF-16LE linked SCRIPT and CZ images",
+      "edition": "Windows Steam 635940, depot 635941 manifest 2932384, exact local PE version 1.2.4.0",
+      "description": "103,420 native English text fields, including 319 option labels and 361 native voice captions, with 59,379 source speaker tags. Edit text and 4,782 CZ/PNG images in 12 clear image archives. The original Japanese text slot and game routing are preserved.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:little-busters-clear-english-story",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-english-script-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "9de450d208f719be41b29ab45bdb9e8011a4b11dae85a2f57990778e173b60e0"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "SEEN*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:little-busters-english-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "little-busters-message-choice-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_SAYAVOICE",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:little-busters-english-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "little-busters-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/BATTLE.PAK",
+          "sha256": "99b755b1a52b29286e8a8b587d196604ce64f977005adf29bc0641189ff11f34",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/BGCG.PAK",
+          "sha256": "9517ad958c0565bb5e14dad67859e14377edacb0e575d5439ea9cbc3b38851dc",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/CHARCG.PAK",
+          "sha256": "194fb10fa38a5a5434dc9945d90385de548873167a91abb9398aaf8b0bd0962d",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/EVENTCG.PAK",
+          "sha256": "a5c2e1a2f7d09043b0bc57446d9865fa1c79c20b4d32d788d19b21603dc066c2",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FACECG.PAK",
+          "sha256": "b118a5e2c96e9c439aa6be70ebd57a18eeded0fb5054541e90bfa4ce82ae1e12",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/GENCG.PAK",
+          "sha256": "cf505dd5dd9fd554730507afafdf0f54cbdadadf8a78206a1c85916ea0ed3c76",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/GM.PAK",
+          "sha256": "3fa0a4f7ab76a5faf111e51d893dfccd8ca8731fddb75d4ac1c85f332a4c0302",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/OTHCG.PAK",
+          "sha256": "efed90155844a8216b2dd34a8f72049da3333897a9b2eaa364dab8e9cc47fd5c",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/PARTS.PAK",
+          "sha256": "e88246673a89c58a03cba95870454b1e9dba3860200c99648b2bbf3e95070508",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "png/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/PT.PAK",
+          "sha256": "2e0aad6b6b444b2fc277714333ecafd5e13adb7ac409bc98942973705baa6c44",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SYSCG.PAK",
+          "sha256": "0fa96524eace0a3216e98b756a1e00ee911288d8343166557222b9001edb9ee1",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SYSCG2.PAK",
+          "sha256": "90b9e1fcafcf766756c11b456fd203137404592d643908f34d4cce0d3f2b3590",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_little_busters_en:windows-steam-2932384-en-atlases-v2",
+      "version": "1.1.0",
+      "vndb_id": "v5",
+      "name": "Little Busters! English Edition — dialogue, graphics and glyph atlases",
+      "engine": "LUCA clear PAK, UTF-16LE linked SCRIPT and CZ images",
+      "edition": "Windows Steam 635940, depot 635941 manifest 2932384, exact local PE version 1.2.4.0",
+      "description": "103,420 native English text fields, including 319 option labels and 361 native voice captions, with 59,379 source speaker tags. Edit text and 4,782 CZ/PNG images in 12 clear image archives. The original Japanese text slot and game routing are preserved. Also supports 44 unique original indexed glyph atlases with fixed native metrics and palettes.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:little-busters-clear-english-story",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-english-script-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "9de450d208f719be41b29ab45bdb9e8011a4b11dae85a2f57990778e173b60e0"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "SEEN*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:little-busters-english-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "little-busters-message-choice-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_SAYAVOICE",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:little-busters-english-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "little-busters-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/BATTLE.PAK",
+          "sha256": "99b755b1a52b29286e8a8b587d196604ce64f977005adf29bc0641189ff11f34",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/BGCG.PAK",
+          "sha256": "9517ad958c0565bb5e14dad67859e14377edacb0e575d5439ea9cbc3b38851dc",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/CHARCG.PAK",
+          "sha256": "194fb10fa38a5a5434dc9945d90385de548873167a91abb9398aaf8b0bd0962d",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/EVENTCG.PAK",
+          "sha256": "a5c2e1a2f7d09043b0bc57446d9865fa1c79c20b4d32d788d19b21603dc066c2",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FACECG.PAK",
+          "sha256": "b118a5e2c96e9c439aa6be70ebd57a18eeded0fb5054541e90bfa4ce82ae1e12",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/GENCG.PAK",
+          "sha256": "cf505dd5dd9fd554730507afafdf0f54cbdadadf8a78206a1c85916ea0ed3c76",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/GM.PAK",
+          "sha256": "3fa0a4f7ab76a5faf111e51d893dfccd8ca8731fddb75d4ac1c85f332a4c0302",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/OTHCG.PAK",
+          "sha256": "efed90155844a8216b2dd34a8f72049da3333897a9b2eaa364dab8e9cc47fd5c",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/PARTS.PAK",
+          "sha256": "e88246673a89c58a03cba95870454b1e9dba3860200c99648b2bbf3e95070508",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "png/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/PT.PAK",
+          "sha256": "2e0aad6b6b444b2fc277714333ecafd5e13adb7ac409bc98942973705baa6c44",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SYSCG.PAK",
+          "sha256": "0fa96524eace0a3216e98b756a1e00ee911288d8343166557222b9001edb9ee1",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/SYSCG2.PAK",
+          "sha256": "90b9e1fcafcf766756c11b456fd203137404592d643908f34d4cce0d3f2b3590",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-art-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-image-pak-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FONT.PAK",
+          "sha256": "520f9c0e22edc176e6c62d3cb460cd2c81174e7091f50fb24a85996d4cf9bd9c",
+          "archive": {
+            "codec_id": "vn_luca:little-busters-clear-font-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "little-busters-clear-indexed-font-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "alpha-atlas/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:little-busters-cz1-alpha-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "little-busters-cz1-alpha-font-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

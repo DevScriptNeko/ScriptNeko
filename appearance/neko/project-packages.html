@@ -1,0 +1,42 @@
+<div class="sn-package-workspace" data-project-packages {% if package_project_id | default('') %}data-project-id="{{ package_project_id }}"{% endif %}>
+  <div class="sn-package-grid">
+    <section class="sn-settings-card">
+      <header class="sn-settings-card-head"><div><h3 data-i18n="packages.exportTitle">Export a project</h3><p data-i18n="packages.exportHint">Download a portable ZIP with files, translations, comments, tasks and contributor history.</p></div></header>
+      {% if not package_project_id | default('') %}<label class="sn-settings-field"><span data-i18n="packages.project">Project</span><select class="form-select" data-package-project><option value="" data-i18n="common.loading">Loading…</option></select></label>{% else %}<p class="sn-settings-scope">{{ folder }}</p>{% endif %}
+      <label class="sn-package-option"><input type="checkbox" data-package-chat><span data-i18n="packages.includeChat">Include project group conversations</span></label>
+      <label class="sn-package-option"><input type="checkbox" data-package-ai><span data-i18n="packages.includeAi">Include archived AI request and response history</span></label>
+      <p class="form-help" data-i18n="packages.exportPrivate">Passwords, API keys, accounts and access permissions are excluded.</p>
+      <button type="button" class="btn btn-primary" data-package-export data-i18n="packages.export">Create package</button>
+    </section>
+    <section class="sn-settings-card sn-package-import">
+      <header class="sn-settings-card-head"><div><h3 data-i18n="packages.importTitle">Import a project</h3><p data-i18n="packages.importHint">Select a ScriptNeko project package. Review its contents before creating a new private project.</p></div></header>
+      <label class="sn-settings-field"><span data-i18n="packages.file">Project package (.zip)</span><span class="sn-package-picker"><span data-i18n="packages.pickZip">Choose ZIP file</span><strong data-package-selection></strong><input class="form-input" type="file" accept=".zip,application/zip" data-package-file></span></label>
+      <p class="form-help" data-i18n="packages.largeFiles">Large packages upload in parts. Keep this page open until the upload finishes.</p>
+      <button type="button" class="btn btn-primary" data-package-upload disabled data-i18n="packages.review">Upload and review</button>
+    </section>
+  </div>
+  <section class="sn-settings-card sn-package-operation" data-package-operation tabindex="-1" hidden aria-live="polite">
+    <h3 data-i18n="packages.progress">Transfer progress</h3><p data-package-status role="status"></p>
+    <p class="sn-package-upload-hint" data-package-hint hidden data-i18n="packages.largeFiles">Large packages upload in parts. Keep this page open until the upload finishes.</p>
+    <progress data-package-progress max="100" value="0" aria-label="Transfer progress" data-i18n-aria-label="packages.progress"></progress>
+    <div class="sn-settings-actions"><button type="button" class="btn btn-secondary" data-package-retry hidden data-i18n="packages.retry">Retry the same transfer</button><button type="button" class="btn btn-secondary" data-package-refresh hidden data-i18n="packages.refresh">Check progress</button><button type="button" class="btn btn-secondary" data-package-discard hidden data-i18n="packages.discard">Discard transfer files</button><a class="btn btn-primary" data-package-download hidden data-i18n="packages.download">Download ZIP</a><a class="btn btn-primary" data-package-open hidden data-i18n="packages.open">Open imported project</a></div>
+    <ul class="sn-package-warnings" data-package-warnings hidden></ul>
+  </section>
+  <section class="sn-settings-card sn-package-preview" data-package-preview hidden>
+    <header class="sn-settings-card-head"><div><h3 data-i18n="packages.preview">Review package</h3><p data-i18n="packages.importPrivate">The import creates a separate private project. Historical contributors keep their names without receiving accounts or access.</p></div></header>
+    <dl class="sn-package-counts" data-package-counts></dl>
+    <label class="sn-settings-field"><span data-i18n="packages.name">New project name</span><input type="text" class="form-input" maxlength="200" data-package-name></label>
+    <details class="sn-package-people"><summary data-i18n="packages.people">Contributor identities</summary><p class="form-help" data-i18n="packages.mappingHint">Keep historical names, or explicitly associate a contributor with an existing local account. This choice does not grant project access.</p><div data-package-people></div></details>
+    <button type="button" class="btn btn-primary" data-package-apply data-i18n="packages.import">Import as a new project</button>
+  </section>
+  <section class="sn-settings-card" data-package-extensions hidden>
+    <header class="sn-settings-card-head"><div><h3 data-i18n="packages.extensionsTitle">Retained plugin data</h3><p data-i18n="packages.extensionsHint">After installing and enabling the matching plugin, you can explicitly activate its imported data here.</p></div></header>
+    <div data-package-extension-list></div><p data-package-extension-status role="status"></p>
+  </section>
+  {% if package_project_id | default('') %}<section class="sn-settings-card" data-package-ai-history hidden>
+    <header class="sn-settings-card-head"><div><h3 data-i18n="packages.aiHistoryTitle">Imported AI history</h3><p data-i18n="packages.aiHistoryHint">Read the archived prompts and replies included in this project package.</p></div></header>
+    <div data-package-ai-list></div><p data-package-ai-status role="status"></p>
+    <div class="sn-settings-actions"><button type="button" class="btn btn-secondary" data-package-ai-previous data-i18n="packages.previous">Previous</button><button type="button" class="btn btn-secondary" data-package-ai-next data-i18n="packages.next">Next</button></div>
+  </section>{% endif %}
+</div>
+<script src="{{ url_for('static', filename='project-packages.js') }}" defer></script>

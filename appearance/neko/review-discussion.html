@@ -1,0 +1,23 @@
+<section class="review-discussion" aria-labelledby="review-discussion-title">
+    <header class="review-discussion-heading">
+        <div><strong id="review-discussion-title" data-i18n="review.discussion">Comments and history</strong>
+            <span id="review-extras-context" class="review-discussion-context"></span></div>
+        <button type="button" id="review-discussion-refresh" class="btn review-discussion-action btn-sm" data-i18n="review.refresh">Refresh</button>
+    </header>
+    <div class="review-discussion-columns">
+        <div>
+            <h3 data-i18n="review.comments">Comments</h3>
+            <div id="review-comments" aria-live="polite"></div>
+            <form id="review-comment-form">
+                <label for="review-comment-input" data-i18n="review.newComment">New comment</label>
+                <textarea id="review-comment-input" class="form-input" rows="2" maxlength="10000" disabled></textarea>
+                <button id="review-comment-submit" class="btn btn-primary btn-sm" type="submit" disabled data-i18n="review.sendComment">Send</button>
+                <span id="review-comment-status" role="status"></span>
+            </form>
+        </div>
+        <details>
+            <summary data-i18n="review.history">Translation history (last 20)</summary>
+            <div id="review-history" aria-live="polite"></div>
+        </details>
+    </div>
+</section>

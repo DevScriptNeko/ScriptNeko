@@ -1,0 +1,152 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Source speakers and canonical character mappings",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/speakers": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listSpeakers",
+        "description": "Current editor access (member or authorized guest). Exact names and opaque stable IDs; no query parameters. Reading never imports or deletes images.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeakerList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid request or damaged image, 401 guest access denied, 403 inactive/unauthorized/CSRF, 404 project/speaker/image missing, 409 inventory changed during read, 413 image exceeds 5 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SpeakerList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "speakers"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "speakers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "speaker",
+                "has_avatar",
+                "character_id",
+                "portrait"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "has_avatar": {
+                  "type": "boolean"
+                },
+                "character_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "portrait": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "revision",
+                    "mime",
+                    "size",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "mime": {
+                      "enum": [
+                        "image/png",
+                        "image/jpeg",
+                        "image/webp",
+                        "image/gif"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5242880
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

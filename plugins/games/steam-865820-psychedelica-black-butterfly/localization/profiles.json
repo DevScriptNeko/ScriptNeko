@@ -1,0 +1,4832 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_psychedelica_black_butterfly_localization:windows-steam-865820-pck-stsc4-en-v1",
+      "version": "2.0.0",
+      "name": "Psychedelica of the Black Butterfly — native English text and graphics",
+      "engine": "Plain Filename/Pack, STSC v4 UTF-8 messages and native BGRA Texture sheets",
+      "edition": "Windows Steam app 865820; exact common and English source SHA-256; depot/build unverified",
+      "description": "19,465 English message, choice and database display/system units; 12,722 native source speaker links. 1,359 shared/English graphics include existing English and debug font atlases. Resource IDs, effect lookup keys, animation metadata and font .code maps remain byte-exact. Foreign locale-only resources and new glyph mapping/rendering are outside this English native-editing scope.",
+      "sources": [
+        {
+          "name": "Data/ENG/Script/Script.pck",
+          "sha256": "d0fe1864c9c7c653f119e829670968ad152398c7e18e611bbbf569cf26cc548f",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_filename_texture:stsc4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stsc-v4-pbb-utf8-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/bgm_BG.tex",
+          "sha256": "26563e75ee229c3ecb56252565a365250c187067a3d9b2071299378ff8dbe5c3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "bgm_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bgm_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line0.tex",
+          "sha256": "0770c7782fbffa1c53646c4ea55416864bb8e313905167b03bff043987534662",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line0.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line0.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line1.tex",
+          "sha256": "ce8e3369786e31ec6aa0223d63231b431b3a5b8a69b0a3cf7ac88543479949a6",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line1.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line1.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line2.tex",
+          "sha256": "dc4a68e0b7deb16e2af0f1e847a4a445074316afeb6ffe68412405c92badcbed",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line3.tex",
+          "sha256": "c7427aa02f015f4113601e53931156fe426a90abe405168731515b1641778fb1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line3.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line3.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line4.tex",
+          "sha256": "31371cd8f77950435da3a553c029719296e9f63593cf45a0ec3979479404746a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line4.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line4.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line4p.tex",
+          "sha256": "219fe1dc97ffda318dded42ab8613c756087dfb0bb1dd6c0c624c1a5fe4c39a4",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line4p.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line4p.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line5.tex",
+          "sha256": "9d749a8ddfd69d99533a91581a9ef1aa574ec622e61f8069bfde9437723b6ac0",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line5.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line5.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line6.tex",
+          "sha256": "ff7ef8580e88827ff1fbc4b5e40b3dcd76c9e00d639b7092c20eaa7deeb0142d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line6.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line6.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line7.tex",
+          "sha256": "edc945e5385ceef2887f39f1077d0618be1d07855cd851c6e455acc8f317ee43",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line7.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line7.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line8.tex",
+          "sha256": "b44a8ddc19199df46e88e8d372ee9e18ef833a78b0ec45501fdc2084607278ba",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line8.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line8.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line9.tex",
+          "sha256": "d0423c9488a4e656844e6984944831136eca014c1789358985b92eee50f8d3b9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line9.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line9.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_SelectL.tex",
+          "sha256": "91844a342f06bc31469bb4bee432fb3cf4bba5726c155223a0e89dc32671754a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_SelectL.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_SelectL.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_SelectS.tex",
+          "sha256": "5bb8774bb4392e8cd2234fe64c5965491b18fd0950e67bae7c37d9b96c3aa669",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_SelectS.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_SelectS.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/flowchart_BG.tex",
+          "sha256": "a1e47732a37b80a1eacef65247cbc87a660aab653b78c247bf35fbecac25d1ae",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flowchart_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "flowchart_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/garelly_BG.tex",
+          "sha256": "53506f29a3ccbbb0d58f2aafd90f8cfb591178ecfa4a19e9b7b8e6c8e623def3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "garelly_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "garelly_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/INTRAGAMES.tex",
+          "sha256": "95c46ba7bac2152ad94ff2313af615a34bb5660d5262aa30bbdddd1a0abcf5a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "INTRAGAMES.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "INTRAGAMES.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/KEY_ICON.tex",
+          "sha256": "16c7011e1ccf8ac28ab400f1a1519cb0de0942c12cac3d75d08933b72a6b9fae",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "KEY_ICON.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "KEY_ICON.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/memorises_BG.tex",
+          "sha256": "eceb0099f49662506ba56735333bdb673827c48b6f53319ef6361995f4c69174",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "memorises_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "memorises_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/MENU_Parts2.tex",
+          "sha256": "f356dc9ffa4d634e4bf8197ab3b8b66e3f64660f32c26cfa02431074c18dff9e",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MENU_Parts2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MENU_Parts2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/Mono_back.tex",
+          "sha256": "7e305e116d20ac7478265d3314c9c2918bf76491d69d614c615dfae087c68ce9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Mono_back.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Mono_back.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/movie_BG.tex",
+          "sha256": "0365c5b8bccf67cafb3c32381a99402ace29fb219863b7ebb65a501bf547054c",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/OPT_BG.tex",
+          "sha256": "eaf8355976256a5ec500a3e58cd5e1977e9496b44b68770c15ec8d4ac6d55d2a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/ADV_Parts.tex",
+          "sha256": "1468228518a6258c85e576c9873db8484baff77ec73524777120e5ca23d9b792",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ADV_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ADV_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/Common_Parts.tex",
+          "sha256": "195f0ecbde306b4e506ea776b82c8b64db0a3f17eb53ad9ef5a6cc683b2fc125",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Common_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Common_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/Flowchart_Parts.tex",
+          "sha256": "ff7b0e2ad3cbeddafcceb2c618490b63d64d5c4bc94c456b54bed5c99ba0e3e5",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Flowchart_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Flowchart_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_BGM_Parts.tex",
+          "sha256": "f4c025bc5c0d4fa01c1c4759f919c2aa47e57397bdeb3eb55c836a2c22953334",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_BGM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_BGM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_COM_Parts.tex",
+          "sha256": "7438c426299eb11819752a3c22eedec2e59ce2b73bcce73bb8dc07147c86bbdb",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_COM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_COM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_GAL2_Parts.tex",
+          "sha256": "22585de5b155eb8d6d7eb65b053a4135025e7fe2e5d19ea17629615e180190e3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_GAL2_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_GAL2_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_GAL_Parts.tex",
+          "sha256": "68f1319142ee47136cd7f213c66877727e94a30f21ad6bc89204319f1c8413a1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_GAL_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_GAL_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_MEM_Parts.tex",
+          "sha256": "c4cda023a0e5c29fb82a70ea7f08faea4912c574969b4766058b8b3fc51baa6d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_MEM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_MEM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_MOV_Parts.tex",
+          "sha256": "6f51ba3ea3916193234b920c0eb6a7cfd8b955cb0d86f87998d3f8c64d38c2d1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_MOV_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_MOV_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MENU_Parts.tex",
+          "sha256": "34693d71d42d02249c8639bfab2a2ca0f5259b7b728a8a263ff60d5ce032658f",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MENU_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MENU_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MsgBox_Parts.tex",
+          "sha256": "a5380b684ef497b256d0ce6237dc3369c80e078a0df445ff07a7db3c9bfaa98b",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MsgBox_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MsgBox_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV001.tex",
+          "sha256": "3512eb4ce8e9996e9cdec6ec21acaa658dd10f132e85ac73d92830d6fd05a34c",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV001.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV001.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV002.tex",
+          "sha256": "ef6c70c95aaafdb44e5fd461d3b3ec44db98e0b38493626c4a238687a7aa27a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV002.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV002.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV003.tex",
+          "sha256": "72a361f304796b4b47ce16c8b0c89225f50b48d1abaac933bcde87ddf2288b3e",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV003.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV003.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV004.tex",
+          "sha256": "e1728e38d48fac4a9857c72920baff47965fe0b70956210d3c5097949e1d0370",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV004.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV004.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/NameEntry.tex",
+          "sha256": "0f651ef832575a46141134eabf5221fb4f35355a4c330ea780747f118b74b734",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "NameEntry.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "NameEntry.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_BG.tex",
+          "sha256": "5addda8c858a49c3d2f7ae184779a3629a7fe2191a45d591f85eb847f7ca6efc",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_COMMON.tex",
+          "sha256": "ef5a3022b9718dccc08c1c64504e2369fc295bc6309b56e8197e0705d93639d8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_COMMON.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_COMMON.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_DEVICE.tex",
+          "sha256": "bcc223c2f76b9de0394c0f332923ecec7d81a2668afd1f34a33ff17b48ea0527",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_DEVICE.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_DEVICE.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_SOUND.tex",
+          "sha256": "6d43cdc5090c7356faa126eeac3e24d601f9b2483ed147f8564402ebd32d0ea4",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_SOUND.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_SOUND.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_SYSTEM.tex",
+          "sha256": "9a6cf8afd0cbcc076adcbb26519a79cfc283e421119f6c06b4d3a07a621f3a66",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_SYSTEM.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_SYSTEM.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_VOICE.tex",
+          "sha256": "8fe24f2041740e6988b216d5e043c1d270ee3652f3cec8603b0485cb6694ea51",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_VOICE.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_VOICE.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_00.tex",
+          "sha256": "4ec40bc324c3e18215f67065f964e97a222d43a5806d4cda08ded274d5168b3a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_00.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_00.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_01.tex",
+          "sha256": "cf2f91f4d5c778606ae30d512b153da8beb9b44f2255c4b0679542476bac1773",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_01.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_01.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_02.tex",
+          "sha256": "3598cb5c4add1f5097dba9f6806c4a4f2ee6483fe043083047227dcf43862943",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_02.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_02.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_03.tex",
+          "sha256": "35009304be17a190cd778888c37b88456fcbde291d3b6ea139b286d9bc4632a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_03.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_03.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_04.tex",
+          "sha256": "461ef3973c3266a488350a69197798b7b3e6169cf383360b293cba9d5454e997",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_04.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_04.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_05.tex",
+          "sha256": "76c43593b4a7a1ae763a29e4a38772f746d2b63fbde90b70a861084a3c3099bc",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_05.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_05.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_06.tex",
+          "sha256": "b11fa35bdbab0c15ae8f794bae14e6767ff54d4e31d06252e41fe7d0b5ebb6a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_06.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_06.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_07.tex",
+          "sha256": "5445632730a1588cc56d01e69cc61d613c4a980df9030ab30bd2024db423709f",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_07.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_07.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_08.tex",
+          "sha256": "2ba8e9a1722274685c4813e3c99c97c545d8bf5bd443040d6ca224bbd418005b",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_08.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_08.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara00.tex",
+          "sha256": "d823cd6dd2998222a632ec4e6dce287d74cd75abb8d5e903fd0287e4d13823ed",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara00.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara00.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara01.tex",
+          "sha256": "8b57c3017d8e839082e0104d2709a512c4cbf7f59a7e6578a8a6cd20b4e3f3f8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara01.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara01.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara02.tex",
+          "sha256": "d3d5c97da29e9cab26584376bc1579ca783ecba0fd680ae71f82b255d3400181",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara02.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara02.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara03.tex",
+          "sha256": "bcec0c94738279e28e650da8a36b8131c63fe0bba76b7e011f65457f0aea6397",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara03.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara03.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara04.tex",
+          "sha256": "39c6ec5fbd9b47fea816de7f8ebed38630003a0052142f6874af6aad94bc2a36",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara04.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara04.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara05.tex",
+          "sha256": "a2486bb707b5f956d7995013052be86bc51d64c8cfcc7541b2d0e8432153a8f3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara05.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara05.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara06.tex",
+          "sha256": "acb685c94451a8062615cc8cfc5c72093f05994f2d90fbbce42cb9e345c1c098",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara06.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara06.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Parts.tex",
+          "sha256": "feee6ad87c55aa27211fac735a0f969a50cc4338c525609f51c60dd510c12360",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Result.tex",
+          "sha256": "90fcb9ab58986dfbb698dda9e046791a312261fd185035a60450a60d756ee901",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Result.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Result.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Select.tex",
+          "sha256": "21fe1dd7ec6fbb518f418796a330776b1ee7666a863e73348be7659783e6d1a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Select.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Select.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_SelectBG.tex",
+          "sha256": "2d884ff5cf106762676ed946a9fcc94a85329f89de10984b449b748e3a6fce0a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_SelectBG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_SelectBG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Tuto.tex",
+          "sha256": "91bbbd6bac172fd82fa14d92bae863a000ac4a170e7aaa993b49979b6f66b38a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Tuto.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Tuto.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_empty_game.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_empty_game.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_empty_game.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_empty_system.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_empty_system.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_empty_system.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game0.tex",
+          "sha256": "272a6d960e54ffe44ddff327c20a234f965930129266e30a8091f9ae5d204cf9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game0.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game0.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game1.tex",
+          "sha256": "10e252a0109577e7bb220504568b9b813d31965e3f456be4931da843c19f4e6a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game1.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game1.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game2.tex",
+          "sha256": "81ddce17e6bf594c0ea3bf8c1b27f20e78d1aa7b242d4be790e1fdb5a1ff2476",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game3.tex",
+          "sha256": "cdd8803993d9fddd5d06f9a55eb989a4809fa52f39a58270111dfb22c0db97b2",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game3.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game3.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game4.tex",
+          "sha256": "2551ac128f8c661c1ac84fee93069b9f122a0085f9fc4b62b73328b259ff09c1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game4.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game4.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game5.tex",
+          "sha256": "dc3476ce68673e953f0b3132a34c10decc997ae5064e64b1b6d8c8d2598bab42",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game5.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game5.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game6.tex",
+          "sha256": "dc3476ce68673e953f0b3132a34c10decc997ae5064e64b1b6d8c8d2598bab42",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game6.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game6.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_system.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_system.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_system.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Title/TTL_BG.tex",
+          "sha256": "5ba4e76c239896a14e273edf00b72a8d2a9b48725620c6dce0df1388edb3b507",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "TTL_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "TTL_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Title/TTL_Parts.tex",
+          "sha256": "97e74ee39857af55149af8dfdb336a3a46e8296514f78409ef7ddf414e9447a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "TTL_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "TTL_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Bg.pck",
+          "sha256": "8e57b945185a9f47ad97242a72e5328552e477c172a13d36c5e803c2338e1014",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Bust0.pck",
+          "sha256": "82af8bb49f382c45d6b68a169168282859b4ef74300857773eca4cc4ad7c1148",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bu001101.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu011308.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu012308.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053501.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053502.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053503.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053504.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053505.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              },
+              "excludes": [
+                "bu001101.tex",
+                "bu011308.tex",
+                "bu012308.tex",
+                "bu053501.tex",
+                "bu053502.tex",
+                "bu053503.tex",
+                "bu053504.tex",
+                "bu053505.tex"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Bust1.pck",
+          "sha256": "0c8c7e925d5beb218e169c03c5387947d20e901f6ed95cc7aa4239ab7ebe3e2d",
+          "archive": {
+            "codec_id": "vn_psychedelica_packed_tex:compact-pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pbb-bust1-relative16-compact-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bu153501.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153502.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153503.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153504.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153505.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              },
+              "excludes": [
+                "bu153501.tex",
+                "bu153502.tex",
+                "bu153503.tex",
+                "bu153504.tex",
+                "bu153505.tex"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/Thumbnail.pck",
+          "sha256": "51b45dfe0ba34146140b12bb79098adac41c307e0dbb01ea122e14348f779842",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Chapter.pck",
+          "sha256": "4105a552db2c59888ef51b294bfee8d14bef9f8a429dc1691e53a5d64bd6f52a",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/PatternFade.pck",
+          "sha256": "b374aa6ffb15a0335964886c9a19175ac1f2d5af1d3681fa36f6bc4853059b09",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/NowLoading/NowLoading001.pck",
+          "sha256": "970655dda589d73ea9361785aad4ec3cf6a4f0ff58de0a5953b418212b495174",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "nowloading_*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:sigless-loading",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-nowloading-sigless-bgra128-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Exi_kp.pck",
+          "sha256": "86498fd084aeed40d5e39c0557083052e0afbeafbc56a971207f27b515129f47",
+          "archive": {
+            "codec_id": "vn_psychedelica_exi:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "black-exi-native-root-le20-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_exi:raw-bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "black-exi-sigless-raw-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Script/database.bin",
+          "sha256": "90247c509093cba5ba82ca7f34585c6c1b3434d2fab2770adaf62d734890317d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "database.bin"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "database.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_psychedelica_database:qualified-text-v4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "psychedelica-database-v4-qualified-text-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Script/system.bin",
+          "sha256": "d00421ef7d5fe14cd8035cfb0cad00c4eb3d7a60638ce4d32e34dd5c90e84851",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "system.bin"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "system.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_filename_texture:stsc4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stsc-v4-pbb-utf8-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/FontE.pck",
+          "sha256": "8e0c84e55b30c42a66d663572e624572b45a8766f19c9735e8a233bed9981604",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FontE_data.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:font-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-english-debug-font-atlas-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "FontE.code",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "Data/DebugFont.pck",
+          "sha256": "c79a5705aae6e8ffff3a7253b38c4eecc4349d70aee8d06287640fe6f3675377",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DebugFont_data.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:font-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-english-debug-font-atlas-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "DebugFont.code",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_psychedelica_black_butterfly_localization:windows-steam-865820-english-prepared-ending",
+      "version": "2.1.0",
+      "name": "Psychedelica of the Black Butterfly — native English text and graphics with prepared ending",
+      "engine": "Plain Filename/Pack, STSC v4 UTF-8 messages and native BGRA Texture sheets",
+      "edition": "Windows Steam app 865820; exact common and English source SHA-256; depot/build unverified",
+      "description": "19,465 English message, choice and database display/system units; 12,722 native source speaker links. 1,359 shared/English graphics include existing English and debug font atlases. Resource IDs, effect lookup keys, animation metadata and font .code maps remain byte-exact. Foreign locale-only resources and new glyph mapping/rendering are outside this English native-editing scope. Optional prepared edit for one native ending movie group.",
+      "sources": [
+        {
+          "name": "Data/ENG/Script/Script.pck",
+          "sha256": "d0fe1864c9c7c653f119e829670968ad152398c7e18e611bbbf569cf26cc548f",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_filename_texture:stsc4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stsc-v4-pbb-utf8-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/bgm_BG.tex",
+          "sha256": "26563e75ee229c3ecb56252565a365250c187067a3d9b2071299378ff8dbe5c3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "bgm_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bgm_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line0.tex",
+          "sha256": "0770c7782fbffa1c53646c4ea55416864bb8e313905167b03bff043987534662",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line0.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line0.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line1.tex",
+          "sha256": "ce8e3369786e31ec6aa0223d63231b431b3a5b8a69b0a3cf7ac88543479949a6",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line1.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line1.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line2.tex",
+          "sha256": "dc4a68e0b7deb16e2af0f1e847a4a445074316afeb6ffe68412405c92badcbed",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line3.tex",
+          "sha256": "c7427aa02f015f4113601e53931156fe426a90abe405168731515b1641778fb1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line3.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line3.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line4.tex",
+          "sha256": "31371cd8f77950435da3a553c029719296e9f63593cf45a0ec3979479404746a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line4.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line4.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line4p.tex",
+          "sha256": "219fe1dc97ffda318dded42ab8613c756087dfb0bb1dd6c0c624c1a5fe4c39a4",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line4p.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line4p.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line5.tex",
+          "sha256": "9d749a8ddfd69d99533a91581a9ef1aa574ec622e61f8069bfde9437723b6ac0",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line5.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line5.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line6.tex",
+          "sha256": "ff7ef8580e88827ff1fbc4b5e40b3dcd76c9e00d639b7092c20eaa7deeb0142d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line6.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line6.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line7.tex",
+          "sha256": "edc945e5385ceef2887f39f1077d0618be1d07855cd851c6e455acc8f317ee43",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line7.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line7.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line8.tex",
+          "sha256": "b44a8ddc19199df46e88e8d372ee9e18ef833a78b0ec45501fdc2084607278ba",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line8.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line8.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_Line9.tex",
+          "sha256": "d0423c9488a4e656844e6984944831136eca014c1789358985b92eee50f8d3b9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_Line9.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_Line9.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_SelectL.tex",
+          "sha256": "91844a342f06bc31469bb4bee432fb3cf4bba5726c155223a0e89dc32671754a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_SelectL.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_SelectL.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/FC_SelectS.tex",
+          "sha256": "5bb8774bb4392e8cd2234fe64c5965491b18fd0950e67bae7c37d9b96c3aa669",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "FC_SelectS.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FC_SelectS.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/flowchart_BG.tex",
+          "sha256": "a1e47732a37b80a1eacef65247cbc87a660aab653b78c247bf35fbecac25d1ae",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flowchart_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "flowchart_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/garelly_BG.tex",
+          "sha256": "53506f29a3ccbbb0d58f2aafd90f8cfb591178ecfa4a19e9b7b8e6c8e623def3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "garelly_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "garelly_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/INTRAGAMES.tex",
+          "sha256": "95c46ba7bac2152ad94ff2313af615a34bb5660d5262aa30bbdddd1a0abcf5a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "INTRAGAMES.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "INTRAGAMES.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/KEY_ICON.tex",
+          "sha256": "16c7011e1ccf8ac28ab400f1a1519cb0de0942c12cac3d75d08933b72a6b9fae",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "KEY_ICON.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "KEY_ICON.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/memorises_BG.tex",
+          "sha256": "eceb0099f49662506ba56735333bdb673827c48b6f53319ef6361995f4c69174",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "memorises_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "memorises_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/MENU_Parts2.tex",
+          "sha256": "f356dc9ffa4d634e4bf8197ab3b8b66e3f64660f32c26cfa02431074c18dff9e",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MENU_Parts2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MENU_Parts2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/Mono_back.tex",
+          "sha256": "7e305e116d20ac7478265d3314c9c2918bf76491d69d614c615dfae087c68ce9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Mono_back.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Mono_back.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/movie_BG.tex",
+          "sha256": "0365c5b8bccf67cafb3c32381a99402ace29fb219863b7ebb65a501bf547054c",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/OPT_BG.tex",
+          "sha256": "eaf8355976256a5ec500a3e58cd5e1977e9496b44b68770c15ec8d4ac6d55d2a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/ADV_Parts.tex",
+          "sha256": "1468228518a6258c85e576c9873db8484baff77ec73524777120e5ca23d9b792",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ADV_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ADV_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/Common_Parts.tex",
+          "sha256": "195f0ecbde306b4e506ea776b82c8b64db0a3f17eb53ad9ef5a6cc683b2fc125",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Common_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Common_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/Flowchart_Parts.tex",
+          "sha256": "ff7b0e2ad3cbeddafcceb2c618490b63d64d5c4bc94c456b54bed5c99ba0e3e5",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "Flowchart_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Flowchart_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_BGM_Parts.tex",
+          "sha256": "f4c025bc5c0d4fa01c1c4759f919c2aa47e57397bdeb3eb55c836a2c22953334",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_BGM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_BGM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_COM_Parts.tex",
+          "sha256": "7438c426299eb11819752a3c22eedec2e59ce2b73bcce73bb8dc07147c86bbdb",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_COM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_COM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_GAL2_Parts.tex",
+          "sha256": "22585de5b155eb8d6d7eb65b053a4135025e7fe2e5d19ea17629615e180190e3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_GAL2_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_GAL2_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_GAL_Parts.tex",
+          "sha256": "68f1319142ee47136cd7f213c66877727e94a30f21ad6bc89204319f1c8413a1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_GAL_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_GAL_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_MEM_Parts.tex",
+          "sha256": "c4cda023a0e5c29fb82a70ea7f08faea4912c574969b4766058b8b3fc51baa6d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_MEM_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_MEM_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/GA_MOV_Parts.tex",
+          "sha256": "6f51ba3ea3916193234b920c0eb6a7cfd8b955cb0d86f87998d3f8c64d38c2d1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "GA_MOV_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GA_MOV_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MENU_Parts.tex",
+          "sha256": "34693d71d42d02249c8639bfab2a2ca0f5259b7b728a8a263ff60d5ce032658f",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MENU_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MENU_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MsgBox_Parts.tex",
+          "sha256": "a5380b684ef497b256d0ce6237dc3369c80e078a0df445ff07a7db3c9bfaa98b",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MsgBox_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MsgBox_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV001.tex",
+          "sha256": "3512eb4ce8e9996e9cdec6ec21acaa658dd10f132e85ac73d92830d6fd05a34c",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV001.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV001.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV002.tex",
+          "sha256": "ef6c70c95aaafdb44e5fd461d3b3ec44db98e0b38493626c4a238687a7aa27a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV002.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV002.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV003.tex",
+          "sha256": "72a361f304796b4b47ce16c8b0c89225f50b48d1abaac933bcde87ddf2288b3e",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV003.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV003.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/MV004.tex",
+          "sha256": "e1728e38d48fac4a9857c72920baff47965fe0b70956210d3c5097949e1d0370",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MV004.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MV004.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/NameEntry.tex",
+          "sha256": "0f651ef832575a46141134eabf5221fb4f35355a4c330ea780747f118b74b734",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "NameEntry.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "NameEntry.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_BG.tex",
+          "sha256": "5addda8c858a49c3d2f7ae184779a3629a7fe2191a45d591f85eb847f7ca6efc",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_COMMON.tex",
+          "sha256": "ef5a3022b9718dccc08c1c64504e2369fc295bc6309b56e8197e0705d93639d8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_COMMON.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_COMMON.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_DEVICE.tex",
+          "sha256": "bcc223c2f76b9de0394c0f332923ecec7d81a2668afd1f34a33ff17b48ea0527",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_DEVICE.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_DEVICE.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_SOUND.tex",
+          "sha256": "6d43cdc5090c7356faa126eeac3e24d601f9b2483ed147f8564402ebd32d0ea4",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_SOUND.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_SOUND.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_SYSTEM.tex",
+          "sha256": "9a6cf8afd0cbcc076adcbb26519a79cfc283e421119f6c06b4d3a07a621f3a66",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_SYSTEM.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_SYSTEM.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Menu/OPT_VOICE.tex",
+          "sha256": "8fe24f2041740e6988b216d5e043c1d270ee3652f3cec8603b0485cb6694ea51",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OPT_VOICE.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OPT_VOICE.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_00.tex",
+          "sha256": "4ec40bc324c3e18215f67065f964e97a222d43a5806d4cda08ded274d5168b3a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_00.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_00.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_01.tex",
+          "sha256": "cf2f91f4d5c778606ae30d512b153da8beb9b44f2255c4b0679542476bac1773",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_01.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_01.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_02.tex",
+          "sha256": "3598cb5c4add1f5097dba9f6806c4a4f2ee6483fe043083047227dcf43862943",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_02.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_02.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_03.tex",
+          "sha256": "35009304be17a190cd778888c37b88456fcbde291d3b6ea139b286d9bc4632a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_03.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_03.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_04.tex",
+          "sha256": "461ef3973c3266a488350a69197798b7b3e6169cf383360b293cba9d5454e997",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_04.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_04.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_05.tex",
+          "sha256": "76c43593b4a7a1ae763a29e4a38772f746d2b63fbde90b70a861084a3c3099bc",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_05.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_05.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_06.tex",
+          "sha256": "b11fa35bdbab0c15ae8f794bae14e6767ff54d4e31d06252e41fe7d0b5ebb6a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_06.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_06.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_07.tex",
+          "sha256": "5445632730a1588cc56d01e69cc61d613c4a980df9030ab30bd2024db423709f",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_07.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_07.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/enemy_08.tex",
+          "sha256": "2ba8e9a1722274685c4813e3c99c97c545d8bf5bd443040d6ca224bbd418005b",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "enemy_08.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "enemy_08.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara00.tex",
+          "sha256": "d823cd6dd2998222a632ec4e6dce287d74cd75abb8d5e903fd0287e4d13823ed",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara00.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara00.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara01.tex",
+          "sha256": "8b57c3017d8e839082e0104d2709a512c4cbf7f59a7e6578a8a6cd20b4e3f3f8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara01.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara01.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara02.tex",
+          "sha256": "d3d5c97da29e9cab26584376bc1579ca783ecba0fd680ae71f82b255d3400181",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara02.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara02.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara03.tex",
+          "sha256": "bcec0c94738279e28e650da8a36b8131c63fe0bba76b7e011f65457f0aea6397",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara03.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara03.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara04.tex",
+          "sha256": "39c6ec5fbd9b47fea816de7f8ebed38630003a0052142f6874af6aad94bc2a36",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara04.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara04.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara05.tex",
+          "sha256": "a2486bb707b5f956d7995013052be86bc51d64c8cfcc7541b2d0e8432153a8f3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara05.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara05.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_chara06.tex",
+          "sha256": "acb685c94451a8062615cc8cfc5c72093f05994f2d90fbbce42cb9e345c1c098",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_chara06.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_chara06.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Parts.tex",
+          "sha256": "feee6ad87c55aa27211fac735a0f969a50cc4338c525609f51c60dd510c12360",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Result.tex",
+          "sha256": "90fcb9ab58986dfbb698dda9e046791a312261fd185035a60450a60d756ee901",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Result.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Result.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Select.tex",
+          "sha256": "21fe1dd7ec6fbb518f418796a330776b1ee7666a863e73348be7659783e6d1a3",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Select.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Select.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_SelectBG.tex",
+          "sha256": "2d884ff5cf106762676ed946a9fcc94a85329f89de10984b449b748e3a6fce0a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_SelectBG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_SelectBG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/MiniGame/MG_Tuto.tex",
+          "sha256": "91bbbd6bac172fd82fa14d92bae863a000ac4a170e7aaa993b49979b6f66b38a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "MG_Tuto.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "MG_Tuto.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_empty_game.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_empty_game.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_empty_game.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_empty_system.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_empty_system.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_empty_system.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game0.tex",
+          "sha256": "272a6d960e54ffe44ddff327c20a234f965930129266e30a8091f9ae5d204cf9",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game0.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game0.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game1.tex",
+          "sha256": "10e252a0109577e7bb220504568b9b813d31965e3f456be4931da843c19f4e6a",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game1.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game1.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game2.tex",
+          "sha256": "81ddce17e6bf594c0ea3bf8c1b27f20e78d1aa7b242d4be790e1fdb5a1ff2476",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game2.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game2.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game3.tex",
+          "sha256": "cdd8803993d9fddd5d06f9a55eb989a4809fa52f39a58270111dfb22c0db97b2",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game3.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game3.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game4.tex",
+          "sha256": "2551ac128f8c661c1ac84fee93069b9f122a0085f9fc4b62b73328b259ff09c1",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game4.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game4.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game5.tex",
+          "sha256": "dc3476ce68673e953f0b3132a34c10decc997ae5064e64b1b6d8c8d2598bab42",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game5.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game5.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_game6.tex",
+          "sha256": "dc3476ce68673e953f0b3132a34c10decc997ae5064e64b1b6d8c8d2598bab42",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_game6.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_game6.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/SaveIcon/icon_system.tex",
+          "sha256": "e13be99a9156883e88abc9df4863f9da5d3a0cdfe9c7dec91bbd3a517d1c1425",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon_system.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon_system.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Title/TTL_BG.tex",
+          "sha256": "5ba4e76c239896a14e273edf00b72a8d2a9b48725620c6dce0df1388edb3b507",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "TTL_BG.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "TTL_BG.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Title/TTL_Parts.tex",
+          "sha256": "97e74ee39857af55149af8dfdb336a3a46e8296514f78409ef7ddf414e9447a8",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "TTL_Parts.tex"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "TTL_Parts.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/Bg.pck",
+          "sha256": "8e57b945185a9f47ad97242a72e5328552e477c172a13d36c5e803c2338e1014",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Bust0.pck",
+          "sha256": "82af8bb49f382c45d6b68a169168282859b4ef74300857773eca4cc4ad7c1148",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bu001101.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu011308.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu012308.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053501.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053502.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053503.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053504.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu053505.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              },
+              "excludes": [
+                "bu001101.tex",
+                "bu011308.tex",
+                "bu012308.tex",
+                "bu053501.tex",
+                "bu053502.tex",
+                "bu053503.tex",
+                "bu053504.tex",
+                "bu053505.tex"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Bust1.pck",
+          "sha256": "0c8c7e925d5beb218e169c03c5387947d20e901f6ed95cc7aa4239ab7ebe3e2d",
+          "archive": {
+            "codec_id": "vn_psychedelica_packed_tex:compact-pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pbb-bust1-relative16-compact-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bu153501.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153502.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153503.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153504.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bu153505.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-zlib-packed-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              },
+              "excludes": [
+                "bu153501.tex",
+                "bu153502.tex",
+                "bu153503.tex",
+                "bu153504.tex",
+                "bu153505.tex"
+              ]
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Common/Thumbnail.pck",
+          "sha256": "51b45dfe0ba34146140b12bb79098adac41c307e0dbb01ea122e14348f779842",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Chapter.pck",
+          "sha256": "4105a552db2c59888ef51b294bfee8d14bef9f8a429dc1691e53a5d64bd6f52a",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/PatternFade.pck",
+          "sha256": "b374aa6ffb15a0335964886c9a19175ac1f2d5af1d3681fa36f6bc4853059b09",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_filename_texture:bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture-le20-bgra-plain-lz77-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/NowLoading/NowLoading001.pck",
+          "sha256": "970655dda589d73ea9361785aad4ec3cf6a4f0ff58de0a5953b418212b495174",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "nowloading_*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:sigless-loading",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-nowloading-sigless-bgra128-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/Exi_kp.pck",
+          "sha256": "86498fd084aeed40d5e39c0557083052e0afbeafbc56a971207f27b515129f47",
+          "archive": {
+            "codec_id": "vn_psychedelica_exi:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "black-exi-native-root-le20-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_exi:raw-bgra",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "black-exi-sigless-raw-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Script/database.bin",
+          "sha256": "90247c509093cba5ba82ca7f34585c6c1b3434d2fab2770adaf62d734890317d",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "database.bin"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "database.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_psychedelica_database:qualified-text-v4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "psychedelica-database-v4-qualified-text-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/Script/system.bin",
+          "sha256": "d00421ef7d5fe14cd8035cfb0cad00c4eb3d7a60638ce4d32e34dd5c90e84851",
+          "archive": {
+            "codec_id": "vn_filename_texture:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "system.bin"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "system.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_filename_texture:stsc4",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stsc-v4-pbb-utf8-message-choice-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/ENG/FontE.pck",
+          "sha256": "8e0c84e55b30c42a66d663572e624572b45a8766f19c9735e8a233bed9981604",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "FontE_data.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:font-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-english-debug-font-atlas-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "FontE.code",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "Data/DebugFont.pck",
+          "sha256": "c79a5705aae6e8ffff3a7253b38c4eecc4349d70aee8d06287640fe6f3675377",
+          "archive": {
+            "codec_id": "vn_filename_texture:pck",
+            "version": "1.0.0",
+            "config": {
+              "variant": "filename-pack-le20-align8-utf8-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DebugFont_data.tex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_psychedelica_packed_tex:font-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pbb-english-debug-font-atlas-bgra-v1"
+                }
+              }
+            },
+            {
+              "pattern": "DebugFont.code",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "Data/Movie/end1.movie",
+          "sha256": "ac80d8ea71943a8e10cbd732fa6ac5ff6ab2dc5ecdd92e98626c057ccbe24c22",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "end1.movie"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "end1.movie",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

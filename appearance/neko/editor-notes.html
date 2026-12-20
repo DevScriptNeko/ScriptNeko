@@ -1,0 +1,29 @@
+<!-- Sticky Notes -->
+<div id="sticky-backdrop" onclick="ScriptNekoEditor.actions.closeStickyMaximize()"></div>
+<div id="sticky-notes-panel" aria-label="Notes" data-i18n-aria-label="editor.notes" {% if module_access is defined and not module_access.get('notes',True) %}hidden{% endif %}>
+    <button type="button" id="sticky-tab" onclick="ScriptNekoEditor.actions.toggleStickyNotes()" aria-controls="sticky-body" aria-expanded="false" data-i18n-title="editor.notes" title="Notes">
+        <span class="sticky-tab-label" data-i18n="editor.notes">Notes</span>
+    </button>
+    <div id="sticky-body">
+        <div id="sticky-inner">
+            <div class="sticky-editor">
+                <div class="sticky-editor-toolbar">
+                    <label for="sticky-ta" data-i18n="notes.textLabel">Note</label>
+                    <div class="sticky-editor-actions">
+                        <button type="button" class="sticky-clear-btn" id="sticky-clear"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span data-i18n="notes.clear">Clear</span></button>
+                        <button type="button" class="sticky-tool-btn" id="sticky-maximize-btn" onclick="ScriptNekoEditor.actions.toggleStickyMaximize()" title="Maximize" aria-label="Maximize" data-i18n-title="notes.maximize" data-i18n-aria-label="notes.maximize"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+                        <button type="button" class="sticky-tool-btn" id="sticky-close" onclick="ScriptNekoEditor.actions.toggleStickyNotes()" data-i18n-title="notes.collapse" data-i18n-aria-label="notes.collapse" title="Collapse" aria-label="Collapse"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+                    </div>
+                </div>
+                <textarea id="sticky-ta" placeholder="Write your notes here…" data-i18n-placeholder="editor.notesPlaceholder" aria-describedby="sticky-text-hint"></textarea>
+                <div id="sticky-links"></div>
+                <div class="sticky-bottom">
+                    <div class="sticky-editor-meta"><span id="sticky-text-hint" data-i18n="notes.textHint">Plain text · use #key to link a dialogue.</span><span id="sticky-count"></span></div>
+                    <button type="button" class="sticky-done-btn" id="sticky-done" data-i18n="notes.done">Done</button>
+                    <div class="sticky-ft" id="sticky-ft" hidden></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_nanairo_named:steam-751450-named-en",
+      "name": "Nanairo Reincarnation - Named English scenes and art",
+      "version": "1.0.0",
+      "engine": "Silky variable directory / MES / AKB",
+      "edition": "Windows Steam App 751450, exact archive hashes",
+      "description": "Partial English fixed-width scenes and art rectangles. Only explicit native name operands are linked. Other content is preserved.",
+      "vndb_id": "v15473",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Script.arc",
+          "sha256": "61423cec5b50e71ddaf202873ad4100149045dca614f16be92d1739a6fceccea",
+          "archive": {
+            "codec_id": "vn_silky_nana:arc",
+            "config": {
+              "variant": "silky-directory-scenarios-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "*.mes",
+              "codec": {
+                "codec_id": "vn_nana_named:fixed-en",
+                "config": {
+                  "variant": "nano-fixed-en-explicit-name-v1"
+                },
+                "version": "1.0.0"
+              },
+              "excludes": [
+                "entry-0000.mes",
+                "entry-0001.mes",
+                "entry-0002.mes",
+                "entry-0003.mes",
+                "entry-0133.mes",
+                "entry-0134.mes",
+                "entry-0135.mes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "layer.arc",
+          "sha256": "c8c885bf4aee18fe8d185962d73e265bc830399822b0e2291b0069a8f39dac78",
+          "archive": {
+            "codec_id": "vn_silky_nana:arc",
+            "config": {
+              "variant": "silky-directory-layer-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.akb",
+              "codec": {
+                "codec_id": "vn_silky_nana:akb",
+                "config": {
+                  "variant": "akb-rectangles-v1"
+                },
+                "version": "1.0.0"
+              },
+              "excludes": [
+                "entry-0076.akb",
+                "entry-0077.akb",
+                "entry-0079.akb",
+                "entry-0355.akb",
+                "entry-0356.akb",
+                "entry-0467.akb",
+                "entry-0478.akb",
+                "entry-0480.akb",
+                "entry-0481.akb",
+                "entry-0482.akb",
+                "entry-0483.akb",
+                "entry-0484.akb",
+                "entry-0485.akb"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_nanairo_named:steam-751450-indexed-en",
+      "name": "Nanairo Reincarnation - Indexed English dialogue and all AKB layers",
+      "version": "1.1.0",
+      "engine": "Silky variable directory / MES / AKB",
+      "edition": "Windows Steam App 751450, exact archive hashes",
+      "description": "Indexed English MES with relocatable ASCII text, source name commands, all layer rectangles, opaque BGRX and solid fills. Requires vn_silky_nana.",
+      "vndb_id": "v15473",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Script.arc",
+          "sha256": "61423cec5b50e71ddaf202873ad4100149045dca614f16be92d1739a6fceccea",
+          "archive": {
+            "codec_id": "vn_nana_named:indexed-arc",
+            "config": {
+              "variant": "silky-directory-scenarios-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "*.mes",
+              "codec": {
+                "codec_id": "vn_nana_named:indexed-en",
+                "config": {
+                  "variant": "nanairo-indexed-en-v2"
+                },
+                "version": "1.0.0"
+              },
+              "excludes": [
+                "entry-0000.mes",
+                "entry-0001.mes",
+                "entry-0002.mes",
+                "entry-0003.mes",
+                "entry-0133.mes",
+                "entry-0134.mes",
+                "entry-0135.mes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "layer.arc",
+          "sha256": "c8c885bf4aee18fe8d185962d73e265bc830399822b0e2291b0069a8f39dac78",
+          "archive": {
+            "codec_id": "vn_nana_named:indexed-arc",
+            "config": {
+              "variant": "silky-directory-layer-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.akb",
+              "codec": {
+                "codec_id": "vn_nana_named:layer",
+                "config": {
+                  "variant": "akb-rectangles-v1"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

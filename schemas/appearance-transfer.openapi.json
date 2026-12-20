@@ -1,0 +1,186 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko portable appearance presets",
+    "version": "1.0.0",
+    "description": "Administrator-only transfer of appearance drafts. A preset contains the installed base theme ID, light and dark palette overrides, and normalized decoration images. It never contains or installs HTML, CSS, JavaScript, Jinja templates or other executable theme source. The base theme must be installed separately. Import stages validated images and returns form values without changing saved appearance configuration; applying the values requires the existing conditional appearance settings command."
+  },
+  "security": [
+    {
+      "session": [],
+      "csrf": []
+    }
+  ],
+  "paths": {
+    "/api/v1/settings/appearance/export": {
+      "post": {
+        "operationId": "exportAppearancePreset",
+        "summary": "Download the current appearance draft as a ZIP",
+        "description": "Current administrator session, same-origin and CSRF required; authorization is checked again after archive preparation. No query parameters. Exact JSON body with template and customization; 4 KiB raw request limit. Values come from the current form, so unsaved color/image changes can be exported. Every referenced custom image must exist in local appearance storage. Images are deduplicated by SHA-256 identity and included unchanged as metadata-free RGB JPEGs or RGBA PNGs preserving transparency; default theme graphics remain provided by the installed base theme. The archive has appearance.json plus at most two images/<sha256>.jpg or .png entries, each image at most 8 MiB. JPEG-only archives use version 1 for compatibility; archives containing PNG use version 2. ZIP size is bounded to 16842752 bytes (16 MiB + 64 KiB). No saved configuration changes and no automatic retry. See docs/development/APPEARANCE_SETTINGS.md.",
+        "parameters": [
+          { "$ref": "#/components/parameters/RequestId" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AppearanceValues" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Data-only ZIP preset. The attachment filename is <theme>_scriptneko_theme.zip, where <theme> is the requested installed theme ID.",
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment download using the requested theme ID, for example attachment; filename=neko_scriptneko_theme.zip.",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary",
+                  "description": "Version 1 (JPEG only) or version 2 (JPEG/PNG) appearance preset ZIP; up to 16842752 bytes. Its appearance.json manifest follows AppearanceManifest."
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/Invalid" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "413": { "$ref": "#/components/responses/TooLarge" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/api/v1/settings/appearance/import": {
+      "post": {
+        "operationId": "importAppearancePreset",
+        "summary": "Validate a ZIP and return an appearance draft",
+        "description": "Current administrator session, same-origin and CSRF required; authorization is checked again immediately before publishing validated image bytes to local appearance storage. No query parameters. Exactly one multipart archive file and no other fields. The archive may be at most 16842752 bytes, with up to 64 KiB extra multipart overhead. Accepts version 1 (JPEG only) and version 2 (JPEG/PNG) data-only presets referencing an already installed base theme. Validates exact manifest keys, palette token/color contracts, metadata-free JPEG or RGBA PNG pixels, matching filename extensions, image digests and exact deduplicated archive membership; rejects traversal paths, symlinks, directories, duplicate entries, encrypted ZIPs, unsupported compression, extra source files and oversized content. Maximum three entries: appearance.json up to 16 KiB and up to two images/<sha256>.jpg or .png files, each up to 8 MiB and 1920 pixels per edge. Returns staged form values only; saved theme selection and configuration stay unchanged until the caller explicitly submits the existing conditional appearance command. Local image storage quota failures are HTTP 413. Clients must also handle non-JSON transport failures. See docs/development/APPEARANCE_SETTINGS.md.",
+        "parameters": [
+          { "$ref": "#/components/parameters/RequestId" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [ "archive" ],
+                "properties": {
+                  "archive": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "A ScriptNeko version 1 or 2 appearance ZIP, up to 16842752 bytes. Filename and browser MIME type are not trusted for archive validation."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Archive validated and referenced images staged. Returned values fill the appearance form; no saved configuration or appearance revision is changed.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ImportReceipt" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/Invalid" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "413": { "$ref": "#/components/responses/TooLarge" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaType" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "RequestId": {
+        "in": "header",
+        "name": "X-Request-ID",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,64}$"
+        }
+      }
+    },
+    "schemas": {
+      "AppearanceValues": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "template", "customization" ],
+        "properties": {
+          "template": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "description": "ID of a base theme already installed in the application."
+          },
+          "customization": {
+            "$ref": "frontend.openapi.json#/components/schemas/AppearanceCustomization"
+          }
+        }
+      },
+      "ImportReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "success", "values" ],
+        "properties": {
+          "success": { "const": true },
+          "values": { "$ref": "#/components/schemas/AppearanceValues" }
+        }
+      },
+      "AppearanceManifest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "format", "version", "template", "customization" ],
+        "description": "UTF-8 appearance.json at the ZIP root, up to 16 KiB. Duplicate JSON keys and non-finite numbers are invalid. Each custom image identity refers to exactly one deduplicated images/<sha256>.jpg entry in version 1, or .jpg/.png in version 2. The extension must match the validated pixels; null image slots use the installed base theme's defaults.",
+        "properties": {
+          "format": { "const": "scriptneko.appearance" },
+          "version": { "type": "integer", "enum": [ 1, 2 ] },
+          "template": { "$ref": "#/components/schemas/AppearanceValues/properties/template" },
+          "customization": { "$ref": "frontend.openapi.json#/components/schemas/AppearanceCustomization" }
+        }
+      }
+    },
+    "responses": {
+      "Invalid": {
+        "description": "Invalid fields, unsupported query, invalid archive/manifest/image bytes, or missing installed base theme. code=invalid; non-JSON transport failures are possible.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      },
+      "Unauthorized": {
+        "description": "A current authenticated browser session is required.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      },
+      "Forbidden": {
+        "description": "Administrator authority, same-origin validation or CSRF check failed.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      },
+      "TooLarge": {
+        "description": "Request, compressed/expanded archive, manifest, image count/size/dimensions or local image storage quota exceeded. code=too_large; the body may be a non-JSON server transport error.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      },
+      "UnsupportedMediaType": {
+        "description": "The request uses an unsupported media type.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      },
+      "Unavailable": {
+        "description": "Appearance registry or local image storage is unavailable. code=unavailable.",
+        "content": { "application/json": { "schema": { "$ref": "frontend.openapi.json#/components/schemas/Failure" } } }
+      }
+    },
+    "securitySchemes": {
+      "session": { "type": "apiKey", "in": "cookie", "name": "session" },
+      "csrf": { "type": "apiKey", "in": "header", "name": "X-CSRF-Token" }
+    }
+  }
+}

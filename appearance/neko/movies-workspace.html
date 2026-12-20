@@ -1,0 +1,170 @@
+<section class="v3-page-panel sn-movies" id="movies-workspace" data-v3-panel="movies" aria-labelledby="movies-title"
+         data-hash-worker="{{ url_for('static', filename='game-assets-detection-worker.js') }}" hidden>
+  <input id="movies-directory" type="file" webkitdirectory multiple hidden>
+  <input id="movies-media" type="file" accept="video/*,.webm,.mp4,.ogv,.mov,.mkv" hidden>
+  <input id="movies-file" type="file" accept=".srt,.vtt,.ass" hidden>
+  <div class="mv-toolbar"><header class="mv-header">
+    <h2 id="movies-title" data-i18n="moduleAccess.module.movies">Videos</h2>
+    <div class="mv-catalog">
+      <select id="movies-catalog" data-i18n-aria-label="movies.tracks" aria-label="Project videos and subtitles"></select>
+      <button id="movies-refresh" type="button" class="mv-icon" data-i18n-title="diagnostics.refresh" data-i18n-aria-label="diagnostics.refresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3"/></svg>
+      </button>
+    </div>
+    <button id="movies-folder" type="button" data-i18n="gameApply.chooseFolder" hidden>Choose folder</button>
+    <button id="movies-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg><span data-i18n="movies.open">Open video</span></button>
+    <button id="movies-save" type="button" class="mv-primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg><span data-i18n="editor.save">Save</span></button>
+  </header>
+  <div class="mv-notice"><span id="movies-name" dir="auto"></span><span id="movies-status" role="status"></span></div>
+  </div>
+  <div class="mv-layout">
+    <div class="mv-left">
+      <div class="mv-stage" id="movies-stage">
+        <video id="movies-video" controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="metadata" hidden></video>
+        <div id="movies-intro" class="mv-intro">
+          <button type="button" id="movies-browse" class="mv-browse">
+            <svg viewBox="0 0 68 56" aria-hidden="true"><rect x="3" y="6" width="62" height="44" rx="8"/><path d="M14 6v44M54 6v44M3 17h11M3 28h11M3 39h11M54 17h11M54 28h11M54 39h11"/><path d="m29 19 14 9-14 9z" fill="currentColor"/></svg>
+            <span data-i18n="movies.open">Open video</span>
+          </button>
+          <p data-i18n="movies.local">The video stays on this device. Only subtitles and file details are saved to the project.</p>
+        </div>
+        <div id="movies-preview" class="mv-preview" data-i18n-aria-label="movies.preview" dir="auto"></div>
+        <button id="movies-full" class="mv-full mv-icon" type="button" data-i18n-title="graphics.openFullscreen" data-i18n-aria-label="graphics.openFullscreen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg>
+        </button>
+      </div>
+      <div class="mv-card mv-strip">
+        <div class="mv-tools">
+          <span class="mv-label" data-i18n="movies.timeline">Timeline</span>
+          <output id="movies-clock" dir="ltr">00:00:00.000</output>
+          <span id="movies-duration" dir="ltr"></span>
+          <button id="movies-add" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span data-i18n="movies.add">Add subtitle</span></button>
+        </div>
+        <div class="mv-track" dir="ltr">
+          <canvas id="movies-blocks" aria-hidden="true"></canvas>
+          <input type="range" min="0" max="1" value="0" step="1" id="movies-seek" data-i18n-aria-label="movies.timeline" disabled>
+          <i id="movies-head" aria-hidden="true"></i>
+        </div>
+      </div>
+      <section id="movies-motion" class="mv-card mv-motion" aria-labelledby="movies-motion-title" hidden>
+        <div class="mv-motion-head">
+          <h3 id="movies-motion-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 7-8 7 8-7 8ZM15 4l7 8-7 8"/></svg>
+            <span data-i18n="movies.motion.title">Animation</span>
+            <span id="movies-key-count" dir="ltr">0</span>
+          </h3>
+          <button type="button" class="mv-icon" id="movies-motion-play" data-i18n-title="movies.motion.preview" data-i18n-aria-label="movies.motion.preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor"/><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+          </button>
+          <select id="movies-preset" data-i18n-aria-label="aiTeam.preset">
+            <option value="" data-i18n="aiTeam.preset">Preset</option>
+            <option value="fade" data-i18n="movies.motion.fade">Fade in and out</option>
+            <option value="slide" data-i18n="movies.motion.slide">Slide in</option>
+            <option value="zoom" data-i18n="movies.motion.zoom">Zoom in</option>
+          </select>
+          <select id="movies-easing" data-i18n-aria-label="movies.motion.title">
+            <option value="linear" data-i18n="movies.motion.linear">Linear</option>
+            <option value="smooth" data-i18n="movies.motion.smooth">Smooth</option>
+          </select>
+          <button type="button" class="mv-icon" id="movies-motion-undo" data-i18n-title="editor.undo" data-i18n-aria-label="editor.undo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-3"/></svg>
+          </button>
+          <button type="button" class="mv-icon" id="movies-motion-reset" data-i18n-title="movies.motion.reset" data-i18n-aria-label="movies.motion.reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <div class="mv-key-row" dir="ltr">
+          <button type="button" class="mv-icon" id="movies-key-prev" data-i18n-title="graphics.previous" data-i18n-aria-label="graphics.previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5l-8 7 8 7M5 5v14"/></svg>
+          </button>
+          <div class="mv-key-strip">
+            <input id="movies-key-time" type="range" min="0" max="10000" value="0" step="1" data-i18n-aria-label="movies.timeline">
+            <div id="movies-key-marks"></div>
+            <i id="movies-key-cursor"></i>
+          </div>
+          <button type="button" class="mv-icon" id="movies-key-next" data-i18n-title="graphics.next" data-i18n-aria-label="graphics.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 8 7-8 7M19 5v14"/></svg>
+          </button>
+          <button type="button" class="mv-icon" id="movies-key-toggle" data-i18n-title="movies.motion.add" data-i18n-aria-label="movies.motion.add">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M8 12h8"/><path class="mv-plus" d="M12 8v8"/></svg>
+          </button>
+        </div>
+        <fieldset id="movies-transform">
+          <label>X (%)<input type="number" dir="ltr" name="x" min="0" max="100" step="0.01"></label>
+          <label>Y (%)<input type="number" dir="ltr" name="y" min="0" max="100" step="0.01"></label>
+          <label><span data-i18n="movies.motion.scale">Scale</span> (%)<input type="number" dir="ltr" name="scale" min="10" max="500"></label>
+          <label><span data-i18n="movies.motion.rotation">Rotation</span> (°)<input type="number" dir="ltr" name="rotation" min="-360" max="360"></label>
+          <label><span data-i18n="movies.motion.opacity">Opacity</span> (%)<input type="number" dir="ltr" name="opacity" min="0" max="100"></label>
+          <label><span data-i18n="movies.motion.layer">Layer</span><input type="number" dir="ltr" name="layer" min="0" max="99"></label>
+        </fieldset>
+        <p id="movies-motion-hint" data-i18n="movies.motion.hint">Drag the subtitle, move the playhead, then drag again.</p>
+      </section>
+      <details class="mv-card mv-style">
+        <summary data-i18n="movies.style">Subtitle style</summary>
+        <fieldset id="movies-style" disabled>
+          <label><span data-i18n="movies.size">Font size</span><input type="number" min="16" max="96" name="fontSize" value="48"></label>
+          <label><span data-i18n="editor.drawColor">Color</span><input type="color" name="color" value="#ffffff"></label>
+          <label><span data-i18n="movies.outline">Outline</span><span class="mv-tools">
+            <input type="color" name="outlineColor" value="#000000" data-i18n-aria-label="movies.outline">
+            <input type="number" name="outline" min="0" max="6" value="2" data-i18n-aria-label="movies.outline">
+          </span></label>
+          <select name="alignment" data-i18n-aria-label="movies.style">
+            <option value="8" data-i18n="movies.top">Top</option>
+            <option value="5" data-i18n="movies.center">Center</option>
+            <option value="2" data-i18n="movies.bottom" selected>Bottom</option>
+          </select>
+          <label class="mv-check"><input type="checkbox" name="bold"><b data-i18n="movies.bold">Bold</b></label>
+        </fieldset>
+      </details>
+      <button type="button" class="mv-remove" id="movies-remove" data-i18n-title="movies.remove" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6M14 11v6"/></svg>
+        <span data-i18n="common.delete">Delete</span> · <span data-i18n="movies.subtitles">Subtitles</span>
+      </button>
+    </div>
+    <div class="mv-card mv-cues">
+      <div class="mv-tools">
+        <h3 data-i18n="movies.subtitles">Subtitles</h3><span id="movies-count" dir="ltr">0</span>
+        <button type="button" id="movies-import" data-i18n="v3.glossary.import" disabled>Import</button>
+        <div class="mv-export">
+          <select id="movies-format" data-i18n-aria-label="v3.glossary.export"><option>SRT</option><option>VTT</option><option>ASS</option></select>
+          <button id="movies-export" type="button" data-i18n="v3.glossary.export" disabled>Export</button>
+        </div>
+      </div>
+      <p id="movies-motion-plain" data-i18n="movies.motion.plain" hidden>Choose ASS to export animation. SRT and VTT keep text and timing only.</p>
+      <div class="mv-list" id="movies-list" data-i18n-aria-label="movies.subtitles" role="group"></div>
+      <div class="mv-empty" id="movies-empty">
+        <svg viewBox="0 0 44 36" aria-hidden="true"><rect x="2" y="3" width="40" height="30" rx="6"/><path d="M8 19h6m4 0h18M8 25h13m4 0h11"/></svg>
+        <p data-i18n="movies.empty">Import subtitles or add the first line at the playhead.</p>
+        <small>SRT · VTT · ASS</small>
+      </div>
+      <fieldset id="movies-edit" disabled hidden>
+        <p id="movies-timing-warning" role="alert" hidden data-i18n="movies.badTiming"></p>
+        <div class="mv-times">
+          {% for side in ['start','end'] %}
+          <div>
+            <label for="movies-{{ side }}" data-i18n="movies.{{ side }}">{{ side|capitalize }}</label>
+            <div class="mv-tools">
+              <input id="movies-{{ side }}" aria-describedby="movies-timing-warning" dir="ltr" type="text" inputmode="text" maxlength="12" placeholder="00:00:00.000">
+              <button id="movies-{{ side }}-now" type="button" class="mv-icon" data-i18n-aria-label="movies.now" data-i18n-title="movies.now">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <label id="movies-original"><span data-i18n="editor.source">Source</span><textarea rows="2" id="movies-source" dir="auto" readonly></textarea></label>
+        <label><span data-i18n="editor.translation">Translation</span><textarea rows="3" id="movies-text" dir="auto" maxlength="4096"></textarea></label>
+        <div class="mv-tools">
+          <button id="movies-split" type="button" data-i18n="movies.split">Split at playhead</button>
+          <button id="movies-delete" type="button" data-i18n="common.delete">Delete</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+  <dialog id="movies-confirm" aria-labelledby="movies-question">
+    <form method="dialog">
+      <p id="movies-question"></p>
+      <div class="mv-tools"><button value="cancel" data-i18n="common.cancel" autofocus>Cancel</button><button value="yes" class="mv-primary" data-i18n="dialogs.confirm">Confirm</button></div>
+    </form>
+  </dialog>
+</section>

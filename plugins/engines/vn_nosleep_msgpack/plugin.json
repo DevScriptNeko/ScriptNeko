@@ -1,0 +1,52 @@
+{
+  "api_version": 2,
+  "capabilities": [
+    "formats",
+    "package_codecs"
+  ],
+  "description": "Plain local MessagePack text maps with native PsyncA v35/v47 actor linkage and conservative line preservation.",
+  "enabled_by_default": false,
+  "entrypoint": "plugin.py",
+  "formats": [
+    "vn_nosleep_msgpack:text",
+    "vn_nosleep_msgpack:linked-text",
+    "vn_nosleep_msgpack:zero-string-map",
+    "vn_nosleep_msgpack:somnium2-mixed-linked-text",
+    "vn_nosleep_msgpack:somnium2-literal-map",
+    "vn_nosleep_msgpack:controlled-map",
+    "vn_nosleep_msgpack:controlled-linked-text",
+    "vn_nosleep_msgpack:controlled-linked-english-ui",
+    "vn_nosleep_msgpack:somnium2-character-ids",
+    "vn_nosleep_msgpack:english-lock-text",
+    "vn_nosleep_msgpack:english-extra-message-text",
+    "vn_nosleep_msgpack:localized-extra-message-text",
+    "vn_nosleep_msgpack:measured-label-text",
+    "vn_nosleep_msgpack:safe-english-text",
+    "vn_nosleep_msgpack:safe-localized-text",
+    "vn_nosleep_msgpack:optional-e4-english-text",
+    "vn_nosleep_msgpack:optional-e4-localized-text"
+  ],
+  "id": "vn_nosleep_msgpack",
+  "min_sdk": "2.24.0",
+  "name": "PsyncA native MessagePack text and actor links",
+  "package_codecs": [
+    "vn_nosleep_msgpack:native-actors",
+    "vn_nosleep_msgpack:somnium2-native-actors",
+    "vn_nosleep_msgpack:somnium2-mixed-native-actors",
+    "vn_nosleep_msgpack:controlled-native-actors",
+    "vn_nosleep_msgpack:controlled-native-paired-english-actors",
+    "vn_nosleep_msgpack:controlled-native-paired-english-ui",
+    "vn_nosleep_msgpack:english-lock-package",
+    "vn_nosleep_msgpack:english-extra-message-package",
+    "vn_nosleep_msgpack:localized-extra-message-package",
+    "vn_nosleep_msgpack:measured-label-package",
+    "vn_nosleep_msgpack:safe-english-package",
+    "vn_nosleep_msgpack:safe-localized-package",
+    "vn_nosleep_msgpack:timeline-english-package",
+    "vn_nosleep_msgpack:timeline-localized-package",
+    "vn_nosleep_msgpack:optional-e4-english-package",
+    "vn_nosleep_msgpack:optional-e4-localized-package"
+  ],
+  "settings": {},
+  "version": "0.14.0"
+}

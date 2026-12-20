@@ -1,0 +1,112 @@
+# Document import and synchronization
+
+[OpenAPI](../../schemas/document-imports.openapi.json), [batch/retry decision](../adr/0029-document-import-batches.md).
+
+`DocumentImports` owns preview/apply and synchronization. `DocumentTransfers` uses existing recipes/format registry, bounded reads, durable plans, baseline and write transaction. There is no second parser. `EditService` still writes existing-text changes/history/TM/outbox. `project_session` determines actor/current project.
+
+## Source selection and transport
+
+All operations below are POST under `/api/v1/projects/{project_id}`, requiring session/CSRF/permitted origin. No query parameters or client actor/project-folder/role fields.
+
+1. Read `/files`. document_id identifies a registered document; a source discovered only on disk may have document_id: null.
+2. Call `/import-plans` with `{"document_id":"..."}` or `{"source_key":"dialogue/file.json"}`. Optional recipe_name selects an assigned recipe; null retains previous selection or detects format. source_key is project-relative, not an arbitrary server path. Use `/`, no `..`, absolute paths or filesystem links.
+3. Response contains success/project_id/plan: id/document_id/file_key/recipe_name/changes. Each change has key/kind/incoming/current; kinds new/source_changed/target_changed/missing. current exposes only id/source_text/target_text/revision, no author IP. Preview may register document identity/plan but never changes entries. No differences and unchanged recipe yields id: null: do not apply.
+4. POST `/import-plans/{plan_id}/apply` with `{"choices":{"key":"import"}}`. Supply exactly every plan key, each import or keep. Missing allows keep only: import never deletes entries/history/attachments. Entire plan is one transaction.
+5. Receipt returns success: true, operation_id equal to plan_id, entries with changed text. New source-only entries may be absent; refetch catalogue/entries through read API.
+
+Example for new source:
+
+```javascript
+const preview = await projectApi('/import-plans', 'POST', {source_key:'scene.json'});
+const plan = preview.plan;
+// The product must show differences and collect the user decision.
+const choices = Object.fromEntries(plan.changes.map(change =>
+    [change.key, change.kind === 'new' ? 'import' : 'keep']));
+if (plan.id) await projectApi('/import-plans/' + plan.id + '/apply', 'POST', {choices});
+```
+
+Multiple matches return 400 `code:ambiguous_recipe`, with current.recipes for explicit choice; never silently choose first. Other format/storage errors expose no raw exceptions/paths. HTTP: 400 validation/format; 401/403 current access; 404 missing/cross-project target; 409 stale plan or changed choices after execution; 413 format limit; 423 entry lock; 503 DB/I/O.
+
+## Identity, authorization and conflicts
+
+Plan belongs to actor and project/document ID. Authorization precedes I/O, plan persistence, apply transaction and old-receipt reads. Cross-project document IDs cannot select targets. Identity change during preview conflicts. Existing policy permits members/unlocked guests to add units/import targets; replacing existing source requires administrator. EditService locks/roles remain. Deactivation/grant removal/guest-password rotation also deny retry.
+
+Plan binds source/output bytes, recipe, every entry revision, project languages/recipe assignments and entire preceding baseline. Any change invalidates apply, including keep decisions without text revision. After conflict create/review a new preview; never blindly transfer choices.
+
+Receipt/baseline commit with changes. Identical replay returns saved result; changed choices return 409. Historical receipt proves prior write without overwriting later changes or granting a role. Outbox may publish later. Hook-cache invalidation failures are logged without turning committed writes into apparent failures; retry reattempts invalidation. HookLookup clears cache before signaling native; emission failure cannot restore stale index. Earlier failure needs retried invalidation or cache reconstruction on restart.
+
+## Batch synchronization
+
+POST `/document-sync` accepts `{"sources":[{"document_id":"..."},{"source_key":"new.json"}]}`: 1–25 selectors, no identical duplicates. Client chooses missing: false catalogue files and sends successive batches. Service previews without reproposing previously reviewed differences. It auto-applies only when every change is new; any conflict leaves the whole document for explicit review.
+
+Each results element has source/status:
+
+- synchronized: file_key/document_id/count of source units, not new writes.
+- review: file_key/document_id/plan_id/count:0.
+- error: code/safe error/optional recipes.
+
+Outer success: true means completed batch response; partial: true means element errors. Inspect every result. Commit scope is one document; a later failure does not roll back earlier files. DB/transport failure may interrupt response after partial commits. Re-sync recomputes state without duplicates or forced conflict overwrite; it does not replay one historical whole-batch result.
+
+Browser permits one synchronization at a time. Stop waits for in-flight batch, prevents next request, and never rolls back commits. Timeout does not prove server cancellation. This is not a durable job promising resume after tab closure.
+
+## Client and acceptance boundaries
+
+Preview binds view owner/generation; late results cannot open over another dialogue. Apply blocks repeated clicks/closing. Uncertain/malformed ACK freezes choices and retains plan for identical retry. Closing uncertainty needs explicit discard. Tab memory is not a durable reload queue. Post-import catalogue refresh does not switch files after user navigation; existing editor draft protection remains.
+
+R02/F18.2 native review/recipe dialogs have accessible names. Mobile drawer delegates Escape/Tab to open dialog, so cancellation does not close the underlying drawer. Recipe selection transfers original trigger to review; cancel/Escape/apply return focus there even after intermediate dialog removal. Escape removes selection dialog like Cancel. Before disabling controls, saving focuses dialog; errors focus retry only when focus remained on dialog. Frozen choices/uncertain ACK semantics remain.
+
+Keyboard acceptance covers 390/1280, cancellation, recipe selection and lost-response retry. A 26-change fixture checks two pages of 25, preserved choices, two writes/24 keeps. This is paging, not large-file benchmarking. Ambiguous-format error is stubbed; following preview/writes use real API/test DB.
+
+Original M04aa added no DDL (then SQLite V11), extending plan JSON with project ID/context. Old contextless plans need new preview, never current-language assignment. Entries/baselines remain. Three folder endpoints were removed without aliases; update process/refresh tabs.
+
+Format limits: 64 MiB/file, 100,000 units; EditService transaction: at most 10,000 changed texts. Split over-limit files or reduce selected edits. Hash checks do not lock external editors: subsequent external writes appear at next preview. Tests do not prove power-loss behavior.
+
+R02/F18.3 clarifies that new source-only units are not text edits; source replacement/imported target count toward 10,000. Exceeding limit rolls back whole transaction, including earlier new entries, without history/baseline/receipt. After explicit rejection, reduce to 10,000 edits and retry same plan; after uncertain ACK preserve identical intent. A plan is never silently split across commits.
+
+Local/team HTTP test rejects 10,001 edits plus new entry, verifies full rollback, then saves 10,000 plus new entry and replays without duplicate history. Real JSON-parser test accepts exactly 64 MiB/100,000 units/1,000,000 source characters and rejects each plus one. Byte fixture pads valid JSON with spaces; it is not a complex-document/process-memory benchmark.
+
+Arrow keys within a native dialog do not navigate the editor beneath it; navigation resumes after close. Gallery shortcuts without native dialog remain. Evidence: test_document_imports.py local/team, test_document_transfers.py, test_document_transfers_ui.cjs, test_file_catalog_ui.cjs; [results](../implementation/PROGRESS.md). Private data are not fixtures.
+
+Since M04af, internal DocumentTransfers surface is import or review; plans bind it and apply verifies it before replay. Public import clients cannot choose surface. ReviewDocuments uses member policy at all boundaries and imports only new units, leaving existing conflicts. Old plans default to import. [Review preparation](REVIEW_DOCUMENTS.md).
+
+## R02/F18.3 measured fixture — 1 October 2026
+
+Isolated ImportLarge: 1,001 entries, 332,123 UTF-8 source bytes with Polish/Japanese text, 41 pages of up to 25 selects, 1,000 changes/one keep. Local Windows, test server 20136, one worker, one attempt per engine/width, height 844. Functional measurement only, no percentiles/SLA.
+
+| Engine | Width | Plan HTTP (ms) | Plan → DOM (ms) | Page median (ms) | Apply HTTP (s) |
+|---|---:|---:|---:|---:|---:|
+| chromium | 390 | 227.8 | 287.9 | 1.5 | 9.27 |
+| chromium | 1280 | 213.0 | 266.3 | 1.6 | 9.36 |
+| firefox | 390 | 227.0 | 274.0 | 3.0 | 9.81 |
+| firefox | 1280 | 237.0 | 281.0 | 3.0 | 9.46 |
+| webkit | 390 | 203.0 | 239.0 | 3.0 | 11.28 |
+| webkit | 1280 | 197.0 | 236.0 | 3.0 | 10.90 |
+
+Plan HTTP includes request/response; Plan→DOM includes openImportReview form construction, not visible-pixel time. Page median covers 40 synchronous DOM rebuilds, excluding paint. Apply HTTP excludes later editor refresh. Plan is about 1.47 MB JSON, apply response about 1.04 MB: client pages DOM but downloads entire plan. Format limits do not bound response size/memory. Values depend on machine/load/tests; 390 viewport is not a phone. All six trials confirmed 1,001 choices, 1,000 changes/revision increments and unchanged kept entry. F18.4 profiles write cost below. Atomicity is not bypassed through hidden batching. Full local evidence: PROGRESS, `.artifacts/r02-import-measurements.json`.
+
+## R02/F18.4 write profiling and improvement — 1 October 2026
+
+[profile_document_import.py](../../tools/profile_document_import.py) builds a temporary synthetic app, profiles real apply HTTP-test-client request, and never connects to active server/installation data. Run from repository root in development environment:
+
+```powershell
+.venv/Scripts/python.exe tools/profile_document_import.py --edits 1000 --profile local --output .artifacts/import-profile
+```
+
+Output directory must be new; creates apply.prof/profile.txt/summary.json. Optional team uses fixture administrator. Fixture: 1,001 sources, 317,112 bytes, 1,000 changes/one keep; verifies result/history/event counts. No background worker: request delivers first 100 events to two core recipients, leaving 900 queued. This measures response, not full outbox drain. UI fixture has extra example plugins/different keys, so its timings are not directly comparable with cProfile.
+
+Before: 4.672 s/request, including 3.607 s post-commit publication. 202 SQLite commits covered import/recipient registration/200 individual ACKs. ACK groups of at most 25 reduced this to 10 commits and 1.401 s on identical fixture. Callbacks remain outside DB transaction. Import/history/TM/receipt atomicity and queue limits are unchanged. Group-failure retry: [EDITS](EDITS.md), [JOBS](JOBS.md).
+
+Repeated F18.3 UI fixture: same 1,001 entries/1,000 changes, 390/1280, three Windows engines. Individual synthetic measurements:
+
+| Engine | Width | Before apply (s) | After apply (s) |
+|---|---:|---:|---:|
+| Chromium | 390 | 9.27 | 2.42 |
+| Chromium | 1280 | 9.36 | 2.57 |
+| Firefox | 390 | 9.81 | 2.66 |
+| Firefox | 1280 | 9.46 | 2.79 |
+| WebKit | 390 | 11.28 | 1.81 |
+| WebKit | 1280 | 10.90 | 1.93 |
+
+These are observed response times under variable machine load, neither SLA nor engine ranking. Profiling/commit-count regression establish cause. Payload/client behavior remain. Logs: `.artifacts/r02-import-profile-{before,after}/`, `.artifacts/r02-import-fast-{chromium,firefox,webkit}.txt`, `.artifacts/r02-import-fast-measurements.json`.
+
+Acceptance: 54 editing/import/transfer/export-independence tests, including commit failure/restart/callback interruption/per-recipient backoff; four UI scenarios per engine (large fixture twice, lost response, malformed ACK). Not full regression/physical phones/private projects/power-loss testing. API/SDK/schema unchanged.

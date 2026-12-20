@@ -1,0 +1,41 @@
+{
+  "record_kind": "historical-evidence",
+  "recorded_date": "2026-09-10",
+  "status": "Historical observations; not a current acceptance report.",
+  "current_reference": "docs/en/development/architecture.md",
+  "scope": "Isolated Flask fixture, no production requests or writes",
+  "checks": [
+    {
+      "case": "anonymous_project_read",
+      "status": 200,
+      "marker_returned": true
+    },
+    {
+      "case": "anonymous_sibling_prefix_read",
+      "status": 200,
+      "marker_returned": true
+    },
+    {
+      "case": "anonymous_status_write",
+      "status": 200,
+      "write_called": true
+    },
+    {
+      "case": "ungranted_user_file_list",
+      "status": 200,
+      "success": true,
+      "acl_called": false
+    },
+    {
+      "case": "admin_config_contains_server_credentials",
+      "status": 200,
+      "session_secret_present": true,
+      "bootstrap_password_present": true
+    },
+    {
+      "case": "hook_accepts_forwarded_loopback_request",
+      "status": 200,
+      "success": true
+    }
+  ]
+}

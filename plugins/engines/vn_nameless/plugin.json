@@ -1,0 +1,27 @@
+{
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "version": "1.0.0",
+  "enabled_by_default": false,
+  "id": "vn_nameless",
+  "name": "Nameless local Unity assets",
+  "description": "Local English tables and inline textures from v9 serialized files and UnityRaw.",
+  "entrypoint": "plugin.py",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_nameless:tables"
+  ],
+  "archive_codecs": [
+    "vn_nameless:v9",
+    "vn_nameless:loose"
+  ],
+  "image_codecs": [
+    "vn_nameless:texture",
+    "vn_nameless:bmp"
+  ],
+  "settings": {}
+}

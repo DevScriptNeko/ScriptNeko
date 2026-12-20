@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ons_bottom_of_heart:windows-en",
+      "version": "1.0.0",
+      "name": "From the Bottom of the Heart — English",
+      "engine": "ONScripter",
+      "edition": "Windows · al|together 2008 · English",
+      "source_locales": [
+        "en"
+      ],
+      "description": "English story with source-backed speaker labels. Use original 0.txt and arc.nsa. Include icon.png.",
+      "sources": [
+        {
+          "name": "0.txt",
+          "sha256": "e979e1addb9fea48188ff9a8cd76a37258886f3ea0950a8d0cf7c27df4de557f",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.txt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ons_english:plain-story",
+                "version": "1.0.0",
+                "config": {
+                  "edition": "bottom-of-heart"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "2b627912e958a71ba04af2d6be59c27a3cf59ef727cf2457cfd14ef211c0004d",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-raw-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "icon.png",
+          "sha256": "f4f78676383cb483e114f672216bc98fcf7e6b678be48a2e13d027b5899448d6",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<dialog id="game-patch-dialog" class="sn-game-patch-dialog" aria-labelledby="game-patch-heading">
+    <form id="game-patch-form" class="sn-game-patch-form">
+        <header class="sn-game-patch-header">
+            <div><span class="sn-game-patch-eyebrow" data-i18n="gamePatch.eyebrow">RELEASE TO PLAYERS</span><h2 id="game-patch-heading" data-i18n="gamePatch.title">Create patch</h2></div>
+            <button type="button" id="game-patch-close" class="sn-game-patch-icon" aria-label="Close" data-i18n-aria-label="common.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </header>
+        <div class="sn-game-patch-body">
+            <section class="sn-game-patch-fields" aria-label="Release settings" data-i18n-aria-label="gamePatch.settings">
+                <div class="sn-game-patch-row"><label><span data-i18n="gamePatch.name">Patch name</span><input id="game-patch-name" name="title" required maxlength="160" autocomplete="off"></label><label class="sn-game-patch-version"><span data-i18n="gamePatch.version">Version</span><input name="version" required maxlength="40" value="1.0.0" autocomplete="off"></label></div>
+                <div class="sn-game-patch-row"><label><span data-i18n="gamePatch.author">Author / team</span><input name="author" maxlength="120" autocomplete="off"></label><label class="sn-game-patch-accent"><span data-i18n="gamePatch.accent">Accent</span><input name="accent" type="color" value="#9674ed"></label></div>
+                <details class="sn-game-patch-copy"><summary data-i18n="gamePatch.colors">Installer colors</summary><div class="sn-game-patch-colors">
+                    <label><span data-i18n="gamePatch.color.background">Background</span><input name="color_background" type="color" value="#101322"></label>
+                    <label><span data-i18n="gamePatch.color.surface">Panels</span><input name="color_surface" type="color" value="#1b2035"></label>
+                    <label><span data-i18n="gamePatch.color.field">Fields</span><input name="color_field" type="color" value="#242a43"></label>
+                    <label><span data-i18n="gamePatch.color.text">Text</span><input name="color_text" type="color" value="#f0edff"></label>
+                    <label><span data-i18n="gamePatch.color.muted">Secondary text</span><input name="color_muted" type="color" value="#b5b5cf"></label>
+                    <label><span data-i18n="gamePatch.color.border">Borders</span><input name="color_border" type="color" value="#373b59"></label>
+                    <label><span data-i18n="gamePatch.color.accentText">Button text</span><input name="color_accent_text" type="color" value="#ffffff"></label>
+                    <label><span data-i18n="gamePatch.color.progress">Progress</span><input name="color_progress" type="color" value="#9674ed"></label>
+                </div></details>
+                <label class="sn-game-patch-banner-input"><span data-i18n="gamePatch.banner">Installer banner</span><span class="sn-patch-picker" data-i18n="gamePatch.extraChooseFiles">Choose files</span><output id="game-patch-banner-name"></output><input id="game-patch-banner" type="file" accept="image/png,image/jpeg"><small data-i18n="gamePatch.bannerHelp">PNG/JPG · up to 2 MiB · recommended 4:1</small></label>
+                <button type="button" id="game-patch-banner-remove" class="sn-game-patch-link" hidden data-i18n="gamePatch.removeBanner">Remove banner</button>
+                <label class="sn-game-patch-banner-input"><span data-i18n="gamePatch.icon">Installer icon</span><span class="sn-patch-picker" data-i18n="gamePatch.extraChooseFiles">Choose files</span><output id="game-patch-icon-name"></output><input id="game-patch-icon" type="file" accept="image/png,image/jpeg,.ico,image/x-icon,image/vnd.microsoft.icon"><small data-i18n="gamePatch.iconHelp">PNG/JPG/ICO · up to 2 MiB · transparency is supported</small></label>
+                <img id="game-patch-preview-icon" alt="" width="48" height="48" style="object-fit:contain" hidden>
+                <button type="button" id="game-patch-icon-remove" class="sn-game-patch-link" hidden data-i18n="gamePatch.removeIcon">Use ScriptNeko icon</button>
+                <details class="sn-game-patch-copy"><summary data-i18n="gamePatch.texts">Welcome, instructions and release notes</summary><div class="sn-game-patch-copy-fields">
+                    <label><span data-i18n="gamePatch.welcome">Welcome</span><textarea name="welcome" maxlength="4000" rows="2"></textarea></label>
+                    <label><span data-i18n="gamePatch.instructions">Instructions</span><textarea name="instructions" maxlength="4000" rows="2"></textarea></label>
+                    <label><span data-i18n="gamePatch.changelog">Changelog</span><textarea name="changelog" maxlength="4000" rows="2"></textarea></label>
+                    <label><span data-i18n="gamePatch.credits">Credits</span><textarea name="credits" maxlength="4000" rows="2"></textarea></label>
+                    <label><span data-i18n="gamePatch.completion">Completion message</span><textarea name="completion" maxlength="2000" rows="2"></textarea></label>
+                </div></details>
+                <details class="sn-game-patch-copy"><summary data-i18n="gamePatch.readme">Custom README</summary><div class="sn-game-patch-copy-fields">
+                    <label><span data-i18n="gamePatch.readmeText">README text</span><textarea name="readme_text" maxlength="20000" rows="6" aria-describedby="game-patch-readme-help"></textarea></label>
+                    <small id="game-patch-readme-help" class="sn-game-patch-help" data-i18n="gamePatch.readmeHelp">Leave empty to generate instructions in the project's target language. Your text replaces these instructions; required license notices are always appended.</small>
+                </div></details>
+                <details id="game-patch-extra-section" class="sn-game-patch-copy"><summary><span data-i18n="gamePatch.extraFiles">Additional files</span> <span id="game-patch-extra-count" class="sn-game-patch-extra-count"></span></summary><div class="sn-game-patch-copy-fields">
+                    <small class="sn-game-patch-help" data-i18n="gamePatch.extraHelp">Files are copied to the game folder with these relative paths. Replaced originals are backed up. EXE files are not launched.</small>
+                    <div class="sn-game-patch-extra-actions"><label class="sn-game-patch-extra-picker"><span data-i18n="gamePatch.extraChooseFiles">Choose files</span><input id="game-patch-extra-files" type="file" multiple></label><label class="sn-game-patch-extra-picker"><span data-i18n="gamePatch.extraChooseFolder">Choose folder</span><input id="game-patch-extra-folder" type="file" webkitdirectory multiple></label><button type="button" id="game-patch-extra-clear" class="sn-game-patch-link" hidden data-i18n="gamePatch.extraClear">Remove all</button></div>
+                    <div id="game-patch-extra-list" class="sn-game-patch-extra-list" aria-label="Destination paths in the game folder" data-i18n-aria-label="gamePatch.extraPaths"></div>
+                    <small id="game-patch-extra-status" class="sn-game-patch-help" role="status"></small>
+                </div></details>
+                <label class="sn-game-patch-checkbox"><input type="checkbox" id="game-patch-images" checked><span data-i18n="gamePatch.images">Include translated graphics</span></label>
+                <small class="sn-game-patch-help" data-i18n="gamePatch.scope">Dialogues are always included. Languages come from this project.</small>
+                <small id="game-patch-preference-status" class="sn-game-patch-preference-error" role="status" hidden data-i18n="gamePatch.preferenceUnavailable">The browser could not save these settings. They will not survive a page refresh.</small>
+            </section>
+            <aside class="sn-game-patch-preview" aria-label="Installer preview" data-i18n-aria-label="gamePatch.preview">
+                <div class="sn-game-patch-preview-title"><span data-i18n="gamePatch.preview">Installer preview</span><span class="sn-game-patch-platform">Windows</span></div>
+                <div class="sn-game-patch-installer">
+                    <div class="sn-game-patch-art" id="game-patch-art"><img id="game-patch-preview-banner" alt="" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m8 16 16-9 16 9v18l-16 9-16-9V16Zm0 0 16 9 16-9M24 25v18M16 11l16 9"/></svg></div>
+                    <div class="sn-game-patch-installer-copy"><span class="sn-game-patch-preview-version" id="game-patch-preview-version">1.0.0</span><h3 id="game-patch-preview-name">—</h3><p id="game-patch-preview-author"></p><p id="game-patch-preview-welcome"></p>
+                        <div class="sn-game-patch-preview-folder"><span data-i18n="gamePatch.previewFolder">Game folder</span><div><span data-i18n="gamePatch.previewChooseFolder">Choose game folder…</span><span aria-hidden="true">…</span></div></div>
+                        <div class="sn-game-patch-preview-backup"><span aria-hidden="true">☑</span><span data-i18n="gamePatch.previewBackup">Create a backup before installing</span></div>
+                        <div class="sn-game-patch-preview-progress" aria-hidden="true"><i></i></div>
+                    </div>
+                    <div class="sn-game-patch-installer-footer">
+                        <details id="game-patch-preview-info" class="sn-game-patch-preview-info"><summary data-i18n="gamePatch.previewInfo">Info</summary><div>
+                            <section id="game-patch-preview-section-instructions" hidden><h4 data-i18n="gamePatch.instructions">Instructions</h4><p id="game-patch-preview-instructions"></p></section>
+                            <section id="game-patch-preview-section-changelog" hidden><h4 data-i18n="gamePatch.changelog">Changelog</h4><p id="game-patch-preview-changelog"></p></section>
+                            <section id="game-patch-preview-section-credits" hidden><h4 data-i18n="gamePatch.credits">Credits</h4><p id="game-patch-preview-credits"></p></section>
+                            <section><h4 data-i18n="gamePatch.previewMaintenance">Maintenance</h4><p data-i18n="gamePatch.previewMaintenanceHelp">Use this release to restore its original files or safely recover an interrupted installation.</p></section>
+                        </div></details>
+                        <span class="sn-game-patch-preview-cancel" data-i18n="common.cancel">Cancel</span><span class="sn-game-patch-preview-button" data-i18n="gamePatch.previewInstall">Install translation →</span>
+                    </div>
+                </div>
+                <p class="sn-game-patch-help" data-i18n="gamePatch.packageHelp">The ZIP contains only the EXE with embedded patch data and README.txt with licenses. Players do not need Python, ScriptNeko or plugins.</p>
+            </aside>
+        </div>
+        <footer class="sn-game-patch-footer">
+            <div class="sn-game-patch-status"><p id="game-patch-status" role="status" aria-live="polite" data-i18n="gamePatch.readyToCreate">Configure your release, then create the package.</p><progress id="game-patch-progress" max="100" hidden></progress><details id="game-patch-error-details" class="sn-game-patch-error-details" hidden><summary data-i18n="gamePatch.errorDetails">Error details</summary><pre id="game-patch-error-text" role="status" aria-live="polite"></pre></details></div>
+            <div class="sn-game-patch-actions"><button type="button" id="game-patch-cancel" class="sn-game-patch-secondary" hidden data-i18n="common.cancel">Cancel</button><button type="button" id="game-patch-check" class="sn-game-patch-secondary" hidden data-i18n="gamePatch.check">Check result</button><a id="game-patch-download" class="sn-game-patch-primary" download hidden data-i18n="gamePatch.download">Download ZIP</a><button type="submit" id="game-patch-create" class="sn-game-patch-primary" data-i18n="gamePatch.generate">Create package</button></div>
+        </footer>
+    </form>
+</dialog>

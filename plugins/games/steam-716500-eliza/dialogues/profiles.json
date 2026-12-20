@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_eliza_dialogues:windows-steam-716500-script-en-v1",
+      "version": "1.0.0",
+      "name": "Eliza — explicit English dialogue subset",
+      "engine": "Zachtronics: explicit headerless role-column CSV",
+      "edition": "Windows local Steam-labelled folder 716500; exact script SHA; depot/build unverified",
+      "vndb_id": "v26262",
+      "description": "Explicit speaker, continuation and choice literals in zero-based column 2 (third field) only. Commands, voice references, other columns and excluded records remain opaque. No game-runtime or font certification.",
+      "sources": [
+        {
+          "name": "Content/script.csv",
+          "sha256": "88bfb2cfff01359f5cdfa9a5b5be734beebef33b7b95d685c40f0991a02164d8",
+          "archive": {
+            "codec_id": "vn_zachtronics_text:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "script.csv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "script.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_zachtronics_text:role-column-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "utf8-comma-role-column-underscore-v1",
+                  "field_count": 12,
+                  "role_column": 0,
+                  "text_column": 2,
+                  "roles": [
+                    "AnotherTherapist",
+                    "Damien",
+                    "Darren",
+                    "Erlend",
+                    "Evelyn",
+                    "Gabriel",
+                    "Hariman",
+                    "Holiday",
+                    "Mark",
+                    "Maya",
+                    "Narrator",
+                    "Nora",
+                    "Rae",
+                    "Rainer",
+                    "Soren",
+                    "",
+                    "Choice"
+                  ],
+                  "neutral_roles": [
+                    "",
+                    "Choice"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

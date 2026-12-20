@@ -1,0 +1,3213 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_iroseka_layers:steam-2591380-en",
+      "version": "1.0.0",
+      "vndb_id": "v5834",
+      "name": "Irotoridori No Sekai HD (English, NVSG layers)",
+      "engine": "Favorite View Point",
+      "edition": "Windows Steam 2591380, English",
+      "description": "Steam English HCB, HZC, TLG6 layers and ANI. Edits to shared bases affect dependent layers. Enable vn_fvp_plain, vn_iroseka_native and vn_iro_tlg.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "iroseka.hcb",
+          "sha256": "0fe36c173d3478cc2e857c1aa4488088d5c6d8d6e50f9168d7568450ee0acfd7",
+          "archive": {
+            "codec_id": "vn_fvp_plain:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "iroseka.hcb"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "iroseka.hcb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_iro_tlg:messages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iroseka-2591380-en-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph.bin",
+          "sha256": "69dd055c13cddead9e371057e81a8e105c781e028c8aa047e4998b03b5e96816",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "a_cg_cp1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_cg_cp2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_cg_cp3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_cg_cp4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_cg_cp5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_cg_cp8.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_top_p1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_top_p2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "a_top_s1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss00.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss01.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss02.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss03.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss04.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss05.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss06.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss07.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss08.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss09.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss10.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss11.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss12.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss13.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss14.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss15.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss16.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss17.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss18.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss19.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss20.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss21.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss22.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss23.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss24.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss25.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss26.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss27.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss28.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss29.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss30.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss31.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss32.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss33.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss34.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss35.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss36.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss37.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss38.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss39.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss40.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss41.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss42.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss43.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss44.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss45.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss46.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss47.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss48.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss50.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss51.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss52.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss53.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss54.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "diss55.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_01.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_02.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_03.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_04.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_05.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_06.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_07.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_08.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_09.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_10.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_11.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_12.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_A1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_A2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_A3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_A4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B6.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B7.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_B8.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_C1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_C2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_C3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_C4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_C6.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_D1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_D2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_E1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "eyecatch_title_E2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ase.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ase156.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ase68.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_heart.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_heart156.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_heart68.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ikari.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ikari156.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_ikari68.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_shiru.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_shiru156.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "gaiji_shiru68.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_001.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_002.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_003.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_004.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_005.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_006.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_007.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_008.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_009.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_010.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_011.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_012.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_012a.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_013.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_014.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_015.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_016.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_017.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_018.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_019.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_020.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_021.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_022.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_023.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_024.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_025.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_026.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_027.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_028.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_029.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_030.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_031.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_032.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_033.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_034.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_035.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_036.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_037.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_parts.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_parts_w1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_parts_w2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_sheet1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "opt_sheet2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "slf_load_bg.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "slf_prt_sheet.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "slf_save_bg.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ssel_ps1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ssel_ps2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ssel_ps3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff10.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff11.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff12.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff13.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_10.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_11.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_12.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_13.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_6.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_7.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_8.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff2_9.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff6.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff7.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff8.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "staff9.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_album5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_continue5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_copyright.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_end5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_logo1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_option5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title_start5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_album5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_continue5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_copyright.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_end5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_logo1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_option5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start1.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start2.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start3.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start4.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "title2_start5.hzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:hzc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hzc1-nvsg-raw-zlib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              },
+              "excludes": [
+                "a_cg_cp1.hzc",
+                "a_cg_cp2.hzc",
+                "a_cg_cp3.hzc",
+                "a_cg_cp4.hzc",
+                "a_cg_cp5.hzc",
+                "a_cg_cp8.hzc",
+                "a_top_p1.hzc",
+                "a_top_p2.hzc",
+                "a_top_s1.hzc",
+                "diss00.hzc",
+                "diss01.hzc",
+                "diss02.hzc",
+                "diss03.hzc",
+                "diss04.hzc",
+                "diss05.hzc",
+                "diss06.hzc",
+                "diss07.hzc",
+                "diss08.hzc",
+                "diss09.hzc",
+                "diss10.hzc",
+                "diss11.hzc",
+                "diss12.hzc",
+                "diss13.hzc",
+                "diss14.hzc",
+                "diss15.hzc",
+                "diss16.hzc",
+                "diss17.hzc",
+                "diss18.hzc",
+                "diss19.hzc",
+                "diss20.hzc",
+                "diss21.hzc",
+                "diss22.hzc",
+                "diss23.hzc",
+                "diss24.hzc",
+                "diss25.hzc",
+                "diss26.hzc",
+                "diss27.hzc",
+                "diss28.hzc",
+                "diss29.hzc",
+                "diss30.hzc",
+                "diss31.hzc",
+                "diss32.hzc",
+                "diss33.hzc",
+                "diss34.hzc",
+                "diss35.hzc",
+                "diss36.hzc",
+                "diss37.hzc",
+                "diss38.hzc",
+                "diss39.hzc",
+                "diss40.hzc",
+                "diss41.hzc",
+                "diss42.hzc",
+                "diss43.hzc",
+                "diss44.hzc",
+                "diss45.hzc",
+                "diss46.hzc",
+                "diss47.hzc",
+                "diss48.hzc",
+                "diss50.hzc",
+                "diss51.hzc",
+                "diss52.hzc",
+                "diss53.hzc",
+                "diss54.hzc",
+                "diss55.hzc",
+                "eyecatch_title_01.hzc",
+                "eyecatch_title_02.hzc",
+                "eyecatch_title_03.hzc",
+                "eyecatch_title_04.hzc",
+                "eyecatch_title_05.hzc",
+                "eyecatch_title_06.hzc",
+                "eyecatch_title_07.hzc",
+                "eyecatch_title_08.hzc",
+                "eyecatch_title_09.hzc",
+                "eyecatch_title_10.hzc",
+                "eyecatch_title_11.hzc",
+                "eyecatch_title_12.hzc",
+                "eyecatch_title_A1.hzc",
+                "eyecatch_title_A2.hzc",
+                "eyecatch_title_A3.hzc",
+                "eyecatch_title_A4.hzc",
+                "eyecatch_title_B1.hzc",
+                "eyecatch_title_B2.hzc",
+                "eyecatch_title_B3.hzc",
+                "eyecatch_title_B4.hzc",
+                "eyecatch_title_B5.hzc",
+                "eyecatch_title_B6.hzc",
+                "eyecatch_title_B7.hzc",
+                "eyecatch_title_B8.hzc",
+                "eyecatch_title_C1.hzc",
+                "eyecatch_title_C2.hzc",
+                "eyecatch_title_C3.hzc",
+                "eyecatch_title_C4.hzc",
+                "eyecatch_title_C6.hzc",
+                "eyecatch_title_D1.hzc",
+                "eyecatch_title_D2.hzc",
+                "eyecatch_title_E1.hzc",
+                "eyecatch_title_E2.hzc",
+                "gaiji_ase.hzc",
+                "gaiji_ase156.hzc",
+                "gaiji_ase68.hzc",
+                "gaiji_heart.hzc",
+                "gaiji_heart156.hzc",
+                "gaiji_heart68.hzc",
+                "gaiji_ikari.hzc",
+                "gaiji_ikari156.hzc",
+                "gaiji_ikari68.hzc",
+                "gaiji_shiru.hzc",
+                "gaiji_shiru156.hzc",
+                "gaiji_shiru68.hzc",
+                "opt_001.hzc",
+                "opt_002.hzc",
+                "opt_003.hzc",
+                "opt_004.hzc",
+                "opt_005.hzc",
+                "opt_006.hzc",
+                "opt_007.hzc",
+                "opt_008.hzc",
+                "opt_009.hzc",
+                "opt_010.hzc",
+                "opt_011.hzc",
+                "opt_012.hzc",
+                "opt_012a.hzc",
+                "opt_013.hzc",
+                "opt_014.hzc",
+                "opt_015.hzc",
+                "opt_016.hzc",
+                "opt_017.hzc",
+                "opt_018.hzc",
+                "opt_019.hzc",
+                "opt_020.hzc",
+                "opt_021.hzc",
+                "opt_022.hzc",
+                "opt_023.hzc",
+                "opt_024.hzc",
+                "opt_025.hzc",
+                "opt_026.hzc",
+                "opt_027.hzc",
+                "opt_028.hzc",
+                "opt_029.hzc",
+                "opt_030.hzc",
+                "opt_031.hzc",
+                "opt_032.hzc",
+                "opt_033.hzc",
+                "opt_034.hzc",
+                "opt_035.hzc",
+                "opt_036.hzc",
+                "opt_037.hzc",
+                "opt_parts.hzc",
+                "opt_parts_w1.hzc",
+                "opt_parts_w2.hzc",
+                "opt_sheet1.hzc",
+                "opt_sheet2.hzc",
+                "slf_load_bg.hzc",
+                "slf_prt_sheet.hzc",
+                "slf_save_bg.hzc",
+                "ssel_ps1.hzc",
+                "ssel_ps2.hzc",
+                "ssel_ps3.hzc",
+                "staff1.hzc",
+                "staff10.hzc",
+                "staff11.hzc",
+                "staff12.hzc",
+                "staff13.hzc",
+                "staff2.hzc",
+                "staff2_1.hzc",
+                "staff2_10.hzc",
+                "staff2_11.hzc",
+                "staff2_12.hzc",
+                "staff2_13.hzc",
+                "staff2_2.hzc",
+                "staff2_3.hzc",
+                "staff2_4.hzc",
+                "staff2_5.hzc",
+                "staff2_6.hzc",
+                "staff2_7.hzc",
+                "staff2_8.hzc",
+                "staff2_9.hzc",
+                "staff3.hzc",
+                "staff4.hzc",
+                "staff5.hzc",
+                "staff6.hzc",
+                "staff7.hzc",
+                "staff8.hzc",
+                "staff9.hzc",
+                "title2_album.hzc",
+                "title2_album1.hzc",
+                "title2_album2.hzc",
+                "title2_album3.hzc",
+                "title2_album4.hzc",
+                "title2_album5.hzc",
+                "title2_continue.hzc",
+                "title2_continue1.hzc",
+                "title2_continue2.hzc",
+                "title2_continue3.hzc",
+                "title2_continue4.hzc",
+                "title2_continue5.hzc",
+                "title2_copyright.hzc",
+                "title2_end.hzc",
+                "title2_end1.hzc",
+                "title2_end2.hzc",
+                "title2_end3.hzc",
+                "title2_end4.hzc",
+                "title2_end5.hzc",
+                "title2_logo1.hzc",
+                "title2_option.hzc",
+                "title2_option1.hzc",
+                "title2_option2.hzc",
+                "title2_option3.hzc",
+                "title2_option4.hzc",
+                "title2_option5.hzc",
+                "title2_start.hzc",
+                "title2_start1.hzc",
+                "title2_start2.hzc",
+                "title2_start3.hzc",
+                "title2_start4.hzc",
+                "title2_start5.hzc",
+                "title_album.hzc",
+                "title_album1.hzc",
+                "title_album2.hzc",
+                "title_album3.hzc",
+                "title_album4.hzc",
+                "title_album5.hzc",
+                "title_continue.hzc",
+                "title_continue1.hzc",
+                "title_continue2.hzc",
+                "title_continue3.hzc",
+                "title_continue4.hzc",
+                "title_continue5.hzc",
+                "title_copyright.hzc",
+                "title_end.hzc",
+                "title_end1.hzc",
+                "title_end2.hzc",
+                "title_end3.hzc",
+                "title_end4.hzc",
+                "title_end5.hzc",
+                "title_logo1.hzc",
+                "title_option.hzc",
+                "title_option1.hzc",
+                "title_option2.hzc",
+                "title_option3.hzc",
+                "title_option4.hzc",
+                "title_option5.hzc",
+                "title_start.hzc",
+                "title_start1.hzc",
+                "title_start2.hzc",
+                "title_start3.hzc",
+                "title_start4.hzc",
+                "title_start5.hzc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cursor1.ani",
+          "sha256": "3c1cde71f758d81ea888ff682da628b21fb5c8e421a0708df966f15b3e31d9dc",
+          "archive": {
+            "codec_id": "vn_fvp_plain:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor1.ani"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor1.ani",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:ani-cur32-indexed",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "riff-acon-32px-fixed-indexed-cursor-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cursor2.ani",
+          "sha256": "04789caa7f3f0165ee3a2110c17da3dfcab96cd49b85a6a9f83870ef34cda2c3",
+          "archive": {
+            "codec_id": "vn_fvp_plain:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor2.ani"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor2.ani",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_fvp_plain:ani-cur32-indexed",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "riff-acon-32px-fixed-indexed-cursor-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph_bg.bin",
+          "sha256": "8417959c7ef483f852bf4bda9cf733126905bc1f29727443270a54ce872b17fa",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph_bs.bin",
+          "sha256": "d8439c7f14689c2813649ddf2b9d0cef23a87f9edbaa65ac5225507f70f89a46",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph_vis.bin",
+          "sha256": "2b2a84b6b78a2a7219c052f008441de9eb8b2bf1fb35fa742076b21c9646eb35",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph_vis1.bin",
+          "sha256": "523963b95e5956b63c0869ecc655ecd53331666696d552aace70915fef36330f",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "graph_vis2.bin",
+          "sha256": "f88f49c2a87c6b75d68c710fe8b5af8c2480eedf6d3f5ccff0a3e24d1acb864b",
+          "archive": {
+            "codec_id": "vn_fvp_plain:bin",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fvp-bin-plain-offset12-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_iro_tlg:layer",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-2591380-nvsg-tlg6"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

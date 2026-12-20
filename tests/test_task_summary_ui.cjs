@@ -1,0 +1,25 @@
+'use strict';
+const {test,expect}=require('./editor_ui_transport.cjs');
+const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN;
+test('task summary collapse survives refresh, task navigation and narrow layouts without writes',async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.fallback():route.abort());
+ await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
+ await page.evaluate(()=>ScriptNekoEditor.actions.openTasks());
+ const disclosure=page.locator('#tasks-summary-disclosure'),summary=disclosure.locator('summary');
+ await expect(disclosure).toBeVisible();await expect(disclosure).toHaveAttribute('open','');
+ const values=await page.locator('#tasks-summary [data-metric]').allTextContents();
+ const writes=[];page.on('request',request=>{if(['POST','PUT','PATCH','DELETE'].includes(request.method())&&new URL(request.url()).pathname.match(/^\/api\/v1\/projects\/[^/]+\/tasks(?:\/|$)/))writes.push(request.url());});
+ await summary.click();await expect(disclosure).not.toHaveAttribute('open');await expect(page.locator('#tasks-summary')).toBeHidden();
+ await page.locator('#tasks-refresh-btn').click();await expect(page.locator('#tasks-list-body')).toHaveAttribute('aria-busy','false');
+ await expect(disclosure).not.toHaveAttribute('open');
+ await page.reload();await page.evaluate(()=>scriptNekoTestDOM.ready());await page.evaluate(()=>ScriptNekoEditor.actions.openTasks());
+ await expect(disclosure).not.toHaveAttribute('open');await summary.focus();await summary.press('Enter');
+ await expect(disclosure).toHaveAttribute('open','');await expect(page.locator('#tasks-summary')).toBeVisible();
+ expect(await page.locator('#tasks-summary [data-metric]').allTextContents()).toEqual(values);
+ await page.setViewportSize({width:320,height:844});await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+ expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ await summary.click();await expect(page.locator('#tasks-summary')).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.evaluate(()=>ScriptNekoEditor.actions.closeTasks());await page.evaluate(()=>ScriptNekoEditor.actions.openTasks());
+ await expect(disclosure).not.toHaveAttribute('open');expect(writes).toEqual([]);
+});

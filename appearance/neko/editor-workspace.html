@@ -1,0 +1,391 @@
+<section id="v3-editor-panel" data-v3-panel="editor" class="v3-page-panel sn-editor-workspace">
+<nav class="mobile-nav mobile-only" aria-label="Editor" data-i18n-aria-label="v3.shell.editor">
+    <button type="button" class="btn-editor" id="mobile-files-toggle" aria-controls="editor-files" aria-expanded="false"><span aria-hidden="true">☰</span> <span data-i18n="editor.files">Files</span></button>
+    <span id="mobile-current-file" class="mobile-current-file">{{ folder }}</span>
+    <button type="button" class="btn-editor" id="mobile-notes-toggle" aria-controls="sticky-notes-panel" aria-expanded="false"><span data-i18n="editor.notes">Notes</span></button>
+    <button type="button" class="btn-editor" id="mobile-tools-toggle" aria-controls="editor-project-tools" aria-expanded="false"><span data-i18n="editor.menu">Menu</span><span id="mobile-unread" hidden aria-label="Unread notifications" data-i18n-aria-label="editor.unreadNotifications">●</span></button>
+</nav>
+
+<!-- ===== EDITOR SHELL ===== -->
+<div class="editor-shell">
+
+    <!-- Sidebar -->
+    <div class="editor-sidebar" id="editor-files" data-ui-slot="file-tree">
+        <div class="mobile-sheet-heading mobile-only"><strong data-mobile-text="filesFilters" data-i18n="mobile.filesFilters">Files & filters</strong><button type="button" class="btn-editor" data-mobile-close aria-label="Close" data-i18n-aria-label="common.close">✕</button></div>
+        <div class="sidebar-hd">
+            <h3><svg class="sn-icon sn-file-heading-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v13H3z"/></svg><span data-i18n="editor.files">Files</span> <span id="editor-file-total" class="sn-file-total">0</span></h3>
+            <select id="editor-file-status" aria-label="File status" data-i18n-aria-label="editor.fileStatusFilter">
+                <option value="all" data-i18n="editor.psAll">All</option>
+                <option value="untranslated">Untranslated</option>
+                <option value="translated">Translated</option>
+                <option value="edited">Edited</option>
+                <option value="approved">Approved</option>
+            </select>
+            <button type="button" class="btn-editor sn-file-filter-toggle" id="editor-file-filter-toggle" aria-controls="adv-filter-panel" aria-expanded="false" onclick="ScriptNekoEditor.actions.toggleFilterPanel()" aria-label="Filter" data-i18n-aria-label="editor.advancedFilter" title="Filter" data-i18n-title="editor.advancedFilter"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button>
+            <button type="button" class="btn-editor sn-panel-toggle" id="editor-files-collapse" aria-controls="editor-files-content" aria-expanded="true" aria-label="Collapse files" title="Collapse files" data-i18n-aria-label="editor.filesCollapse" data-i18n-title="editor.filesCollapse"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+        </div>
+        <div id="editor-files-content" class="sn-files-content">
+        <div class="sn-file-search-row">
+            <label class="sn-file-search"><span class="sr-only" data-i18n="v3.translator.searchLabel">Search files</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="editor-file-search" type="search" placeholder="Search files…" data-i18n-placeholder="v3.translator.search" autocomplete="off"></label>
+        </div>
+        <div class="adv-filter-panel" id="adv-filter-panel">
+            <div class="sn-filter-heading"><h4 data-i18n="editor.filtersTitle">Filters</h4><span id="af-available" data-i18n="editor.filtersAvailable" data-i18n-values='{"count": {{ 7 if is_logged_in else 6 }}}'>{{ 7 if is_logged_in else 6 }} available</span></div>
+            <div class="sn-filter-options">
+                <label class="sn-filter-row" for="editor-file-mine">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.assignedToMe">Assigned to me</span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="editor-file-mine">
+                </label>
+                <label class="sn-filter-row" for="af-unapproved">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.filterUntranslated">Without translation</span>
+                    <span class="sn-filter-count" data-filter-count="unapproved" aria-hidden="true" hidden></span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="af-unapproved">
+                </label>
+                <label class="sn-filter-row" for="af-comments">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-4 4v-4H4z"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.filterComments">With comments</span>
+                    <span class="sn-filter-count" data-filter-count="with_comments" aria-hidden="true" hidden></span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="af-comments">
+                </label>
+                <label class="sn-filter-row" for="af-charlimit" title="Uses the character limit above the translation field." data-i18n-title="editor.filterLimitHint">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.filterLimit">Character limit exceeded</span>
+                    <span class="sn-filter-count" data-filter-count="char_limit" aria-hidden="true" hidden></span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="af-charlimit">
+                </label>
+                <label class="sn-filter-row" for="af-attachments">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-7 5 8"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.filterImages">With images</span>
+                    <span class="sn-filter-count" data-filter-count="with_attachments" aria-hidden="true" hidden></span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="af-attachments">
+                </label>
+                <label class="sn-filter-row" for="af-being-edited">
+                    <svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg>
+                    <span class="sn-filter-label" data-i18n="editor.filterActiveEdits">Being edited</span>
+                    <span class="sn-filter-count" data-filter-count="beingEdited" aria-hidden="true" hidden></span>
+                    <input class="sn-filter-switch" type="checkbox" role="switch" id="af-being-edited">
+                </label>
+            </div>
+            <details class="sn-filter-information" open>
+                <summary><span data-i18n="editor.information">Information</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></summary>
+                <div class="sn-filter-author">
+                    <label for="af-editedby-user"><svg class="sn-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 13a6 6 0 0 1 5 5v3"/></svg><span data-i18n="editor.filterEditedBy">Edited by</span></label>
+                    <select class="adv-filter-select" id="af-editedby-user"><option value="" data-i18n="common.choose">— Choose —</option></select>
+                </div>
+            </details>
+            <div class="sn-filter-actions"><button type="button" class="btn-editor sn-filter-reset" id="af-reset" data-i18n="editor.filtersClear">Clear filters</button><button type="button" class="btn-editor sn-filter-apply" id="af-apply" data-i18n="editor.filtersApply">Apply filters</button></div>
+            <div class="sn-filter-match" id="af-match-info"></div>
+            <p class="sn-filter-hint" data-i18n="editor.filtersManualHint">Filters change the view after Apply.</p>
+        </div>
+        <div id="sidebar-info-wrap" style="display:none;border-bottom:1px solid var(--border);flex-shrink:0">
+            <div style="display:flex;align-items:center;padding:6px 14px;cursor:pointer;user-select:none" onclick="ScriptNekoEditor.actions.toggleSidebarInfo()">
+                <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)" data-i18n="editor.projectInformation">Project information</span>
+                <span id="sidebar-info-chevron" style="margin-left:auto;font-size:10px;color:var(--muted);transition:transform .15s">▼</span>
+            </div>
+            <div id="sidebar-info-body" style="max-height:20vh;overflow-y:auto;padding:0 14px 10px;font-size:12px;color:var(--text);line-height:1.5;white-space:pre-wrap;word-break:break-word"></div>
+        </div>
+        <div style="position:relative">
+            <div id="assign-dropdown"></div>
+        </div>
+        <div class="file-list-scroll">
+            <div id="groups-sidebar" style="display:none"></div>
+            <div id="file-list">
+                <div class="ed-empty" style="padding:24px 10px"><p data-i18n="common.loading">Loading…</p></div>
+            </div>
+        </div>
+        </div><!-- /editor-files-content -->
+    </div>
+
+    <!-- Main dialogue area -->
+    <div class="editor-main">
+        <div class="editor-toolbar">
+            <label class="sn-dialogue-search-field"><span class="sr-only" data-i18n="editor.searchPlaceholder">Search keys or text… (min. 3 chars)</span><svg class="sn-icon sn-dialogue-search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="text" class="editor-search" id="search-input"
+                   autocomplete="off" name="dialogue-search"
+                   placeholder=""
+                   data-i18n-placeholder="editor.searchPlaceholder"
+                   oninput="ScriptNekoEditor.actions.onSearchInput(this.value)"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();ScriptNekoEditor.actions.onSearchInput(this.value,true);}"></label>
+            <button type="button" class="btn-editor sn-search-clear" id="clear-search-btn" style="display:none" onclick="ScriptNekoEditor.actions.closeSearch()" aria-label="Close" data-i18n-aria-label="common.close"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+            <button type="button" class="btn-editor sn-options-toggle" id="mobile-options-toggle" aria-controls="editor-options-dialog" aria-expanded="false"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg><span data-mobile-text="options" data-i18n="mobile.options">Options</span></button>
+            <button type="button" class="btn-editor sn-dialogue-search-submit" onclick="ScriptNekoEditor.actions.onSearchInput(document.getElementById('search-input').value,true)"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.3-4.3M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg><span data-i18n="editor.searchSubmit">Search</span></button>
+            <div class="editor-nav" id="editor-nav" data-ui-slot="dialogue-navigation">
+                <button type="button" class="btn-editor btn-nav" id="btn-prev" onclick="ScriptNekoEditor.actions.prevDialogue()" disabled><span data-i18n="editor.prevDialogue">← Previous dialogue</span></button>
+                <span class="dlg-counter" id="dlg-counter">0 / 0</span>
+                <button type="button" class="btn-editor btn-nav" id="btn-next" onclick="ScriptNekoEditor.actions.nextDialogue()" disabled><span data-i18n="editor.nextDialogue">Next dialogue →</span></button>
+            </div>
+            <span class="entry-editing-badge" id="entry-editing-badge" style="display:none"></span>
+        </div>
+
+        <!-- Queue banner: shown while browsing search results as a virtual queue -->
+        <div class="queue-banner" id="queue-banner">
+            <span id="queue-banner-text"></span>
+            <button class="btn-editor" onclick="ScriptNekoEditor.actions.exitQueue()" data-i18n="editor.exitQueue">✕ Exit queue</button>
+        </div>
+
+        <!-- Search results -->
+        <div class="search-panel" id="search-panel" style="display:none">
+            <div class="search-panel-hd">
+                <h3 id="search-panel-title" data-i18n="editor.searchResults">Results</h3>
+                <div class="search-scope" style="margin-left:auto">
+                    <label><input type="checkbox" id="scope-src" checked onchange="ScriptNekoEditor.actions.onSearchInput(document.getElementById('search-input').value, true)"> <span data-i18n="editor.source">Source</span></label>
+                    <label><input type="checkbox" id="scope-tgt" checked onchange="ScriptNekoEditor.actions.onSearchInput(document.getElementById('search-input').value, true)"> <span data-i18n="editor.translation">Translation</span></label>
+                </div>
+                <button class="btn-editor btn-editor-primary" id="open-queue-btn" style="display:none" onclick="ScriptNekoEditor.actions.openSearchAsQueue()"
+                        title="Browse all matches one-by-one with Previous/Next, like a filtered file" data-i18n-title="editor.queueHelp" data-i18n="editor.openAsQueue">Open as queue</button>
+            </div>
+            <div id="search-results-list"></div>
+            <div id="search-loading-indicator" class="search-loading" style="display:none" data-i18n="editor.loadingMore">Loading more…</div>
+        </div>
+
+        {% if is_admin %}
+        <!-- Project-wide edit history -->
+        <div class="search-panel" id="history-panel" style="display:none">
+            <div class="search-panel-hd">
+                <h3 id="history-panel-title" data-i18n="editor.recentActivity">Recent Edits</h3>
+                <button class="btn-editor" onclick="ScriptNekoEditor.actions.closeHistoryPanel()" data-i18n="editor.historyClose">✕ Close</button>
+            </div>
+            <div id="history-edits-list"></div>
+            <div id="history-loading-indicator" class="search-loading" style="display:none" data-i18n="editor.loadingMore">Loading more…</div>
+        </div>
+        {% endif %}
+
+        <!-- Dialogue editor -->
+        <div id="dialogue-view" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+
+            <div id="lock-note-bar">
+                <span>🔒</span>
+                <span id="lock-note-text"></span>
+            </div>
+
+            <div class="dlg-body-scroll">
+                <section class="sn-dialogue-card">
+                <header class="sn-dialogue-heading">                    <!-- Avatar column (64×64) -->
+                    <div class="dlg-avatar-col">
+                        <img class="dlg-avatar-img" id="dlg-avatar" src="" alt="" onerror="this.src=PLACEHOLDER_AVATAR">
+                        <div class="sn-speaker-copy"><div class="dlg-speaker-name" id="dlg-speaker">---</div><div class="sn-dialogue-identity"><span class="cb-meta"><span data-i18n="editor.keyLabel">Key</span>: <code id="meta-key">---</code></span>
+                            <span class="meta-file-tag" id="meta-file" style="display:none"></span></div>
+                            {% if is_logged_in and not guest_link_only | default(false) %}
+                            <div id="dialogue-tag-header-chips" class="sn-dialogue-header-tags" role="list" aria-label="Tags" data-i18n-aria-label="dialogueTags.label" hidden></div>
+                            {% endif %}
+                        </div>
+                        <img class="entry-attach-thumb" id="entry-attach-thumb" src="" alt="" style="display:none"
+                             onclick="ScriptNekoEditor.actions.openAttachmentGallery(0)" data-i18n-title="editor.viewAttachments" title="View attached images">
+                    </div>
+
+                    <details class="sn-entry-tasks" id="entry-tasks" hidden>
+                        <summary aria-controls="entry-tasks-panel">
+                            <svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10v15H5V5h4M9 3h6v4H9zM8 12l1.5 1.5L12 11M8 17h8"/></svg>
+                            <span data-i18n="v3.tasks.linked">Tasks</span><span class="sn-entry-tasks-count" id="entry-tasks-count"></span>
+                            <svg class="sn-entry-tasks-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 6 4 4 4-4"/></svg>
+                        </summary>
+                        <div class="sn-entry-tasks-panel" id="entry-tasks-panel">
+                            <strong data-i18n="v3.tasks.linkedHeading">Linked to this dialogue</strong>
+                            <div class="sn-entry-tasks-status" id="entry-tasks-status" role="status"></div>
+                            <div class="sn-entry-tasks-list" id="entry-tasks-list"></div>
+                            <nav class="sn-entry-tasks-pages" id="entry-tasks-pages" data-i18n-aria-label="v3.tasks.linkedPages" aria-label="Linked task pages"></nav>
+                        </div>
+                    </details>
+            <div class="pipeline-select-wrap" id="pipeline-controls" style="display:none">
+                <label class="sn-stage-label" for="pipeline-select" data-i18n="editor.workflowLabel">Workflow stage</label>
+                <select class="pipeline-select" id="pipeline-select" aria-describedby="sn-stage-help" onchange="ScriptNekoEditor.actions.setPipelineStatus(this.value)">
+                    <option value="untranslated" data-i18n="editor.psUntranslated">🔴 Untranslated</option>
+                    <option value="translated" data-i18n="editor.psTranslated">🟡 Translated</option>
+                    <option value="edited" data-i18n="editor.psEdited">🔵 Edited</option>
+                    <option value="approved" data-i18n="editor.psApproved">🟢 Approved</option>
+                    <optgroup label="── Whole file ──" data-i18n-label="editor.wholeFile">
+                        <option value="file:untranslated" data-i18n="editor.psFileUntranslated">📂 Untranslated</option>
+                        <option value="file:translated" data-i18n="editor.psFileTranslated">📂 Translated</option>
+                        <option value="file:edited" data-i18n="editor.psFileEdited">📂 Edited</option>
+                        <option value="file:approved" data-i18n="editor.psFileApproved">📂 Approved</option>
+                    </optgroup>
+                </select>
+                <button class="btn-forward" id="btn-forward" onclick="ScriptNekoEditor.actions.advancePipeline()" data-i18n-title="editor.passForwardTitle" title="Advance to next stage" data-i18n="editor.passForward">→ Pass forward</button>
+                <small id="sn-stage-help" data-i18n="editor.workflowHelp">Set the workflow stage separately from saving the text.</small>
+            </div>
+</header>
+
+                {% if is_logged_in and not guest_link_only|default(false) %}{% include 'dialogue-tag-dialogs.html' %}{% endif %}
+                <div class="dlg-editor-body">
+                    <!-- Translation column -->
+                    <div class="dlg-col sn-translation-column">
+                        <h4><span data-i18n="editor.translation">Translation</span> <button class="lock-toggle-btn" id="lock-btn" onclick="ScriptNekoEditor.actions.toggleLock()" style="display:none">🔓</button></h4>
+                        <div class="ta-hl-wrap">
+                            <div class="ta-hl-backdrop" id="tgt-backdrop" aria-hidden="true"></div>
+                            <textarea class="dlg-ta" id="tgt-ta" data-ui-slot="translation-input" lang="{{ target_locale | default('pl') }}" spellcheck="false" placeholder="Enter translation…"
+                                      data-i18n-placeholder="editor.enterTranslation"
+                                      oninput="ScriptNekoEditor.actions.onTargetInput()"
+                                      onscroll="ScriptNekoEditor.actions.syncTagBackdrop()"></textarea>
+                        </div>
+                        <div class="ta-row-controls">
+                            <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+                                <div class="char-limit-wrap">
+                                    <label for="char-limit-input" data-i18n="editor.charLimit">Limit:</label>
+                                    <input type="number" class="char-limit-input" id="char-limit-input" min="0" placeholder="—"
+                                           oninput="ScriptNekoEditor.actions.setCharacterLimit(this.value)" title="Character limit" data-i18n-title="editor.characterLimitTitle">
+                                </div>
+                                <span id="tgt-char-count" class="char-count" data-i18n="editor.characterCount" data-i18n-values='{"count":0}'>0 chars</span>
+                                <span class="save-indicator" id="save-indicator" role="status" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Source column -->
+                    <div class="dlg-col sn-source-column">
+                        <h4 data-i18n="editor.sourceRef">Source (reference)</h4>
+                        <div class="dlg-ta src-display" id="src-ta" tabindex="0" role="textbox" aria-readonly="true" aria-label="Source (reference)" data-i18n-aria-label="editor.sourceRef"></div>
+                        <div class="char-bar" style="justify-content:flex-start">
+                            <span class="cb-meta" id="meta-last-edited"></span>
+                            <span id="src-char-count" class="char-count" style="margin-left:auto" data-i18n="editor.characterCount" data-i18n-values='{"count":0}'>0 chars</span>
+                        </div>
+                    </div>
+                </div>
+
+                        <footer class="v2-tab-controls sn-dialogue-footer">
+                            {% if not is_logged_in or guest_link_only | default(false) %}
+                            <label class="v2-pref-toggle" title="Toggle tag highlighting" data-i18n-title="editor.toggleTags">
+                                <input type="checkbox" id="tag-highlight-chk" onchange="ScriptNekoEditor.actions.setTagHighlight(this.checked)">
+                                <span data-i18n="editor.tags">Tagi</span>
+                            </label>
+                            {% endif %}
+            <button type="button" class="btn-editor hook-badge sn-editor-tool sn-editor-luna" id="hook-toolbar-badge" {% if guest_link_only | default(false) %}hidden{% endif %} onclick="ScriptNekoEditor.actions.openHookSettings()" data-i18n-title="hook.title" title="LunaTranslator live sync">
+                <span class="hook-badge-dot" id="hook-toolbar-dot"></span>
+                <span id="hook-toolbar-text" data-i18n="hook.badgeOff">Luna</span>
+                <svg class="sn-icon sn-tool-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="hook-overlay-icon sn-editor-tool" id="overlay-quick-btn" aria-haspopup="dialog" aria-controls="overlay-settings-menu" aria-expanded="false" onclick="ScriptNekoEditor.actions.openOverlaySettings()" data-i18n-title="hook.overlayBtn" title="Open translation overlay"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v14H2ZM8 22h8m-4-5v5"/></svg><span data-i18n="mobile.overlay">Overlay</span></button>
+                            <button type="button" class="btn-editor sn-editor-tool" id="btn-focus-mode" onclick="ScriptNekoEditor.actions.toggleFocusMode()" title="Focus mode" data-i18n-title="editor.focusMode"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg><span class="sn-focus-label" data-i18n="editor.focusMode">Focus</span></button>
+                            {% if can_download %}
+                            <button type="button" class="btn-editor sn-editor-font sn-editor-download" id="download-files-btn" aria-label="Download files" data-i18n-aria-label="editor.downloadFiles" title="Download files" data-i18n-title="editor.downloadFiles" onclick="ScriptNekoEditor.actions.downloadEditorFiles()"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></button>
+                            {% endif %}
+                            <button type="button" class="btn-editor sn-editor-font" onclick="ScriptNekoEditor.actions.changeFontSize(-1)" title="Decrease font size" data-i18n-title="editor.decreaseFont" aria-label="Decrease font size" data-i18n-aria-label="editor.decreaseFont"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10 18 5-12 5 12m-8-4h6M2 12h5"/></svg></button>
+                            <button type="button" class="btn-editor sn-editor-font" onclick="ScriptNekoEditor.actions.changeFontSize(1)" title="Increase font size" data-i18n-title="editor.increaseFont" aria-label="Increase font size" data-i18n-aria-label="editor.increaseFont"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 5-12 5 12m-8-4h6M16 12h6m-3-3v6"/></svg></button>
+                            {% if is_logged_in and not guest_link_only | default(false) %}
+                            {% include 'dialogue-tags.html' %}
+                            <button type="button" class="btn-editor sn-editor-tool sn-editor-task" {% if module_access is defined and not module_access.tasks %}hidden{% endif %} onclick="ScriptNekoEditor.actions.openTaskFromEntry()" data-i18n-title="editor.newTaskFromEntry" title="New task from this line"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg><span data-i18n="editor.tasksNewFromLine">Task</span></button>
+                            {% endif %}
+                        </footer>
+
+                </section>
+
+                <!-- Dialogue resources remain below the two text fields. -->
+                <section class="v2-tab-panel" id="editor-resources" role="region" aria-label="Dialogue resources" data-i18n-aria-label="editor.resources">
+                    <header class="sn-resource-heading"><span class="sn-resource-heading-title" data-i18n="editor.resources">Dialogue resources</span><button type="button" class="btn-editor sn-panel-toggle" id="editor-resources-collapse" aria-controls="editor-resources-content" aria-expanded="true" aria-label="Collapse dialogue resources" title="Collapse dialogue resources" data-i18n-aria-label="editor.resourcesCollapse" data-i18n-title="editor.resourcesCollapse"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button></header>
+                    <div id="editor-resources-content" class="sn-resources-content">
+                    <div class="v2-tab-bar" role="tablist" aria-label="Dialogue resources" data-i18n-aria-label="editor.resources">
+                        <button type="button" class="v2-tab active" role="tab" aria-controls="v2-pane-tm" aria-selected="true" onclick="ScriptNekoEditor.actions.switchV2Tab('tm')" id="v2-tab-tm"><svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0M4 16c0 4 16 4 16 0"/></svg><span data-i18n="editor.memoryTab">Memory</span><span class="badge" id="tm-count" style="display:none"></span></button>
+                        <button type="button" class="v2-tab" role="tab" aria-selected="false" aria-controls="v2-pane-ai" onclick="ScriptNekoEditor.actions.switchV2Tab('ai')" id="v2-tab-ai" {% if guest_link_only | default(false) or (module_access is defined and not module_access.get('translation',True)) %}hidden{% endif %}><svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 2 5 5 2-5 2-2 5-2-5-3-2 3-2Zm11 8 2 4 4 2-4 2-2 4-2-4-4-2 4-2M17 1v5m-2-2h5"/></svg><span data-i18n="editor.aiTranslation">AI translation</span></button>
+                        <button type="button" class="v2-tab" role="tab" aria-selected="false" aria-controls="v2-pane-comments" onclick="ScriptNekoEditor.actions.switchV2Tab('comments')" id="v2-tab-comments">
+                            <svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h16v15H9l-6 4V5a2 2 0 0 1 2-2ZM8 8h8M8 12h6"/></svg>
+                            <span data-i18n="editor.comments">Comments</span>
+                            <span class="badge" id="comments-count" style="display:none"></span>
+                        </button>
+                        <button type="button" class="v2-tab" role="tab" aria-selected="false" aria-controls="v2-pane-history" onclick="ScriptNekoEditor.actions.switchV2Tab('history')" id="v2-tab-history">
+                            <svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7m2-4v7h5"/></svg>
+                            <span data-i18n="editor.editHistory">History</span>
+                            <span class="badge" id="history-count" style="display:none"></span>
+                        </button>
+                        <button type="button" class="v2-tab" role="tab" aria-selected="false" aria-controls="v2-pane-attach" onclick="ScriptNekoEditor.actions.switchV2Tab('attach')" id="v2-tab-attach">
+                            <svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 13 7-7a3 3 0 0 1 4 4L10 20a5 5 0 0 1-7-7L13 3a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></svg>
+                            <span data-i18n="editor.attachmentsTab">Attachments</span>
+                            <span class="badge" id="attach-count" style="display:none"></span>
+                        </button>
+                        <button type="button" class="v2-tab" role="tab" aria-selected="false" aria-controls="v2-pane-glossary" onclick="ScriptNekoEditor.actions.switchV2Tab('glossary')" id="v2-tab-glossary" {% if module_access is defined and not module_access.get('glossary',True) %}hidden{% endif %}><svg class="sn-icon sn-resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 3 4 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-1-7-2-10 1Zm0 0v15"/></svg><span data-i18n="editor.glossaryInline">Glossary</span><span class="badge" id="glossary-count" style="display:none"></span></button>
+                        <div class="v2-tab-spacer"></div>
+                    </div>
+
+                    <!-- Glossary pane -->
+                    <div role="tabpanel" class="v2-tab-pane" id="v2-pane-glossary" aria-labelledby="v2-tab-glossary" {% if module_access is defined and not module_access.get('glossary',True) %}hidden{% endif %}>
+                        <div class="igls-workspace">
+                            <div class="igls-browser">
+                                <div class="igls-toolbar">
+                                    <label class="igls-search-wrap">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+                                        <input id="inline-glossary-search" type="search" autocomplete="off" placeholder="Search terms, translations or notes…" aria-label="Search terms, translations or notes…" data-i18n-placeholder="v3.glossary.inlineSearch" data-i18n-aria-label="v3.glossary.inlineSearch">
+                                    </label>
+                                    <span id="inline-glossary-summary" class="igls-summary"></span>
+                                </div>
+                                <div class="igls-read-state">
+                                    <p id="inline-glossary-status" role="status"></p>
+                                    <button id="inline-glossary-reload" type="button" class="btn-editor" hidden data-i18n="common.retry">Retry</button>
+                                </div>
+                                <div id="inline-glossary-list" class="igls-list" role="list"></div>
+                                <p id="inline-glossary-empty" class="sn-resource-empty" hidden></p>
+                                <nav id="inline-glossary-pagination" class="igls-pagination" aria-label="Glossary pages" data-i18n-aria-label="v3.glossary.inlinePagination" hidden>
+                                    <button id="inline-glossary-prev" type="button" class="btn-editor" aria-label="Previous glossary page" data-i18n-aria-label="v3.glossary.inlinePrevious">←</button>
+                                    <span id="inline-glossary-page"></span>
+                                    <button id="inline-glossary-next" type="button" class="btn-editor" aria-label="Next glossary page" data-i18n-aria-label="v3.glossary.inlineNext">→</button>
+                                </nav>
+                            </div>
+                            <aside id="inline-glossary-detail" class="igls-detail" aria-label="Glossary" data-i18n-aria-label="editor.glossaryInline"></aside>
+                        </div>
+                    </div>
+
+                    <!-- TM pane -->
+                    <div role="tabpanel" class="v2-tab-pane active" id="v2-pane-tm" aria-labelledby="v2-tab-tm">
+                        <div class="tm-inline" id="tm-inline"></div>
+                    </div>
+
+                    <!-- AI pane -->
+                    <div role="tabpanel" class="v2-tab-pane" id="v2-pane-ai" {% if guest_link_only | default(false) or (module_access is defined and not module_access.get('translation',True)) %}hidden{% endif %}>
+                        <div class="sn-ai-toolbar">
+                            <div class="sn-ai-provider">
+                                <label for="editor-ai-provider" data-i18n="v3.config.provider">Dostawca AI</label>
+                                <select id="editor-ai-provider" class="plugin-provider-select"><option value="" data-i18n="editor.projectProvider">Z ustawień projektu</option>{% for provider in plugin_providers|default([]) %}<option value="{{ provider.id }}">{{ provider.name }}</option>{% endfor %}</select>
+                            </div>
+                            <div class="ai-buttons">
+                                <button class="btn-editor" id="btn-ai-translate" {% if module_access is defined and not module_access.get('translation',True) %}hidden{% endif %} onclick="ScriptNekoEditor.actions.aiTranslate()" data-i18n="editor.translateAI">Translate with AI</button>
+                                <button class="btn-editor btn-editor-primary" id="btn-ai-copy" onclick="ScriptNekoEditor.actions.useAiTranslation()" disabled data-i18n="editor.useThis">Use this</button>
+                            </div>
+                            {% if is_admin %}<a href="/#tab=settings" target="_blank" rel="noopener" data-i18n="editor.managePlugins">Zarządzaj pluginami ↗</a>{% endif %}
+                        </div>
+                        <textarea class="ai-ta dlg-ta" id="ai-ta" readonly placeholder="AI translation…" data-i18n-placeholder="editor.aiPlaceholder"></textarea>
+                    </div>
+
+                    <!-- Comments pane -->
+                    <div role="tabpanel" class="v2-tab-pane" id="v2-pane-comments" aria-labelledby="v2-tab-comments">
+                        <div id="comments-list"></div>
+                        <div class="comment-form">
+                            <textarea class="comment-ta" id="comment-input" rows="2" placeholder="Add a comment… use @username or @all to notify" data-i18n-placeholder="editor.commentPlaceholder"></textarea>
+                            <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.postComment()" data-i18n="editor.send">Send</button>
+                        </div>
+                    </div>
+
+                    <!-- History pane -->
+                    <div role="tabpanel" class="v2-tab-pane" id="v2-pane-history" aria-labelledby="v2-tab-history">
+                        <div id="history-list"></div>
+                    </div>
+
+                    <!-- Attachments pane -->
+                    <div role="tabpanel" class="v2-tab-pane" id="v2-pane-attach" aria-labelledby="v2-tab-attach">
+                        <div id="attach-list" class="attach-grid"></div>
+                        {% if is_logged_in %}
+                        <div class="attach-upload-row">
+                            <input type="file" id="attach-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden onchange="ScriptNekoEditor.actions.uploadAttachment(this)">
+                            <button class="btn-editor btn-editor-primary" onclick="document.getElementById('attach-file-input').click()"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg><span data-i18n="editor.uploadImage">Upload image</span></button>
+                        </div>
+                        {% else %}
+                        <p class="sn-resource-hint" data-i18n="editor.attachLoginHint">Sign in to upload images.</p>
+                        {% endif %}
+                    </div>
+                    </div><!-- /editor-resources-content -->
+                </section>
+            </div>
+
+        </div>
+
+        <div class="ed-empty" id="placeholder-area">
+            <p data-i18n="editor.catalogLoading"></p>
+        </div>
+    </div>
+
+</div><!-- /editor-shell -->
+</section>
+
+<dialog id="editor-options-dialog" class="sn-editor-options" aria-labelledby="editor-options-title">
+    <header class="modal-hd"><h3 id="editor-options-title" data-i18n="editor.optionsTitle">Editor options</h3><button type="button" class="modal-close" data-editor-options-close data-i18n-aria-label="common.close" aria-label="Close"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="sn-editor-options-body">
+        <section class="sn-options-card"><h4 data-i18n="editor.optionsDisplay">Display</h4><label><input id="editor-options-tags" type="checkbox" onchange="ScriptNekoEditor.actions.setTagHighlight(this.checked)"><span data-i18n="editor.toggleTags">Highlight tags</span></label><label><input id="editor-options-spellcheck" type="checkbox" onchange="ScriptNekoEditor.actions.toggleSpellcheck(this.checked)"><span data-i18n="editor.spellCheck">Spellcheck</span></label><div class="sn-options-font"><span data-i18n="editor.optionsFont">Text size</span><button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.changeFontSize(-1)" data-i18n-title="editor.decreaseFont">−A</button><output id="editor-options-font"></output><button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.changeFontSize(1)" data-i18n-title="editor.increaseFont">A+</button></div></section>
+        <section class="sn-options-card"><h4 data-i18n="editor.optionsTools">Dialogue tools</h4><div class="sn-options-actions"><button type="button" class="btn-editor" onclick="this.closest('dialog').close();ScriptNekoEditor.actions.toggleFocusMode()"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><span data-i18n="editor.focusMode">Focus</span></button><button type="button" class="btn-editor" onclick="this.closest('dialog').close();ScriptNekoEditor.actions.openHookSettings()"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span data-i18n="hook.title">Live hook</span></button><button type="button" class="btn-editor" onclick="this.closest('dialog').close();ScriptNekoEditor.actions.openOverlaySettings()"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v14H3zM8 22h8M12 18v4"/></svg><span data-i18n="mobile.overlay">Overlay</span></button><button type="button" class="btn-editor" onclick="this.closest('dialog').close();ScriptNekoEditor.actions.toggleStickyNotes()"><span data-i18n="editor.notes">Notes</span></button></div></section>
+    </div>
+</dialog>

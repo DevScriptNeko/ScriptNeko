@@ -1,0 +1,69 @@
+<!-- Luna setup belongs to the signed-in local account and this project. -->
+<div class="modal-overlay" id="hook-settings-modal" style="display:none" onclick="if(event.target===this)ScriptNekoEditor.actions.closeHookSettings()">
+    <div class="modal-box sn-hook-dialog" role="dialog" aria-modal="true" aria-label="Luna" data-i18n-aria-label="hook.compact.title">
+        <div class="modal-hd sn-luna-header">
+            <button type="button" class="modal-close" onclick="ScriptNekoEditor.actions.closeHookSettings()" data-i18n-aria-label="common.close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body sn-hook-body">
+            <section class="sn-luna-setup">
+                <span class="sn-luna-plugin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3a2 2 0 1 1 4 0v2h3a2 2 0 0 1 2 2v3h2a2 2 0 1 1 0 4h-2v3a2 2 0 0 1-2 2h-3v-2a2 2 0 1 0-4 0v2H7a2 2 0 0 1-2-2v-3H3a2 2 0 1 1 0-4h2V7a2 2 0 0 1 2-2h3Z"/></svg></span>
+                <div class="sn-luna-install-copy">
+                    <strong id="luna-install-heading" data-i18n="hook.redesign.setupTitle">Connect Luna</strong>
+                    <p id="luna-install-status" class="sn-luna-status" role="status" data-i18n="hook.compact.folderHint">Select the folder containing LunaTranslator.exe.</p>
+                    <span id="luna-folder-path" class="sn-luna-folder-path"></span>
+                </div>
+                <button type="button" class="btn-editor btn-editor-primary" id="luna-select-folder" onclick="ScriptNekoEditor.actions.chooseLunaFolder()" {% if not local_overlay_allowed %}disabled{% endif %} data-i18n="hook.compact.chooseFolder">Choose Luna folder</button>
+            </section>
+            <section id="luna-live-options" class="sn-luna-live" hidden>
+                <label class="sn-luna-sync"><input type="checkbox" role="switch" id="hook-enabled-toggle" onchange="ScriptNekoEditor.actions.toggleLunaHook(this.checked)"><span class="sn-luna-switch" aria-hidden="true"></span><span data-i18n="hook.enable">Enable live hook sync</span></label>
+                <div class="sn-luna-match">
+                    <span data-i18n="hook.matchInTitle">Match hooked text against</span>
+                    <label class="guest-toggle-row"><input type="checkbox" id="hook-match-source" onchange="ScriptNekoEditor.actions.setHookMatchField('source', this.checked)"><span data-i18n="hook.matchSource">Source text</span></label>
+                    <label class="guest-toggle-row"><input type="checkbox" id="hook-match-target" onchange="ScriptNekoEditor.actions.setHookMatchField('target', this.checked)"><span data-i18n="hook.matchTarget">Translated text</span></label>
+                </div>
+                <div class="sn-luna-connection">
+                    <h4 data-i18n="hook.redesign.connection">Connection (WebSocket)</h4>
+                    <div class="sn-hook-address">
+                        <label><span data-i18n="v3.design.hook.host">Host</span><input type="text" id="hook-host" class="gls-in" placeholder="127.0.0.1"></label>
+                        <label><span data-i18n="v3.design.hook.port">Port</span><input type="number" id="hook-port" class="gls-in" placeholder="2333"></label>
+                    </div>
+                    <div class="sn-luna-connection-footer">
+                        <div><div class="sn-luna-connection-status"><span id="hook-status-dot" class="hook-status-dot"></span><span id="hook-status-text" data-i18n="hook.statusDisconnected">Disconnected</span></div><div class="sn-luna-last"><span data-i18n="hook.lastText">Last received text</span><div id="hook-last-text">—</div><div id="hook-match-status">—</div></div></div>
+                    </div>
+                </div>
+            </section>
+            <details id="hook-launcher" class="sn-luna-details">
+                <summary data-i18n="hook.launchTitle">One-click desktop launcher for this game</summary>
+                <div class="sn-luna-details-body">
+                    <label><span data-i18n="hook.launchLunaPath">Path to LunaTranslator.exe</span><input type="text" id="launch-luna-path" class="gls-in" placeholder="C:\LunaTranslator\LunaTranslator.exe"><small data-i18n="hook.redesign.launcherPathHint">Filled automatically from the selected Luna folder.</small></label>
+                    <label><span data-i18n="hook.launchExec">LunaTranslator game shortcut target (or just the --Exec id)</span><input type="text" id="launch-luna-exec" class="gls-in" placeholder="--Exec 1785603066.5248275_88c8…"></label>
+                    <fieldset class="sn-luna-launch-modes">
+                        <legend data-i18n="hook.launcherChoices.title">Overlay at startup (optional)</legend>
+                        <label id="launch-native-overlay-row"><input type="checkbox" id="launch-open-native-overlay" onchange="ScriptNekoEditor.actions.setLauncherOverlayMode('native', this.checked)"><span data-i18n="hook.launcherChoices.native">Native transparent</span></label>
+                        <label><input type="checkbox" id="launch-open-overlay" onchange="ScriptNekoEditor.actions.setLauncherOverlayMode('pip', this.checked)"><span data-i18n="hook.launcherChoices.browser">Browser overlay</span></label>
+                    </fieldset>
+                    <button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.downloadGameLauncher()" data-i18n="hook.launchBtn">Download launcher .bat</button>
+                </div>
+            </details>
+            <details id="luna-manual-setup" class="sn-luna-details">
+                <summary data-i18n="hook.compact.manual">Manual setup</summary>
+                <div class="sn-luna-details-body sn-luna-manual-actions">
+                    {% if local_overlay_allowed %}<p data-i18n="hook.compact.manualHelp">Copy selfbuild.py to the userconfig folder in LunaTranslator. Disconnecting integrations revokes local access. Make a new launcher before using it again.</p>
+                    {% else %}<p data-i18n="hook.compact.manualLocal">Open ScriptNeko on the computer running LunaTranslator to download selfbuild.py.</p>{% endif %}
+                    <button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.downloadSelfbuildSnippet()" {% if not local_overlay_allowed %}disabled{% endif %} data-i18n="hook.dictDownloadBtn">Download selfbuild.py</button>
+                    {% if local_overlay_allowed %}<button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.revokeLocalCredentials()" data-i18n="hook.disconnectIntegrations">Disconnect local integrations</button>{% endif %}
+                </div>
+            </details>
+        </div>
+        <footer id="luna-save-footer" class="sn-luna-actions" hidden><button type="button" id="luna-save-settings" class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.saveLunaHookSettings()" data-i18n="editor.save">Save</button></footer>
+    </div>
+</div>
+<!-- The top layer keeps this menu clear of clipping editor panels. -->
+<div id="overlay-settings-menu" class="sn-overlay-menu" popover="auto" role="dialog" aria-labelledby="overlay-settings-title">
+    <header><strong id="overlay-settings-title" data-i18n="hook.ovSettings">Overlay settings</strong><button type="button" class="modal-close" onclick="ScriptNekoEditor.actions.closeOverlaySettings()" data-i18n-aria-label="common.close" aria-label="Close">✕</button></header>
+    <div class="sn-overlay-menu-options">
+        <button type="button" class="btn-editor" id="overlay-native-btn" onclick="ScriptNekoEditor.actions.launchNativeOverlay()" {% if not local_overlay_allowed %}hidden{% endif %} data-i18n="hook.nativeOverlayBtn">Open native overlay</button>
+        <button type="button" class="btn-editor" id="overlay-toggle-btn" onclick="ScriptNekoEditor.actions.toggleOverlay()" data-i18n="v3.overlay.browserButton">Open browser overlay</button>
+        <label class="guest-toggle-row"><input type="checkbox" id="settings-spellcheck-toggle" onchange="ScriptNekoEditor.actions.toggleSpellcheck(this.checked)"><span data-i18n="editor.spellCheck">Spell check</span></label>
+    </div>
+</div>

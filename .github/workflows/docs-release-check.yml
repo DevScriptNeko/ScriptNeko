@@ -1,0 +1,33 @@
+name: Published documentation checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.8'
+      - name: Install pinned documentation renderer
+        run: python -m pip install --require-hashes -r tools/manual-site/requirements.txt
+      - name: Build user guide
+        run: python -B tools/build_manual_site.py --profile user --output .site-build
+      - name: Check deterministic build
+        run: python -B tools/build_manual_site.py --profile user --output .site-build --check
+      - name: Compare deployable assets with published reference
+        run: python -B tools/verify_public_docs.py .site-build docs/user-site docs/public-site-hashes.json
+      - name: Check manual links and full developer build
+        run: |
+          python -B tools/check_manual.py --profile user
+          python -B tools/build_manual_site.py --profile full --check

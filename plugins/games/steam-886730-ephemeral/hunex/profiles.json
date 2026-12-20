@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ephemeral_hunex:windows-886730-en-v1",
+      "version": "2.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- \u2014 English native localization",
+      "engine": "HuneX HESL/HESE and HPAC/HPB/HGTC/HFNT",
+      "edition": "SHA-pinned Windows Steam 886730 English sources",
+      "description": "99 story containers (17,385 text units), 15 prose UI tables (172 runs), 4,385 HGTC views and 100 HFNT pages. Source actor links retained; source glyph bank and sixteen-pair grayscale font palette constraints apply.",
+      "sources": [
+        {
+          "name": "data/common.hpac",
+          "package": {
+            "codec_id": "vn_hunex_pc:compact-native-localization",
+            "version": "1.0.0",
+            "config": {
+              "variant": "hunex-pc-compact-plain-native-localization-v1",
+              "script_file": "data/script_eng.heslnk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "story/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-glyph-branches-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ui/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-ui-tables",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-ui-glyph-table-v1"
+                }
+              },
+              "excludes": [
+                "ui/*dialog_name_*.hese"
+              ]
+            },
+            {
+              "pattern": "ui/*dialog_name_*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-name-entry-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-name-entry-six-labels-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*.hgtc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hgtc-lossless-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hgtc-pc-native-rgba-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "fonts/*.hfnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hfnt-pal4-la",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hfnt-pc-reviewed-low-nibble-luminance-alpha-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data/adv.hpb",
+              "sha256": "72dff46007ffaabcd5d87e7d74b5844e14ad9aae67760896b3616937eb9246a2"
+            },
+            {
+              "name": "data/common.hpac",
+              "sha256": "fc5bf9baa6e75c65594d6aff725bcb6a1354b9314d11e0c256c7533f52044973"
+            },
+            {
+              "name": "data/data.hpb",
+              "sha256": "26d3eeb8e0070728b8190ef783536e24267feb723ba50fbd26fa98415e349c28"
+            },
+            {
+              "name": "data/script_eng.heslnk",
+              "sha256": "902572e2f496b5f4d2e4cddfac0828d3f08e65442366816408346412f44b27b4"
+            }
+          ]
+        },
+        {
+          "name": "ephemeral.exe",
+          "archive": {
+            "codec_id": "vn_hunex_pc:edition-witness",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ephemeral.exe"
+            }
+          },
+          "sha256": "0907fdff52c44950ea2a2ffeb993cb12a3a0f172e35aa39109974e333ee9c38d",
+          "rules": [
+            {
+              "pattern": "ephemeral.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v19037",
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_ephemeral_hunex:windows-886730-ja-v2",
+      "version": "2.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- \u2014 Japanese native localization",
+      "engine": "HuneX HESL/HESE and HPAC/HPB/HGTC/HFNT",
+      "edition": "SHA-pinned Windows Steam 886730 Japanese sources",
+      "description": "99 story containers (23,203 text units), 15 prose UI tables (170 runs), 4,385 HGTC views and 100 HFNT pages. Source actor links retained; source glyph bank and sixteen-pair grayscale font palette constraints apply.",
+      "sources": [
+        {
+          "name": "data/common.hpac",
+          "package": {
+            "codec_id": "vn_hunex_pc:compact-native-localization",
+            "version": "1.0.0",
+            "config": {
+              "variant": "hunex-pc-compact-plain-native-localization-v1",
+              "script_file": "data/script_jpn.heslnk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "story/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-glyph-branches-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ui/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-ui-tables",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-ui-glyph-table-v1"
+                }
+              },
+              "excludes": [
+                "ui/*dialog_name_*.hese"
+              ]
+            },
+            {
+              "pattern": "ui/*dialog_name_*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-name-entry-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-name-entry-six-labels-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*.hgtc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hgtc-lossless-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hgtc-pc-native-rgba-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "fonts/*.hfnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hfnt-pal4-la",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hfnt-pc-reviewed-low-nibble-luminance-alpha-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data/adv.hpb",
+              "sha256": "72dff46007ffaabcd5d87e7d74b5844e14ad9aae67760896b3616937eb9246a2"
+            },
+            {
+              "name": "data/common.hpac",
+              "sha256": "fc5bf9baa6e75c65594d6aff725bcb6a1354b9314d11e0c256c7533f52044973"
+            },
+            {
+              "name": "data/data.hpb",
+              "sha256": "26d3eeb8e0070728b8190ef783536e24267feb723ba50fbd26fa98415e349c28"
+            },
+            {
+              "name": "data/script_jpn.heslnk",
+              "sha256": "4c301d7f78a342af3ec332e9f0d468bd00eb22dbad2e34a404ecd310b5c8ec0c"
+            }
+          ]
+        },
+        {
+          "name": "ephemeral.exe",
+          "archive": {
+            "codec_id": "vn_hunex_pc:edition-witness",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ephemeral.exe"
+            }
+          },
+          "sha256": "0907fdff52c44950ea2a2ffeb993cb12a3a0f172e35aa39109974e333ee9c38d",
+          "rules": [
+            {
+              "pattern": "ephemeral.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v19037",
+      "source_locales": [
+        "ja"
+      ]
+    },
+    {
+      "profile_id": "profile_ephemeral_hunex:windows-886730-es-v2",
+      "version": "2.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- \u2014 Spanish native localization",
+      "engine": "HuneX HESL/HESE and HPAC/HPB/HGTC/HFNT",
+      "edition": "SHA-pinned Windows Steam 886730 Spanish sources",
+      "description": "99 story containers (16,607 text units), 15 prose UI tables (170 runs), 4,385 HGTC views and 100 HFNT pages. Source actor links retained; source glyph bank and sixteen-pair grayscale font palette constraints apply.",
+      "sources": [
+        {
+          "name": "data/common.hpac",
+          "package": {
+            "codec_id": "vn_hunex_pc:compact-native-localization",
+            "version": "1.0.0",
+            "config": {
+              "variant": "hunex-pc-compact-plain-native-localization-v1",
+              "script_file": "data/script_spa.heslnk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "story/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-glyph-branches-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ui/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-ui-tables",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-ui-glyph-table-v1"
+                }
+              },
+              "excludes": [
+                "ui/*dialog_name_*.hese"
+              ]
+            },
+            {
+              "pattern": "ui/*dialog_name_*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-name-entry-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-name-entry-six-labels-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*.hgtc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hgtc-lossless-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hgtc-pc-native-rgba-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "fonts/*.hfnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hfnt-pal4-la",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hfnt-pc-reviewed-low-nibble-luminance-alpha-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data/adv.hpb",
+              "sha256": "72dff46007ffaabcd5d87e7d74b5844e14ad9aae67760896b3616937eb9246a2"
+            },
+            {
+              "name": "data/common.hpac",
+              "sha256": "fc5bf9baa6e75c65594d6aff725bcb6a1354b9314d11e0c256c7533f52044973"
+            },
+            {
+              "name": "data/data.hpb",
+              "sha256": "26d3eeb8e0070728b8190ef783536e24267feb723ba50fbd26fa98415e349c28"
+            },
+            {
+              "name": "data/script_spa.heslnk",
+              "sha256": "5ae4675d678253291f04f03f45fc0c8c17e8041d81578a2601eacae29e79fb08"
+            }
+          ]
+        },
+        {
+          "name": "ephemeral.exe",
+          "archive": {
+            "codec_id": "vn_hunex_pc:edition-witness",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ephemeral.exe"
+            }
+          },
+          "sha256": "0907fdff52c44950ea2a2ffeb993cb12a3a0f172e35aa39109974e333ee9c38d",
+          "rules": [
+            {
+              "pattern": "ephemeral.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v19037",
+      "source_locales": [
+        "es"
+      ]
+    },
+    {
+      "profile_id": "profile_ephemeral_hunex:windows-886730-zh-hant-v2",
+      "version": "2.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- \u2014 Traditional Chinese native localization",
+      "engine": "HuneX HESL/HESE and HPAC/HPB/HGTC/HFNT",
+      "edition": "SHA-pinned Windows Steam 886730 Traditional Chinese sources",
+      "description": "99 story containers (22,870 text units), 15 prose UI tables (150 runs), 4,385 HGTC views and 100 HFNT pages. Source actor links retained; source glyph bank and sixteen-pair grayscale font palette constraints apply.",
+      "sources": [
+        {
+          "name": "data/common.hpac",
+          "package": {
+            "codec_id": "vn_hunex_pc:compact-native-localization",
+            "version": "1.0.0",
+            "config": {
+              "variant": "hunex-pc-compact-plain-native-localization-v1",
+              "script_file": "data/script_zhtw.heslnk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "story/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-glyph-branches-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ui/*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-ui-tables",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-ui-glyph-table-v1"
+                }
+              },
+              "excludes": [
+                "ui/*dialog_name_*.hese"
+              ]
+            },
+            {
+              "pattern": "ui/*dialog_name_*.hese",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hese-name-entry-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hese-pc-native-name-entry-six-labels-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*.hgtc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hgtc-lossless-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hgtc-pc-native-rgba-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "fonts/*.hfnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hunex_pc:hfnt-pal4-la",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hfnt-pc-reviewed-low-nibble-luminance-alpha-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data/adv.hpb",
+              "sha256": "72dff46007ffaabcd5d87e7d74b5844e14ad9aae67760896b3616937eb9246a2"
+            },
+            {
+              "name": "data/common.hpac",
+              "sha256": "fc5bf9baa6e75c65594d6aff725bcb6a1354b9314d11e0c256c7533f52044973"
+            },
+            {
+              "name": "data/data.hpb",
+              "sha256": "26d3eeb8e0070728b8190ef783536e24267feb723ba50fbd26fa98415e349c28"
+            },
+            {
+              "name": "data/script_zhtw.heslnk",
+              "sha256": "1a580b615eea34d73d3220def7650ac45be52c1ff7bdd04f83e2e64f1947e363"
+            }
+          ]
+        },
+        {
+          "name": "ephemeral.exe",
+          "archive": {
+            "codec_id": "vn_hunex_pc:edition-witness",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ephemeral.exe"
+            }
+          },
+          "sha256": "0907fdff52c44950ea2a2ffeb993cb12a3a0f172e35aa39109974e333ee9c38d",
+          "rules": [
+            {
+              "pattern": "ephemeral.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v19037",
+      "source_locales": [
+        "zh-Hant"
+      ]
+    }
+  ]
+}

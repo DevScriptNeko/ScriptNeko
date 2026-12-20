@@ -1,0 +1,3222 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-v1",
+      "version": "1.1.0",
+      "name": "Shining Song Starnova — base dialogue and graphics (partial)",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Partial exact-source Steam Windows app 675240 profile. Selects 8 loose compiled scripts with 36,745 bounded direct dialogue/menu literals and 3,978 standard PNG/JPEG images. Runtime-generated text, fonts, audio/video, other game versions, runtime behavior and full localization remain unverified; JPEG edits can be refused. Disabled data-only profile; no game resources or keys are included. RPYC is inertly parsed and no game or loader is executed.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/akiroute.rpyc",
+          "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/akiroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/common.rpyc",
+          "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/common.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/julieroute.rpyc",
+          "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/julieroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/mariyaroute.rpyc",
+          "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/mariyaroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/mikaroute.rpyc",
+          "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/mikaroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/natsukiroute.rpyc",
+          "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/natsukiroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/nemuroute.rpyc",
+          "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/nemuroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sasamiroute.rpyc",
+          "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/sasamiroute.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-v2",
+      "version": "1.2.0",
+      "name": "Shining Song Starnova — English dialogue, native actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact Windows edition. Uses locally declared character names and leaves the source declaration immutable.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-screens-v3",
+      "version": "1.3.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact Windows edition. Includes 37 native screen literals, locally declared character names and 3978 raster images.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-screens-progress-v4",
+      "version": "1.4.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact Windows edition with 38 editable native screen fields, locally declared character names and 3,978 raster images.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-screens-save-slots-v5",
+      "version": "1.5.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "English story, native speakers, imagery, and 40 native screen fields.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-title-v6",
+      "version": "1.6.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "English story, native speakers, imagery, and 40 native screen fields.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-speakers-dates-choices-v7",
+      "version": "1.7.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "English story, native speakers, imagery, and 40 native screen fields.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-inline-speakers-v8",
+      "version": "1.8.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "English story, native speakers, imagery, and 40 native screen fields.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-source-lossless-jpeg-v9",
+      "version": "1.9.0",
+      "name": "Shining Song Starnova — English dialogue, screens, actor names and graphics",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact English story, authored speakers, and 40 native screen fields. Supports all 3,978 selected images, including 127 original JPEGs with exact opaque edits under unchanged archive member names on the SHA-pinned Windows RenPy 6.99.14.3 loader. The loader files are required as original inputs and preserved unchanged.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:rpa3-qualified-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1",
+              "archive_file": "game/data.rpa"
+            }
+          },
+          "files": [
+            {
+              "name": "game/data.rpa",
+              "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508"
+            },
+            {
+              "name": "lib/windows-i686/SDL2_image.dll",
+              "sha256": "4e955fd27361d3f8a8b8ecdbf5bed7158967aa22ebfeb2e58449696f25fb2217"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/image.pyd",
+              "sha256": "4a1ee36864ffdba5b3806b11c9061dc3716afbb324147129a612c188135ac25f"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/version.pyo",
+              "sha256": "1b7ddb987738bf8596f420c2a7d110b58e4f3f0c7b1860bf9745b82849e9e4c6"
+            },
+            {
+              "name": "renpy/display/pgrender.py",
+              "sha256": "472e2fd7b749fe2a453920a3c2ef0765fe6296384b6eafaadf8e2c2b94cf3345"
+            },
+            {
+              "name": "lib/windows-i686/SDL2.dll",
+              "sha256": "eca3fcc5df102240c26af6f7232e5de57304ac85310b6bd82b3cb948127b22ea"
+            },
+            {
+              "name": "lib/windows-i686/libjpeg-62.dll",
+              "sha256": "6b38cf0deaab5e82acc1142760705e2434dfcc7f40679c5fb45c632a0685f2db"
+            },
+            {
+              "name": "lib/windows-i686/libpng-3.dll",
+              "sha256": "a14ecd1154d81b2d873b2c6996366ee923a93d29e18257f7614abc97f55c3e47"
+            },
+            {
+              "name": "lib/windows-i686/zlib1.dll",
+              "sha256": "3340bb3f9279b415437e44272e79fd75f703cf59826e90bc42cde399ee847a1b"
+            },
+            {
+              "name": "lib/windows-i686/Microsoft.VC90.CRT.manifest",
+              "sha256": "ff718390133b400ee679177b2902bbb918db148bbb4ababa03d0a1df325b3303"
+            },
+            {
+              "name": "lib/windows-i686/libgcc_s_sjlj-1.dll",
+              "sha256": "1e74b5a112e7c2c96bb2540f209ea71f5b02826019c92590e9b566989aeb910e"
+            },
+            {
+              "name": "lib/windows-i686/msvcr90.dll",
+              "sha256": "ed0170d3de86da33e02bfa1605eec8ff6010583481b1c530843867c1939d2185"
+            },
+            {
+              "name": "lib/windows-i686/python27.dll",
+              "sha256": "4bf70e90594a6d3fbc042747bb314f541e84c0d5f7ec1cf82beac0afd94b5348"
+            },
+            {
+              "name": "lib/windows-i686/libwinpthread-1.dll",
+              "sha256": "d83b27ed65100b50ab981715b2a6ee58be9fd818d9819387e7e5dbffe75e82f2"
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-shell-icons-v10",
+      "version": "1.10.0",
+      "name": "Shining Song Starnova — exact Windows launcher icons and editable story",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact English story, authored speakers, and 40 native screen fields. Supports all 3,978 selected images, including 127 original JPEGs with exact opaque edits under unchanged archive member names on the SHA-pinned Windows RenPy 6.99.14.3 loader. The loader files are required as original inputs and preserved unchanged. Optional exact platform artwork adds six DIB32 icon frames in each unsigned launcher and one loose PNG. The legacy BinHex carrier remains outside the recipe.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:rpa3-qualified-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1",
+              "archive_file": "game/data.rpa"
+            }
+          },
+          "files": [
+            {
+              "name": "game/data.rpa",
+              "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508"
+            },
+            {
+              "name": "lib/windows-i686/SDL2_image.dll",
+              "sha256": "4e955fd27361d3f8a8b8ecdbf5bed7158967aa22ebfeb2e58449696f25fb2217"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/image.pyd",
+              "sha256": "4a1ee36864ffdba5b3806b11c9061dc3716afbb324147129a612c188135ac25f"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/version.pyo",
+              "sha256": "1b7ddb987738bf8596f420c2a7d110b58e4f3f0c7b1860bf9745b82849e9e4c6"
+            },
+            {
+              "name": "renpy/display/pgrender.py",
+              "sha256": "472e2fd7b749fe2a453920a3c2ef0765fe6296384b6eafaadf8e2c2b94cf3345"
+            },
+            {
+              "name": "lib/windows-i686/SDL2.dll",
+              "sha256": "eca3fcc5df102240c26af6f7232e5de57304ac85310b6bd82b3cb948127b22ea"
+            },
+            {
+              "name": "lib/windows-i686/libjpeg-62.dll",
+              "sha256": "6b38cf0deaab5e82acc1142760705e2434dfcc7f40679c5fb45c632a0685f2db"
+            },
+            {
+              "name": "lib/windows-i686/libpng-3.dll",
+              "sha256": "a14ecd1154d81b2d873b2c6996366ee923a93d29e18257f7614abc97f55c3e47"
+            },
+            {
+              "name": "lib/windows-i686/zlib1.dll",
+              "sha256": "3340bb3f9279b415437e44272e79fd75f703cf59826e90bc42cde399ee847a1b"
+            },
+            {
+              "name": "lib/windows-i686/Microsoft.VC90.CRT.manifest",
+              "sha256": "ff718390133b400ee679177b2902bbb918db148bbb4ababa03d0a1df325b3303"
+            },
+            {
+              "name": "lib/windows-i686/libgcc_s_sjlj-1.dll",
+              "sha256": "1e74b5a112e7c2c96bb2540f209ea71f5b02826019c92590e9b566989aeb910e"
+            },
+            {
+              "name": "lib/windows-i686/msvcr90.dll",
+              "sha256": "ed0170d3de86da33e02bfa1605eec8ff6010583481b1c530843867c1939d2185"
+            },
+            {
+              "name": "lib/windows-i686/python27.dll",
+              "sha256": "4bf70e90594a6d3fbc042747bb314f541e84c0d5f7ec1cf82beac0afd94b5348"
+            },
+            {
+              "name": "lib/windows-i686/libwinpthread-1.dll",
+              "sha256": "d83b27ed65100b50ab981715b2a6ee58be9fd818d9819387e7e5dbffe75e82f2"
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ShiningSongStarnova.exe",
+          "sha256": "d166d7c5feeda271ac6faa79d862b744dbf872a24db3a6a8348be3741721136d",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "lib/windows-i686/ShiningSongStarnova.exe",
+          "sha256": "07b8398a44f7d99f1d32b0eeabdbcaf31b582dc4634199de845140dec474defc",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "icon.png",
+          "sha256": "72bd1efb85e9cbe68c05e751de203d1b67b6ee6ddc19f040745902fd851abfab",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shining_song_starnova_graphics:steam-windows-exact-engine-access-ui-v11",
+      "version": "1.11.0",
+      "name": "Shining Song Starnova — Windows English dialogue, graphics and engine interface",
+      "engine": "RenPy 6.99.14; RPA3; RPYC; PNG/JPEG",
+      "edition": "Steam Windows app 675240; exact SHA-256 local source edition",
+      "description": "Exact English story, authored speakers, and 40 native screen fields. Supports all 3,978 selected images, including 127 original JPEGs with exact opaque edits under unchanged archive member names on the SHA-pinned Windows RenPy 6.99.14.3 loader. The loader files are required as original inputs and preserved unchanged. Optional exact platform artwork adds six DIB32 icon frames in each unsigned launcher and one loose PNG. The legacy BinHex carrier remains outside the recipe. Adds the verified English confirmation and self-voicing message pairs.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:rpa3-qualified-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "variant": "renpy-6.99.14.3-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1",
+              "archive_file": "game/data.rpa"
+            }
+          },
+          "files": [
+            {
+              "name": "game/data.rpa",
+              "sha256": "43b824c0f0a387fdd362561df4f853c4e3968878c2c10b4fe5da725a14eda508"
+            },
+            {
+              "name": "lib/windows-i686/SDL2_image.dll",
+              "sha256": "4e955fd27361d3f8a8b8ecdbf5bed7158967aa22ebfeb2e58449696f25fb2217"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/image.pyd",
+              "sha256": "4a1ee36864ffdba5b3806b11c9061dc3716afbb324147129a612c188135ac25f"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/version.pyo",
+              "sha256": "1b7ddb987738bf8596f420c2a7d110b58e4f3f0c7b1860bf9745b82849e9e4c6"
+            },
+            {
+              "name": "renpy/display/pgrender.py",
+              "sha256": "472e2fd7b749fe2a453920a3c2ef0765fe6296384b6eafaadf8e2c2b94cf3345"
+            },
+            {
+              "name": "lib/windows-i686/SDL2.dll",
+              "sha256": "eca3fcc5df102240c26af6f7232e5de57304ac85310b6bd82b3cb948127b22ea"
+            },
+            {
+              "name": "lib/windows-i686/libjpeg-62.dll",
+              "sha256": "6b38cf0deaab5e82acc1142760705e2434dfcc7f40679c5fb45c632a0685f2db"
+            },
+            {
+              "name": "lib/windows-i686/libpng-3.dll",
+              "sha256": "a14ecd1154d81b2d873b2c6996366ee923a93d29e18257f7614abc97f55c3e47"
+            },
+            {
+              "name": "lib/windows-i686/zlib1.dll",
+              "sha256": "3340bb3f9279b415437e44272e79fd75f703cf59826e90bc42cde399ee847a1b"
+            },
+            {
+              "name": "lib/windows-i686/Microsoft.VC90.CRT.manifest",
+              "sha256": "ff718390133b400ee679177b2902bbb918db148bbb4ababa03d0a1df325b3303"
+            },
+            {
+              "name": "lib/windows-i686/libgcc_s_sjlj-1.dll",
+              "sha256": "1e74b5a112e7c2c96bb2540f209ea71f5b02826019c92590e9b566989aeb910e"
+            },
+            {
+              "name": "lib/windows-i686/msvcr90.dll",
+              "sha256": "ed0170d3de86da33e02bfa1605eec8ff6010583481b1c530843867c1939d2185"
+            },
+            {
+              "name": "lib/windows-i686/python27.dll",
+              "sha256": "4bf70e90594a6d3fbc042747bb314f541e84c0d5f7ec1cf82beac0afd94b5348"
+            },
+            {
+              "name": "lib/windows-i686/libwinpthread-1.dll",
+              "sha256": "d83b27ed65100b50ab981715b2a6ee58be9fd818d9819387e7e5dbffe75e82f2"
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "9e23d088b9951d0e0a820a13b96ab1527cc49f58d303827b128dd4c057a1b45e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/init.rpyc",
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-source-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-6.99.14.3.3347-native-names-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "game/init.rpyc",
+              "sha256": "f0f7232aa4c41d3d2c0a0beadf9a86d22a7f0bc1dad92e6c0d7da35490622859"
+            },
+            {
+              "name": "game/akiroute.rpyc",
+              "sha256": "63968ca1e601c655092ad8beea6dda154d8249ccfe904e4d7a7d74f7ae4419ea"
+            },
+            {
+              "name": "game/common.rpyc",
+              "sha256": "6cb8aee9fcd297b25d7e9bf118fe39c6de06972afeaae6e8b76fd544d4603ac3"
+            },
+            {
+              "name": "game/julieroute.rpyc",
+              "sha256": "53e1930a4c13447741afa88186335dfc3bfbb03c6cfca90a38981f0031ea6e94"
+            },
+            {
+              "name": "game/mariyaroute.rpyc",
+              "sha256": "113e9b84c025b36d9c25f9cdaf9bd29026a0718918e991656dd0770063ee822e"
+            },
+            {
+              "name": "game/mikaroute.rpyc",
+              "sha256": "334f37d1360ed10e6359f0ef57fdf94f49d0ecd784b940ff12742b06389ccdbc"
+            },
+            {
+              "name": "game/natsukiroute.rpyc",
+              "sha256": "87d01be8ce28deb6045807be2e9331c592726dc12ac4d84e2e1855dad9ecaa7c"
+            },
+            {
+              "name": "game/nemuroute.rpyc",
+              "sha256": "8bf939c5f53f73063996406b5d81a2ddc4cc7a127078b22a46d15b0636e3bf92"
+            },
+            {
+              "name": "game/sasamiroute.rpyc",
+              "sha256": "34a36c974c246c27cca1e96396dfa0e98f93e8a44ec95ff56d9d55944f592acf"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "game/akiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/julieroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mariyaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/mikaroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/natsukiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/nemuroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            },
+            {
+              "pattern": "game/sasamiroute.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-source-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-6.99.14.3.3347-native-names-v1",
+                  "scene_display_labels": true,
+                  "inline_speaker_labels": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "3275a7cd0d896df4ec05f012c591c8d7336c2c6d8cf1bb23200627f432b5b5db",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_progress_caption": true,
+                  "starnova_save_slot_captions": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "ba107a2be2243f414829cd800d4fd724a68bc93418e5fca397a54252e16b025f",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-6.99.14.3.3347-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "starnova_window_title": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ShiningSongStarnova.exe",
+          "sha256": "d166d7c5feeda271ac6faa79d862b744dbf872a24db3a6a8348be3741721136d",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "lib/windows-i686/ShiningSongStarnova.exe",
+          "sha256": "07b8398a44f7d99f1d32b0eeabdbcaf31b582dc4634199de845140dec474defc",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "icon.png",
+          "sha256": "72bd1efb85e9cbe68c05e751de203d1b67b6ee6ddc19f040745902fd851abfab",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "renpy/common/00layout.rpyc",
+          "files": [
+            {
+              "name": "renpy/common/00layout.rpy",
+              "sha256": "d7bb2b110b0a60138763d8f1f3c7d00f26df7e19b27713dbfa8130e3fdea2b6a"
+            },
+            {
+              "name": "renpy/common/00layout.rpyc",
+              "sha256": "40f42a8e120e960fac27889c9de6d089803126338e16dc10a29f7bceac3560ba"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-engine-display-pair",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-windows-exact-engine-display-pair-v1",
+              "document": "layout"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "starnova-engine-layout.renpy-pair",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-engine-display-messages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-windows-exact-engine-display-pair-v1",
+                  "document": "layout"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "renpy/common/00preferences.rpyc",
+          "files": [
+            {
+              "name": "renpy/common/00preferences.rpy",
+              "sha256": "0b2d99d911dfb57fdd3eda6cccd188ec3c7bb90d9af2578616e8ab4459b4d3a6"
+            },
+            {
+              "name": "renpy/common/00preferences.rpyc",
+              "sha256": "f0e53d8d0c313beaedd5e919e0058e1fd9965a0eb733f12a7817ec76c1958b3e"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:starnova-engine-display-pair",
+            "version": "1.0.0",
+            "config": {
+              "variant": "starnova-windows-exact-engine-display-pair-v1",
+              "document": "self-voicing"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "starnova-engine-self-voicing.renpy-pair",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:starnova-engine-display-messages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "starnova-windows-exact-engine-display-pair-v1",
+                  "document": "self-voicing"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

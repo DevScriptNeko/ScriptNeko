@@ -1,0 +1,9 @@
+# Locale cleanup and project cards — 6 October 2026
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/LOCALE_CLEANUP_AND_CARDS_ACCEPTANCE.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `ca3e7bacf4cf23d5296be6713bad55426e3568d38ec3392f9723e1d0e7730082`. This records its dated implementation and evidence, not current release acceptance.
+
+This V3-only refinement removed redundant headers, compacted glossary/statistics, adjusted translator summaries and shared project-card presentation. 188 confirmed unused English/Polish keys and 132 Korean equivalents were removed. At that date EN/PL each had 1,748 application messages; Korean 614 translations/35.13%, with 1,134 English fallbacks rather than fake translated copies. Later 50-language catalogs supersede these counts.
+
+The final focused UI group passed 32/32; earlier fixture setup failures remained diagnostic, not product passes. Five Python fixture integrations passed. Cards recorded 13 backend plus three query-budget/resilience cases, eight Chromium card/home/dashboard cases, one cover case, four migrated existing cases and two WebKit cover/card cases. Strict types/theme/diff checks passed; private artifacts were excluded from source packaging.
+
+A normal V3 restart was confirmed by a new ready instance, not only accepted restart ACK. Live theme/mobile/tab/language/card checks kept editor text and produced no JavaScript errors. Whole-table counts/hashes stayed identical: one project, 271 documents, 43,718 dialogues, 43,525 history rows, schema V35. No AI/dialogue/task/cover write was performed. Emulated mobile did not establish physical phone/picker/paid-provider behavior. Historical exact receipts/screenshots remain under v3-locale-cleanup/v3-project-cards-ui and archive.

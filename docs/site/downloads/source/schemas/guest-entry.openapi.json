@@ -1,0 +1,213 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko guest entry",
+    "version": "1.0",
+    "description": "Canonical password or capability exchange for one project. Requires same-origin CSRF and bounded body; token exchange requires TLS/direct loopback. No query fields or operation receipts."
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/guest-session": {
+      "post": {
+        "operationId": "unlockGuestProject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Unlock"
+              }
+            }
+          }
+        },
+        "description": "Disjoint password/challenge or strong token mode. Password plugins/hash work run outside SQLite with a current policy/generation recheck. Token mode checks current hash/generation/expiry without external challenge. Sets an HttpOnly/SameSite=Lax signed cookie, always Secure on HTTPS. Never returns secrets/stamp. Limit20 attempts per transportIP/60seconds across projectIDs. Body bounded327680bytes before JSON; no query fields. Landing removes URL fragment before every other script.",
+        "responses": {
+          "200": {
+            "description": "Cookie grant bound to the hash actually verified; project_id confirms the requested project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unlocked"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, Unicode, limits or query fields.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Incorrect password or stale account session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Guest password gate closed, challenge rejected, origin or CSRF invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project missing or retired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Password changed during verification; repeat with current credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many attempts; wait before explicit retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Verification or database unavailable; no credential details exposed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large before JSON parser"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Unlock": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "password"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "challenge_tokens": {
+                "type": "object",
+                "maxProperties": 32,
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 8192
+                },
+                "default": {}
+              }
+            }
+          },
+          {
+            "required": [
+              "token"
+            ],
+            "properties": {
+              "token": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              }
+            },
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Unlocked": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "version": "1.0.0",
+  "enabled_by_default": false,
+  "id": "vn_sfl",
+  "name": "Sucker for Love local assets",
+  "description": "English CSV with explicit speaker and protected timing tokens. Includes 46 native 2zoq atlases.",
+  "entrypoint": "plugin.py",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_sfl:english",
+    "vn_sfl:display"
+  ],
+  "archive_codecs": [
+    "vn_sfl:loose",
+    "vn_sfl:txtr16"
+  ],
+  "settings": {},
+  "image_codecs": [
+    "vn_sfl:atlas",
+    "vn_sfl:raster"
+  ]
+}

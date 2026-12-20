@@ -1,0 +1,36 @@
+{
+  "api_version": 2,
+  "archive_codecs": [
+    "vn_zachtronics_text:loose",
+    "vn_zachtronics_text:packedfont-atlas"
+  ],
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "description": "Original headerless UTF-8 CSV role/column literal provider. An explicit recipe selects admitted roles and one text column; other cells, commands, audio references, quoting and line endings remain exact. Requires separately qualified game profiles. No universal script interpreter, language inference, UI-key mapping or runtime claim. Optional LZ4 runtime supports exact TEX 1002 grayscale and RGBA texture edits. Eliza UTF-8 correspondence retains line layout and native inline directives. The optional Eliza UI codec selects one explicit display column with immutable lookup keys. The optional cumulative Eliza recipes add exact French and Japanese story and UI codecs. The Japanese compiled installer accepts the full 1,900-file project or the exact four-file selection. Only script.csv, strings.csv, icon.png, and proxy_scrollbar.tex can change in the compiled installer. For the French recipe, select only the four files listed in its description when building a compiled installer.",
+  "enabled_by_default": false,
+  "entrypoint": "plugin.py",
+  "formats": [
+    "vn_zachtronics_text:role-column-literals",
+    "vn_zachtronics_text:eliza-correspondence",
+    "vn_zachtronics_text:eliza-ui-lookup",
+    "vn_zachtronics_text:eliza-chapter-menu",
+    "vn_zachtronics_text:eliza-safe-role-continuations",
+    "vn_zachtronics_text:eliza-typed-location-agitation",
+    "vn_zachtronics_text:eliza-typed-and-visibility-roles",
+    "vn_zachtronics_text:eliza-scoped-ui-literal-cells",
+    "vn_zachtronics_text:eliza-frja-cumulative-story",
+    "vn_zachtronics_text:eliza-frja-cumulative-ui",
+    "vn_zachtronics_text:eliza-frja-cumulative-held-voice-story"
+  ],
+  "id": "vn_zachtronics_text",
+  "image_codecs": [
+    "vn_zachtronics_text:tex1002",
+    "vn_zachtronics_text:packedfont-page"
+  ],
+  "min_sdk": "2.23.0",
+  "name": "Zachtronics — role CSV and TEX 1002 textures",
+  "version": "1.6.0"
+}

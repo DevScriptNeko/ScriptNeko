@@ -1,0 +1,38 @@
+{
+  "id": "cloudflare_quick_tunnel",
+  "name": "Cloudflare Quick Tunnel",
+  "version": "1.0.0",
+  "api_version": 2,
+  "entrypoint": "plugin.py",
+  "enabled_by_default": true,
+  "capabilities": [
+    "actions"
+  ],
+  "settings": {},
+  "actions": [
+    {
+      "id": "start",
+      "label": "Start public tunnel",
+      "access": "admin",
+      "scope": "global"
+    },
+    {
+      "id": "status",
+      "label": "Check status",
+      "access": "admin",
+      "scope": "global"
+    },
+    {
+      "id": "stop",
+      "label": "Stop tunnel",
+      "access": "admin",
+      "scope": "global"
+    }
+  ],
+  "description": "Temporary public application address. Enabling the plugin does not start a tunnel; use its action button. Disabling the plugin stops the tunnel.",
+  "status_action": "status",
+  "dependencies": {
+    "requests": "2.34.2"
+  },
+  "min_sdk": "2.0.0"
+}

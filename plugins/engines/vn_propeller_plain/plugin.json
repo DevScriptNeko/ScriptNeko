@@ -1,0 +1,36 @@
+{
+  "id": "vn_propeller_plain",
+  "name": "Propeller plain MPK, MSC and MGR assets",
+  "version": "1.7.0",
+  "api_version": 2,
+  "min_sdk": "2.24.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "capabilities": [
+    "archive_codecs",
+    "formats",
+    "image_codecs"
+  ],
+  "archive_codecs": [
+    "vn_propeller_plain:mpk",
+    "vn_propeller_plain:mpeg-loose",
+    "vn_propeller_plain:tokyo-mirrored-compact-mpk"
+  ],
+  "formats": [
+    "vn_propeller_plain:msc",
+    "vn_propeller_plain:msc-multipart-voice",
+    "vn_propeller_plain:msc-publisher-cast",
+    "vn_propeller_plain:msc-inline-authored-label",
+    "vn_propeller_plain:msc-authored-source-roles",
+    "vn_propeller_plain:msc-authored-dialogue-and-chapter-titles",
+    "vn_propeller_plain:msc-visible-labels-and-chapters"
+  ],
+  "image_codecs": [
+    "vn_propeller_plain:mgr",
+    "vn_propeller_plain:mgr-large-bgra32",
+    "vn_propeller_plain:vix-thumbnails",
+    "vn_propeller_plain:mgr-compact-stock",
+    "vn_propeller_plain:mgr-large-compact-stock"
+  ],
+  "description": "Local Propeller terminal-directory MPK, plain mode-1 MSC text, and native LZF/BMP MGR frames. Protected script payloads are rejected. Separate bounded tiled BGRA32 MGR views support the large Tokyo Babel frame without changing legacy image limits."
+}

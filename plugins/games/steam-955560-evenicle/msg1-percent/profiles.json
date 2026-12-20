@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_evenicle_msg1_percent:windows-steam-955560-protected-percent-and-static-art",
+      "version": "1.0.0",
+      "name": "Evenicle — protected percent dialogue and static art",
+      "engine": "AliceSoft System 4: AI2 AIN6 MSG1, AFA2 WebP and FLAT/QNT2",
+      "edition": "Windows Steam app 955560; exact local sources; depot/build unverified",
+      "description": "Optional exact Steam build. Keeps the twenty numeric percent expressions unchanged while allowing edits to adjacent text. Patch installation requires the verified local Steam files.",
+      "sources": [
+        {
+          "name": "Evenicle.ain",
+          "files": [
+            {
+              "name": "Evenicle.ain",
+              "sha256": "ee168f95d7acf0ccf61fe3208ca54b5e50741f0881ab40db0b67e1ebe55812a6"
+            },
+            {
+              "name": "Evenicle.ex",
+              "sha256": "208a9cef095e7b89e70ae6d3ef8e752244315fa11a156776a883dfc9ab5d9271"
+            }
+          ],
+          "package": {
+            "codec_id": "resource_evenicle_msg1_percent:evenicle-guarded-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "evenicle-steam-guarded-msg1-paired-ex-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Evenicle.ain",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_evenicle_msg1_percent:evenicle-joint-ain",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-steam-joint-msg1-protected-percent-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Evenicle.ex",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-extf-native-english-actors-synchronized",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-exact-en-ain-extf-actor-projection-synchronized-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG.afa",
+          "sha256": "eb2753f3f1f26265070f610248b6b37ec2a46ca765452a9f21c638b38adb260a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG2.afa",
+          "sha256": "d2bf9a2b497f15a1ee15249bb12a6b53179c0902fb21bc70e90cb35b815a5eef",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFlat.afa",
+          "sha256": "62e5ccb462bb6081f869286fef76a94ab8d6f8908f233c8f4b2ea9cf6c3a496b",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.flat",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:flat-qnt2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flat-64-libl-plain-qnt2-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EveniclePact.afa",
+          "sha256": "cc3d39b06322ab17479c9631e967bbe7896e2244b71d8955ec5bc3023f96ee90",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pact",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-pact-text-sprites",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-pact-6-7-plain-text-sprites"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFont.fnl",
+          "sha256": "4f5c10844e52efa3bceba73087dcac80d77d019f1f2bb3f8dc3bb6797a6a07b3",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "EvenicleFont.fnl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "EvenicleFont.fnl",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-fna-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-steam-fna-20-faces-fixed-metrics-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/3DData.red",
+          "sha256": "1eb2c1664af1a3d89723ba49e689fb9c05b4b2b37ae1385e07b67504346a3d2a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:evenicle-map-aar2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "evenicle-steam-aar2-fixed-directory-raw-map-raster"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.qnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_evenicle_msg1_percent:battle-log-templates",
+      "version": "1.1.0",
+      "name": "Evenicle — optional battle log templates",
+      "engine": "AliceSoft System 4: AI2 AIN6 MSG1, AFA2 WebP and FLAT/QNT2",
+      "edition": "Windows Steam app 955560; exact local sources; depot/build unverified",
+      "description": "Adds 17 native battle log templates. Preserve all placeholders in order. Display of these optional strings is unverified.",
+      "sources": [
+        {
+          "name": "Evenicle.ain",
+          "files": [
+            {
+              "name": "Evenicle.ain",
+              "sha256": "ee168f95d7acf0ccf61fe3208ca54b5e50741f0881ab40db0b67e1ebe55812a6"
+            },
+            {
+              "name": "Evenicle.ex",
+              "sha256": "208a9cef095e7b89e70ae6d3ef8e752244315fa11a156776a883dfc9ab5d9271"
+            }
+          ],
+          "package": {
+            "codec_id": "resource_evenicle_msg1_percent:paired-battle-log",
+            "version": "1.0.0",
+            "config": {
+              "variant": "evenicle-battle-log-17-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Evenicle.ain",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_evenicle_msg1_percent:evenicle-joint-ain",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-steam-joint-msg1-protected-percent-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Evenicle.ex",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_evenicle_msg1_percent:battle-log-and-speech",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-battle-log-17-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG.afa",
+          "sha256": "eb2753f3f1f26265070f610248b6b37ec2a46ca765452a9f21c638b38adb260a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG2.afa",
+          "sha256": "d2bf9a2b497f15a1ee15249bb12a6b53179c0902fb21bc70e90cb35b815a5eef",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFlat.afa",
+          "sha256": "62e5ccb462bb6081f869286fef76a94ab8d6f8908f233c8f4b2ea9cf6c3a496b",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.flat",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:flat-qnt2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flat-64-libl-plain-qnt2-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EveniclePact.afa",
+          "sha256": "cc3d39b06322ab17479c9631e967bbe7896e2244b71d8955ec5bc3023f96ee90",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pact",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-pact-text-sprites",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-pact-6-7-plain-text-sprites"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFont.fnl",
+          "sha256": "4f5c10844e52efa3bceba73087dcac80d77d019f1f2bb3f8dc3bb6797a6a07b3",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "EvenicleFont.fnl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "EvenicleFont.fnl",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-fna-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-steam-fna-20-faces-fixed-metrics-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/3DData.red",
+          "sha256": "1eb2c1664af1a3d89723ba49e689fb9c05b4b2b37ae1385e07b67504346a3d2a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:evenicle-map-aar2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "evenicle-steam-aar2-fixed-directory-raw-map-raster"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.qnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_evenicle_msg1_percent:explicit-actors-and-physical-branches",
+      "version": "1.2.0",
+      "name": "Evenicle — English nameplates and all stored battle variants",
+      "engine": "AliceSoft System 4: AI2 AIN6 MSG1, AFA2 WebP and FLAT/QNT2",
+      "edition": "Windows Steam app 955560; exact local sources; depot/build unverified",
+      "description": "English nameplates include same-page newline continuations. All 954 stored battle lines are covered including five synchronized pairs. Repeated paths use distinct physical positions. Display precedence and use of log templates are unverified.",
+      "sources": [
+        {
+          "name": "Evenicle.ain",
+          "files": [
+            {
+              "name": "Evenicle.ain",
+              "sha256": "ee168f95d7acf0ccf61fe3208ca54b5e50741f0881ab40db0b67e1ebe55812a6"
+            },
+            {
+              "name": "Evenicle.ex",
+              "sha256": "208a9cef095e7b89e70ae6d3ef8e752244315fa11a156776a883dfc9ab5d9271"
+            }
+          ],
+          "package": {
+            "codec_id": "resource_evenicle_msg1_percent:paired-all-branches",
+            "version": "1.0.0",
+            "config": {
+              "variant": "exact-evenicle-steam-speaker-slots-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Evenicle.ain",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_evenicle_msg1_percent:explicit-name-lines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "exact-evenicle-steam-speaker-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Evenicle.ex",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_evenicle_msg1_percent:battle-physical-roles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "exact-evenicle-steam-speaker-slots-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG.afa",
+          "sha256": "eb2753f3f1f26265070f610248b6b37ec2a46ca765452a9f21c638b38adb260a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleCG2.afa",
+          "sha256": "d2bf9a2b497f15a1ee15249bb12a6b53179c0902fb21bc70e90cb35b815a5eef",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:webp",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "system4-webp-over-advisory-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFlat.afa",
+          "sha256": "62e5ccb462bb6081f869286fef76a94ab8d6f8908f233c8f4b2ea9cf6c3a496b",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.flat",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:flat-qnt2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flat-64-libl-plain-qnt2-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EveniclePact.afa",
+          "sha256": "cc3d39b06322ab17479c9631e967bbe7896e2244b71d8955ec5bc3023f96ee90",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:afa2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "afa2-no-ids-zlib-info-dumm-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pact",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-pact-text-sprites",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-pact-6-7-plain-text-sprites"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "EvenicleFont.fnl",
+          "sha256": "4f5c10844e52efa3bceba73087dcac80d77d019f1f2bb3f8dc3bb6797a6a07b3",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "EvenicleFont.fnl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "EvenicleFont.fnl",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-fna-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-steam-fna-20-faces-fixed-metrics-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/3DData.red",
+          "sha256": "1eb2c1664af1a3d89723ba49e689fb9c05b4b2b37ae1385e07b67504346a3d2a",
+          "archive": {
+            "codec_id": "vn_alicesoft_system4:evenicle-map-aar2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "evenicle-steam-aar2-fixed-directory-raw-map-raster"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.qnt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alicesoft_system4:evenicle-map-raster",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "evenicle-map-qnt2-opaque-or-alpha-rgb-png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

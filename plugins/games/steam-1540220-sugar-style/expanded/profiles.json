@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_sugar_expanded:steam-1540220-en",
+      "version": "1.0.0",
+      "vndb_id": "v24320",
+      "name": "Sugar*Style - English story, choices and CBG1/CBG2 artwork",
+      "engine": "BGI / Ethornell",
+      "edition": "Windows Steam 1540220, English",
+      "description": "English, 26 original archives. Requires vn_bgi, vn_sugar_text and vn_sugar_cbg. Preserve control fields and CP932. CBG2 colour edits are quantized and verified in 8x8 blocks.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Archive/data01500.arc",
+          "archive": {
+            "codec_id": "vn_bgi:arc20-dsc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-dsc1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "43d97e844d4aea98c76b3ea32669967c40a8a7ea7ad12cec78868ef74edaf136",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:story",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bgi1-literal0140-cp932-separated-v1",
+                  "envelope": "dsc1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data01000.arc",
+          "archive": {
+            "codec_id": "vn_bgi:arc20-dsc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-dsc1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "4ed8e3513cb3e8ac5e3de13c01050a37b6d6b27d9dcbc3f7f68cc85a96bb1c5d",
+          "rules": [
+            {
+              "pattern": "function2",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "function2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data01250.arc",
+          "archive": {
+            "codec_id": "vn_bgi:arc20-dsc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-dsc1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "4a8fc972263c2f3a8645377bfd839116f4ecf0cf6bfaf00681135fc3faddefe7",
+          "rules": [
+            {
+              "pattern": "op_skip",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "op_skip"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data01300.arc",
+          "archive": {
+            "codec_id": "vn_bgi:arc20-dsc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-dsc1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "16256a4139da1301e9d92300f30a96cde10c9a7ac4eb62ed53a3c2cc16e7f0f1",
+          "rules": [
+            {
+              "pattern": "root_common",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "root_common"
+                }
+              }
+            },
+            {
+              "pattern": "root_hare",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "root_hare"
+                }
+              }
+            },
+            {
+              "pattern": "root_itika",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "root_itika"
+                }
+              }
+            },
+            {
+              "pattern": "root_kaname",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "root_kaname"
+                }
+              }
+            },
+            {
+              "pattern": "root_mao",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_sugar_text:auxiliary",
+                "version": "1.0.0",
+                "config": {
+                  "member": "root_mao"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02910.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "753856cdaa19dd4fc44ecbc5c3d538db4e5ee7bc22ab6a3336ea4088a2e89870",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02120.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "1ec7202c194999a38159bd06e3e727af4d3f93b6ef7b64ee777d694868e7b303",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02300.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "486e1ba184226aa4397decdd8034e4cd144981aff45ab99b4da7a11bdfa12bdb",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02310.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "e0a159632876610d20d13ee3a0ea64c7ed0e98b5e97e93d50b3542414df2340c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02311.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "1f06f856eb0d7d6290b3530450bfbe213b79a8deb813ee594127678b8ea48092",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02400.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "3e53b1fe3b811f1a6e7629730b430376e08a23170883f40859e1b5d1b9a3b366",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02410.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "567efc2265a3ced1744e9fdfc83647b28c479b558a325630029fc6ae241b5045",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02600.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "156e1f806b5347c66e7a433a52bcee7ddc9245e34d7a0ef759c47657c1222209",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02610.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "da28c3b17f3d9d50a1ae1ee8f40475de7edfd970f7ca7ab8d591f83ae7e4f3cb",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02620.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "8c43e144eed5df4ffe415274b2806b6413c632325888bc0b2de57180a9b9dccf",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02700.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "b67cc5171c2d608e7259371515ff0c2dfc285b34b8008bb8ff64471cb38d8520",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02720.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "72582f7478db30f3d979274116812a68ae342e713a6ee554653f08d1a6d84ef6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02750.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "7410384caf79605cf918461e05eaa5de0d3ac62613d7ffd6d13fe9aa706ac14c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02800.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "3bc4963f4b9c91d1b60e55ffd7e310ae47d667751a838cdc3bdd485bde68d0c5",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02801.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "c3c6efd31104387cde5c14b839ce3f4afae392deac6c6a71f382e18f866cbf89",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02850.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "9ad575471ff55ce18ce443b2268d0a6ccf1bb96d89b181d9cb5880c8037cbc3e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              },
+              "excludes": [
+                "roll_hare_txt",
+                "roll_ichika_txt",
+                "roll_kaname_txt",
+                "roll_mao_txt"
+              ]
+            },
+            {
+              "pattern": "roll_hare_txt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-tall-gray8-bgr24-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "roll_ichika_txt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-tall-gray8-bgr24-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "roll_kaname_txt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-tall-gray8-bgr24-bgra32-v1"
+                }
+              }
+            },
+            {
+              "pattern": "roll_mao_txt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-tall-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02900.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "9664746056e8fae359a3fb021de2ceb822f2e085af745c027fed6cebd84a5e2a",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02970.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "e7e97dfc51aa637aee5c5a883837156b54358fdd9a35a6301721ce5a8276711c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sysgrp.arc",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc1",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-cbg1-native-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "sha256": "87d0f47bf52c1089a6fed4afb5d0800b7a5051c0a179a6c1a4837192b63fefdf",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_bgi:cbg1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cbg1-gray8-bgr24-bgra32-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02100.arc",
+          "sha256": "6b6d131179d256cb472e0b9f7f8ba6df5aa7839c2aec40a37512f9e47cd73d4f",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-raw-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_sugar_cbg:cbg2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-1540220-cbg2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02110.arc",
+          "sha256": "59d135a6fea409a78a65add343bb728477c25306609210c66983539a31056f96",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-raw-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_sugar_cbg:cbg2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-1540220-cbg2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive/data02401.arc",
+          "sha256": "05b343b04886f0c37d397e2efcf86a88e8c827c5e2ff0527d909b8d6b3d0c209",
+          "archive": {
+            "codec_id": "vn_sugar_cbg:arc2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "arc20-raw-v1",
+              "name_encoding": "cp932"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_sugar_cbg:cbg2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-1540220-cbg2"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

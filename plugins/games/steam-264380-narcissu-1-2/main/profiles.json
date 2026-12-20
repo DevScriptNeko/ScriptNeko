@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_narcissu_1_2:windows-en-dialogue-graphics-v1",
+      "version": "1.2.0",
+      "name": "Narcissu 1st & 2nd — English dialogue and standard graphics (partial)",
+      "engine": "Ponscripter: plain UTF-8 caret spans and plain NSA/NBZ",
+      "edition": "Windows; Steam app264380-labelled installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact English selected source. 10329 editable prose spans, 2044 tied to 8 native voice identifiers, and 664 PNG/JPEG/BMP. Unknown voice roles, generated text, other branches and runtime remain outside verification.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "7e12c74957075820757fc5f1d33ad8f9d99da11762c408c13a10f33d63f48865",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:plain-caret-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "plain-ponscripter-textgosub-label-voice-spans-v2",
+                  "encoding": "utf-8",
+                  "sections": [
+                    {
+                      "start_label": "tc1",
+                      "end_label": "haeleth_mini_title2"
+                    },
+                    {
+                      "start_label": "agilis_epilogue",
+                      "end_label": null
+                    }
+                  ],
+                  "voice_binding_sha256": "e40932e612d1a3524c1b462948b4985e58fb65ae3f79a71b9d7e682c7f26c115"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "95e645fbcf4bef72ec72e3ac5006529162040c0d65ea2499902419ca4648381e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "00ea5067e04f6b5870058e973dd8aeefd9de4af204e15c25d5b756986c623ea4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "cursor0.bmp",
+          "sha256": "c63b473924800933a40c3c1aa7d4a7e056bb34764b1821cb5d0ac04404bcc4c3",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor0.bmp"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor0.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_narcissu_1_2:windows-ja-dialogue-graphics-v1",
+      "version": "1.0.0",
+      "name": "Narcissu 1st & 2nd — Japanese dialogue and standard graphics (candidate)",
+      "engine": "Ponscripter: plain UTF-8 caret spans and plain NSA/NBZ",
+      "edition": "Windows; Steam app264380-labelled installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Japanese Haeleth source section; native voice aliases and same reviewed raster sources. Runtime and other branches remain unverified.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "7e12c74957075820757fc5f1d33ad8f9d99da11762c408c13a10f33d63f48865",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:plain-caret-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "plain-ponscripter-textgosub-label-voice-spans-v2",
+                  "encoding": "utf-8",
+                  "sections": [
+                    {
+                      "start_label": "haeleth_mini_title2",
+                      "end_label": "agilis_epilogue"
+                    }
+                  ],
+                  "voice_binding_sha256": "e40932e612d1a3524c1b462948b4985e58fb65ae3f79a71b9d7e682c7f26c115"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "95e645fbcf4bef72ec72e3ac5006529162040c0d65ea2499902419ca4648381e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "00ea5067e04f6b5870058e973dd8aeefd9de4af204e15c25d5b756986c623ea4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "cursor0.bmp",
+          "sha256": "c63b473924800933a40c3c1aa7d4a7e056bb34764b1821cb5d0ac04404bcc4c3",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor0.bmp"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor0.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_narcissu_1_2:windows-en-native-v3",
+      "version": "3.1.2",
+      "name": "Narcissu 1st & 2nd — English source text and lossless graphics (speaker links unverified)",
+      "engine": "Ponscripter: plain UTF-8 caret spans and plain NSA/NBZ",
+      "edition": "Windows; Steam app264380-labelled installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact-source native dialogue, reviewed UI/menu/calendar text, both timed subtitle files and664 raster images. Five physical source files include a read-only exact engine witness. PNG edits retain supported ancillary metadata; JPEG/BMP edits use native PNG alternatives at unchanged paths. Public speaker links are unknown; fonts, layout, custom runtime state and playthroughs are not certified.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "7e12c74957075820757fc5f1d33ad8f9d99da11762c408c13a10f33d63f48865",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:complete-script-literals",
+                "version": "1.1.1",
+                "config": {
+                  "variant": "narcissu2-exact-program-caret-and-command-literals-v1",
+                  "source_locale": "en",
+                  "couple_footer_measurement": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "95e645fbcf4bef72ec72e3ac5006529162040c0d65ea2499902419ca4648381e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "00ea5067e04f6b5870058e973dd8aeefd9de4af204e15c25d5b756986c623ea4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "agilis.sub",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:timed-subtitle-literals",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "narcissu2-timed-native-subtitle-literals-v1",
+                  "slot": "agilis"
+                }
+              }
+            },
+            {
+              "pattern": "haeleth.sub",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:timed-subtitle-literals",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "narcissu2-timed-native-subtitle-literals-v1",
+                  "slot": "haeleth"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "cursor0.bmp",
+          "sha256": "c63b473924800933a40c3c1aa7d4a7e056bb34764b1821cb5d0ac04404bcc4c3",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor0.bmp"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor0.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci2.exe",
+          "sha256": "eaa81b8338bda74678c45141e8634ed17299e168f7c1c2825669fb3ce9b6df62",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "narci2.exe"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "narci2.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_narcissu_1_2:windows-ja-native-v3",
+      "version": "3.1.1",
+      "name": "Narcissu 1st & 2nd — Japanese source text and lossless graphics (speaker links unverified)",
+      "engine": "Ponscripter: plain UTF-8 caret spans and plain NSA/NBZ",
+      "edition": "Windows; Steam app264380-labelled installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact-source native dialogue, reviewed UI/menu/calendar text, both timed subtitle files and664 raster images. Five physical source files include a read-only exact engine witness. PNG edits retain supported ancillary metadata; JPEG/BMP edits use native PNG alternatives at unchanged paths. Public speaker links are unknown; fonts, layout, custom runtime state and playthroughs are not certified.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "7e12c74957075820757fc5f1d33ad8f9d99da11762c408c13a10f33d63f48865",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:complete-script-literals",
+                "version": "1.1.1",
+                "config": {
+                  "variant": "narcissu2-exact-program-caret-and-command-literals-v1",
+                  "source_locale": "ja"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "95e645fbcf4bef72ec72e3ac5006529162040c0d65ea2499902419ca4648381e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "00ea5067e04f6b5870058e973dd8aeefd9de4af204e15c25d5b756986c623ea4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            },
+            {
+              "pattern": "agilis.sub",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:timed-subtitle-literals",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "narcissu2-timed-native-subtitle-literals-v1",
+                  "slot": "agilis"
+                }
+              }
+            },
+            {
+              "pattern": "haeleth.sub",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_narcissu_native:timed-subtitle-literals",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "narcissu2-timed-native-subtitle-literals-v1",
+                  "slot": "haeleth"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "cursor0.bmp",
+          "sha256": "c63b473924800933a40c3c1aa7d4a7e056bb34764b1821cb5d0ac04404bcc4c3",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "cursor0.bmp"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cursor0.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_narcissu_native:magic-first-lossless-raster",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "narcissu2-native-memory-sniff-png-promotion-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci2.exe",
+          "sha256": "eaa81b8338bda74678c45141e8634ed17299e168f7c1c2825669fb3ce9b6df62",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "narci2.exe"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "narci2.exe",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

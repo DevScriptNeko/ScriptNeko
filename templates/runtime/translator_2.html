@@ -1,0 +1,7 @@
+<script>
+        const GTR_USER = { username: {{ username|tojson }}, role: {{ user_role|tojson }} };
+        const GTR_IS_ADMIN = GTR_USER.role === 'admin';
+        // Per-project translator — single project context
+        const GTR_FOLDER = {{ folder|tojson }};
+        const GTR_PROJECT_ID = {{ project_id|tojson }};
+    </script>

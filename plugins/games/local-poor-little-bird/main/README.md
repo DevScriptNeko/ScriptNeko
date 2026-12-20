@@ -1,0 +1,3 @@
+# The Poor Little Bird
+
+Select the standalone Windows 1 English edition manually. Keep all original notices. Only explicit attributions are mapped. Preserve data/ paths. Exclude the originals backup folder and installer icons. Never publish changed game files without separate rights review. Enable vn_ons_english 1.2.0 and vn_ponscripter 1.9.7 or later. Include 0.txt, data/ana.jpg, data/ki.jpg, data/kotori.jpg, data/mati.jpg, data/miti.jpg, data/mori.jpg, data/sakura.jpg, data/sora.jpg. Use Windows-932 compatible text and preserve control tokens. Keep all image dimensions. JPEG replacements require representable pixels. Names are taken from the script. Unlabelled narration is left blank. This profile contains no game assets and grants no right to distribute game content.

@@ -1,0 +1,306 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko hook lookup",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/v1/local-device/projects/{project_id}/hook/translate": {
+      "post": {
+        "operationId": "hookTranslate",
+        "security": [
+          {
+            "deviceBearer": []
+          }
+        ],
+        "description": "Hook-scoped bearer credential, explicit API 1 header and direct loopback/local profile required. Current ACL revalidated on every request. JSON text only, no query parameters. Returns stored translation or original on miss; no AI request. Lookup changes the native cursor only on a match.",
+        "parameters": [
+          {
+            "name": "X-ScriptNeko-Device-API",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "2"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored translation or original text. Cache-Control: no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Translation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized credential or project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Loopback/profile denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 10000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/local-device/projects/{project_id}/hook/handshake": {
+      "get": {
+        "operationId": "hookHandshake",
+        "security": [
+          {
+            "deviceBearer": []
+          }
+        ],
+        "description": "Local profile, direct loopback without forwarding; explicit API header, current hook credential and project grant required. Browser cookies ignored. Unknown/repeated query rejected.",
+        "parameters": [
+          {
+            "name": "X-ScriptNeko-Device-API",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "2"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Handshake",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Handshake"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized credential or project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Loopback/profile denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "deviceBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Handshake": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "api_version",
+          "server_id",
+          "project_id",
+          "actor_id"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "api_version": {
+            "const": 2
+          },
+          "server_id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "actor_id": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "Translation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "result": {
+            "type": "string"
+          },
+          "match": {
+            "enum": [
+              "none",
+              "exact",
+              "fuzzy"
+            ]
+          },
+          "similarity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "success",
+          "result",
+          "match"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "match": {
+                  "const": "none"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "similarity"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "similarity"
+              ]
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

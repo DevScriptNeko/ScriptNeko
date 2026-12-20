@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html class="neko-base neko-workspace" lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title data-i18n="setup.title">Welcome to ScriptNeko</title>
+<link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='installation-setup.css') }}">
+{% include '@host/runtime/localization.html' %}
+<script defer src="{{ url_for('static', filename='i18n.js') }}"></script>
+<script defer src="{{ url_for('static', filename='installation-setup.js') }}"></script>
+</head>
+<body class="sn-setup-page">
+<main class="sn-setup-card" aria-labelledby="setup-heading">
+<header class="sn-setup-brand"><img src="{{ url_for('static', filename='favicon.svg', v='full-logo1') }}" width="40" height="40" alt="" aria-hidden="true"><strong>Script<span>Neko</span></strong><small data-i18n="setup.firstRun">FIRST START</small></header>
+<h1 id="setup-heading" data-i18n="setup.title">Welcome to ScriptNeko</h1>
+<p class="sn-setup-lead" data-i18n="setup.description">Create your administrator account and make this workspace your own.</p>
+<ol class="sn-setup-steps" aria-label="Setup steps" data-i18n-aria-label="setup.steps"><li aria-current="step"><span>1</span><b data-i18n="setup.account">Administrator</b></li><li><span>2</span><b data-i18n="setup.preferences">Your workspace</b></li></ol>
+<form id="installation-setup-form" autocomplete="on" hidden>
+<div class="sn-setup-language"><label for="setup-language" data-i18n="settings.language">Interface language</label><select id="setup-language" name="language" required></select></div>
+<fieldset id="setup-account"><legend class="sn-sr-only" data-i18n="setup.account">Administrator</legend>
+<label for="setup-username" data-i18n="login.username">Username</label><input id="setup-username" name="username" value="admin" autocomplete="username" minlength="3" maxlength="100" required>
+<label for="setup-password" data-i18n="login.password">Password</label><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="15" maxlength="1024" aria-describedby="setup-password-hint" required>
+<p id="setup-password-hint" class="sn-setup-hint" data-i18n="setup.passwordHint">Use at least 15 characters. A long passphrase is easier to remember.</p>
+<label for="setup-confirm" data-i18n="setup.confirmPassword">Repeat password</label><input id="setup-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="15" maxlength="1024" required>
+<button class="sn-setup-primary" id="setup-next" type="button"><span data-i18n="setup.next">Continue</span><span aria-hidden="true">→</span></button>
+</fieldset>
+<fieldset id="setup-preferences" hidden><legend class="sn-sr-only" data-i18n="setup.preferences">Your workspace</legend>
+<label for="setup-palette" data-i18n="setup.palette">Color palette</label><select id="setup-palette" name="color_preset" required></select>
+<div class="sn-setup-preview" aria-hidden="true"><div class="sn-setup-mini-sidebar"><i></i><i></i><i></i></div><div class="sn-setup-mini-main"><i></i><div><i></i><i></i></div><b></b></div></div>
+<label for="setup-mode" data-i18n="setup.mode">Display mode</label><select id="setup-mode" name="theme_mode"><option value="light" data-i18n="setup.light">Light</option><option value="dark" data-i18n="setup.dark">Dark</option></select>
+<div class="sn-setup-actions"><button class="sn-setup-back" id="setup-back" type="button" data-i18n="setup.back">Back</button><button class="sn-setup-primary" id="setup-create" type="submit" data-i18n="setup.create">Create workspace</button></div>
+</fieldset>
+</form>
+<p id="setup-status" role="status" aria-live="polite" data-i18n="setup.loading">Preparing setup…</p>
+</main>
+</body></html>

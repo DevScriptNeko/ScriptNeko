@@ -1,0 +1,32 @@
+ScriptNeko — included source and license information
+
+The complete editable application source and build material are in
+system/app/ScriptNeko-source.zip, beside app.py. Extract that archive into a new
+directory to inspect or rebuild the application. It preserves the original
+paths, including src/, tools/, tests/, development documentation, appearance/,
+static/, plugins/, pyproject.toml and uv.lock. SNAPSHOT_HASHES.json records the
+exact source files. The outer RELEASE.json and system/app/RELEASE.json bind
+the runnable application and the included source archive to the same version.
+
+Original application code is GPL-3.0-only, subject to the explicit component and
+third-party terms in system/app/LICENSING.md. The full GPL text is in LICENSE.
+Retain all original third-party notices. This package includes no user projects,
+API keys, game assets or development environment.
+
+Inside the extracted source archive:
+  LICENSING.md and THIRD_PARTY.md describe component terms and notices.
+  tools/vendor/browser-sources/README.md identifies browser library build inputs.
+  docs/licenses/ contains third-party component evidence and notices.
+  SOURCE.txt describes source access and build instructions.
+
+Native game-patch installer source/build material:
+  system/app/static/runtime/game-patcher/ScriptNekoPatcher-source.zip
+  This exact source archive is also embedded in the patcher EXE and can be saved
+  through Info or --extract-source OUTPUT.zip without a game or network access.
+
+The runnable directory contains the user manual and files needed by the
+application. Tests and internal development documents remain in the source
+archive. This layout does not change licenses or create a separate application
+edition. The online bootstrap package requires an explicit dependency
+installation. The offline bundled package already supplies its runtimes and
+dependencies; ordinary startup downloads no libraries.

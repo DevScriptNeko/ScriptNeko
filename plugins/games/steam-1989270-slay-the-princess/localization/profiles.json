@@ -1,0 +1,3290 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_slay_princess_localization:windows-english-rpyc-raster-v1-wide-atlas",
+      "version": "1.1.0",
+      "name": "Slay the Princess — The Pristine Cut (English archive) + wide LA8 atlas",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "The exact Steam Windows English archive supports compiled literal dialogue, authored speaker labels, standard PNG and JPEG, and a 28-tile native LA8 atlas. Movie, GIF, font and callable UI editing are outside this profile.",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "excludes": [
+                "tl/*"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-english-enter-cabin-final-picture",
+      "version": "1.2.0",
+      "name": "Slay the Princess — English + Enter Cabin final picture",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "The exact Steam Windows English archive supports compiled literal dialogue, authored speaker labels, standard PNG and JPEG, and a 28-tile native LA8 atlas. Movie, GIF, font and callable UI editing are outside this profile. Optional one-picture prepared VP8 IVF import for the final Enter Cabin frame; all Opus packets remain original.",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "excludes": [
+                "tl/*"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-english-opaque-final-pictures",
+      "version": "1.3.0",
+      "name": "Slay the Princess — English + four opaque final pictures",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "The exact Steam Windows English archive supports compiled literal dialogue, authored speaker labels, standard PNG and JPEG, and a 28-tile native LA8 atlas. Movie, GIF, font and callable UI editing are outside this profile. Prepared VP8 last-picture editing for Enter Cabin, two ending movies and the main menu movie.",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "excludes": [
+                "tl/*"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-english-direct-styled-ui",
+      "version": "1.4.0",
+      "name": "Slay the Princess — English dialogue, graphics and direct screen text",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "Exact English archive with named dialogue, native PNG/JPEG and LA8 graphics, plus 485 direct and styled screen captions.",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:english-direct-styled-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "*.rpyc",
+              "excludes": [
+                "tl/*",
+                "screens.rpyc"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-polish-native-ui-and-named-story",
+      "version": "1.5.0",
+      "name": "Slay the Princess — Polish dialogue, graphics and native screen strings",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "Exact built-in Polish script language, authored character IDs and labels, PNG/JPEG/LA8 graphics and 186 existing localized screen values.",
+      "source_locales": [
+        "pl"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "gallery"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "screens"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/*.rpyc",
+              "excludes": [
+                "tl/polish/screens.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-polish-native-ui-and-gallery-hints",
+      "version": "1.6.0",
+      "name": "Slay the Princess — Polish dialogue, graphics, screen text and gallery hints",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "Exact Polish archive with authored character labels, PNG/JPEG/LA8 graphics, 186 localized screen values and 300 gallery hint values.",
+      "source_locales": [
+        "pl"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "gallery-hints"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "gallery"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "screens"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/*.rpyc",
+              "excludes": [
+                "tl/polish/screens.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-polish-gallery-local-fallbacks",
+      "version": "1.7.0",
+      "name": "Slay the Princess — Polish gallery with missing lookup entries",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "Polish dialogue, graphics and 486 existing interface entries, plus four optional gallery translations that otherwise keep their original text.",
+      "source_locales": [
+        "pl"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_slay_princess_atlas:polish-virtual-gallery-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "polish-virtual-gallery-fallbacks-v1",
+              "stock_offset": 7326691340,
+              "stock_member_bytes": 61174,
+              "stock_archive_bytes": 7537682380
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-gallery-fallbacks",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "polish-virtual-gallery-fallbacks-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "gallery"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "screens"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/*.rpyc",
+              "excludes": [
+                "tl/polish/screens.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_slay_princess_localization:windows-polish-gallery-local-fallbacks-and-prepared-fonts",
+      "version": "1.8.0",
+      "name": "Slay the Princess — Polish gallery and prepared TrueType fonts",
+      "engine": "RenPy 8.0.3; native unlocked RPYC; RPA3",
+      "edition": "Exact local Windows archive 1989271/20449401 associated with Steam AppID 1989270",
+      "description": "Polish dialogue, graphics and gallery fallback editing with two optional local TrueType replacements.",
+      "source_locales": [
+        "pl"
+      ],
+      "vndb_id": "v37179",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "0697de664df90da6bbb0eef80c5a2c349212751e33b816eec569bc4a839a0ef3",
+          "archive": {
+            "codec_id": "vn_slay_princess_atlas:polish-virtual-gallery-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "polish-virtual-gallery-fallbacks-v1",
+              "stock_offset": 7326691340,
+              "stock_member_bytes": 61174,
+              "stock_archive_bytes": 7537682380
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-gallery-fallbacks",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "polish-virtual-gallery-fallbacks-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "gallery"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:polish-screen-values",
+                "version": "1.0.0",
+                "config": {
+                  "member": "screens"
+                }
+              }
+            },
+            {
+              "pattern": "tl/polish/*.rpyc",
+              "excludes": [
+                "tl/polish/screens.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery.rpyc",
+                "tl/polish/scripts/_pristine_cut/gallery/gallery_staging.rpyc"
+              ],
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-v1",
+                  "names": {
+                    "stubcont": "Voices of the Stubborn and Contrarian",
+                    "cheated": "Voice of the Cheated",
+                    "paranoid": "Voice of the Paranoid",
+                    "stubborn": "Voice of the Stubborn",
+                    "stranger": "The Princess",
+                    "hero": "Voice of the Hero",
+                    "contrarian": "Voice of the Contrarian",
+                    "smitten": "Voice of the Smitten",
+                    "broken": "Voice of the Broken",
+                    "flinching": "Voice of the Flinching",
+                    "p": "The Princess",
+                    "parskep": "Voices of the Paranoid and Skeptic",
+                    "pmid": "The Princess",
+                    "np": "The Narrator",
+                    "y": "You",
+                    "sp": "The Princess",
+                    "mirror": "The Narrator",
+                    "cold": "Voice of the Cold",
+                    "spright": "The Princess",
+                    "spmid": "The Princess",
+                    "swp": "The Princess",
+                    "n": "The Narrator",
+                    "opportunist": "Voice of the Opportunist",
+                    "skeptic": "Voice of the Skeptic",
+                    "wp": "The Princess",
+                    "hunted": "Voice of the Hunted",
+                    "nstub": "The Narrator and the Voice of the Stubborn"
+                  },
+                  "definitions": {
+                    "staging/voice_rendering.rpyc": "72ab6e54835dcfd63baa9432820ad92ab0cbb7c6135ce44c9e49104695087e02",
+                    "scripts/paths/adversary/adversary_1/adversary_1_blade.rpyc": "24d8ddc8bd50c1a40324b5e0e70572147dcd92c68184b8d0c505073948f9ca6a",
+                    "scripts/special/the_quiet/quiet_staging.rpyc": "c8afb85efefcb436318ea5f64785d14384e6034000bed5143f179f82da70c0cc"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_sprites/ch3/eye/spritesheet-distant p.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/_gallery/_adversary/big/adversary_18.jpg",
+                "images/_gallery/_beast/big/beast_15.jpg",
+                "images/_gallery/_damsel/big/damsel_16.jpg",
+                "images/_gallery/_damsel/big/damsel_17.jpg",
+                "images/_gallery/_grey/big/grey_15.jpg",
+                "images/_gallery/_grey/big/grey_17.jpg",
+                "images/_gallery/_happy/big/happy_1.jpg",
+                "images/_gallery/_happy/big/happy_2.jpg",
+                "images/_gallery/_needle/big/needle_18.jpg",
+                "images/_gallery/_nightmare/big/nightmare_17.jpg",
+                "images/_gallery/_prisoner/big/prisoner_13.jpg",
+                "images/_gallery/_prisoner/big/prisoner_15.jpg",
+                "images/_gallery/_razor/big/razor_16.jpg",
+                "images/_gallery/_razor/big/razor_18.jpg",
+                "images/_gallery/_spectre/big/spectre_16.jpg",
+                "images/_gallery/_stranger/big/stranger_10.jpg",
+                "images/_gallery/_thorn/big/thorn_17.jpg",
+                "images/_gallery/_tower/big/tower_11.jpg",
+                "images/_gallery/_wild/big/wild_7.jpg",
+                "images/_gallery/_wild/big/wild_9.jpg",
+                "images/_gallery/_witch/big/witch_17.jpg",
+                "images/_gallery/_wraith/big/wraith_9.jpg"
+              ]
+            },
+            {
+              "pattern": "*.jpeg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_adversary/big/adversary_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_beast/big/beast_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_damsel/big/damsel_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_grey/big/grey_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_1.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_happy/big/happy_2.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_needle/big/needle_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_nightmare/big/nightmare_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_13.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_prisoner/big/prisoner_15.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_razor/big/razor_18.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_spectre/big/spectre_16.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_stranger/big/stranger_10.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_thorn/big/thorn_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_tower/big/tower_11.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_7.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wild/big/wild_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_witch/big/witch_17.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_gallery/_wraith/big/wraith_9.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/_sprites/ch3/eye/spritesheet-distant p.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_slay_princess_atlas:wide-la8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "slay-pristine-cut-14000x6968-la8-tiles-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui/fonts/EastSeaDokdo-Regular.ttf",
+          "sha256": "0ef905eb6995c8ce7b39e6c89b59eaf41f558c3996eb16d2c883972baa07437b",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/gui/fonts/EastSeaDokdo-Regular.ttf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/gui/fonts/EastSeaDokdo-Regular.ttf",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "game/gui/fonts/KelmscottRomanNF.ttf",
+          "sha256": "5d10a7e7b89c6269ca062726167757bb1ead0ae1706ac0aa7c7d745823d0675d",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/gui/fonts/KelmscottRomanNF.ttf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/gui/fonts/KelmscottRomanNF.ttf",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

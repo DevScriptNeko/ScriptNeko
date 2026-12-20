@@ -1,0 +1,1302 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-speakers-v1",
+      "version": "1.2.0",
+      "name": "Kunado Chronicles — English dialogue, native speaker links and PNGs",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Exact local build. English text replaces the existing EN slot. 30,987 editable dictionary values, 30,815 with source-linked speaker identifiers, and all 15,639 indexed PNG/TLG images. Five unqualified entries, other text sources, fonts and runtime remain outside this qualification.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-punctuation-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-punctuation-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-punctuation-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-display-markers-v2",
+      "version": "1.3.0",
+      "name": "Kunado Chronicles — complete English dictionary, native speaker links and graphics",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Exact local English slot. Includes all 30,992 native dictionary values, 30,957 source speaker links and the existing 15,639 static images. The 35 keys without an active source display call remain unattributed. Other interface scripts, movies, fonts and game execution are outside this proof.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-display-markers-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-display-markers-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-display-markers-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-ui-native-display-names-v3",
+      "version": "1.4.0",
+      "name": "Kunado Chronicles — English story, native display names, UI and graphics",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Exact English source slot. Source dialogue, native cast display labels, choices, and interface text are editable together with the existing graphics.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-native-display-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-native-display-name-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-native-display-name-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-native-ui-prepared-wmv-v4",
+      "version": "1.5.0",
+      "name": "Kunado Chronicles — English story, native display names, UI and graphics and prepared WMV",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Exact English source slot. Source dialogue, native cast display labels, choices, and interface text are editable together with the existing graphics. Accepts prepared native WMV for exact stock movie slots.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-native-display-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-native-display-name-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-native-display-name-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        },
+        {
+          "name": "video.xp3",
+          "sha256": "118918d333a1099530540e406d66c216445b60ef4561662584b66b64236c92df",
+          "archive": {
+            "codec_id": "vn_kirikiri:xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "standard-unprotected-chain-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op2a_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhtw.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-native-ui-wmv-ofl-fonts-v5",
+      "version": "1.6.0",
+      "name": "Kunado Chronicles — English source, Polish and Japanese outline fonts",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "English source recipe with optional bilingual fonts for a Polish patch. For a font patch, supply the two approved SIL OFL faces and their notice together.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-native-display-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-native-display-name-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-native-display-name-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        },
+        {
+          "name": "video.xp3",
+          "sha256": "118918d333a1099530540e406d66c216445b60ef4561662584b66b64236c92df",
+          "archive": {
+            "codec_id": "vn_kirikiri:xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "standard-unprotected-chain-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op2a_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhtw.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-en-music-and-route-titles-v6",
+      "version": "1.7.0",
+      "name": "Kunado Chronicles — English story, music and route titles",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Pinned English text, source speaker names, music and route labels, graphics, and optional prepared media and fonts.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-linked-native-display-name-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-native-display-name-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kunado-linked-native-display-name-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_musicLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_musicLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_en/_titleLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_titleLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        },
+        {
+          "name": "video.xp3",
+          "sha256": "118918d333a1099530540e406d66c216445b60ef4561662584b66b64236c92df",
+          "archive": {
+            "codec_id": "vn_kirikiri:xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "standard-unprotected-chain-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op2a_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhtw.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-zh-cn-stock-linked",
+      "version": "1.8.0",
+      "name": "Kunado Chronicles — Simplified Chinese story, speakers and graphics",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Localize the pinned Chinese story, source-linked character names, UI and static graphics.",
+      "source_locales": [
+        "zh-CN"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-zh-cn-stock-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_zhcn/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-chinese-story",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stock-kunado-linked-chinese-story-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhcn/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhcn/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhcn/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhcn/_musicLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_musicLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhcn/_titleLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_titleLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        },
+        {
+          "name": "video.xp3",
+          "sha256": "118918d333a1099530540e406d66c216445b60ef4561662584b66b64236c92df",
+          "archive": {
+            "codec_id": "vn_kirikiri:xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "standard-unprotected-chain-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op2a_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhtw.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_kunado_speakers:windows-1934910-zh-tw-stock-linked",
+      "version": "1.8.0",
+      "name": "Kunado Chronicles — Traditional Chinese story, speakers and graphics",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Localize the pinned Chinese story, source-linked character names, UI and static graphics.",
+      "source_locales": [
+        "zh-TW"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-zh-tw-stock-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_zhtw/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-linked-chinese-story",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "stock-kunado-linked-chinese-story-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/userconf/sectionbutton.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-rgba",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-four-channel-straight-alpha-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system/Ham/assets/bookmark/img_nodata.tlg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:tlg5-opaque-additive",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tlg5-sds-rgb-addalpha-opaque-v1"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhtw/_nameLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_nameLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhtw/_selectLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_selectLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhtw/_systemLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_systemLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhtw/_musicLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_musicLang"
+                }
+              }
+            },
+            {
+              "pattern": "lang/lang_zhtw/_titleLang.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-chinese-display-table",
+                "version": "1.0.0",
+                "config": {
+                  "table": "_titleLang"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        },
+        {
+          "name": "video.xp3",
+          "sha256": "118918d333a1099530540e406d66c216445b60ef4561662584b66b64236c92df",
+          "archive": {
+            "codec_id": "vn_kirikiri:xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "standard-unprotected-chain-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op2a_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2a_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2b_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op2c_zhtw.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_en.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_ja.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhcn.wmv",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "op_zhtw.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

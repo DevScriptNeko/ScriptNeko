@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Neko Studio layout. The existing logo, cover artwork and background stay in site.css. */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("jakarta-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.home-page{font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;--home-width:1280px;--home-gutter:clamp(22px,5vw,64px)}
+.home-page [hidden]{display:none!important}
+.home-page .header-inner,.home-page .cover-inner,.home-page .cover-content,.home-page .page-footer{max-width:calc(var(--home-width) + 2*var(--home-gutter));padding-inline:var(--home-gutter)}
+.home-page .header-inner{height:80px;gap:clamp(18px,2.4vw,36px);justify-content:flex-start}
+.home-page .brand{gap:10px;font-size:25px;letter-spacing:-1.1px;font-weight:800}
+.home-page .brand img{width:39px;height:39px}
+.home-page .docs-badge{background:#eee9ff;color:#633cc7;border:0;border-radius:8px;font-size:11px;font-weight:750;padding:6px 9px;margin-left:1px;letter-spacing:0}
+.home-nav{height:100%;display:flex;align-items:center;gap:clamp(20px,2.2vw,34px);white-space:nowrap;font-size:14px;font-weight:700}
+.home-nav a{height:100%;display:flex;align-items:center;position:relative;color:#c5bfdc;text-decoration:none}
+.home-nav a:hover,.home-nav a[aria-current]{color:#b69bff}
+.home-nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:currentColor}
+.home-page .search-button{margin-left:auto;width:clamp(280px,29vw,420px);max-width:none;min-width:220px;flex:0 1 420px;font-size:13px;font-weight:550;min-height:44px;padding:10px 13px;border-radius:13px}
+.home-page .header-actions{min-width:0;margin-left:0;gap:17px}
+.home-page .language-badge{display:none}
+.home-page .header-actions .icon-button{width:38px;height:38px}
+.home-page .cover-inner{position:relative;min-height:500px;padding-block:48px;gap:3%;align-items:center}
+.home-page .cover .cover-copy{width:60%;max-width:none;flex:none;position:relative;z-index:1}
+.home-page .cover h1.cover-title{display:block;font:800 clamp(40px,4.6vw,68px)/1.13 "Plus Jakarta Sans","Segoe UI",sans-serif;letter-spacing:-.052em;word-spacing:.015em;text-transform:none;color:#fcf9ff;margin:0;padding:0;border:0;text-wrap:balance}
+.home-page .cover-title em{display:inline-block;font-style:normal;background:linear-gradient(108deg,#b395ff,#eb89d1);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cover-title em span{position:relative;white-space:nowrap}
+.home-page .cover h1+p{max-width:490px;font-size:clamp(16px,1.3vw,19px);font-weight:500;line-height:1.75;letter-spacing:-.02em;color:#c8c0da;margin:29px 0 30px;text-wrap:pretty}
+.home-page .cover .cover-copy p.home-cta{display:flex;flex-wrap:wrap;gap:14px;max-width:none;margin:0}
+.home-page .cover .cover-copy .home-cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 19px;border-radius:16px;font-size:15px;font-weight:750;letter-spacing:-.025em;white-space:nowrap;color:#f9f5ff;grid-column:auto}
+.home-page .cover .cover-copy .home-cta .home-primary{background:linear-gradient(125deg,#704aff,#6335e4);border:1px solid #aa8bff50;box-shadow:0 7px 22px #622dda30,inset 0 1px 2px #ffeaff55;color:#fff}
+.home-page .cover .cover-copy .home-cta .video-link{background:#17122c66;border:1px solid #c8b7ed24}
+.home-page .cover .cover-copy .home-cta .cover-download{background:#fbf8ff;border-color:#fbf8ff;color:#241443}
+.home-page .cover .cover-copy .home-cta .cover-download:hover{background:#eee5ff}
+.home-page .cover .cover-copy .home-cta .discord-link{background:#5865d9;border-color:#a6a4ff70;color:#fff}
+.home-page .cover .cover-copy .home-cta .discord-link:hover{background:#6874ed}
+.home-page .home-cta .home-primary svg{width:21px;height:21px}
+.home-page .cover p a.home-primary:after{content:none}
+.home-page .home-cta .video-link svg{width:25px;height:25px;color:#f1e7ff}
+.home-page .home-cta .video-link svg path{fill:#7642ed;stroke:none}
+.home-page .cover .cover-inner>img{width:36%;height:auto;margin:0;flex:none;max-height:360px;object-fit:contain;position:relative}
+.home-page .cover-content{padding-block:46px 24px}
+.home-page .prose .task-help{justify-content:center;gap:8px 25px;font-size:13px;margin:0 0 35px}
+.home-page .task-help a{color:var(--muted);font-weight:650;min-height:32px;display:inline-flex;align-items:center}
+.home-page .task-help a:hover{color:var(--accent-strong)}
+.home-page .prose .cover-content>h2{font-size:clamp(28px,2.8vw,36px);font-weight:800;letter-spacing:-.045em;margin-top:54px}
+.home-page .prose .cover-content>h2:first-child{margin-top:0}
+.home-page .guide-index section{grid-template-columns:25% 1fr;padding-block:23px}
+.home-page .guide-index h3{font-weight:750}
+.home-page .answers{max-width:850px;margin-top:58px}
+.home-page .answers h2{font-size:clamp(28px,2.8vw,36px);font-weight:800;letter-spacing:-.045em}
+.home-page .answers h3{padding-top:23px;border-top:1px solid var(--border);font-weight:750}
+.home-page .page-footer{padding-block:25px 32px}
+@media(max-width:1180px){.home-page .header-inner{gap:20px}.home-nav{gap:19px;font-size:13px}.home-nav a:last-child{display:none}.home-page .search-button{width:clamp(260px,30vw,360px);flex-basis:360px}.home-page .header-actions{gap:10px}.home-page .brand{font-size:23px}.home-page .cover-inner{min-height:470px}.home-page .cover .cover-copy{width:62%}.home-page .cover .cover-inner>img{width:34%}}
+@media(max-width:1000px){.home-nav{display:none}.home-page .search-button{width:min(420px,46vw);flex-basis:420px}.home-page .cover-inner{min-height:450px;padding-block:44px}.home-page .cover h1.cover-title{font-size:clamp(38px,5vw,51px)}.home-page .cover h1+p{font-size:16px}.home-page .cover .cover-copy p.home-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:390px}.home-page .guide-index section div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .home-page{--home-gutter:clamp(20px,5.4vw,38px)}
+ .home-page .header-inner{height:65px;padding-inline:14px;gap:9px}.home-page .brand{font-size:20px;gap:7px}.home-page .brand img{width:32px;height:32px}.home-page .header-actions{gap:4px}.home-page .search-button{width:36px;max-width:36px;min-width:0;flex:0 0 36px;min-height:36px;padding:8px;margin-left:auto;border:0;background:none}.home-page .header-actions .icon-button{width:35px;height:35px}.home-page .docs-badge{font-size:9px;padding:5px 7px}.home-page .mobile-menu{width:29px}
+ .home-page .cover-inner{flex-direction:column;min-height:0;gap:22px;padding-block:32px;text-align:center}.home-page .cover .cover-copy{width:100%;max-width:none}.home-page .cover h1.cover-title{font-size:clamp(31px,8.5vw,53px);margin-top:0;letter-spacing:-.055em;line-height:1.15}.home-page .cover h1+p{max-width:440px;font-size:15px;line-height:1.75;margin:25px auto}.home-page .cover .cover-copy p.home-cta{justify-content:center;gap:10px;margin:0 auto}.home-page .cover .cover-copy .home-cta a{min-width:0;min-height:48px;padding-inline:15px;font-size:14px;border-radius:13px;gap:8px}.home-page .cover .cover-inner>img{width:clamp(170px,45vw,220px);max-height:220px;margin:0}
+ .home-page .cover-content{padding-block-start:32px}.home-page .prose .task-help{justify-content:flex-start;gap:0 19px;font-size:12px;margin-bottom:25px}.home-page .guide-index section{grid-template-columns:1fr;gap:10px}.home-page .guide-index a{font-size:14px}.home-page .answers{margin-top:42px}
+}
+@media(max-width:480px){.home-page .docs-badge{display:none}.home-page .header-inner{gap:4px;padding-inline:10px}.home-page .brand{font-size:19px}.home-page .brand img{width:30px;height:30px}.home-page .cover .cover-copy .home-cta a{font-size:13px;padding-inline:10px;gap:6px}.home-page .guide-index section div{gap:10px 16px}}
+@media(max-width:355px){.home-page .header-actions{gap:1px}.home-page .brand{font-size:18px}.home-page .brand img{width:27px;height:27px}}
+@media print{.home-nav{display:none!important}.home-page .cover-inner,.home-page .cover-content{padding:0}.home-page .cover .cover-copy{width:100%}.home-page .cover h1.cover-title{font-size:30pt;color:black}.home-page .cover-title em{color:black;-webkit-text-fill-color:black}.home-page .home-cta{display:none!important}}

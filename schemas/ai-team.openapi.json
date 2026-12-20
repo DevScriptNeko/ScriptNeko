@@ -1,0 +1,5374 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko bounded AI team",
+    "version": "3.2.0",
+    "description": "Canonical autonomous AI team. Enabled roles execute in order; the final role decides. Safe dialogue and graphics changes are applied atomically through current canonical permissions, locks and frozen revision checks. Escalated, technically invalid or extra paid image operations are skipped with typed outcomes. Paid stage limits and uncertain-response recovery remain bounded. No manual proposal-decision endpoint. Historical manual-review runs are retained as inert imported history. See docs/development/AI_TEAM.md. Graphics automation uses typed detector/editor/quality stages, original-image tile evidence, project-scoped cache and durable per-asset checkpoints on this same runner. Attempt history contains summaries; raw exchanges are read individually."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/ai-team/config": {
+      "get": {
+        "operationId": "getAiTeamConfiguration",
+        "summary": "Read team settings and public enabled provider choices",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Configuration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "configureAiTeam",
+        "summary": "Administrator saves team configuration with conditional revision",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Configuration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Configure"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs": {
+      "get": {
+        "operationId": "listAiTeamRuns",
+        "summary": "List bounded project team history",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "dialogues",
+                "graphics"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "startAiTeamRun",
+        "summary": "Administrator explicitly confirms provider cost and selected entries",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs/{run_id}": {
+      "get": {
+        "operationId": "getAiTeamRun",
+        "summary": "Read complete frozen run scope, AI results and retained technical exchanges",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        },
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs/{run_id}/control": {
+      "post": {
+        "operationId": "controlAiTeamRun",
+        "summary": "Administrator pauses, cancels or explicitly retries a run",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Control"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        },
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "/api/v1/projects/{project_id}/ai-team/proposals/{proposal_id}/task": {
+      "post": {
+        "operationId": "createAiTeamTask",
+        "summary": "Create a linked canonical task with AI provenance",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, context, operation, state or confirmation conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded request/capacity exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Dialogue locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        },
+        {
+          "name": "proposal_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "/api/v1/projects/{project_id}/ai-team/graphics/config": {
+      "get": {
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "description": "Read typed graphics automation settings and registered model capabilities. No model call.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphicsWorkflowConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      },
+      "patch": {
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "description": "Administrator. CAS/idempotent graphics configuration. Explicit enabled stage providers are validated before saving.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphicsWorkflowConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphicsWorkflowConfigure"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-team/graphics/runs": {
+      "post": {
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "description": "Administrator. Admit one frozen graphics scope, model plan and total run budget; explicit paid-cost consent required. No provider call inside the admission transaction.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphicsWorkflowRunResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphicsWorkflowStart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs/{run_id}/attempts/{attempt_id}": {
+      "get": {
+        "description": "One authorized immutable technical exchange. Loaded on demand; 2 MiB response boundary. No query parameters.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Technical exchange",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "413": {
+            "description": "Too large"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs/{run_id}/graphics/{graphic_id}": {
+      "get": {
+        "description": "One authorized immutable technical exchange. Loaded on demand; 2 MiB response boundary. No query parameters.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "graphic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Technical exchange",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphicsWorkflowAssetDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "413": {
+            "description": "Too large"
+          }
+        },
+        "operationId": "getGraphicsWorkflowAsset",
+        "summary": "Read full immutable OCR and QA evidence for one selected graphic"
+      }
+    },
+    "/api/v1/projects/{project_id}/ai-team/runs/{run_id}/prepared-images/{graphic_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "run_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "graphic_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "previewAiTeamPreparedGraphic",
+        "summary": "Read only the immutable private input pinned to this authorized project run, without access to other owner uploads",
+        "responses": {
+          "200": {
+            "description": "Authorized private derivative; no-store, nosniff and restrictive CSP",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authorization, content, state or storage boundary rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "fast_translation",
+              "review_existing",
+              "full_localization"
+            ]
+          },
+          "max_rounds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "max_calls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "token_budget": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "roles": {
+            "type": "object",
+            "properties": {
+              "translator": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "prompts": {
+                    "type": "object",
+                    "properties": {
+                      "dialogues": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      },
+                      "graphics": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      }
+                    },
+                    "required": [
+                      "dialogues",
+                      "graphics"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "provider",
+                  "model",
+                  "prompts"
+                ],
+                "additionalProperties": false
+              },
+              "proofreader": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "prompts": {
+                    "type": "object",
+                    "properties": {
+                      "dialogues": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      },
+                      "graphics": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      }
+                    },
+                    "required": [
+                      "dialogues",
+                      "graphics"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "provider",
+                  "model",
+                  "prompts"
+                ],
+                "additionalProperties": false
+              },
+              "lore": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "prompts": {
+                    "type": "object",
+                    "properties": {
+                      "dialogues": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      },
+                      "graphics": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      }
+                    },
+                    "required": [
+                      "dialogues",
+                      "graphics"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "provider",
+                  "model",
+                  "prompts"
+                ],
+                "additionalProperties": false
+              },
+              "coordinator": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "prompts": {
+                    "type": "object",
+                    "properties": {
+                      "dialogues": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      },
+                      "graphics": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      }
+                    },
+                    "required": [
+                      "dialogues",
+                      "graphics"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "provider",
+                  "model",
+                  "prompts"
+                ],
+                "additionalProperties": false,
+                "description": "Optional final model review of prior role outputs; disabled by default. Does not replace the host workflow scheduler."
+              }
+            },
+            "required": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "enabled",
+          "preset",
+          "max_rounds",
+          "max_calls",
+          "token_budget",
+          "roles"
+        ],
+        "additionalProperties": false
+      },
+      "Configuration": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "fast_translation",
+                    "review_existing",
+                    "full_localization"
+                  ]
+                },
+                "settings": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              },
+              "required": [
+                "id",
+                "settings"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 3
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "model_suggestions": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 32,
+                  "items": { "type": "string", "maxLength": 128 }
+                },
+                "model_editable": {
+                  "type": "boolean"
+                },
+                "model_default": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "image_input": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "max_images": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10
+                        },
+                        "max_bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 131072
+                        },
+                        "max_edge": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1024
+                        },
+                        "input_token_bound": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 65536
+                        },
+                        "mime_types": {
+                          "const": [
+                            "image/png",
+                            "image/jpeg"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "max_images",
+                        "max_bytes",
+                        "max_edge",
+                        "input_token_bound",
+                        "mime_types"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "output_token_limit": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "model_editable",
+                "model_default",
+                "image_input",
+                "output_token_limit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "can_configure": {
+            "type": "boolean"
+          },
+          "can_start": {
+            "type": "boolean"
+          },
+          "graphics_available": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "project_id",
+          "revision",
+          "settings",
+          "presets",
+          "providers"
+        ],
+        "additionalProperties": false
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "paused",
+              "uncertain",
+              "failed",
+              "completed",
+              "cancelled",
+              "imported"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "calls_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          },
+          "tokens_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "usage_known": {
+            "type": "boolean"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "control_request": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pause",
+                  "cancel"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          },
+          "settings": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Settings"
+              },
+              {
+                "$ref": "#/components/schemas/GraphicsWorkflowSettings"
+              }
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "internal",
+                  "external",
+                  "mcp",
+                  "ai_assistant"
+                ]
+              },
+              "client_name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "workflow": {
+                "const": "graphics_localization"
+              },
+              "scope": {
+                "$ref": "#/components/schemas/GraphicsWorkflowScope"
+              },
+              "cost_approved": {
+                "const": true
+              }
+            },
+            "required": [
+              "channel"
+            ],
+            "additionalProperties": false
+          },
+          "actor_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "type": "object",
+            "properties": {
+              "translator": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "proofreader": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "lore": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "coordinator": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "graphic_detector": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "graphic_quality": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "graphic_editor": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "demo": {
+            "type": "boolean",
+            "description": "True only for explicitly marked synthetic demonstration projects."
+          },
+          "kind": {
+            "enum": [
+              "dialogues",
+              "graphics"
+            ]
+          },
+          "item_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "graphic_ids": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "tokens_reserved": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "entry_keys": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "workflow": {
+            "type": "string",
+            "const": "graphics_localization"
+          },
+          "mode": {
+            "enum": [
+              "detect_only",
+              "localize"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "document_id",
+          "actor_id",
+          "state",
+          "revision",
+          "calls_used",
+          "tokens_used",
+          "usage_known",
+          "error_code",
+          "control_request",
+          "created_at",
+          "updated_at",
+          "settings",
+          "source",
+          "actor_username",
+          "roles",
+          "kind",
+          "item_count",
+          "graphic_ids",
+          "tokens_reserved",
+          "entry_keys"
+        ],
+        "additionalProperties": false
+      },
+      "Proposal": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DialogueProposal"
+          },
+          {
+            "$ref": "#/components/schemas/GraphicProposal"
+          }
+        ]
+      },
+      "Attempt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator",
+              "graphic_detector",
+              "graphic_quality"
+            ]
+          },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "dispatching",
+              "received",
+              "completed",
+              "failed",
+              "uncertain"
+            ]
+          },
+          "request": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string",
+                    "maxLength": 524288
+                  },
+                  "user": {
+                    "type": "string",
+                    "maxLength": 524288
+                  }
+                },
+                "required": [
+                  "system",
+                  "user"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/GraphicAnalysisRequest"
+              },
+              {
+                "$ref": "#/components/schemas/PortableGraphicAnalysisRequest"
+              }
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 524288
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "results": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entry_id": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "target_text": {
+                      "type": "string",
+                      "maxLength": 32000
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "maxLength": 8000
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "maxItems": 40
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "accept",
+                        "revise",
+                        "escalate"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entry_id",
+                    "target_text"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 50
+              },
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/GraphicAnalysis"
+              },
+              {
+                "type": "array",
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "graphic_id",
+                    "actions",
+                    "rationale",
+                    "issues",
+                    "verdict"
+                  ],
+                  "properties": {
+                    "graphic_id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{32}$"
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GraphicAction"
+                      },
+                      "maxItems": 10
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "maxLength": 8000
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "maxItems": 40
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "accept",
+                        "revise",
+                        "escalate"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "usage_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "started_at": {
+            "type": "number"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token_reservation": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "round",
+          "number",
+          "state",
+          "request",
+          "response",
+          "results",
+          "usage_tokens",
+          "error_code",
+          "started_at",
+          "finished_at",
+          "token_reservation"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "graphic_detector",
+                    "graphic_quality"
+                  ]
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "else": {
+              "properties": {
+                "round": {
+                  "maximum": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "RunResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "run": {
+            "$ref": "#/components/schemas/Run"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        "required": [
+          "success",
+          "run"
+        ],
+        "additionalProperties": false
+      },
+      "RunPage": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Run"
+            },
+            "maxItems": 50
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "success",
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "Detail": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "run": {
+            "$ref": "#/components/schemas/Run"
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Proposal"
+            },
+            "maxItems": 50
+          },
+          "attempts": {
+            "type": "array",
+            "maxItems": 300,
+            "items": {
+              "$ref": "#/components/schemas/AttemptSummary"
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FrozenDialogueEntry"
+            },
+            "maxItems": 50,
+            "description": "The complete selected frozen dialogue scope in selection order, independent of results or current run state. Empty for graphics runs."
+          },
+          "graphics_workflow": {
+            "$ref": "#/components/schemas/GraphicsWorkflowDetail"
+          }
+        },
+        "required": [
+          "success",
+          "run",
+          "proposals",
+          "attempts",
+          "entries"
+        ],
+        "additionalProperties": false
+      },
+      "TaskResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "task_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "proposal_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        },
+        "required": [
+          "success",
+          "task_id",
+          "proposal_id",
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "error": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "Configure": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        },
+        "required": [
+          "revision",
+          "operation_id",
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "Start": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DialogueStart"
+          },
+          {
+            "$ref": "#/components/schemas/GraphicStart"
+          }
+        ]
+      },
+      "Control": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "resume",
+              "cancel"
+            ]
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "confirm_retry": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "expected_revision",
+          "operation_id",
+          "confirm_retry"
+        ],
+        "additionalProperties": false
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        },
+        "required": [
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "DialogueProposal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 36,
+            "pattern": "^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "entry_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "source_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "target_before": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "proposed_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator"
+            ]
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning",
+                    "error"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "code",
+                "severity"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "accepted_by": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accepted_operation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_-]{16,128}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          },
+          "current_entry_revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "accepted_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "const": "dialogues"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/Execution"
+          },
+          "unit_id": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "speaker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "id",
+          "run_id",
+          "project_id",
+          "document_id",
+          "entry_id",
+          "base_revision",
+          "source_text",
+          "target_before",
+          "proposed_text",
+          "rationale",
+          "role",
+          "diagnostics",
+          "state",
+          "revision",
+          "accepted_by",
+          "accepted_operation_id",
+          "created_at",
+          "updated_at",
+          "current_entry_revision",
+          "current_text",
+          "stale",
+          "kind",
+          "execution",
+          "unit_id",
+          "speaker"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicAction": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_metadata"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changes": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "game_path": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 1024
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 10000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 80
+                      },
+                      "source_text": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 20000
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "changes"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "update_graphic_text"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "target_text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 20000
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 11,
+                    "enum": [
+                      "not_started",
+                      "in_progress"
+                    ]
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "locale",
+                  "expected_revision",
+                  "expected_graphic_revision",
+                  "expected_source_version_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "add_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "edit_graphic_comment"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "comment_id",
+                  "expected_revision",
+                  "body"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "body": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 16000
+                      },
+                      "category": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 12,
+                        "enum": [
+                          "typo",
+                          "code",
+                          "story",
+                          "ingame",
+                          "other",
+                          "translation",
+                          "proofreading",
+                          "testing"
+                        ]
+                      },
+                      "priority": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 6,
+                        "enum": [
+                          "low",
+                          "normal",
+                          "high",
+                          "urgent"
+                        ]
+                      },
+                      "due_date": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 10,
+                            "maxLength": 10,
+                            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "progress": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "assigned_to": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "assign_everyone": {
+                        "type": "boolean"
+                      },
+                      "labels": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "checklist": {
+                        "type": "array",
+                        "maxItems": 50,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 16,
+                              "maxLength": 128,
+                              "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "done": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "done"
+                          ],
+                          "additionalProperties": false,
+                          "minProperties": 0
+                        }
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ],
+                    "additionalProperties": false,
+                    "minProperties": 0
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "link_graphic_task"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "comment_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "task_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "task_id"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "create_graphic_tag"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "color": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 6,
+                    "enum": [
+                      "purple",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "red",
+                      "pink",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "assign_graphic_tags"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "tag_ids": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": {
+                      "type": "string",
+                      "minLength": 32,
+                      "maxLength": 32,
+                      "pattern": "^[a-f0-9]{32}$"
+                    }
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "tag_ids"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "review_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 17,
+                    "enum": [
+                      "in_review",
+                      "approved",
+                      "changes_requested"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_revision",
+                  "expected_source_version_id",
+                  "state"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "archive_graphic"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "expected_revision",
+                  "archived"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "upload_graphic_version"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "upload_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "kind": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 9,
+                    "enum": [
+                      "source",
+                      "localized"
+                    ]
+                  },
+                  "locale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 50
+                  },
+                  "source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "upload_id",
+                  "expected_revision",
+                  "kind"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "request_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "expected_graphic_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "expected_source_version_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                  },
+                  "preserve_dimensions": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "version_id",
+                  "expected_graphic_revision",
+                  "expected_source_version_id",
+                  "provider",
+                  "model",
+                  "instruction"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "apply_graphic_image_edit"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "graphic_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "job_id": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 32,
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "graphic_id",
+                  "job_id",
+                  "confirm"
+                ],
+                "additionalProperties": false,
+                "minProperties": 0
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "GraphicProposal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator"
+            ]
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning",
+                    "error"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "code",
+                "severity"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "accepted_by": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "accepted_username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "const": "graphics"
+          },
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "graphic_name": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "actions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/GraphicAction"
+            }
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prepared_upload": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "execution": {
+            "$ref": "#/components/schemas/Execution"
+          }
+        },
+        "required": [
+          "id",
+          "run_id",
+          "project_id",
+          "base_revision",
+          "rationale",
+          "role",
+          "diagnostics",
+          "state",
+          "revision",
+          "accepted_by",
+          "created_at",
+          "updated_at",
+          "stale",
+          "accepted_username",
+          "kind",
+          "graphic_id",
+          "graphic_name",
+          "evidence",
+          "actions",
+          "execution"
+        ],
+        "additionalProperties": false
+      },
+      "DialogueStart": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 36,
+            "pattern": "^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "entry_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "config_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "confirm_cost": {
+            "type": "boolean",
+            "const": true
+          },
+          "kind": {
+            "const": "dialogues"
+          }
+        },
+        "required": [
+          "document_id",
+          "entry_ids",
+          "config_revision",
+          "operation_id",
+          "confirm_cost",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicStart": {
+        "type": "object",
+        "properties": {
+          "config_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "confirm_cost": {
+            "type": "boolean",
+            "const": true
+          },
+          "kind": {
+            "const": "graphics"
+          },
+          "graphic_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "graphic_uploads": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "graphic_id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "upload_id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              },
+              "required": [
+                "graphic_id",
+                "upload_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "config_revision",
+          "operation_id",
+          "confirm_cost",
+          "kind",
+          "graphic_ids"
+        ],
+        "additionalProperties": false
+      },
+      "Execution": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "revise",
+              "escalate"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "applied",
+              "unchanged",
+              "skipped"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator"
+            ]
+          },
+          "operation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "result_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "results": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/ExecutionReference"
+            }
+          }
+        },
+        "required": [
+          "decision",
+          "outcome",
+          "reason",
+          "role",
+          "operation_id",
+          "result_revision",
+          "results"
+        ]
+      },
+      "ExecutionReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "graphic",
+              "comment",
+              "tag",
+              "task",
+              "version"
+            ]
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "action",
+          "resource",
+          "id",
+          "revision"
+        ]
+      },
+      "FrozenDialogueEntry": {
+        "type": "object",
+        "description": "One selected dialogue as captured when the run started, including entries with no AI result. This historical snapshot never changes with later document edits. Graphics runs have no dialogue entries.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "unit_id": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "speaker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 32000
+          },
+          "source_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "target_text": {
+            "type": "string",
+            "maxLength": 32000
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "unit_id",
+          "speaker",
+          "source_text",
+          "target_text",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicsWorkflowSettings": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "enabled",
+          "mode",
+          "detector",
+          "editor",
+          "quality",
+          "tag_name",
+          "min_confidence",
+          "max_assets",
+          "max_calls",
+          "token_budget",
+          "max_image_jobs",
+          "preserve_dimensions"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "detect_only",
+              "localize"
+            ]
+          },
+          "detector": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "model",
+              "instruction"
+            ],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            }
+          },
+          "editor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "model",
+              "instruction"
+            ],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            }
+          },
+          "quality": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "model",
+              "instruction"
+            ],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            }
+          },
+          "tag_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "min_confidence": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          },
+          "max_assets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "max_calls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "token_budget": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "max_image_jobs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "preserve_dimensions": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "GraphicsWorkflowScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "graphic_ids"
+            ],
+            "properties": {
+              "kind": {
+                "const": "selected"
+              },
+              "graphic_ids": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "filters"
+            ],
+            "properties": {
+              "kind": {
+                "const": "filtered"
+              },
+              "filters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "tag_id": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "assigned_to": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "category": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "sort": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "archived": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "all"
+              }
+            }
+          }
+        ]
+      },
+      "GraphicsWorkflowStart": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "config_revision",
+          "operation_id",
+          "scope",
+          "confirm_cost"
+        ],
+        "properties": {
+          "config_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/GraphicsWorkflowScope"
+          },
+          "confirm_cost": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "GraphicsWorkflowConfigure": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "operation_id",
+          "settings"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/GraphicsWorkflowSettings"
+          }
+        }
+      },
+      "GraphicsWorkflowConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "revision",
+          "settings",
+          "source_locale",
+          "target_locale",
+          "can_configure",
+          "can_start",
+          "providers",
+          "image_editors"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/GraphicsWorkflowSettings"
+          },
+          "source_locale": {
+            "type": "string"
+          },
+          "target_locale": {
+            "type": "string"
+          },
+          "can_configure": {
+            "type": "boolean"
+          },
+          "can_start": {
+            "type": "boolean"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphicsVisionProvider"
+            },
+            "maxItems": 100
+          },
+          "image_editors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphicsImageEditor"
+            },
+            "maxItems": 100
+          },
+          "operation_id": {
+            "type": "string"
+          }
+        }
+      },
+      "GraphicsWorkflowItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "graphic_id",
+          "name",
+          "position",
+          "source_version_id",
+          "stage",
+          "state",
+          "analysis_cache_key",
+          "quality_cache_key",
+          "image_job_id",
+          "result",
+          "error_code",
+          "revision"
+        ],
+        "properties": {
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "source_version_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "stage": {
+            "enum": [
+              "detect",
+              "edit",
+              "quality",
+              "publish",
+              "done"
+            ]
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "running",
+              "waiting",
+              "completed",
+              "skipped",
+              "failed"
+            ]
+          },
+          "analysis_cache_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quality_cache_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "type": "object"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "GraphicsWorkflowDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "mode",
+          "source_locale",
+          "target_locale"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/GraphicsWorkflowItem"
+            }
+          },
+          "mode": {
+            "enum": [
+              "detect_only",
+              "localize"
+            ]
+          },
+          "source_locale": {
+            "type": "string"
+          },
+          "target_locale": {
+            "type": "string"
+          }
+        }
+      },
+      "AttemptSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "translator",
+              "proofreader",
+              "lore",
+              "coordinator",
+              "graphic_detector",
+              "graphic_quality"
+            ]
+          },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "dispatching",
+              "received",
+              "completed",
+              "failed",
+              "uncertain"
+            ]
+          },
+          "usage_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "started_at": {
+            "type": "number"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token_reservation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "has_request": {
+            "type": "boolean"
+          },
+          "has_response": {
+            "type": "boolean"
+          },
+          "has_results": {
+            "type": "boolean"
+          },
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "stage": {
+            "enum": [
+              "detect",
+              "quality"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "round",
+          "number",
+          "state",
+          "usage_tokens",
+          "error_code",
+          "started_at",
+          "finished_at",
+          "token_reservation",
+          "has_request",
+          "has_response",
+          "has_results"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "graphic_detector",
+                    "graphic_quality"
+                  ]
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "else": {
+              "properties": {
+                "round": {
+                  "maximum": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AttemptDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "run_id",
+          "attempt"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "attempt": {
+            "$ref": "#/components/schemas/Attempt"
+          }
+        }
+      },
+      "GraphicAnalysis": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "detect",
+              "qa"
+            ]
+          },
+          "has_text": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$",
+                  "maxLength": 50
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "code",
+                "confidence"
+              ]
+            },
+            "maxItems": 20
+          },
+          "fragments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "language": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$",
+                  "maxLength": 50
+                },
+                "box": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8192
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "text",
+                "language",
+                "box",
+                "confidence"
+              ]
+            },
+            "maxItems": 128
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 240,
+              "minLength": 1
+            },
+            "maxItems": 16
+          },
+          "quality": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "meaning_preserved": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "target_language": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "readability": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "layout_preserved": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "artwork_preserved": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "source_remaining": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "meaning_preserved",
+                  "target_language",
+                  "readability",
+                  "layout_preserved",
+                  "artwork_preserved",
+                  "source_remaining"
+                ]
+              }
+            ]
+          },
+          "qa_passed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "scope_coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "mode",
+          "has_text",
+          "languages",
+          "fragments",
+          "confidence",
+          "uncertainties",
+          "quality",
+          "qa_passed",
+          "scope_coverage",
+          "truncated",
+          "width",
+          "height"
+        ]
+      },
+      "GraphicAnalysisEvidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "original_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "raw_width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "raw_height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "orientation": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "preprocessing_version": {
+            "const": "native-graphic-tiles-v1"
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8192
+                },
+                "input_width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1024
+                },
+                "input_height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1024
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "resolution_reduced": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "index",
+                "x",
+                "y",
+                "width",
+                "height",
+                "input_width",
+                "input_height",
+                "sha256",
+                "resolution_reduced"
+              ]
+            },
+            "maxItems": 10
+          },
+          "scope_coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "total_tiles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          }
+        },
+        "required": [
+          "original_sha256",
+          "width",
+          "height",
+          "raw_width",
+          "raw_height",
+          "orientation",
+          "preprocessing_version",
+          "tiles",
+          "scope_coverage",
+          "truncated",
+          "total_tiles"
+        ]
+      },
+      "GraphicAnalysisReference": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "project_version"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "image_job"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "external_missing"
+              },
+              "source_job_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "kind",
+              "source_job_id",
+              "sha256"
+            ]
+          }
+        ]
+      },
+      "GraphicAnalysisHistory": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/GraphicAnalysis"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/GraphicAnalysisEvidence"
+          },
+          "image_reference": {
+            "$ref": "#/components/schemas/GraphicAnalysisReference"
+          }
+        },
+        "required": [
+          "result",
+          "evidence",
+          "image_reference"
+        ]
+      },
+      "GraphicsWorkflowAssetDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "item": {
+            "$ref": "#/components/schemas/GraphicsWorkflowItem"
+          },
+          "analyses": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "detect": {
+                "$ref": "#/components/schemas/GraphicAnalysisHistory"
+              },
+              "quality": {
+                "$ref": "#/components/schemas/GraphicAnalysisHistory"
+              }
+            },
+            "required": []
+          }
+        },
+        "required": [
+          "success",
+          "run_id",
+          "item",
+          "analyses"
+        ]
+      },
+      "GraphicsVisionProvider": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "output_token_limit": {
+            "const": true
+          },
+          "image_input": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_images": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "max_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 131072
+              },
+              "max_edge": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1024
+              },
+              "input_token_bound": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65536
+              },
+              "mime_types": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ]
+                },
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "max_images",
+              "max_bytes",
+              "max_edge",
+              "input_token_bound",
+              "mime_types"
+            ]
+          },
+          "model_suggestions": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 32,
+            "items": { "type": "string", "maxLength": 128 }
+          },
+          "model_editable": {
+            "type": "boolean"
+          },
+          "model_default": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "output_token_limit",
+          "image_input",
+          "model_editable",
+          "model_default"
+        ]
+      },
+      "GraphicsImageEditor": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model_default": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "capability": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 33554432
+              },
+              "max_edge": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "max_pixels": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16000000
+              },
+              "input_token_bound": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "output_token_bound": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "mime_types": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ]
+                },
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "max_bytes",
+              "max_edge",
+              "max_pixels",
+              "input_token_bound",
+              "output_token_bound",
+              "mime_types"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "model_default",
+          "capability"
+        ]
+      },
+      "GraphicsWorkflowRunResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "run": {
+            "$ref": "#/components/schemas/Run"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        "required": [
+          "success",
+          "run",
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "GraphicAnalysisRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "system": {
+            "type": "string",
+            "maxLength": 524288
+          },
+          "user": {
+            "type": "string",
+            "maxLength": 524288
+          },
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "stage": {
+            "enum": [
+              "detect",
+              "quality"
+            ]
+          },
+          "cache_key": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/GraphicAnalysisEvidence"
+          },
+          "version_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "source_analysis": {
+            "$ref": "#/components/schemas/GraphicAnalysis"
+          },
+          "comparison_evidence": {
+            "$ref": "#/components/schemas/GraphicAnalysisEvidence"
+          }
+        },
+        "required": [
+          "system",
+          "user",
+          "graphic_id",
+          "stage",
+          "cache_key",
+          "evidence",
+          "version_id"
+        ]
+      },
+      "PortableGraphicAnalysisRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "system": {
+            "type": "string",
+            "maxLength": 524288
+          },
+          "user": {
+            "type": "string",
+            "maxLength": 524288
+          },
+          "graphic_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "stage": {
+            "enum": [
+              "detect",
+              "quality"
+            ]
+          },
+          "cache_key": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/GraphicAnalysisEvidence"
+          },
+          "source_analysis": {
+            "$ref": "#/components/schemas/GraphicAnalysis"
+          },
+          "comparison_evidence": {
+            "$ref": "#/components/schemas/GraphicAnalysisEvidence"
+          },
+          "image_reference": {
+            "$ref": "#/components/schemas/GraphicAnalysisReference"
+          }
+        },
+        "required": [
+          "system",
+          "user",
+          "graphic_id",
+          "stage",
+          "cache_key",
+          "evidence",
+          "image_reference"
+        ]
+      }
+    }
+  }
+}

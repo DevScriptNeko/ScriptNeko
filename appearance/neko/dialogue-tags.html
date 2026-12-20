@@ -1,0 +1,11 @@
+<div id="dialogue-tags" class="sn-dialogue-tags" hidden>
+    <button id="dialogue-tag-menu-trigger" class="btn-editor" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dialogue-tag-action-menu"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7l11 11-7 7L3 10z"/><circle cx="7" cy="7" r="1"/></svg><span data-i18n="dialogueTags.label">Tags</span><span id="dialogue-tag-count" class="sn-tag-menu-count" hidden></span><svg class="sn-tag-menu-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div id="dialogue-tag-action-menu" class="sn-tag-action-menu" popover="manual" role="menu" aria-labelledby="dialogue-tag-menu-trigger">
+        <button id="dialogue-tag-edit" type="button" role="menuitem" tabindex="-1" data-i18n="dialogueTags.addEdit">Add / edit tags</button>
+        <button id="dialogue-tag-browse" type="button" role="menuitem" tabindex="-1" data-i18n="dialogueTags.browse">Browse tags</button>
+        <div id="dialogue-tag-chips" class="sn-dialogue-tag-chips" role="none"></div>
+        <label class="sn-tag-menu-preference"><input type="checkbox" id="tag-highlight-chk" role="menuitemcheckbox" aria-checked="false" tabindex="-1" onchange="ScriptNekoEditor.actions.setTagHighlight(this.checked)"><span data-i18n="dialogueTags.highlight">Highlight formatting tags</span></label>
+    </div>
+    <span id="dialogue-tags-message" class="sn-dialogue-tags-message" role="status"></span>
+    <button id="dialogue-tag-retry" class="btn-editor" type="button" hidden data-i18n="dialogueTags.retry">Retry pending command</button>
+</div>

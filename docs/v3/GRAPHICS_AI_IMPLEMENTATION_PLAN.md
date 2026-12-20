@@ -1,0 +1,9 @@
+# Automatic graphics localization: historical plan
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/GRAPHICS_AI_IMPLEMENTATION_PLAN.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `0ff769a25c4a9d22ef553ad96f65666d22c869fcbf6393d086d373033dd0eb4f`. This records its dated implementation and evidence, not current release acceptance.
+
+Gallery and AI-team views reused existing runs/attempts/events/permissions/GraphicImageEdits queue. A run froze scope and project language pair; no independent language override or provider-brand orchestration. OCR received safely bounded tiles from originals rather than assuming tiny previews support complete recognition. Bounded structured output recorded text/languages/regions/confidence/readability and explicit partial coverage. Content text could not grant tools or alter the plan.
+
+Stages combined OCR/cache, source-language selection/status marking, image localization, independent QA and canonical version publication. Existing originals/human work remained protected. Shared run budget, conservative reservation, exact response recovery and no paid automatic retry governed pause/resume/cancel/restart. Negative/incomplete QA, changed source/languages, revoked actor/module/plugin or uncertain dispatch blocked publication. ZIP retained historical evidence but no active lease/private job/cost authority. Tests used synthetic vision/edit/QA and covered HTTP/MCP, source conflicts, budgets/staging/privacy and responsive history/details.
+
+Stages 1–6 were recorded complete 14 October, V59 with later V60 language consolidation. No real model call/quality claim. [Acceptance](GRAPHICS_AI_ACCEPTANCE.md), [active contract](../development/GRAPHICS_AI_WORKFLOW.md).

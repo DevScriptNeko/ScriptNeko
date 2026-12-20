@@ -1,0 +1,55 @@
+ScriptNeko — source and build information
+
+The application source travels with the package. In compact source-bootstrap
+and offline releases the complete preferred source is in
+system/app/ScriptNeko-source.zip, alongside the runnable application. Extract
+that archive into a separate directory to read tests and internal documentation
+or rebuild. A source checkout or flat --layout source package instead has the
+full tree at its root. No account, source-code request or external source URL is
+needed to read it. A generated release's RELEASE.json records its exact file
+hashes and package type.
+
+Application source:
+  *.py, src/scriptneko/, static/, templates/, appearance/, locales/, plugins/
+Build, dependencies and interfaces:
+  pyproject.toml, uv.lock, requirements.txt, package.json, pnpm-lock.yaml,
+  Install.ps1, Start.ps1, tools/, schemas/, examples/, tests/
+Documentation and licenses:
+  docs/en/README.md, LICENSE, LICENSING.md, docs/THIRD_PARTY.md, docs/licenses/
+Pinned browser library source/build archives:
+  tools/vendor/browser-sources/README.md and its verified source manifest
+
+Original application code is GPL-3.0-only, with the explicit component and
+third-party exceptions described in LICENSING.md. Preserve the exact original
+notices. Third-party source/build archives retain their upstream terms.
+
+The included ScriptNekoPatcher.exe is the standalone Windows game-patch runtime,
+not the application launcher. Its Info panel offers Save source, and its CLI
+supports --extract-source OUTPUT.zip. This extracts the exact embedded patcher
+source/build archive without a game installation or network connection. Consult
+the embedded source README and runtime.json for version and hashes. Generated
+patch packages keep this source archive inside the installer executable.
+
+The offline release includes native Windows x64 and Linux x86-64 runtimes under
+system/runtime/. ScriptNeko.exe and Start.sh select the host runtime; startup
+does not download libraries. Its Linux target requires glibc 2.34 or newer.
+The source-bootstrap path instead uses Install.ps1 or locked source-installation
+commands and needs internet/cache for dependencies. These packaging paths share
+one application; see the package's own README and verification receipts.
+
+Native build evidence and notices:
+  tools/vendor/python-runtime/README.md
+GNU compiler runtime sources and platform-specific findings:
+  tools/vendor/numpy-gnu-runtime/README.md
+
+These materials preserve their own terms and recorded limits. Technical package
+acceptance is not blanket public binary-distribution or game-asset clearance.
+
+No original game files, private projects, API keys, user databases or development
+virtual environments belong in this source distribution. Game patch payloads
+and user-supplied additional files need their own distribution rights.
+
+Build and operation instructions: docs/en/getting-started/installation.md,
+docs/en/operations/distribution.md and docs/en/development/contributing.md.
+Licensing evidence and remaining responsibilities: docs/development/
+GPL_RELEASE_REMEDIATION_PLAN.md and LICENSING_AUDIT_2026-10-23.md.

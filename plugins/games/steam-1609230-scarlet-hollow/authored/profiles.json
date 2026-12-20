@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_scarlet_authored:steam-1609230-english",
+      "version": "1.0.0",
+      "name": "Scarlet Hollow - English dialogue, authored names and static artwork",
+      "engine": "Ren'Py 8.0.3.22090809; bounded unlocked compiled literals",
+      "edition": "Steam Windows local build; exact full archive SHA-256",
+      "description": "English compiled speech and choices with authored names where unambiguous. Dynamic labels retain their script identifier. Includes the native RGBA8 atlas and five loose JPEG assets. No font, movie, UI code or runtime claim.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "1dd82e3806b3be15cd209ad5ba955ea03a996519b69f8966d379b2a86205531c",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_episode 3/teens/alexis/rosalina room/alexis wh neutral talk.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "images/_episode 3/teens/alexis/rosalina room/alexis wh neutral talk.png",
+              "codec": {
+                "codec_id": "vn_scarlet_wide:wide-rgba8-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "scarlet-14358x8076-rgba8-tiles-v1"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "*.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-8.0.3.22090809-py3-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "charlie": "Charlie",
+                    "galexis": "The Mob",
+                    "gavery": "The Entity",
+                    "ggretchen": "Her Little Dog",
+                    "ggretchen1": "Her First Little Dog",
+                    "gkaneeka": "The Witch",
+                    "goscar": "The Father",
+                    "gp": "The Presence",
+                    "grosalina": "The Mother",
+                    "gstella": "The Lover",
+                    "gzane": "The Caretaker",
+                    "taneeka": "Tabitha and Kaneeka",
+                    "daniel": "Pastor Daniel",
+                    "mayor": "The Mayor",
+                    "preacher": "Strange Man",
+                    "security": "Security Goon",
+                    "reese": "Reese",
+                    "bo": "Bo",
+                    "beckamom": "Becka's Mom",
+                    "ubeckamom": "Angry Woman",
+                    "bothopossums": "Both Opossums",
+                    "janey": "Janey",
+                    "momopossum": "Big Opossum",
+                    "ujaney": "Red-headed Woman",
+                    "bride": "brideofbigfoot",
+                    "gary": "gary2125479",
+                    "hidden": "Hidden Appalachia",
+                    "lucky": "LuckyStarz",
+                    "moth": "mothStan",
+                    "uncle": "Uncle Carl",
+                    "daisy": "Daisy",
+                    "scraps": "Scraps",
+                    "baker": "Baker",
+                    "beckadad": "Becka's Dad",
+                    "goat": "Goat",
+                    "enoch": "Enoch",
+                    "raccoon": "Raccoon",
+                    "reesem": "Reese",
+                    "teddy": "Teddy",
+                    "uteddy": "Injured Man",
+                    "stick": "Stick Bug",
+                    "brown": "Brownie",
+                    "spot": "Spot",
+                    "tan": "Tannie",
+                    "ubrown": "Brown Alpaca",
+                    "uspot": "White Alpaca",
+                    "utan": "Tan Alpaca",
+                    "crowd1": "A Voice in the Crowd",
+                    "crowd2": "Another Miner",
+                    "crowd3": "Yet Another",
+                    "sung": "Sung",
+                    "carmilla": "Carmilla",
+                    "dad": "Tabitha's Dad",
+                    "irma": "Irma",
+                    "julius": "Julius",
+                    "uirma": "Large Woman",
+                    "verena": "Verena",
+                    "witch": "The Witch",
+                    "bird": "Bird",
+                    "davis": "Davis",
+                    "derekson": "Deputy Derekson",
+                    "fmscarlet": "Seated Man",
+                    "fmshaw": "Standing Man",
+                    "harrison": "Harrison",
+                    "huggby": "Sheriff Huggby",
+                    "isaacs": "Isaacs",
+                    "johnson": "Johnson",
+                    "paramedic": "Paramedic",
+                    "rodriguez": "Rodriguez",
+                    "smith": "Smith",
+                    "tate": "Tate",
+                    "uderekson": "Younger Cop",
+                    "uearl": "Older Cop",
+                    "zachs": "Zachs",
+                    "miles": "Miles",
+                    "alexis": "Alexis",
+                    "allteens": "Everyone",
+                    "bat": "Bat",
+                    "becka": "Becka",
+                    "otherbat": "Other Bat",
+                    "rosalina": "Rosalina",
+                    "tabithakaneeka": "Tabitha & Kaneeka",
+                    "ualexis": "Plaid Girl",
+                    "ubecka": "Hoodie Girl",
+                    "urosalina": "Braid Girl",
+                    "uzane": "Beanie Boy",
+                    "zane": "Zane",
+                    "udbecka": "Disdainful Teen Girl",
+                    "udrosalina": "Defensive Teen Girl",
+                    "udzane": "Chill Teen Boy",
+                    "joan": "Joan",
+                    "miner": "Miner",
+                    "doctor": "Doctor Kelly",
+                    "oscar": "Oscar",
+                    "pixel": "Pixel",
+                    "staneeka": "Stella & Kaneeka",
+                    "chef": "Chef",
+                    "avery": "Avery",
+                    "child": "Child",
+                    "coal_miner1": "First Miner",
+                    "coal_miner2": "Second Miner",
+                    "coal_miner3": "Third Miner",
+                    "coal_miner4": "Fourth Miner",
+                    "gretchen": "Gretchen",
+                    "man": "Man",
+                    "police": "Policeman",
+                    "stella": "Stella",
+                    "tulip": "Tulip",
+                    "uwinnie": "Diner Woman",
+                    "winnie": "Winnie",
+                    "woman": "Woman",
+                    "young_woman": "Young Woman",
+                    "bs": "Stranger",
+                    "bugs": "Bugs",
+                    "bus_driver": "Bus Driver",
+                    "cat": "Cat",
+                    "dustin": "Dustin",
+                    "froufrou": "Frou-frou",
+                    "opossum": "Opossum",
+                    "tabitha": "Tabitha",
+                    "bertie": "Bertie",
+                    "chicken": "Chicken?",
+                    "deer": "Deer",
+                    "duke": "Duke",
+                    "earl": "Sheriff Earl",
+                    "franklin": "Deputy Franklin",
+                    "kaneeka": "Kaneeka",
+                    "sybil": "Sybil",
+                    "sybil_forsyth": "Mrs. Forsyth",
+                    "ukaneeka": "Goth Clerk",
+                    "finalgretchen": "Gretchen",
+                    "mountainlion": "Mountain Lion",
+                    "uduke": "Old Man"
+                  },
+                  "definitions": {
+                    "scripts/_day_1/script.rpyc": "ecdb7edf9f0937ba8f862f50edf25e6e4686c45a3b69c7dd4f4a1cf2cddf070b",
+                    "scripts/_day_1/monday_part_2.rpyc": "76b89a10e0526ee77a23a9c8ea23eb3c865a71b70ffd9647f4117a39f090e1c3",
+                    "scripts/_day_1/monday_woods.rpyc": "a369a72e528333d68d523c3aa42cd0c2e9838728b0bbf46fb8cd343ceafa3139",
+                    "scripts/_day_2/tuesday_library.rpyc": "62194e53f73c58aaa5d6733d4a64734c25e9f8be0b7d2946d55dda456e0ef340",
+                    "scripts/_day_2/tuesday_mines_scripts/tuesday_mines_staneeka.rpyc": "1babc6197c74f279ee2adec9493b88238d143b240f305ddfa3d3c9c5a4a21bc6",
+                    "scripts/_day_3/wednesday_ghost_hunt/wednesday_haunt/wednesday_haunt_staging.rpyc": "13b58ab51799c2c3080830a0a32244be649373aea1936b78d8ca7c2061ffd691",
+                    "scripts/_day_3/wednesday_library/wednesday_library_default.rpyc": "f544a53eee28fe0e6b0a2b0546959ad7b3803a9c1427fac53df85678827bf7e8",
+                    "scripts/_day_2/tuesday_mines_arrival.rpyc": "553cd5747041aa87a3d82080328c8e41b23827bc129bbdce6f58e32f2cfbcdd5",
+                    "scripts/_day_3/wednesday_start.rpyc": "ea3ab91e74f86991e55c5d167f244ec3cda603561ec0f6ec1a0e4d0b240c387b",
+                    "scripts/_day_3/wednesday_reese/wednesday_reese.rpyc": "7e4c215b08a9c749deb67ea20a37b9c75a269b40f001aadd9f57fa94f3fdae04",
+                    "scripts/_day_2/tuesday_town_merge.rpyc": "ded444e9fd2341fca31d0bd6cd98569f96638e9f511531f0556bfaf4135a4330",
+                    "scripts/_day_3/wednesday_hangouts/wednesday_tabitha.rpyc": "6b5d4dbb4df870e04843084e265725161c6e0378a22fc12b456712146699157c",
+                    "scripts/_day_3/wednesday_store.rpyc": "c7245ae71e17db6aeacf9457b69f4a483b125921e84e405171d2cbbae2956e77",
+                    "scripts/_day_4/thursday_start.rpyc": "95715924fb1328b2646726cbf20db74e0c8b1e47af9b72317150d45492da0ea2",
+                    "scripts/_day_4/thursday_explore_nexus/oscar/maxwell/the_pack.rpyc": "186c0b3275f989910bc97e8fda0d0e344413a1cbc2d286dcca59e7b1908c3b45",
+                    "scripts/_day_4/thursday_explore_nexus/thursday_stella_explore.rpyc": "8b5e040349b0ec392ede225e47fb72138c207db0c885d06545f20e9fc634065c",
+                    "scripts/_day_4/thursday_explore_nexus/strike/thursday_strike_staging.rpyc": "16b303d29620fae5e74c071f9834e67c854395411c10dc85bb3f0f9d0ec6d19e",
+                    "scripts/_day_4/thurday_clinic/thursday_clinic_staging.rpyc": "b73618b49a17e2a240770d58ec41ce1968b649e417d2d8dcaa2f274ff52773d2",
+                    "scripts/_day_4/thursday_sybil/thursday_kaneeka_romance.rpyc": "9c6fcb368fded316245088c388b9adf2d601cfce93f99dd8c3aab1e3b59ef7eb",
+                    "scripts/_day_5/_2_friday_town_mk_ii/mines/friday_mines_begin_staging.rpyc": "8c6c1d64affe623d4976dbbbd4af8c06c4d1839f78c9e0d59a2ed90a87656ab8",
+                    "scripts/_day_5/_2_friday_town_mk_ii/_rumors_update/friday_church.rpyc": "d61f4532557b60c894ff01771f1402643c21aeca61a2b84756b8dda2b254b036",
+                    "scripts/_day_5/_3_farms/friday_farms_staging.rpyc": "f2f07a62969d0dbe2e48348217a264c7c58b64e6435a43825b16333d56da799c",
+                    "scripts/_day_5/_4_climax/friday_sybil_staging.rpyc": "818d4811d6fc525caaf00139a0d872bb98817685070817621ac90f4fb553f453",
+                    "scripts/_day_5/_1_friday_opening/friday_estate_staging.rpyc": "5aee113a8c5ffdd72dc8306acfee2d1db27fa6dffa3cb9c6f76dbe3913d6ecbe",
+                    "scripts/_day_2/tuesday_diner.rpyc": "76190d19240f32bd1c50d350d618986e0702bb1315c427e1ec0dadfe2ae3e947",
+                    "scripts/_day_2/tuesday_mines_scripts/tuesday_mines_tabitha.rpyc": "133601a1bbc7dde2e44846f9d23109f7a3e8ce9f36aec40dc13a54b0e67c5418",
+                    "scripts/_day_2/_roads_untraveled/doctor_woods_sybil.rpyc": "6fcb3a39f236062250bc191a576624a6df17ddeca9c206f50fe0367a63922eb8",
+                    "scripts/_day_2/_roads_untraveled/tuesday_mines_alt_start.rpyc": "07617cafc9ee096557acc3268bcf46181c96fcb9476f91d46d524cd1b639870e",
+                    "scripts/_day_2/tuesday_mines_path.rpyc": "67bbd3e305d4ae1e7753d3bd64201edbab3fb76ef32fb55eaf5e578de729e0d9",
+                    "scripts/_day_1/_roads_untraveled/monday_duke_woods.rpyc": "7acbfb411f21c1b0983e17a25d10183b9268593698b638126150607775cdc17f",
+                    "scripts/_day_1/_roads_untraveled/monday_general_store.rpyc": "0d21e5a54037e6f369c38bacc1dc100e571806693aaede2d6ca73d6d27419bb8"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images/_episode 1/_bg/bg black.jpeg",
+          "sha256": "00460fb60d1783a5572ba362a4f15adeeb414da44f6e40a6c81685592ca3c7b3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/images/_episode 1/_bg/bg black.jpeg"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.jpeg",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images/_episode 1/_bg/black.jpeg",
+          "sha256": "00460fb60d1783a5572ba362a4f15adeeb414da44f6e40a6c81685592ca3c7b3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/images/_episode 1/_bg/black.jpeg"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.jpeg",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images/_episode 5/_climax/flashback/bg black.jpeg",
+          "sha256": "00460fb60d1783a5572ba362a4f15adeeb414da44f6e40a6c81685592ca3c7b3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/images/_episode 5/_climax/flashback/bg black.jpeg"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.jpeg",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images/_special/bg black.jpeg",
+          "sha256": "00460fb60d1783a5572ba362a4f15adeeb414da44f6e40a6c81685592ca3c7b3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/images/_special/bg black.jpeg"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.jpeg",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images/_special/bg_black.jpeg",
+          "sha256": "00460fb60d1783a5572ba362a4f15adeeb414da44f6e40a6c81685592ca3c7b3",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/images/_special/bg_black.jpeg"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.jpeg",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v29254",
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

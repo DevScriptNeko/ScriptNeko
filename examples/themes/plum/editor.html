@@ -1,0 +1,5 @@
+{# Explicit base-package assets; Plum continues to own its palette and overlay. #}
+{% macro inherited_asset(filename) -%}
+{{ url_for('appearance.asset', tid='neko' if filename in ['InterVariable.woff2', 'project-share.css', 'editor-actions.css', 'neko-sidebar.png'] else ui_appearance.id, name=filename, **kwargs) }}
+{%- endmacro %}
+{% with appearance_url=inherited_asset %}{% include 'neko/editor.html' %}{% endwith %}

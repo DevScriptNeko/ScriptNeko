@@ -1,0 +1,28 @@
+{
+  "id": "vn_fvp_plain",
+  "name": "FVP — native HZC graphics, BIN archives and HCB messages",
+  "version": "1.3.0",
+  "api_version": 2,
+  "min_sdk": "2.20.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Explicit local HZC/NVSG, plain BIN transport, legacy paired HCB and additive exact Hoshizora native message/UI operands with protected copy boundaries, controls and ruby. Native source addresses and opaque metadata remain preserved. Fixed indexed Hoshizora HD ANI cursors supported.",
+  "capabilities": [
+    "archive_codecs",
+    "image_codecs",
+    "formats"
+  ],
+  "archive_codecs": [
+    "vn_fvp_plain:loose",
+    "vn_fvp_plain:bin"
+  ],
+  "image_codecs": [
+    "vn_fvp_plain:hzc",
+    "vn_fvp_plain:ani-cur32-indexed"
+  ],
+  "settings": {},
+  "formats": [
+    "vn_fvp_plain:hcb-paired",
+    "vn_fvp_plain:hcb-native-message"
+  ]
+}

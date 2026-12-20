@@ -1,0 +1,369 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Personal notifications",
+    "version": "1.0",
+    "description": "Canonical project/document/live entry/task IDs only. Current project label and editor_url resolve current location. Deleted targets retain private evidence; public target fields/editor_url null and target_available=false. Task notifications never fall back to entry navigation."
+  },
+  "paths": {
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "readNotifications",
+        "description": "Current active account only. First page returns at most10 rows; cursor loads the next10. Signed opaque keyset cursor freezes insertion high-water ID and access scope and orders created_at DESC,id DESC. New arrivals are fetched by a fresh first page. Every page count/snapshot/current authority share one transaction. Mark-all snapshot covers all existing visible rows through the frozen insertion boundary, including unread rows not displayed. A changed access scope gives409 and requires restarting the feed. Cursor is not a mark-all snapshot. No automatic write retry.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feed"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed payload/signature, 401 account, 403 CSRF/origin, 404 foreign/hidden notification, 409 access scope changed, 503 database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "description": "Opaque next_cursor from the previous page. Omit to start a fresh feed. Duplicates and unknown parameters are rejected.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/notifications/{notification_id}/read-state": {
+      "put": {
+        "operationId": "markNotificationRead",
+        "description": "Current active account only; actor comes from session. No query parameters. Monotonic read-state. Mark-all uses the signed high-water ID/access-scope snapshot from GET;409 requires reload after scope change. Identical retry never marks later arrivals. Snapshot covers all visible existing rows through its boundary, including all unloaded pages. A cursor is not a snapshot. No automatic write retry. Successful commits emit an account-only feed invalidation via the existing realtime subscription.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed payload/signature, 401 account, 403 CSRF/origin, 404 foreign/hidden notification, 409 access scope changed, 503 database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadState"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/notifications/read-state": {
+      "put": {
+        "operationId": "markNotificationsThroughSnapshot",
+        "description": "Current active account only; actor comes from session. No query parameters. Monotonic read-state. Mark-all uses the signed high-water ID/access-scope snapshot from GET;409 requires reload after scope change. Identical retry never marks later arrivals. Snapshot covers all visible existing rows through its boundary, including all unloaded pages. A cursor is not a snapshot. No automatic write retry. Successful commits emit an account-only feed invalidation via the existing realtime subscription.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed payload/signature, 401 account, 403 CSRF/origin, 404 foreign/hidden notification, 409 access scope changed, 503 database unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadAll"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Notification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "file_key",
+          "entry_id",
+          "unit_id",
+          "from_user_id",
+          "from_username",
+          "message",
+          "is_read",
+          "created_at",
+          "task_id",
+          "project_id",
+          "project_label",
+          "document_id",
+          "target_kind",
+          "target_available",
+          "editor_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "file_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entry_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "unit_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_user_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "from_username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "is_read": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "project_label": {
+            "type": "string"
+          },
+          "document_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target_kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "entry",
+              "none",
+              "graphic"
+            ]
+          },
+          "target_available": {
+            "type": "boolean"
+          },
+          "editor_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Feed": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "notifications",
+          "unread",
+          "snapshot",
+          "next_cursor"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "notifications": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          },
+          "unread": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "snapshot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Signed cursor for the next10 older notifications, or null at the end. Bound to account and current access scope; never grants access."
+          }
+        }
+      },
+      "ReadState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "read"
+        ],
+        "properties": {
+          "read": {
+            "const": true
+          }
+        }
+      },
+      "ReadAll": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "snapshot"
+        ],
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        }
+      },
+      "Success": {
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

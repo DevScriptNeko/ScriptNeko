@@ -1,0 +1,60 @@
+<section class="v3-page-panel v3-docked v3-glossary-workspace" id="glossary-modal" data-v3-panel="glossary" aria-label="Glosariusz" data-i18n-aria-label="editor.glossary" hidden style="display:none">
+    <div class="modal-box">
+        <div class="modal-body">
+            <section class="v3-glossary-toolbar" aria-label="Narzędzia glosariusza" data-i18n-aria-label="v3.glossary.tools">
+                <label class="v3-glossary-search"><span class="v3-visually-hidden" data-i18n="v3.glossary.searchLabel">Szukaj w glosariuszu</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="gls-search" class="gls-in" type="search" placeholder="Szukaj terminu lub tłumaczenia…" data-i18n-placeholder="v3.glossary.search"></label>
+                <button type="button" id="gls-open-import-btn" {% if guest_link_only | default(false) %}hidden{% endif %} class="btn-editor v3-glossary-transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span data-i18n="v3.glossary.import">Importuj</span></button>
+                <button type="button" id="gls-open-export-btn" {% if guest_link_only | default(false) %}hidden{% endif %} class="btn-editor v3-glossary-transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 14v6h16v-6"/></svg><span data-i18n="v3.glossary.export">Eksportuj</span></button>
+                <button type="button" id="gls-bulk-delete-btn" {% if guest_link_only | default(false) %}hidden{% endif %} class="btn-editor v3-glossary-bulk" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg><span data-i18n="v3.glossary.deleteSelected" data-i18n-values='{"count":0}'>Usuń zaznaczone (0)</span></button>
+            </section>
+            <div class="v3-glossary-recovery">
+                <p id="gls-transfer-status" class="v3-form-status" role="status" aria-live="polite"></p>
+                <button type="button" id="gls-retry-save-btn" class="btn-editor" hidden data-i18n="v3.glossary.retry">Ponów dokładnie ostatni zapis</button>
+                <button id="gls-import-reload-btn" type="button" class="btn-editor" hidden data-i18n="v3.glossary.discardImport">Odrzuć import i wczytaj zapisane</button>
+            </div>
+            <div class="v3-glossary-grid" {% if guest_link_only | default(false) %}data-read-only{% endif %}>
+                <section class="v3-glossary-list-card" aria-label="Lista terminów" data-i18n-aria-label="v3.glossary.listLabel">
+                    <header class="v3-glossary-list-heading">
+                        <label class="v3-glossary-select-all"><input id="gls-select-all" {% if guest_link_only | default(false) %}hidden{% endif %} type="checkbox" disabled aria-label="Zaznacz wszystkie pasujące terminy" data-i18n-aria-label="v3.glossary.selectAll"><span id="gls-list-count" aria-live="polite" data-i18n="v3.glossary.termCount" data-i18n-values='{"count":0}'>0 terminów</span></label>
+                        <div class="v3-glossary-list-controls"><button type="button" id="gls-reload-btn" class="btn-editor" hidden data-i18n="v3.glossary.reload">Ponów odczyt</button><label class="v3-glossary-sort"><span class="v3-visually-hidden" data-i18n="v3.glossary.sort">Sortowanie</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m-3-3 3 3 3-3m5 3V4m-3 3 3-3 3 3"/></svg><select id="gls-sort" aria-describedby="gls-sort-help"><option value="newest" data-i18n="v3.glossary.sortNewest">Ostatnio dodane</option><option value="stored" data-i18n="v3.glossary.sortStored">Kolejność zapisu</option><option value="az" data-i18n="v3.glossary.sortAZ">Alfabetycznie A–Z</option><option value="za" data-i18n="v3.glossary.sortZA">Alfabetycznie Z–A</option></select></label></div>
+                    </header>
+                    <p id="gls-sort-help" class="v3-visually-hidden" data-i18n="v3.glossary.sortHint">Ostatnio dodane odwraca zapisaną kolejność terminów. Glosariusz nie przechowuje dat dodania ani edycji.</p>
+                    <p id="gls-list-status" class="v3-form-status" role="status" aria-live="polite"></p>
+                    <div class="sn-glossary-columns" aria-hidden="true"><span data-i18n="editor.term">Termin</span><span data-i18n="editor.translation">Tłumaczenie</span></div>
+                    <div id="glossary-list" aria-busy="true"></div>
+                    <div id="gls-empty-state" class="v3-glossary-empty" hidden>
+                        <h3 id="gls-empty-title" data-i18n="v3.glossary.emptyTitle">Brak terminów w glosariuszu</h3>
+                        <p id="gls-empty-description" data-i18n="v3.glossary.emptyDescription">Dodaj pierwszy termin lub zaimportuj istniejący glosariusz, aby rozpocząć pracę.</p>
+                        <div class="v3-glossary-empty-actions"><button type="button" id="gls-empty-add-btn" {% if guest_link_only | default(false) %}hidden{% endif %} class="btn-editor btn-editor-primary"><span aria-hidden="true">＋</span><span data-i18n="editor.addTerm">Dodaj termin</span></button><button type="button" id="gls-empty-import-btn" {% if guest_link_only | default(false) %}hidden{% endif %} class="btn-editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span data-i18n="v3.glossary.importFile">Importuj plik</span></button><button type="button" id="gls-clear-search-btn" class="btn-editor" hidden data-i18n="v3.glossary.clearSearch">Wyczyść wyszukiwanie</button></div>
+                    </div>
+                    <nav id="glossary-pagination" class="gls-pagination" aria-label="Strony glosariusza" data-i18n-aria-label="v3.glossary.pages"></nav>
+                </section>
+                <form class="gls-form v3-glossary-form-card" id="gls-form" {% if guest_link_only | default(false) %}hidden{% endif %}>
+                    <header class="v3-glossary-form-heading"><span class="v3-glossary-form-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 11-11 4 4L8 20l-5 1 1-5Zm10-10 4 4m-1-7 2-2 4 4-2 2"/></svg></span><div><h3 data-i18n="v3.glossary.formHeading">Termin i tłumaczenie</h3><p id="gls-form-hint" data-i18n="v3.glossary.addHint">Dodaj nowy termin do glosariusza.</p></div></header>
+                    <label class="v3-glossary-form-field"><span data-i18n="editor.term">Termin</span><span class="v3-glossary-input-wrap"><input class="gls-in" id="gls-term" required placeholder="Wpisz termin…" data-i18n-placeholder="v3.glossary.termPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v15m-4 0h8M4 5v3m16-3v3"/></svg></span></label>
+                    <label class="v3-glossary-form-field"><span data-i18n="editor.translation">Tłumaczenie</span><span class="v3-glossary-input-wrap"><input class="gls-in" id="gls-trans" placeholder="Wpisz tłumaczenie…" data-i18n-placeholder="v3.glossary.translationPlaceholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m-4 0c0 5 3 8 7 10m1-10c0 5-4 9-9 11m9 5 4-10 4 10m-6-3h4"/></svg></span></label>
+                    <label class="v3-glossary-form-field"><span data-i18n="editor.notesOpt">Notatki (opcjonalnie)</span><span class="v3-glossary-input-wrap v3-glossary-notes-wrap"><textarea class="gls-in" id="gls-notes" rows="4" placeholder="Dodaj notatki, kontekst lub przykład użycia…" data-i18n-placeholder="v3.glossary.notesPlaceholder"></textarea><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6m-6 4h6m-6 4h4"/></svg></span></label>
+                    <div class="v3-glossary-form-actions"><button type="button" class="btn-editor" id="gls-cancel-edit-btn" style="display:none" data-i18n="common.cancel">Anuluj</button><button type="submit" class="btn-editor btn-editor-primary" id="gls-submit-btn" data-i18n="editor.addTerm">Dodaj termin</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal-overlay sn-glossary-transfer-overlay" id="gls-import-dialog" style="display:none">
+    <section class="modal-box sn-glossary-transfer-dialog" role="dialog" aria-modal="true" aria-labelledby="gls-import-heading">
+        <header class="modal-hd"><h3 id="gls-import-heading" data-i18n="v3.glossary.import">Importuj glosariusz</h3><button type="button" class="btn-editor sn-icon-button" data-gls-close-transfer="import" data-i18n-aria-label="common.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
+        <div class="modal-body sn-glossary-transfer-body">                <label class="v3-glossary-toolbar-field"><span data-i18n="v3.glossary.importMode">Tryb importu</span><select id="gls-import-mode" class="gls-in"><option value="replace" data-i18n="v3.glossary.replace">Zastąp glosariusz</option><option value="append" data-i18n="v3.glossary.append">Dopisz terminy</option></select></label>
+                <button type="button" id="gls-import-btn" class="btn-editor v3-glossary-transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span data-i18n="v3.glossary.import">Importuj</span></button><input id="gls-import-file" type="file" accept=".csv,.json" hidden>
+                <p class="v3-field-help v3-glossary-import-help" data-i18n="v3.glossary.importHint">CSV: dwie kolumny termin/tłumaczenie, bez nagłówka i notatek. JSON zachowuje notatki. Dopisanie zachowuje istniejące terminy; duplikaty są odrzucane.</p></div>
+    </section>
+</div>
+
+<div class="modal-overlay sn-glossary-transfer-overlay" id="gls-export-dialog" style="display:none">
+    <section class="modal-box sn-glossary-transfer-dialog" role="dialog" aria-modal="true" aria-labelledby="gls-export-heading">
+        <header class="modal-hd"><h3 id="gls-export-heading" data-i18n="v3.glossary.export">Eksportuj glosariusz</h3><button type="button" class="btn-editor sn-icon-button" data-gls-close-transfer="export" data-i18n-aria-label="common.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
+        <div class="modal-body sn-glossary-transfer-body">                <label class="v3-glossary-toolbar-field v3-glossary-export-field"><span data-i18n="v3.glossary.exportFormat">Format eksportu</span><select id="gls-export-format" class="gls-in"><option value="json">JSON</option><option value="csv">CSV</option></select></label>
+                <button type="button" id="gls-export-btn" class="btn-editor v3-glossary-transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 14v6h16v-6"/></svg><span data-i18n="v3.glossary.export">Eksportuj</span></button>
+                <p class="v3-field-help v3-glossary-import-help" data-i18n="v3.glossary.exportHint">JSON zachowuje notatki. CSV zawiera tylko termin i tłumaczenie.</p></div>
+    </section>
+</div>

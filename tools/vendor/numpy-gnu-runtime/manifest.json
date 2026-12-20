@@ -1,0 +1,891 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact Linux GNU runtime preferred-source and build-material capsule for the unmodified NumPy 2.5.4 manylinux x86_64 wheel shipped by ScriptNeko.",
+  "public_redistribution_legal_guarantee": false,
+  "source_rpm": {
+    "name": "gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+    "bytes": 65715094,
+    "sha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0",
+    "metadata": {
+      "1000": {
+        "type": 6,
+        "value": [
+          "gcc"
+        ]
+      },
+      "1001": {
+        "type": 6,
+        "value": [
+          "8.5.0"
+        ]
+      },
+      "1002": {
+        "type": 6,
+        "value": [
+          "28.el8_10.alma.1"
+        ]
+      },
+      "1006": {
+        "type": 4,
+        "value": [
+          1756209600
+        ]
+      },
+      "1007": {
+        "type": 6,
+        "value": [
+          "x64-builder03.almalinux.org"
+        ]
+      },
+      "1011": {
+        "type": 6,
+        "value": [
+          "AlmaLinux"
+        ]
+      },
+      "1020": {
+        "type": 6,
+        "value": [
+          "http://gcc.gnu.org"
+        ]
+      },
+      "1022": {
+        "type": 6,
+        "value": [
+          "x86_64"
+        ]
+      },
+      "1124": {
+        "type": 6,
+        "value": [
+          "cpio"
+        ]
+      },
+      "1125": {
+        "type": 6,
+        "value": [
+          "gzip"
+        ]
+      }
+    },
+    "url": "https://repo.almalinux.org/vault/8.10/BaseOS/Source/Packages/gcc-8.5.0-28.el8_10.alma.1.src.rpm"
+  },
+  "source_payload_members": [
+    {
+      "name": "gcc-8.5.0-20210514.tar.xz",
+      "bytes": 57977652,
+      "sha256": "09718a9a8b3b55c13dc4e0de6f353ca6bfe9a23fcae5d7ba3991ffc055b10245"
+    },
+    {
+      "name": "gcc.spec",
+      "bytes": 134235,
+      "sha256": "38ac48c80d6ecf0715594bd92503679c0e006139ca0361bd58b4c14805e5690b"
+    },
+    {
+      "name": "gcc8-RHEL-32886.patch",
+      "bytes": 1883,
+      "sha256": "3440afe45bbb384c2854bdad102629001c27ae526b1e0ea765e4a77be844dd25"
+    },
+    {
+      "name": "gcc8-Wbidi-chars.patch",
+      "bytes": 59891,
+      "sha256": "5f989a394cd421d25842164db561feb88db22dd95b781ae9986fad06e2e8b0f8"
+    },
+    {
+      "name": "gcc8-Wno-format-security.patch",
+      "bytes": 1031,
+      "sha256": "aa6dfe613e8b14ab3737bbf50417fdfc5a3c81a1f57a727484809c915dd15dd4"
+    },
+    {
+      "name": "gcc8-aarch64-mtune-neoverse-512tvb.patch",
+      "bytes": 6340,
+      "sha256": "e69fc71994b7adb5787e2610dbee3299638b47efbe52f432cab5f8602bd3ed8c"
+    },
+    {
+      "name": "gcc8-foffload-default.patch",
+      "bytes": 4124,
+      "sha256": "2bfdd24d4771f68480cd66e7944f41d8f4a9509dd0d26d6963727de8e909bdb7"
+    },
+    {
+      "name": "gcc8-hack.patch",
+      "bytes": 4894,
+      "sha256": "fdb0fdf99c44f3e611ff8f8edd7ee039093ed5b6db67082152c5ad47c05cd995"
+    },
+    {
+      "name": "gcc8-harden-1.patch",
+      "bytes": 10127,
+      "sha256": "0b0d18ae996e6bfe853c6d69cbb291e9f45b8528bfb3da0465935bf55fe955fe"
+    },
+    {
+      "name": "gcc8-harden-2.patch",
+      "bytes": 6207,
+      "sha256": "9cbb0da3bb5b5a38454dc9141ccaaa443885a4712568506cd424f622871be0da"
+    },
+    {
+      "name": "gcc8-harden-3.patch",
+      "bytes": 4006,
+      "sha256": "c2d68c00f57809128c6b58f8cf2f800b55a3bcfa902b2dedf79e5ee22aa91cc5"
+    },
+    {
+      "name": "gcc8-harden-4.patch",
+      "bytes": 2276,
+      "sha256": "5675bdc97ffd3672760d2ac90df84c7cc116718d76858eafe627402cca5d34ec"
+    },
+    {
+      "name": "gcc8-i386-libgomp.patch",
+      "bytes": 376,
+      "sha256": "bff2e7b7d0b419f9b396347090f06a11f87ca215849ab5858d21165a38cb21b1"
+    },
+    {
+      "name": "gcc8-isl-dl.patch",
+      "bytes": 36379,
+      "sha256": "2e62adfed8380151ea6af13cc276017df7be8e6149d7ec1970ae3e0d6ee44966"
+    },
+    {
+      "name": "gcc8-libgcc-hardened.patch",
+      "bytes": 659,
+      "sha256": "bea6407c9d00b51db647d48db5955c3b8e945c8dfc6bb5cb8bfe5a079a99b000"
+    },
+    {
+      "name": "gcc8-libgfortran-default-values.patch",
+      "bytes": 14862,
+      "sha256": "5b8d90ee86286efb6f13022197faa757f4c6190833b58294a078d9a5573e5a0d"
+    },
+    {
+      "name": "gcc8-libgomp-20190503.patch",
+      "bytes": 311166,
+      "sha256": "75cd578060e6ccb8a16335b5896b628199e470e81e8ee8c682ac09b572290190"
+    },
+    {
+      "name": "gcc8-libgomp-omp_h-multilib.patch",
+      "bytes": 503,
+      "sha256": "58837a6070cbaab4a5453843d4ce12f595948129c04c78af272aefce7c15573d"
+    },
+    {
+      "name": "gcc8-libgomp-testsuite.patch",
+      "bytes": 2055,
+      "sha256": "065bd741bcfc6720292c164106e4d1a8a47344e10de0e9b135c89d12248d8608"
+    },
+    {
+      "name": "gcc8-libstdc++-docs.patch",
+      "bytes": 1233,
+      "sha256": "e014fc3234f78ba94860ff192917774c6bc2d1f6c391af44baf8cbad62f0bbd5"
+    },
+    {
+      "name": "gcc8-libstdc++-make_shared.patch",
+      "bytes": 2482,
+      "sha256": "15c7e5bd0fce1a2580f46ba081a02c073540b347cc8dced4cc90a82038a2f39c"
+    },
+    {
+      "name": "gcc8-libstdc++-prettyprinter-update-15-tests-48362.patch",
+      "bytes": 1311,
+      "sha256": "70e1b744953205ffa651666476b0caa98759b0390f79694624c2baae0f903a59"
+    },
+    {
+      "name": "gcc8-libstdc++-prettyprinter-update-15-tests-cxx11.patch",
+      "bytes": 1187,
+      "sha256": "159ad09fd14b7fc5bae77834dca9528941a199b5190ae81be248f62e2c598513"
+    },
+    {
+      "name": "gcc8-libstdc++-prettyprinter-update-15-tests-cxx17.patch",
+      "bytes": 1814,
+      "sha256": "e0b40022f6f78512be2bedb4412f38159792c595f97b6d6e44efe3f7af393bff"
+    },
+    {
+      "name": "gcc8-libstdc++-prettyprinter-update-15-tests.patch",
+      "bytes": 22163,
+      "sha256": "6f3a99790b4347f5f9e6a36fa9331b2a6882eebcb15e3bcd1d3871e2c9152a76"
+    },
+    {
+      "name": "gcc8-libstdc++-prettyprinter-update-15.patch",
+      "bytes": 163384,
+      "sha256": "0c53b2fee21e10816c1c241929b78280b0319b14d35a0a2dd143bcf637742016"
+    },
+    {
+      "name": "gcc8-libtool-no-rpath.patch",
+      "bytes": 1192,
+      "sha256": "502d2f4a0a38687b8529a70a25e53544cfb4856860d65fa86ce356af939dc6f9"
+    },
+    {
+      "name": "gcc8-mcet.patch",
+      "bytes": 586,
+      "sha256": "61ffbff52e69b640dccfd91df8cc18703873dee7408409c02c517afacef59fcc"
+    },
+    {
+      "name": "gcc8-no-add-needed.patch",
+      "bytes": 2188,
+      "sha256": "e49539bd8d6349adb242555fd378dc236d9de66064be268e57498ce7e8ccd229"
+    },
+    {
+      "name": "gcc8-pch-tweaks.patch",
+      "bytes": 31210,
+      "sha256": "3ae93c2cf988ea91fc758f8a56e3ed903f2db2b3a9c79a9012c0f795acf6d34a"
+    },
+    {
+      "name": "gcc8-pr100508.patch",
+      "bytes": 2721,
+      "sha256": "6769e2ceec54092cc9f052061cffa1b2eb48ddf74c5312d1c096e61d65911ea0"
+    },
+    {
+      "name": "gcc8-pr100797.patch",
+      "bytes": 4580,
+      "sha256": "e3f23a06e3c8818232dd455e1e346717b45b11d4881d2492b34f06132898ed13"
+    },
+    {
+      "name": "gcc8-pr105502.patch",
+      "bytes": 2840,
+      "sha256": "ddd062f138ecc2871a76a7ad2f367e8462d4f4a10bb424d740de20a2cbac3686"
+    },
+    {
+      "name": "gcc8-pr111039.patch",
+      "bytes": 1769,
+      "sha256": "fb30c89c8ef9506212fe01e59d3c56103d9a1b0eee35f9b6804046eb008e33d4"
+    },
+    {
+      "name": "gcc8-pr111070.patch",
+      "bytes": 2035,
+      "sha256": "a3b9af4dbb951231a07f4bfbbaaef247bc90a0c98fdc9226af37a0ebdbe690b8"
+    },
+    {
+      "name": "gcc8-pr118976.patch",
+      "bytes": 2287,
+      "sha256": "20022f1b7373ef8e9fd586900074e2be677c84c9b85d48ce1cd92cca797b4811"
+    },
+    {
+      "name": "gcc8-pr87723.patch",
+      "bytes": 1789,
+      "sha256": "e90e5e324c720ec4dca034e7f117a1d73ffeea078bf00c758b98c68e15ae9bb9"
+    },
+    {
+      "name": "gcc8-pr96796.patch",
+      "bytes": 11104,
+      "sha256": "ed2997c7557620e701bf305d0d9abc4e6668101ead38ec0d184e183e8f962e29"
+    },
+    {
+      "name": "gcc8-pr99074.patch",
+      "bytes": 2202,
+      "sha256": "a9c989fad0287b7753847798a5ef2966669fc7ed6202352b565b192cf3c27a07"
+    },
+    {
+      "name": "gcc8-pr99536.patch",
+      "bytes": 1541,
+      "sha256": "9d847836165bc3ca42bb2bf077669f2fd5ed379d907f13b1809317fe67c8db7d"
+    },
+    {
+      "name": "gcc8-remove-old-demangle.patch",
+      "bytes": 199097,
+      "sha256": "8da69d64255cb907188451806b809c62d3c19b914409237baf7b8a7a3f4f309a"
+    },
+    {
+      "name": "gcc8-rh1512529-aarch64.patch",
+      "bytes": 15985,
+      "sha256": "b7b6cd3eb040b4b7c3bc73293d52a792f642408fa9974e1274927eaebe2efbdf"
+    },
+    {
+      "name": "gcc8-rh1574936.patch",
+      "bytes": 1238,
+      "sha256": "5e821a57e469d1d555514f43a418d19737bd185abfbea1818f6dd30d3880cbe4"
+    },
+    {
+      "name": "gcc8-rh1668903-1.patch",
+      "bytes": 14107,
+      "sha256": "701f9aed3f1f97b8bcf0f7d3ca9a8333b735cf4a6dd32be4fb1c78ff49855fd6"
+    },
+    {
+      "name": "gcc8-rh1668903-2.patch",
+      "bytes": 2381,
+      "sha256": "82673efc31b4f38c14b9ee5f6c6dd09bc2bd3e019aacf4ea40cc44f9ad122e83"
+    },
+    {
+      "name": "gcc8-rh1668903-3.patch",
+      "bytes": 3856,
+      "sha256": "ab0cb28a841835825e8c576226d1e029c63abf9e191654e21291dec9a5fe529c"
+    },
+    {
+      "name": "gcc8-rh1670535.patch",
+      "bytes": 2969,
+      "sha256": "ade4568ebc18437ed9706fb40a3cfe7431bff08abd41dad0c83cd96237835cb2"
+    },
+    {
+      "name": "gcc8-rh1960701.patch",
+      "bytes": 2489,
+      "sha256": "b8ee78caa3c050c3af6a541f9e97e427de935f34a4c7d8440e764b4721575fe3"
+    },
+    {
+      "name": "gcc8-rh1981822.patch",
+      "bytes": 2232,
+      "sha256": "4742d033b089d27ba5d99713fd0708cd785336421c0ceb8df3ae761c5d69407b"
+    },
+    {
+      "name": "gcc8-rh2001788.patch",
+      "bytes": 15533,
+      "sha256": "044feb5f61daf42fa9a8a980f78620f25b473fa6db0b85277c60b421d6c619be"
+    },
+    {
+      "name": "gcc8-rh2028609.patch",
+      "bytes": 3512,
+      "sha256": "cd2b7c4c909e86445dc362798a64504ce26973ed7656acbf26201e2205a93ba1"
+    },
+    {
+      "name": "gcc8-rh2117838.patch",
+      "bytes": 3341,
+      "sha256": "9e746c650260f1e94321fd0be57a49b3b377225ad5666e672e3646e4e07b3c50"
+    },
+    {
+      "name": "gcc8-rh2137448.patch",
+      "bytes": 3363,
+      "sha256": "912cb6e65f38ef974f9f373a508b0ded1e478c3813414e4c5c2596b4ab463b52"
+    },
+    {
+      "name": "gcc8-rh2213753.patch",
+      "bytes": 1997,
+      "sha256": "180dff446ae1664bf4a1c2b0e68cf3286c863aa1ed393241abf694794768fbb7"
+    },
+    {
+      "name": "gcc8-s390x-regarg-1.patch",
+      "bytes": 3101,
+      "sha256": "9a6d6aca5cda9f00d49937d61a0ef97b9e9b30418625fe583a123c1a296cf790"
+    },
+    {
+      "name": "gcc8-s390x-regarg-2.patch",
+      "bytes": 3948,
+      "sha256": "c4dde785b9ac63884d21ca462cc9511dcc05e6da1432215b73728bf11aac7424"
+    },
+    {
+      "name": "gcc8-s390x-regarg-3.patch",
+      "bytes": 18302,
+      "sha256": "197c59480fdca30927d8229b57bc04c8d4e9794b193670874543ebbbaed125d7"
+    },
+    {
+      "name": "gcc8-sparc-config-detection.patch",
+      "bytes": 1913,
+      "sha256": "f70a2e4525c2e58d0f8dcacd995d5fbdcfb51d18776fcc19741779b4840d331c"
+    },
+    {
+      "name": "nvptx-newlib-aadc8eb0ec43b7cd0dd2dfb484bae63c8b05ef24.tar.xz",
+      "bytes": 6918480,
+      "sha256": "aa2b782a2df1b021117437a4940e9b45528310d450eaaca4c1f8df3dc7ec977d"
+    },
+    {
+      "name": "nvptx-tools-build.patch",
+      "bytes": 330,
+      "sha256": "aa323df6bebd060fcac98a7d6387ec469bb48ee39546d1b458a06db776e606c8"
+    },
+    {
+      "name": "nvptx-tools-c28050f60193b3b95a18866a96f03334e874e78f.tar.xz",
+      "bytes": 519308,
+      "sha256": "f5c09b9fe820f5825c6cbb06871a32b29cd6600003edf301130f859408c62389"
+    },
+    {
+      "name": "nvptx-tools-glibc.patch",
+      "bytes": 844,
+      "sha256": "c683b3818f12182042276552dd40694e38454c862d294ed3563c8a99510bb9a8"
+    },
+    {
+      "name": "nvptx-tools-no-ptxas.patch",
+      "bytes": 28602,
+      "sha256": "047a24d5ecf11ababe137b9d73779f9ac5726c7a7b27d4ed7fe11b5061bddbc0"
+    }
+  ],
+  "source_archive": {
+    "name": "gcc-8.5.0-20210514.tar.xz",
+    "bytes": 57977652,
+    "sha256": "09718a9a8b3b55c13dc4e0de6f353ca6bfe9a23fcae5d7ba3991ffc055b10245",
+    "files": 86409,
+    "quadmath_files": 135,
+    "gfortran_files": 788,
+    "license_members": [
+      "gcc-8.5.0-20210514/COPYING.LIB",
+      "gcc-8.5.0-20210514/COPYING.RUNTIME",
+      "gcc-8.5.0-20210514/COPYING3"
+    ]
+  },
+  "patches": 59,
+  "files": [
+    {
+      "file": "gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+      "bytes": 65715094,
+      "sha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0"
+    },
+    {
+      "file": "gcc.spec",
+      "bytes": 134235,
+      "sha256": "38ac48c80d6ecf0715594bd92503679c0e006139ca0361bd58b4c14805e5690b"
+    },
+    {
+      "file": "COPYING.LIB",
+      "bytes": 26527,
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+    },
+    {
+      "file": "COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "file": "COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "upstream-openblas-build-steps.sh",
+      "bytes": 8497,
+      "sha256": "ec73326c6aaa33dc4a15224d78453ae0561ff010124a7608a44c1ed24343c795"
+    },
+    {
+      "file": "upstream-openblas-ci-repair.sh",
+      "bytes": 1769,
+      "sha256": "56f59cce5cdb467612d0f4bcf4fbe596181f4cbeb2a3308f1fd0bcb0200e6c41"
+    },
+    {
+      "file": "upstream-openblas-LICENSE.txt",
+      "bytes": 1319,
+      "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8"
+    },
+    {
+      "file": "numpy-ci-requirements.txt",
+      "bytes": 114,
+      "sha256": "2beb0be80b3281447f2f7edc3b38e5e3c8e8087059f509dac4e09cd9b466c8ac"
+    },
+    {
+      "file": "RPM-GPG-KEY-AlmaLinux",
+      "bytes": 5150,
+      "sha256": "2cbe597b108cefbf571d8d430d238d0a7a6575eebf6c80649be5e10c323e7023"
+    },
+    {
+      "file": "windows/build-steps.sh",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/tools/build_steps_windows.sh",
+      "bytes": 5988,
+      "sha256": "4a6220eaf499d5b401c0d6bd9d881b7566cbf81c3d2903e247daff6db97f454f"
+    },
+    {
+      "file": "windows/LICENSE_win32.txt",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/tools/LICENSE_win32.txt",
+      "bytes": 44231,
+      "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c"
+    },
+    {
+      "file": "windows/manifest.json",
+      "bytes": 15034,
+      "sha256": "35318c327c240bfc051f47294d96b1c6b7bd5ca5fcbea9c51eccfa45a17c9383",
+      "scope": "Current Windows provenance review and companion instructions."
+    },
+    {
+      "file": "windows/numpy-pyproject.toml",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/pyproject.toml",
+      "bytes": 10590,
+      "sha256": "ca481a43fe6b283917c835b70fcabb225a89ca0f533c811c9fff1071c836f698"
+    },
+    {
+      "file": "windows/numpy-wheels.yml",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/.github/workflows/wheels.yml",
+      "bytes": 4465,
+      "sha256": "801909945d43404d2b37c70af3161d7f55c803ce3c282797027917b5d469afac"
+    },
+    {
+      "file": "windows/openblas-make-libs.patch",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/patches-windows/openblas-make-libs.patch",
+      "bytes": 943,
+      "sha256": "d77d006b8f58267c2b416738fbd31e1a9e4ff629e82cccf8ca8565de182ecc17"
+    },
+    {
+      "file": "windows/openblas_commit.txt",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/openblas_commit.txt",
+      "bytes": 22,
+      "sha256": "a5377571f2180894f34f420543843936db89ae666b41b4fc23d2d4dd8fd42081"
+    },
+    {
+      "file": "windows/publish-workflow.yml",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/.github/workflows/publish.yml",
+      "bytes": 3469,
+      "sha256": "eb7739231622f2aa34a8cf08bc46c941e30b4de0476fe67f523cb2bce581c2e1"
+    },
+    {
+      "file": "windows/windows-workflow.yml",
+      "url": "https://raw.githubusercontent.com/MacPython/openblas-libs/78fc0eaf6de71d92fd98f74f7e5bfa356a2f83e3/.github/workflows/windows.yml",
+      "bytes": 7052,
+      "sha256": "58b3d71461aef220a8f653336659dd361929a12122ee4643a973926418bbbe0c"
+    },
+    {
+      "file": "windows-README.md",
+      "bytes": 5669,
+      "sha256": "3c5a2a3f7abc4dacf101d6e5337f32fa7f76801d1c0381b35961fe618812e2d7",
+      "scope": "Current Windows provenance review and companion instructions."
+    },
+    {
+      "file": "windows/winpthreads-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679/mingw-w64-libraries/winpthreads/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "scope": "Unchanged upstream notice, byte-identical to the exact verified Rtools UCRT installed payload; incorporated static code additionally matched in reviewed DLL."
+    },
+    {
+      "file": "windows/mingw-w64-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "scope": "Unchanged upstream notice, byte-identical to the exact verified Rtools UCRT installed payload; incorporated static code additionally matched in reviewed DLL."
+    },
+    {
+      "file": "windows/winpthreads-rwlock.c",
+      "url": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679/mingw-w64-libraries/winpthreads/src/rwlock.c",
+      "bytes": 13508,
+      "sha256": "a6a91c6b0f4924e07a6e71c5c6164ee8fa6e0a0c078d3676e0d21264190c2800",
+      "scope": "Unchanged source at sourcecommit declared by actual installed winpthreads package, retaining detailed MIT copyright; static executable spans matched to reviewed DLL."
+    },
+    {
+      "file": "windows/rtools-gcc-desc.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 785,
+      "sha256": "4218ca1b5f2fed2c766a430f9659b789643105d5412cd1a7bfe054ff3c90a668",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-gcc-10.3.0-9804/desc"
+    },
+    {
+      "file": "windows/rtools-gcc-files.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 55550,
+      "sha256": "41bc41b58dfc599d03485e707294e550b273ab4dad6e4feafdfad29c3975d636",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-gcc-10.3.0-9804/files"
+    },
+    {
+      "file": "windows/rtools-gcc-mtree.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 128008,
+      "sha256": "36c9eb1aeba8b9ebe54f2a8d3001ccd475af988f23d9e5f7ea8b85db022495a9",
+      "license": "Package factual metadata",
+      "scope": "Decoded gzip mtree from the exact installer; legacy MD5 fields are consistency checks, not authentication."
+    },
+    {
+      "file": "windows/rtools-gfortran-desc.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 421,
+      "sha256": "d5a590e004962b64bebab6709bf9380fe2aa0dabe203dd9f75e186c5ce4c1d7e",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-gcc-fortran-10.3.0-9804/desc"
+    },
+    {
+      "file": "windows/rtools-gfortran-files.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 1333,
+      "sha256": "6a9f159a9cd9860d6674c9791e21d2a4b2a43da24415ea768c42a55dcf240c6f",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-gcc-fortran-10.3.0-9804/files"
+    },
+    {
+      "file": "windows/rtools-gfortran-mtree.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 3342,
+      "sha256": "75bf0db2407e5ccf3beeab5174e50586791fa265523266b4697c28931608323d",
+      "license": "Package factual metadata",
+      "scope": "Decoded gzip mtree from the exact installer; legacy MD5 fields are consistency checks, not authentication."
+    },
+    {
+      "file": "windows/rtools-winpthreads-desc.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 527,
+      "sha256": "bf5278da026e738f96febe16109abf3d156fca7cc3ea2cce139ac2e40380b254",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-winpthreads-git-9.0.0.6214.acc9b9d9e-1/desc"
+    },
+    {
+      "file": "windows/rtools-winpthreads-files.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 843,
+      "sha256": "82085e7d00cc0bebfb76b473a9bc3c2b20f9f98c0dab5e3bee5a70c2cb053b7e",
+      "license": "Package factual metadata",
+      "scope": "Exact SHA512-verified installer payload: app/var/lib/pacman/local/mingw-w64-ucrt-x86_64-winpthreads-git-9.0.0.6214.acc9b9d9e-1/files"
+    },
+    {
+      "file": "windows/rtools-winpthreads-mtree.txt",
+      "url": "https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.exe",
+      "bytes": 2174,
+      "sha256": "88e362ceca947d904f444a3ab57d59a7f68a89127efd8fa6f0b995775502d9a6",
+      "license": "Package factual metadata",
+      "scope": "Decoded gzip mtree from the exact installer; legacy MD5 fields are consistency checks, not authentication."
+    },
+    {
+      "file": "windows/rtools-gcc-PKGBUILD.txt",
+      "url": "https://raw.githubusercontent.com/r-windows/rtools-ucrt/c5344cc8c7e310ee4eee513b2381af2e75d65cb9/mingw-w64-gcc/PKGBUILD",
+      "bytes": 20832,
+      "sha256": "388dcdcbaac1236f6665b60bd6f68620133e3bdf9d369bdec1ac80234dbf9538",
+      "license": "BSD-3-Clause",
+      "scope": "Exact 10.3.0-9804 compiler build recipe; unchanged upstream material."
+    },
+    {
+      "file": "windows/rtools-winpthreads-PKGBUILD.txt",
+      "url": "https://raw.githubusercontent.com/r-windows/rtools-ucrt/7829913d813f0afaeb75083987286196710c1f94/mingw-w64-winpthreads-git/PKGBUILD",
+      "bytes": 4505,
+      "sha256": "e2909e0217d38e2a3fceb8e40bbf54c0fc951dd224714727030fd3f137ad4223",
+      "license": "BSD-3-Clause",
+      "scope": "Pinned source commit; recipe release9800 differs from installed binary package release1, both sourcecommit acc9b9d9e. Exact installed records/notices take precedence."
+    },
+    {
+      "file": "windows/rtools-ucrt-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/r-windows/rtools-ucrt/c5344cc8c7e310ee4eee513b2381af2e75d65cb9/LICENSE",
+      "bytes": 1513,
+      "sha256": "f94a747750ed1393bc36e10ff5f94f79db8cf8020d840881ef9f854163021072",
+      "license": "BSD-3-Clause",
+      "scope": "License for included Rtools packaging recipes."
+    },
+    {
+      "file": "windows/rtools-exact-payload-review.json",
+      "url": null,
+      "bytes": 109410,
+      "sha256": "e3b2c872b5f3e067785aed16e97ffb5aaa5fccc9cce1f4d5e42c364eb7aab91c",
+      "license": "ScriptNeko GPL-3.0-only; factual audit record",
+      "scope": "Dated reproducible bounded review, no toolchain binaries or game/user data."
+    },
+    {
+      "file": "windows/attestation-verification.json",
+      "url": null,
+      "bytes": 3679,
+      "sha256": "a93b2307e293d82b25f298368e38a420862cc33c64919b675adb7684a01521d0",
+      "license": "ScriptNeko GPL-3.0-only; factual audit record",
+      "scope": "Dated reproducible bounded review, no toolchain binaries or game/user data."
+    },
+    {
+      "file": "windows/pypi-provenance.json",
+      "url": "https://pypi.org/integrity/scipy-openblas64/0.3.34.106.0/scipy_openblas64-0.3.34.106.0-py3-none-win_amd64.whl/provenance",
+      "bytes": 10110,
+      "sha256": "dce90e54776caffadc3a6b5a35fedc81958be41edd15c07d2c5a30497d6bf5ed",
+      "license": "Public attestation metadata",
+      "scope": "Original PyPI publication attestation, authenticated with production Sigstore TUF root."
+    },
+    {
+      "file": "windows/sigstore-trusted-root.json",
+      "url": "https://tuf-repo-cdn.sigstore.dev/targets/trusted_root.json",
+      "bytes": 5753,
+      "sha256": "a7752f49a4ae0076c5b85eace5bfbb6f58b6cb0dec31ba71803f25d20987d12e",
+      "license": "Public trust metadata",
+      "scope": "Production TUF-refreshed trust material used by independently run upstream verifier; not an instruction to skip future TUF refresh."
+    },
+    {
+      "file": "windows/provenance-review.json",
+      "url": null,
+      "bytes": 3754,
+      "sha256": "30de25440859121322942e4a47c9a51a805e5644b7f8c9f20bd19d58f4f2fabc",
+      "license": "GPL-3.0-only",
+      "scope": "Current scoped route assessment; previous dated bounded reviews are preserved privately."
+    }
+  ],
+  "numpy_wheel": {
+    "url": "https://files.pythonhosted.org/packages/16/d5/928078d2b28f26829b138b4a6c3980045022fb409f570657a224ae60ef4e/numpy-2.5.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "d549420b8858885cea8838a727842249218b9c1da24dd517e25c9c7a948310a3",
+    "bundled_members": [
+      {
+        "member": "numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+        "sha256": "a6a368328d02a5d8a149746f13f6268f8cc9192df5c18777b25c3c9b5ef52160",
+        "installed_identical": true
+      },
+      {
+        "member": "numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+        "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+        "installed_identical": true
+      },
+      {
+        "member": "numpy.libs/libscipy_openblas64_-f48b354e.so",
+        "sha256": "432e1c1739731468ba305771af96773939e43016643e2d630f58cb45b6670e96",
+        "installed_identical": true
+      }
+    ]
+  },
+  "upstream_openblas": {
+    "version": "0.3.34.106.0",
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/3a/87/127a5870cf8cb84b275046084ec93d9e218616fafff257ffb6e04b76499b/scipy_openblas64-0.3.34.106.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "status": 200,
+      "bytes": 8634635,
+      "sha256": "e3d0667352f91ad851141a99eb326a6bbb4142db898e4f68bff8665247f0e951",
+      "headers": {
+        "Connection": "close",
+        "Content-Length": "8634635",
+        "Last-Modified": "Sun, 09 Aug 2026 16:57:27 GMT",
+        "ETag": "\"81be82bf8932ce12a4ba6c955784fa6c\"",
+        "x-amz-request-id": "744f6c6f8ee18a42",
+        "x-amz-id-2": "aN3RjYzGcNt5mhTFNMFlkHWYOY74w1Dhp",
+        "x-amz-version-id": "4_z179c51e67f11a0ad8f6c0018_f112ff2ef6c97130e_d20260809_m165727_c005_v0501045_t0013_u01786294647764",
+        "Content-Type": "application/octet-stream",
+        "Cache-Control": "max-age=365000000, immutable, public",
+        "Accept-Ranges": "bytes",
+        "Age": "6770",
+        "Date": "Mon, 26 Oct 2026 06:43:26 GMT",
+        "X-Served-By": "cache-iad-kcgs7200151-IAD, cache-ber1080050-BER",
+        "X-Cache": "HIT, MISS",
+        "X-Cache-Hits": "1, 0",
+        "X-Timer": "S1792997007.775900,VS0,VE201",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "X-Frame-Options": "deny",
+        "X-XSS-Protection": "1; mode=block",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Header": "noindex",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Range",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges",
+        "x-pypi-file-python-version": "py3",
+        "x-pypi-file-version": "0.3.34.106.0",
+        "x-pypi-file-package-type": "bdist_wheel",
+        "x-pypi-file-project": "scipy-openblas64"
+      }
+    },
+    "library_members": [
+      {
+        "name": "scipy_openblas64/lib/libgfortran-83c28eba.so.5.0.0",
+        "sha256": "468e71e59e1d784821a76702e5ecd1e0dbcfc024499f74a552d1bea4b26f27ad",
+        "bytes": 2751569
+      },
+      {
+        "name": "scipy_openblas64/lib/libquadmath-2284e583.so.0.0.0",
+        "sha256": "a9307bbaa353623fa014e8b682d50c4629f5e5c7d61daa9a8652f7d165cd421a",
+        "bytes": 272193
+      },
+      {
+        "name": "scipy_openblas64/lib/libscipy_openblas64_.so",
+        "sha256": "f48b354e83f1311dd88b7f7c081ee41bcb797b5eceb99df3b1835d538c70119c",
+        "bytes": 23965673
+      }
+    ],
+    "build_recipe": "https://github.com/MacPython/openblas-libs/tree/v0.3.34.106.0",
+    "script_license": "BSD-2-Clause"
+  },
+  "binary_bindings": [
+    {
+      "component": "libquadmath",
+      "license": "LGPL-2.1-or-later",
+      "build_id": "c1c5f8d61f17e5579c4e85718845b74e4b94116c",
+      "rpm_url": "https://repo.almalinux.org/almalinux/8.10/BaseOS/x86_64/os/Packages/libquadmath-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "rpm_sha256": "e50ce3215fc8c5fcabb60664fe4933dc84db9f7b27d304e3168fafacb6016a9e",
+      "source_rpm": "gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+      "original_library_sha256": "2284e5833f5ea62b141499d32373fc207878c1778fe004b4867bc41d75086be2",
+      "bundled_library_file": "libquadmath-2284e583-a9307bba.so.0.0.0",
+      "bundled_library_sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+      "all_executable_sections_identical": true,
+      "executable_sections": {
+        ".init": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 27,
+          "sha256": "a2305431a262d2803ffe5a9f01feb80211f36f0cddc45c42ec90bf21c5301e78"
+        },
+        ".plt": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 1184,
+          "sha256": "661a6bf2cce67a90e871b7fa56c05e66c721b09a269cad640498a1a04269ce75"
+        },
+        ".plt.sec": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 1168,
+          "sha256": "003176bf2e43910edfe6c1922a9c1f162df26b377ef08f4464c8d74b9a044ca3"
+        },
+        ".text": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 162365,
+          "sha256": "4425e7ca4dfe60074f61032f0f97cff167434f95c213057b269580de2002f140"
+        },
+        ".fini": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 13,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        }
+      },
+      "changed_sections": [
+        ".dynsym",
+        ".dynstr",
+        ".dynamic"
+      ]
+    },
+    {
+      "component": "libgfortran",
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "build_id": "04dbe32dceb80654422140fb7641f732065999c8",
+      "rpm_url": "https://repo.almalinux.org/almalinux/8.10/BaseOS/x86_64/os/Packages/libgfortran-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "rpm_sha256": "9a32e0f526dff21a2cc891d0bbc174ce6f1c70d6e232f806e962907ae575aba5",
+      "source_rpm": "gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+      "original_library_sha256": "83c28ebaf89c4072df0a9577a507212d5b8eca64fb4f3e462e0f8deb8de6dc23",
+      "bundled_library_file": "libgfortran-83c28eba-468e71e5.so.5.0.0",
+      "bundled_library_sha256": "a6a368328d02a5d8a149746f13f6268f8cc9192df5c18777b25c3c9b5ef52160",
+      "all_executable_sections_identical": true,
+      "executable_sections": {
+        ".init": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 27,
+          "sha256": "2c49d5ae790b05d46818981395474fd40f8e27bc9c05c801b2c0cccdedc379e8"
+        },
+        ".plt": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 7568,
+          "sha256": "fff250726e17b9adce0c1173bd082ea22f5d81d2e552a89fec97fc910fd460d4"
+        },
+        ".plt.sec": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 7552,
+          "sha256": "16110594c6a75c9b9ca6207ce76f54b92743822e5d177f189c3c3aa9acf621b2"
+        },
+        ".text": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 2295051,
+          "sha256": "fd69c1360c73d6aa595bbe03bf9d11725de31f9f658fdd74ae11a8114fb0a784"
+        },
+        ".fini": {
+          "type": 1,
+          "flags": 6,
+          "bytes": 13,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        }
+      },
+      "changed_sections": [
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version_r",
+        ".dynamic"
+      ]
+    }
+  ],
+  "signature_verification": {
+    "key_url": "https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux",
+    "key_sha256": "2cbe597b108cefbf571d8d430d238d0a7a6575eebf6c80649be5e10c323e7023",
+    "signer_fingerprint": "BC5EDDCADF502C077F1582882AE81E8ACED7258B",
+    "method": "Detached verification of RPM RSA header signature (tag268) using GnuPG and the key fetched over HTTPS from the official AlmaLinux repository; no independent Web-of-Trust certification is asserted.",
+    "packages": [
+      {
+        "file": "libquadmath.rpm",
+        "sha256": "e50ce3215fc8c5fcabb60664fe4933dc84db9f7b27d304e3168fafacb6016a9e",
+        "rsa_header_signature_valid": true
+      },
+      {
+        "file": "libgfortran.rpm",
+        "sha256": "9a32e0f526dff21a2cc891d0bbc174ce6f1c70d6e232f806e962907ae575aba5",
+        "rsa_header_signature_valid": true
+      },
+      {
+        "file": "gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+        "sha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0",
+        "rsa_header_signature_valid": true
+      }
+    ]
+  },
+  "limits": [
+    "This is the Linux GCC8.5.0-28.el8_10.alma.1 source package. It does not establish the source of statically linked GCC code in the Windows OpenBLAS DLL.",
+    "Exact clean-room or bit-for-bit recompilation was not performed. The sourceRPM contains the full source archive, downstream patches and RPM spec; external build-tool versions are not a complete locked build environment.",
+    "Upstream wheel repair rewrites dynamic linking metadata. The bundled GNU libraries have matching official RPM buildIDs and identical executable section bytes; the upstream repair scripts are included, but exact auditwheel/patchelf build-tool versions are not established.",
+    "Public release must provide this source capsule alongside the binary download and retain component notices. This capsule is technical provenance evidence, not blanket legal clearance."
+  ],
+  "windows_companion": {
+    "status": "PASS_SCOPED_WINDOWS_COMBINED_TARGET_CODE_ROUTE",
+    "manifest": "windows/manifest.json",
+    "review": "windows/provenance-review.json",
+    "runtime_dll_sha256": "ed4f167a5330424524f45258e7ca2c8d7f03c0cba1f30ee4985553ac1f88ecf8",
+    "scope": "Combined Target Code GCC exception route; Linux separately shipped GNU libraries still use the exact source RPM and notices.",
+    "public_redistribution_legal_guarantee": false
+  }
+}

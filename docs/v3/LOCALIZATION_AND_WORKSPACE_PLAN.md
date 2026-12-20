@@ -1,0 +1,7 @@
+# Localization and compact workspace: 6 October plan
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/LOCALIZATION_AND_WORKSPACE_PLAN.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `817bc6a4dbd2de9751c665762667883a239bb624cb64529d996db3e78c873348`. This records its dated implementation and evidence, not current release acceptance.
+
+The six completed V3-only stages were: inventory all user-visible strings and separate protocol/data text; declarative EN/PL/KO catalogs with complete English base/fallback/discovery/plugin/native support; independent authorized/versioned/idempotent project cover resource; task navigation/author-post cleanup; Tools placement for sync/import/review; compact glossary/translator summaries and responsive acceptance. Existing V2 data was outside mutation scope.
+
+Language switching had to preserve drafts, uploads, selection and command identity. Cover bytes required real decoder/type/size checks and normal backup. UI cleanup retained data/queue owners, current permissions, exact retries and no hidden compatibility controls. Targeted contracts/fallback/cover/navigation/layout checks preceded integrated smoke without paid AI/user translation writes. Shared CSS/locales/navigation/composition had one owner. [Recorded results](LOCALIZATION_AND_WORKSPACE_ACCEPTANCE.md); later 50-language work supersedes initial catalog counts.

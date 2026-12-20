@@ -1,0 +1,3352 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-en-slot-v1",
+      "version": "0.2.0",
+      "name": "Everlasting Summer — English slot and graphics (partial)",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Partial English scenario branch and selected graphics, based on exact local source hashes. Writes the existing English slot and requires source language EN. Full direct host passed; game slot selection, font coverage, other resources and runtime are unverified. JPEG edits may be refused when exact pixel representation is unavailable.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day1.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day2.rpyc",
+          "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day2.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day3.rpyc",
+          "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day3.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day4.rpyc",
+          "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day4.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day5.rpyc",
+          "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day5.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day6.rpyc",
+          "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day6.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day7.rpyc",
+          "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/day7.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/endings.rpyc",
+          "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/endings.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/epilogue.rpyc",
+          "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/epilogue.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+          "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/epilogue_mi.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+          "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/epilogue_uv.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/menu.rpyc",
+          "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/menu.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/prologue.rpyc",
+          "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/prologue.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/zhenya.rpyc",
+          "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/scenario/zhenya.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-authored-speakers-v2",
+      "version": "0.3.0",
+      "name": "Everlasting Summer — English slot and graphics (partial)",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact game edition, complete selected PNG/JPEG gallery, and 10,051 local actor links. Dynamic and nameless aliases retain native tokens.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-side-story-actors-v3",
+      "version": "0.4.0",
+      "name": "Everlasting Summer — English slot and graphics (partial)",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact game edition, complete selected PNG/JPEG gallery, and 10,051 local actor links. Dynamic and nameless aliases retain native tokens. Adds the four source-defined side-story roles to 65 existing dialogue units.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-qualified-interface-v4",
+      "version": "0.5.0",
+      "name": "Everlasting Summer — English slot and graphics (partial)",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact game edition, complete selected PNG/JPEG gallery, and 10,051 local actor links. Dynamic and nameless aliases retain native tokens. Adds the four source-defined side-story roles to 65 existing dialogue units. Exposes the exact screen text tables while preserving character declarations and license text.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true,
+              "ui_table": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true,
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/translation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-ui-table",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "ae57d20dd55d08ee60e27d4fe272c82dd5d6c568b2b50bf1f8574d71588e8b62",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/options.rpyc",
+          "sha256": "7670aba01de19f7ce22591030d6f60b68969be64f90a421393e142b6f2c2118d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-qualified-opening-v5",
+      "version": "0.6.0",
+      "name": "Everlasting Summer — English slot and graphics and prepared opening",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact Steam edition with bilingual UI coverage and an optional guarded prepared Ogg opening.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true,
+              "ui_table": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true,
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/translation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-ui-table",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "ae57d20dd55d08ee60e27d4fe272c82dd5d6c568b2b50bf1f8574d71588e8b62",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/options.rpyc",
+          "sha256": "7670aba01de19f7ce22591030d6f60b68969be64f90a421393e142b6f2c2118d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/video/opening.ogv",
+          "sha256": "2fc8bfb324e858b716bbe331c11d93eeb31e8807d52c7c55912f8318606dab80",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/video/opening.ogv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/video/opening.ogv",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-en-opening-window-title",
+      "version": "0.7.0",
+      "name": "Everlasting Summer — English slot and graphics and prepared opening",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact Steam edition with bilingual UI coverage and an optional guarded prepared Ogg opening. Includes the native window caption.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true,
+              "ui_table": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true,
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/translation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-ui-table",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "ae57d20dd55d08ee60e27d4fe272c82dd5d6c568b2b50bf1f8574d71588e8b62",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/options.rpyc",
+          "sha256": "7670aba01de19f7ce22591030d6f60b68969be64f90a421393e142b6f2c2118d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/video/opening.ogv",
+          "sha256": "2fc8bfb324e858b716bbe331c11d93eeb31e8807d52c7c55912f8318606dab80",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/video/opening.ogv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/video/opening.ogv",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "753ad53384b5dfa23561661b39d72ce507cdd8b7f50d3dcc2c238bbcd41d1f56",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-window-title",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-en-opening-window-title-map",
+      "version": "0.8.0",
+      "name": "Everlasting Summer — English slot and graphics and prepared opening",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact Steam edition with bilingual UI coverage and an optional guarded prepared Ogg opening. Includes the native window caption. Includes the shared narrated map captions.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true,
+              "ui_table": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true,
+                  "ui_table": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/translation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-ui-table",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "ae57d20dd55d08ee60e27d4fe272c82dd5d6c568b2b50bf1f8574d71588e8b62",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/options.rpyc",
+          "sha256": "7670aba01de19f7ce22591030d6f60b68969be64f90a421393e142b6f2c2118d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/video/opening.ogv",
+          "sha256": "2fc8bfb324e858b716bbe331c11d93eeb31e8807d52c7c55912f8318606dab80",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/video/opening.ogv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/video/opening.ogv",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "753ad53384b5dfa23561661b39d72ce507cdd8b7f50d3dcc2c238bbcd41d1f56",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-window-title",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/control/mapclass.rpyc",
+          "sha256": "b2cd284e2762d534786323a0c856e3be48c2a79f54b3782ca44d40c0021c9f9b",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/control/mapclass.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/control/mapclass.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-map-narration",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_everlasting_summer_en:steam-windows-en-lossless-images-and-source-roles",
+      "version": "0.9.0",
+      "name": "Everlasting Summer — English dialogue, roles and lossless art",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local exact SHA-256 build; Steam app 331470 candidate",
+      "description": "Exact Steam edition with bilingual UI coverage and an optional guarded prepared Ogg opening. Includes the native window caption. Includes the shared narrated map captions. Includes the source-defined mzp role. Changed JPEG slots preserve their paths and use opaque PNG pixels through the detected Ren’Py image loader.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "f4c7d2d8db2364e210a1b81394a9ca1a17948be6619e0a3ce999edb429a08211",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-331470-jpeg-content-loader-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_background.jpg",
+          "sha256": "6ef36ef1791371b21b2754bc4ec35b4ef4af05ea27b8ab7e2818c8b41e59019e",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_background.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_background.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-331470-jpeg-content-loader-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash_foreground.jpg",
+          "sha256": "5234e6daa6279b105c8780a94df1c1afc4906b4a849c9f43882c9a289424d413",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/presplash_foreground.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/presplash_foreground.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-331470-jpeg-content-loader-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/scenario/day1.rpyc",
+          "files": [
+            {
+              "name": "game/tl/english/scenario/day1.rpyc",
+              "sha256": "5f8e89e12651e1521ec9bac76129fe4554d85dc5d8e745f5f7eaa3e2f5dfc4de"
+            },
+            {
+              "name": "game/tl/english/scenario/day2.rpyc",
+              "sha256": "54700d7c505f0ff115ca9e606cafc8e57c8be7b9a7b4204ae0f5334ec763d517"
+            },
+            {
+              "name": "game/tl/english/scenario/day3.rpyc",
+              "sha256": "2aeaf0f6598ffdaa293d22f7911ed2083b5d8cdb6135ed1b4e32ae4c6ac48f28"
+            },
+            {
+              "name": "game/tl/english/scenario/day4.rpyc",
+              "sha256": "11eb370cfb1026082dabcf9e289be73e4e67ff6910fae8082c55b7cd9ac19057"
+            },
+            {
+              "name": "game/tl/english/scenario/day5.rpyc",
+              "sha256": "b8b2c361f01b3c1d1310d69a9948f0f51172db45312a5cb58fa3988fffd2516d"
+            },
+            {
+              "name": "game/tl/english/scenario/day6.rpyc",
+              "sha256": "2edc5f99d8556227f758754b77f8070880db0570e9d9263878e8c443bb6e2bb4"
+            },
+            {
+              "name": "game/tl/english/scenario/day7.rpyc",
+              "sha256": "4a806fb3d28110c40561d7599bae8a1a05f29e171c78199c0532d1ba7d7747ac"
+            },
+            {
+              "name": "game/tl/english/scenario/endings.rpyc",
+              "sha256": "8370b6c7c1f2a81d59cccf9b06c9385df628808284cd3714b26cb18854eaac23"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue.rpyc",
+              "sha256": "76e1e139318d7e7ea9e33ba5e3e20eaaeac321e776e72ec54a758b9ae7cf5a29"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "sha256": "c65378b4241855ad57d08f0e1d672893f53e4e369c398916c300d9e75af74019"
+            },
+            {
+              "name": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "sha256": "818556d88b449555fe05f78f6a3888b64da4e9efc4ebdee2caf7c9aafc239c44"
+            },
+            {
+              "name": "game/tl/english/scenario/menu.rpyc",
+              "sha256": "21372534b98e2af42456fdf2fc473f15c3e2c1a1917b9cba25b3388e5978c186"
+            },
+            {
+              "name": "game/tl/english/scenario/prologue.rpyc",
+              "sha256": "ca90ebf8ccf0b99fbde58dd5660e7ed9d02df525ba2ced3a66e2bcc4bfa82c23"
+            },
+            {
+              "name": "game/tl/english/scenario/zhenya.rpyc",
+              "sha256": "3810e5283216146e26e66c064203c2aeb6bfb01e4ae504edacdb0c003d1e9f65"
+            },
+            {
+              "name": "game/media.rpyc",
+              "sha256": "3b24e866698c25fda9ea9a676428dbf463754c01b3e1122e2bdf2a35a5b5fd47"
+            },
+            {
+              "name": "game/tl/english/translation.rpyc",
+              "sha256": "0baab9c5692a6252000d1fa5c31a1227305a25273d3bc8251c6983b7477da0c8"
+            },
+            {
+              "name": "game/scenario/zhenya.rpyc",
+              "sha256": "f793e0113aac2c303723883f494470e296c74cfe6b2099c6edab7344e467b804"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:everlasting-local-actor-files",
+            "version": "1.0.0",
+            "config": {
+              "locale": "en",
+              "zhenya_witness": true,
+              "ui_table": true,
+              "english_role": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/scenario/day1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/day7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_mi.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/epilogue_uv.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/scenario/zhenya.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-locale-actor",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en",
+                  "zhenya_roles": true,
+                  "ui_table": true,
+                  "english_role": true
+                }
+              }
+            },
+            {
+              "pattern": "game/tl/english/translation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-ui-table",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/screens.rpyc",
+          "sha256": "ae57d20dd55d08ee60e27d4fe272c82dd5d6c568b2b50bf1f8574d71588e8b62",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/screens.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/tl/english/options.rpyc",
+          "sha256": "7670aba01de19f7ce22591030d6f60b68969be64f90a421393e142b6f2c2118d",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/tl/english/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/tl/english/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.11.2266-unlocked-literals-menu-selfref-v2",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/video/opening.ogv",
+          "sha256": "2fc8bfb324e858b716bbe331c11d93eeb31e8807d52c7c55912f8318606dab80",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/video/opening.ogv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/video/opening.ogv",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "game/options.rpyc",
+          "sha256": "753ad53384b5dfa23561661b39d72ce507cdd8b7f50d3dcc2c238bbcd41d1f56",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/options.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-window-title",
+                "version": "1.0.0",
+                "config": {
+                  "locale": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/control/mapclass.rpyc",
+          "sha256": "b2cd284e2762d534786323a0c856e3be48c2a79f54b3782ca44d40c0021c9f9b",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/control/mapclass.rpyc"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/control/mapclass.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:everlasting-map-narration",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

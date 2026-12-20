@@ -1,0 +1,50 @@
+<!doctype html>
+<html class="neko-base neko-workspace" data-neko-page="mcp-consent" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScriptNeko · MCP</title>
+  <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+  {% include '@host/appearance_assets.html' %}
+  {% include '@host/runtime/localization.html' %}
+  <script src="{{ url_for('static', filename='i18n.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='theme-toggle.js') }}" defer></script>
+  <style>
+    body{margin:0;min-height:100dvh;background:var(--bg,#121627);color:var(--text,#edf0ff);font-family:system-ui,sans-serif;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+    .mcp-consent{width:min(560px,100%);padding:28px;border:1px solid var(--border,#363b55);border-radius:18px;background:var(--surface,#1c2237);box-sizing:border-box}
+    .mcp-consent h1{font-size:24px;margin:0 0 12px}.mcp-consent p{line-height:1.55}.mcp-projects{max-height:45dvh;overflow:auto;display:grid;gap:8px;margin:20px 0;padding:4px}
+    .mcp-projects label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border,#363b55);border-radius:9px;overflow-wrap:anywhere}.mcp-projects input{width:20px;height:20px;flex:none;accent-color:#a58bf7}
+    .mcp-consent input[type=search]{box-sizing:border-box;width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--border,#363b55);border-radius:9px;background:var(--surface,#1a2035);color:inherit;font:inherit}
+    .mcp-consent-pagination{margin:16px 0}.mcp-consent-actions button:disabled{opacity:.45;cursor:default}
+    .mcp-consent-actions{display:flex;gap:12px;flex-wrap:wrap}.mcp-consent-actions button{min-height:42px;padding:8px 18px;border-radius:9px;border:1px solid var(--border,#363b55);background:#a58bf7;color:#16142b;cursor:pointer;font:inherit}.mcp-consent-actions button[value=deny]{background:transparent;color:inherit}
+    .mcp-write-consent{display:flex;align-items:flex-start;gap:12px;padding:14px;margin:18px 0;border:1px solid var(--border,#363b55);border-radius:9px}.mcp-write-consent input{width:20px;height:20px;flex:none;accent-color:#a58bf7}.mcp-write-consent strong,.mcp-write-consent small{display:block}.mcp-write-consent small{margin-top:6px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <main class="mcp-consent">
+    <h1 data-i18n="mcp.consent.title">Connect to ScriptNeko</h1>
+    <p><strong>{{ consent.client_name }}</strong> {% if not consent.requested_write %}<span data-i18n="mcp.consent.readRequest">requests access to selected projects.</span>{% else %}<span data-i18n="mcp.consent.description">requests access to projects you select. Read access is required. Editing requires your separate consent below.</span>{% endif %}</p>
+    <p><span data-i18n="mcp.consent.account">Signed in as</span> <strong>{{ consent.username }}</strong></p>
+    <form id="mcp-consent-form" method="post" action="/oauth/consent">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="request_id" value="{{ consent.request_id }}">
+      {% if consent.requested_write %}
+      <label class="mcp-write-consent"><input type="checkbox" name="allow_write" value="true" autocomplete="off"><span><strong data-i18n="mcp.consent.write">Allow AI to edit selected projects</strong><small data-i18n="mcp.consent.writeHint">The AI can save translations and change supported project data with your account permissions. Leave this unchecked for read-only access.</small></span></label>
+      {% else %}<p data-i18n="mcp.consent.readOnly">This connection requests read-only access and cannot edit project data.</p>{% endif %}
+      <input id="mcp-project-search" type="search" placeholder="Search projects" data-i18n-placeholder="mcp.consent.search" maxlength="200" autocomplete="off">
+      <div id="mcp-projects" class="mcp-projects" aria-label="Projects" data-i18n-aria-label="v3.projects.heading" data-total="{{ consent.projects_total }}">
+        {% for project in consent.projects %}
+        <label><input type="checkbox" name="project_ids" value="{{ project.id }}"><span>{{ project.name }}</span></label>
+        {% else %}<p data-i18n="mcp.consent.noProjects">No projects are available for this account.</p>{% endfor %}
+      </div>
+      <div id="mcp-selected-projects"></div>
+      <div class="mcp-consent-actions mcp-consent-pagination" id="mcp-consent-pages"><button id="mcp-project-prev" type="button" data-i18n="mcp.consent.previous" disabled>Previous</button><span id="mcp-project-page" role="status"></span><button id="mcp-project-next" type="button" data-i18n="mcp.consent.next">Next</button></div>
+      <div class="mcp-consent-actions">
+        <button id="mcp-consent-allow" name="decision" value="allow" type="submit" data-i18n="mcp.consent.allow">Allow selected projects</button>
+        <button name="decision" value="deny" type="submit" data-i18n="mcp.consent.deny">Cancel</button>
+      </div>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='mcp-consent.js') }}" defer></script>
+</body>
+</html>

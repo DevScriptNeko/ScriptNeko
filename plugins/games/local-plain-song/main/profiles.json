@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ons_plain_song:windows-en",
+      "version": "1.0.0",
+      "name": "Plain Song — English",
+      "engine": "ONScripter",
+      "edition": "Windows · al|together 2005 · English",
+      "source_locales": [
+        "en"
+      ],
+      "description": "English story with source-backed speaker labels. Use original 0.txt and arc.nsa.",
+      "sources": [
+        {
+          "name": "0.txt",
+          "sha256": "89e990eb36b9c2e7fa605339404319c5e3463d53fef7014bdccd755d4725a4e6",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.txt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ons_english:plain-story",
+                "version": "1.0.0",
+                "config": {
+                  "edition": "plain-song"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "2931d377f210014c1de19f69e14f52a19205765ced1a5f8127795c71ce0cb367",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-spb-lzss",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-spb-lzss-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# E08 — HTTP client and frontend modules
+
+> **Historical checkpoint — reviewed 27 October 2026.** Dates, versions, counts and acceptance results below describe the original recorded scope. They are preserved as history and do not certify the current package, provider availability or every platform. Where an execution date was not recorded, this review date does not supply one. Use current implementation files and release-specific evidence for present behavior.
+
+Date: 2026-09-20. Historical status: E08 gate met; E09 not started. Exact original retained in the maintainer's 2026-10-26 documentation archive.
+
+## Delivered scope
+
+Shared JSON/result client, structured errors, body-inclusive timeout, AbortSignal, CSRF and request IDs. Compatibility bridge preserves Response/Request/FormData and ordinary Theme API 3 forms; no automatic retries. Uncertain writes retain exact requests/operation IDs across new edits and reload; conflicts retain current DTOs for explicit resolution. Editor executable JS moved out of Jinja into host code loaded by JSON bootstrap. DOM/Flask-independent DialogueController owns file/entry selection, filtered navigation, debounce and request validity. TM/AI, tasks, comments/history, glossary and global settings use explicit-dependency factories and local detail/filter state; large translator/statistics/guest/dashboard scripts are external. Types/OpenAPI and real request/response/route tests cover extracted modules without changing v1 Projects/Jobs URLs. Shared focus/Escape/Tab/scroll/form/select/status behavior removes competing legacy overflow writers; mobile retains one drawer/inert coordinator.
+
+Fixed reproducible issues: late AI/comment/history responses displayed for another dialogue; background file refresh closed open file drawers; failed file reads left stale editors visible; debounced native setTimeout binding was invalid; overlay language initialization queried DOM before textarea insertion; browser-overlay closure waited for HTTP rather than persisting drafts first. Reselecting a failed file recovers; reopening overlays restores saved drafts independently of outstanding transport.
+
+## Recorded evidence
+
+Fresh-venv Python: **269 tests, 268 PASS, 1 Windows symlink skip**, 195.736 s. HTTP/controller/drafts/SDK Node 20/20. Full Chromium 14/14, about 1m18 s; final modified-modal/interactions 5/5,45.1 s. Ruff/dependency checks 97 modules, 0 violations; 7 manifests/setup PASS; 2 native themes PASS; all host static JS passed node --check. Fresh restoration initially 304 allowlisted files, 47 locked packages, new Unicode/spaces path. After full regression, final legacy overflow handlers, their test, types/schema/docs were copied to the fixture; focused UI and HTTP-schema tests passed. Python code did not change after full regression; sources matched byte-for-byte. Final checkpoint e08-complete-source.zip: 305 files.
+
+Logs: e08-gate-python.log, e08-gate-install.log, e08-node.log, e08-ui-complete.log, e08-ui-final-modals.log, e08-http.log, e08-gate-http-final.log, e08-plugins.log, e08-native-themes.log. E2E covered 360/390/1280 px, both themes, long/literal text, empty files, offline transport, two clients/conflicts, task create/detail/reply/status, glossary CRUD, plugin settings, tree, textarea/backdrop geometry, stale AI/TM, receipts, import/export, review, Jobs, Workbench and HTML action bindings. tasks-360-dark.png/settings-390-light.png were visually reviewed. A separate Chromium overlay used real controls with interrupted save transport.
+
+## Historical compatibility and limits
+
+Theme API 3, plugin API 1/SDK 1.1, HTTP paths, roles and DB V5 stayed compatible at this stage. Public entry points/fetch-form bridges were explicit adapters, not second writers; no complete framework rewrite. No system Document PiP, physical-phone keyboard, screen reader, Windows native, in-game Luna or Linux/remote CI acceptance. If sessionStorage is blocked, drafts remain only in page memory. Abort ends client waiting, not server/provider effects. Private data, historical translator directory and 20133 were untouched; no migration, restart, tunnel, webhook, paid calls, publication or SaaS. Fixtures stopped. References: [FRONTEND](FRONTEND.md), [ADR 0009](../adr/0009-browser-modules.md), [feature matrix](FEATURE_MATRIX.md), [types](../frontend-sdk.d.ts).

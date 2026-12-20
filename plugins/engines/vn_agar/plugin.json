@@ -1,0 +1,32 @@
+{
+  "id": "vn_agar",
+  "name": "AGAR / PAK i ograniczony LIN2",
+  "version": "1.6.1",
+  "api_version": 2,
+  "min_sdk": "2.24.0",
+  "entrypoint": "plugin.py",
+  "description": "Native AGAR and PAK containers, fixed-length LIN text and exact DR2 TGA layouts.",
+  "enabled_by_default": false,
+  "capabilities": [
+    "archive_codecs",
+    "formats",
+    "image_codecs"
+  ],
+  "archive_codecs": [
+    "vn_agar:wad",
+    "vn_agar:pak",
+    "vn_agar:dr2-us-direct-lin-mirror-wad"
+  ],
+  "formats": [
+    "vn_agar:lin2-fixed-text",
+    "vn_agar:dr2-fixed-lin",
+    "vn_agar:dr2-localization-common-literals"
+  ],
+  "settings": {},
+  "image_codecs": [
+    "vn_agar:dr2-tga",
+    "vn_agar:dr2-pak-tga",
+    "vn_agar:dr2-direct-icons",
+    "vn_agar:dr2-direct-icns"
+  ]
+}

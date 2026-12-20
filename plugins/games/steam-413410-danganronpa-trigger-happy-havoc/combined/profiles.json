@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_danganronpa1_combined:fixed-1312478-lin-pak-and-static-art",
+      "version": "1.3.0",
+      "name": "Danganronpa 1 — English text, source roles and static art",
+      "edition": "Windows local build 1312478",
+      "engine": "AGAR 1.1 / LIN2 and nested PAK",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "dr1_data.wad",
+          "sha256": "9f3561a0ce3d0ebac927578daf271af5d7dbc216ece44b4c0239a11ebb39c8e9",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dr_localization.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr1:menu",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-1312478-menu"
+                }
+              }
+            },
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:pak-images",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-nested-tga-fixed-v1"
+                }
+              },
+              "excludes": [
+                "Dr1/data/all/bin/hs_mtb_s01.pak",
+                "Dr1/data/all/bin/hs_mtb_s02.pak",
+                "Dr1/data/all/bin/hs_mtb_s03.pak",
+                "Dr1/data/all/bin/hs_mtb_s04.pak",
+                "Dr1/data/all/bin/hs_mtb_s05.pak",
+                "Dr1/data/all/bin/hs_mtb_s06.pak",
+                "Dr1/data/all/bin/hs_mtb_s07.pak",
+                "Dr1/data/all/bin/hs_mtb_s08.pak",
+                "Dr1/data/all/bin/hs_mtb_s09.pak",
+                "Dr1/data/all/bin/hs_mtb_s10.pak",
+                "Dr1/data/all/bin/hs_mtb_s11.pak",
+                "Dr1/data/all/bin/hs_mtb_s21.pak",
+                "Dr1/data/all/bin/hs_mtb_s22.pak",
+                "Dr1/data/all/bin/hs_mtb_s23.pak",
+                "Dr1/data/all/bin/hs_mtb_s24.pak",
+                "Dr1/data/all/bin/hs_mtb_s25.pak",
+                "Dr1/data/all/bin/hs_mtb_s26.pak",
+                "Dr1/data/all/bin/hs_mtb_s27.pak",
+                "Dr1/data/all/bin/hs_mtb_s28.pak",
+                "Dr1/data/all/bin/hs_mtb_s29.pak",
+                "Dr1/data/all/bin/hs_mtb_s30.pak",
+                "Dr1/data/all/bin/hs_mtb_s31.pak",
+                "Dr1/data/all/bin/hs_mtb_s32.pak",
+                "Dr1/data/all/bin/hs_mtb_s33.pak",
+                "Dr1/data/all/bin/hs_mtb_s34.pak",
+                "Dr1/data/all/bin/hs_mtb_s35.pak",
+                "Dr1/data/all/bin/hs_mtb_s36.pak",
+                "Dr1/data/all/bin/hs_mtb_s37.pak",
+                "Dr1/data/all/bin/hs_mtb_s38.pak",
+                "Dr1/data/all/bin/hs_mtb_s39.pak",
+                "Dr1/data/all/bin/hs_mtb_s40.pak",
+                "Dr1/data/all/model/stand_debug.pak",
+                "Dr1/data/all/model/stand_tansaku.pak",
+                "Dr1/data/all/model/stand_trial00.pak",
+                "Dr1/data/all/model/stand_trial01.pak",
+                "Dr1/data/all/model/stand_trial02.pak",
+                "Dr1/data/all/model/stand_trial03.pak",
+                "Dr1/data/all/model/stand_trial04.pak",
+                "Dr1/data/all/model/stand_trial05.pak",
+                "Dr1/data/all/model/stand_trial06.pak",
+                "Dr1/data/all/model/stand_trial07.pak",
+                "Dr1/data/all/model/stand_trial10.pak",
+                "Dr1/data/all/model/stand_trial99.pak",
+                "Dr1/data/all/modelbg/bg_008.pak",
+                "Dr1/data/all/modelbg/bg_012.pak",
+                "Dr1/data/all/modelbg/bg_013.pak",
+                "Dr1/data/all/modelbg/bg_023.pak",
+                "Dr1/data/all/modelbg/bg_024.pak",
+                "Dr1/data/all/modelbg/bg_082.pak",
+                "Dr1/data/all/modelbg/bg_143.pak",
+                "Dr1/data/all/modelbg/bg_202.pak"
+              ]
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1.icns",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:family",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-1312478-legacy-icons"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1.ico"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_1024.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_1024.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_128.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_128.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_16.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_16.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_256.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_256.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_32.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_32.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_512.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_512.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/all/icon/DR1_64.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/all/icon/DR1_64.png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr1_data_keyboard.wad",
+          "sha256": "471ece8538cc711d910ffe05bb184b0f543b7a266ec6ff8bf486f9f3bcfcd788",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:pak-images",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-nested-tga-fixed-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr1_data_keyboard_us.wad",
+          "sha256": "cf8d69bdfaaf98b36fa7602d8af5d74803601ffd69ef9f20c7d0c92bbc5ef5b9",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:pak-images",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-nested-tga-fixed-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr1_data_us.wad",
+          "sha256": "429780c114004bbc57a4eb4d7eb7cd94364aec56bc85ec231bf0acb869780e76",
+          "archive": {
+            "codec_id": "vn_agar_dr1:us-mirrors",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dr1-stock-1312478-ordered-mirrors-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Dr1/data/us/script/*.lin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr1:lin-debates",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-1312478-lin-debates-v4"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/us/script/*.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr1:paktext",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-1312478-paktext-fixed-v1"
+                }
+              },
+              "excludes": [
+                "Dr1/data/us/script/script_pak_*.pak"
+              ]
+            },
+            {
+              "pattern": "Dr1/data/us/bin/bin_sv_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr1:save-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-1312478-save-labels",
+                  "table": "sv"
+                }
+              }
+            },
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:pak-images",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr1-nested-tga-fixed-v1"
+                }
+              },
+              "excludes": [
+                "Dr1/data/us/bin/bin_sv_font_l.pak",
+                "Dr1/data/us/script/*.pak"
+              ]
+            },
+            {
+              "pattern": "Dr1/data/us/save_icon/icon.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/us/save_icon/icon.PNG"
+                }
+              }
+            },
+            {
+              "pattern": "Dr1/data/us/save_icon/icon_empty.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr1:icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr1/data/us/save_icon/icon_empty.PNG"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Guarded fixed-byte English LIN2 and PakText fields, local speaker and matching sprite/voice references, 141 English system fields, direct and nested static TGA images and selected icon frames. Edit both e06_000_153.lin and e06_007_153.lin identically. Use the original build 1312478 files. Runtime behavior is unverified."
+    }
+  ]
+}

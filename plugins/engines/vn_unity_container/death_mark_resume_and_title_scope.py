@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Exact source key hashes and actor identifiers verified in the 1.10 audit."""
+ACTORS_BY_KEY_HASH = {'1a4c6614139780ad13700dc2b735dfcf041af0ef45c36ffd64a20b14570e5009': '不良女子',
+ '37abeb78b27299ca7bbe3194dcb8d391dbb086a38c40cafe8041f1bf3360c6e9': '噂女子Ａ',
+ '458e6ba036c3a28f32b975eacb172ca9b890ae1c6e819df45cfeb57ed6b4daec': 'すず',
+ '45ac10207bd563a3392eee48bbd797b6a0b652144e2dce4b6200d40c8b7d34c3': '栄太',
+ '6e0a126e5e48c0607b6e7597c99a55da546cbdebb513bbd217525378536b6f8c': 'すず',
+ '768e08dd802aeec84a980ddef491d05545c9cc645de0474da7a0a73143a5fc5e': 'すず',
+ 'bce9db297636a366863cf423c99f19ae16b6579c0053bac415f74eaeda941921': 'みちほ',
+ 'c09832412f8b2ddea03734b3296c50741c8441a6f48688b6ca520a3f5789a784': 'みちほ',
+ 'cbbfee6f03296838193eb71d5933af04dcee6cbc80b3ba3af3435b49362df144': '不良女子',
+ 'd8afb34bad19dc2d76788c19fb1b0a9d1a267e66b4aa614ab3f2f8d8dbb4e716': '噂女子Ａ',
+ 'eec2a1a3b6e04988ce0566b650589bbeac7db59e6643a5314aee53204d8c4384': 'みちほ',
+ 'eef4ba63bb883fdadd05b50bd09852f35e35bcfdd9d6e089bf03679b04a644a8': 'みちほ',
+ 'f17fccf7636cb6b844e1fe29c73b71d4b856d0329cdf7ca3ce7307c9d7c15c90': 'すず',
+ 'f83ce6ca9901cd5fac7f5458790b000d7d577fb751b5849c39e609ecfac6f390': 'すず'}

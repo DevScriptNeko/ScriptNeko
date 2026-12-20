@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_danganronpa1_scripts:fixed-build-1312478",
+      "version": "1.0.0",
+      "name": "Danganronpa: Trigger Happy Havoc — fixed-byte LIN2 literal subset",
+      "engine": "AGAR 1.1 / direct LIN2 fixed-byte subset",
+      "edition": "Windows local folder 413411 / build 1312478; distribution unverified",
+      "description": "Only conservative unclassified literal spans in direct Dr1/data/us/script/*.lin members of the exact fingerprinted dr1_data_us.wad. Every replacement must retain its exact UTF16 byte length. Boundary CR/LF, internal controls/markup, opaque rows, bytecode, offsets and native lengths remain fixed; longer/shorter translation and relocation are unsupported. No image, font, audio, PakText, nested PAK or complete script/runtime support. Local native host import, exact no-op, one synthetic fixed-byte edit, verified export and delta reconstruction passed; game runtime remains unverified. No original game contents are bundled.",
+      "sources": [
+        {
+          "name": "dr1_data_us.wad",
+          "sha256": "429780c114004bbc57a4eb4d7eb7cd94364aec56bc85ec231bf0acb869780e76",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Dr1/data/us/script/*.lin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar:lin2-fixed-text",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "lin2-utf16-terminal-fixed-bytes-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

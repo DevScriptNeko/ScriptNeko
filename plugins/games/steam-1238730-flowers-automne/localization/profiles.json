@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_flowers_automne_localization:windows-steam-1238730-iga-en-v1",
+      "version": "1.0.0",
+      "name": "FLOWERS -Le volume sur automne- \u2014 English dialogue, speakers and graphics",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 1238730; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "11,552 editable CP932 text units, 5,606 native speaker associations and 2,471 qualified BMP/PNG graphics. Dialogue, choices and backlog with checked branch relocation. Auxiliary graphics, fonts, video, audio and in-game behavior outside the verified scope.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "4ae47094ecb60a8459fb09300b1f3b0213967adcdf2a5710a7fb275580c37312",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "8a92aecdab06cf1114a059a5dfad7fe91f6486b41e36b66b76f774f0996d1936",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "27af983a4638d8d90b51e2650bdbc6d5693b5cc265ed880fb83afd328f53513c",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "ad1232fd5c9df1f853a21592c2636e3b5fa9372dc78f84df6ad4f64ff4b70b01",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

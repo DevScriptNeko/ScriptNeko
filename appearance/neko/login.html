@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html class="neko-base neko-workspace" data-neko-page="login" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="login.title">Sign in — ScriptNeko</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+{% include '@host/runtime/localization.html' %}
+<script defer src="{{ url_for('static', filename='i18n.js') }}"></script>
+<script defer src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="sn-auth-page">
+{% from 'brand-mark.html' import brand_mark %}
+<main class="sn-auth-layout">
+    <section class="sn-auth-story" aria-labelledby="auth-story-title">
+        <a class="sn-auth-brand" href="/login">{{ brand_mark('auth-desktop') }}<strong>Script<span>Neko</span></strong></a>
+        <div class="sn-auth-story-content">
+            <p class="sn-auth-eyebrow" data-i18n="v3.design.auth.eyebrow">TRANSLATE · REVIEW · COLLABORATE</p>
+            <h1 id="auth-story-title" data-i18n="v3.design.auth.storyTitle">Every dialogue matters.</h1>
+        </div>
+        <small data-i18n="login.description">Game translation workspace</small>
+    </section>
+    <section class="login-box sn-auth-form" aria-labelledby="auth-title">
+        <div class="sn-auth-mobile-brand">{{ brand_mark('auth-mobile') }}<strong>Script<span>Neko</span></strong></div>
+        <span class="sn-auth-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span>
+        <div class="login-logo"><h2 id="auth-title" data-i18n="v3.design.auth.welcome">Welcome back</h2><p data-i18n="v3.design.auth.signInDescription">Sign in and return to your projects.</p></div>
+
+    {% if error %}
+    <div class="error-msg" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if message %}
+    <div class="success-msg" role="status">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" action="/api/v1/session/login" data-session-command="login" aria-labelledby="auth-title">
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="form-group">
+            <label for="login-username" data-i18n="login.username">Username</label>
+            <input id="login-username" type="text" name="username" required maxlength="100" autocomplete="username" autofocus>
+        </div>
+        <div class="form-group">
+            <label for="login-password" data-i18n="login.password">Password</label>
+            <input id="login-password" type="password" name="password" required maxlength="1024" autocomplete="current-password">
+        </div>
+        <div class="sn-auth-challenge">{{ auth_challenge_html }}</div>
+        <button type="submit" class="btn-login"><span data-i18n="login.signIn">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="sn-auth-preferences"><label class="sn-auth-language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18"/></svg><select data-ui-language-select aria-label="Interface language" data-i18n-aria-label="settings.language">{% for locale in localization_bootstrap.languages %}<option value="{{ locale.language }}">{{ locale.native_name }}</option>{% endfor %}</select></label><button type="button" class="rail-icon-btn btn-theme-toggle" onclick="toggleTheme()" data-i18n-aria-label="v3.shell.changeTheme" aria-label="Change theme">◐</button></div>
+    </section>
+</main>
+</body>
+</html>

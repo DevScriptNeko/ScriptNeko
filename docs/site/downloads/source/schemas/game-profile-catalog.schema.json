@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScriptNeko descriptive game profile catalog, SDK 2.20",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profiles"],
+  "properties": {
+    "schema_version": {"const": 1, "type": "integer"},
+    "profiles": {
+      "type": "array", "maxItems": 100000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["profile_id", "version", "name", "engine", "edition"],
+        "properties": {
+          "profile_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$"},
+          "version": {"type": "string", "maxLength": 100, "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"},
+          "name": {"$ref": "#/$defs/text"},
+          "engine": {"$ref": "#/$defs/text"},
+          "edition": {"$ref": "#/$defs/text"},
+          "vndb_id": {"type": "string", "pattern": "^v[1-9][0-9]*$(?![\\s\\S])", "description": "Optional copy of the canonical profile's VNDB game ID; generator parity checks this value."},
+          "platform": {"enum": ["pc", "windows", "linux", "macos", "android", "ios", "console", "other", "unknown"]},
+          "distribution": {"enum": ["steam", "gog", "epic", "microsoft_store", "itch_io", "retail", "standalone", "other", "unknown"]},
+          "superseded_for_detection_by": {
+            "description": "Exact same-package successor for installed-game detection when both recipes match the same source root. Manual import stays available.",
+            "type": "object", "additionalProperties": false, "required": ["profile_id", "version"],
+            "properties": {
+              "profile_id": {"$ref": "#/properties/profiles/items/properties/profile_id"},
+              "version": {"$ref": "#/properties/profiles/items/properties/version"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S", "not": {"pattern": "\\u0000"}}}
+}

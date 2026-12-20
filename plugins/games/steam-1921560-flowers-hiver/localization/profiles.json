@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_flowers_hiver_localization:windows-steam-1921560-iga-en-v1",
+      "version": "1.1.0",
+      "name": "FLOWERS -Le volume sur hiver- — English dialogue, graphics and region map",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes, BMP/PNG and edition-bound u8 region map",
+      "edition": "Windows Steam app 1921560; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact local English scenario and BMP/PNG plus 1280x720 source-region-ID map search01mask.msk; native geometry and map access proven by static Script.dll inspection.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "31db59be1f399de39a6772edccb37af3b81c3ffb7791595cca3d210dc9f220f8",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "4b82c7a6b577010c30ce919ea3df6a5ae87de05da6725b78cc8f8ae1cb40e81f",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "a78d72403b7c3b1b8a2446d9c004c8be529655b4e236dcd1ba6ea6e5f5c551e1",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "3654ba013cec99a96c18989b981e0827dbc73881443a9c6f50d0267c426511d2",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "search01mask.msk",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_flowers_msk:region-map",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-winter-search-region-u8-1280x720-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

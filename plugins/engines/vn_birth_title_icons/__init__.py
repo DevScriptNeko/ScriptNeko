@@ -1,0 +1,1 @@
+"""Exact Birth title icons."""

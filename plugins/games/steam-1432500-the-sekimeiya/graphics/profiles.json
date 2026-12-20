@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_sekimeiya_graphics:steam-windows-exact-v1",
+      "version": "1.0.0",
+      "name": "The Sekimeiya: Spun Glass — qualified graphics",
+      "engine": "RenPy unverified compiled runtime; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 1432500; exact SHA-256 source pins",
+      "description": "2,485 fully decoded standard PNG/JPEG assets with actual byte-exact empty/equal image encoding. 0 positive exact-version RPYC files expose 0 editable direct literal units; 0 opaque/control-related projected units remain read-only. Every positive file passed an actual literal edit/reparse; zero-editable/refused files and alternate language selections are unselected. Source RPY, custom statements/object items, expressions, code, fonts, audio/video and other unsupported members remain passthrough. Original-source full SHA/stat/identity, native no-op and representative append edits/preservation were checked. A bounded actual host image sample passed import/no-op/edit/fresh native reimport/shared delta. Fixed native image geometry; JPEG changes require exact representability. No game execution, complete localization, font/runtime or resource-redistribution claim. Exact compiled runtime is unverified; RPYC and archived RPY stay unselected.",
+      "sources": [
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_dacapo3r_native_graphics:unity-texture-native-v1",
+      "version": "1.0.0",
+      "name": "D.C. III R - Da Capo III R — native Unity texture subset",
+      "engine": "Exact Unity SerializedFile/resS raw/BC1/BC3",
+      "edition": "Exact full SHA256 physical sources; platform/store/release and game runtime unverified",
+      "description": "Qualified graphics only. Native streamed descriptors retain their layout; changed mip bytes append to the owned sidecar. Original-palette BC edits only. Compiled scripts, unobserved containers and runtime excluded.",
+      "sources": [
+        {
+          "name": "DC3_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-mixed-textures",
+            "version": "1.1.0",
+            "config": {
+              "variant": "serialized-mixed-raw-bc1-bc3-two-labels-ress-append-v1",
+              "unity_version": "5.5.0f3",
+              "asset_file": "DC3_Data/resources.assets",
+              "resource_files": [
+                "DC3_Data/resources.assets.resS"
+              ]
+            }
+          },
+          "files": [
+            {
+              "name": "DC3_Data/resources.assets",
+              "sha256": "110ee434d1652f6d29ec8177d04a61bba919886d84aedf89905026991ef063a7"
+            },
+            {
+              "name": "DC3_Data/resources.assets.resS",
+              "sha256": "bb8107bfe6b38713fcc7574426c42126dd5290b807a8db408c456f6130e3aaaa"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "raw/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw-explicit",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "texture2d-raw-two-labels-normalized-zero12-v1",
+                  "unity_version": "5.5.0f3"
+                }
+              }
+            },
+            {
+              "pattern": "bc3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-bc3-explicit-palette",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "texture2d-bc3-two-labels-normalized-zero12-palette-v1",
+                  "unity_version": "5.5.0f3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "DC3_Data/sharedassets0.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-mixed-textures",
+            "version": "1.1.0",
+            "config": {
+              "variant": "serialized-mixed-raw-bc1-bc3-two-labels-ress-append-v1",
+              "unity_version": "5.5.0f3",
+              "asset_file": "DC3_Data/sharedassets0.assets",
+              "resource_files": [
+                "DC3_Data/sharedassets0.assets.resS"
+              ]
+            }
+          },
+          "files": [
+            {
+              "name": "DC3_Data/sharedassets0.assets",
+              "sha256": "dea3e96ffacecd0628978f4b418a9e97ac83d981fd2645fb3b13855e05337949"
+            },
+            {
+              "name": "DC3_Data/sharedassets0.assets.resS",
+              "sha256": "55ee38d9621b825d451311ee4d646c3ed273195d2320969bdfd3c368f44c73b8"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "raw/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw-explicit",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "texture2d-raw-two-labels-normalized-zero12-v1",
+                  "unity_version": "5.5.0f3"
+                }
+              }
+            },
+            {
+              "pattern": "bc1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-bc1-explicit-palette",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "texture2d-bc1-two-labels-normalized-zero12-palette-v1",
+                  "unity_version": "5.5.0f3"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

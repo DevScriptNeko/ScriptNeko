@@ -1,0 +1,25 @@
+{
+  "id": "discord",
+  "name": "Discord notifications",
+  "version": "1.0.0",
+  "api_version": 2,
+  "min_sdk": "2.0.0",
+  "description": "Optional notifications about saved dialogues, without translation content.",
+  "enabled_by_default": false,
+  "capabilities": [
+    "hooks"
+  ],
+  "services": [
+    "storage"
+  ],
+  "settings": {
+    "webhook_url": {
+      "type": "secret",
+      "label": "Discord webhook",
+      "default": ""
+    }
+  },
+  "dependencies": {
+    "requests": "2.34.2"
+  }
+}

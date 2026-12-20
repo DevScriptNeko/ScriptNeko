@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_higurashi5_player_setup_exact:windows-577480-player-setup-and-icons",
+      "version": "1.0.0",
+      "name": "Higurashi Ch. 5 — Windows setup and icons",
+      "engine": "Windows PE32 fixed-width player resources",
+      "edition": "Exact Windows Steam app 577480 player executable",
+      "description": "Five fixed-width Windows setup captions and nine fixed-dimension stock icon components.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "HigurashiEp05.exe",
+          "sha256": "38a8d159a3e33afc47a84662db2e1b6ecc1f5920d56197e1bc83b40584869775",
+          "archive": {
+            "codec_id": "vn_higurashi5_player_setup_exact:stock-pe-shell-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "higurashi5-exact-pe32-shell-1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DIALOG/9.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_higurashi5_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "higurashi5-exact-pe32-shell-1",
+                  "template": 9
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/105.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_higurashi5_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "higurashi5-exact-pe32-shell-1",
+                  "template": 105
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/107.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_higurashi5_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "higurashi5-exact-pe32-shell-1",
+                  "template": 107
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/108.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_higurashi5_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "higurashi5-exact-pe32-shell-1",
+                  "template": 108
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/109.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_higurashi5_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "higurashi5-exact-pe32-shell-1",
+                  "template": 109
+                }
+              }
+            },
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

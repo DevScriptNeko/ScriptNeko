@@ -1,0 +1,1938 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko Projects API",
+    "version": "2.0.0",
+    "description": "Local-first project service (E03). Browser session authentication, refreshed account roles, CSRF and same-origin protection. Does not expose project credentials or direct SQLite access. Unclassified runtime failures return 500; body is not part of the contract."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects": {
+      "get": {
+        "operationId": "listProjects",
+        "description": "Current admin sees catalog; members only granted projects. Ordered by folder,id; each page is a separate read snapshot.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createProject",
+        "description": "Administrator only. Create-only, duplicate/retained folder returns 409. Creates empty storage with durable ownership evidence. On 503 the commit may have succeeded: inspect the project catalog before retrying; an identical folder is not an idempotency key. Restart reconciles owned empty rollback storage and preserves committed projects and foreign contents.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "Relative canonical URL of created project",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProject"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Token obtained from the authenticated browser session. Same-origin request required."
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        }
+      ],
+      "get": {
+        "operationId": "getProject",
+        "description": "Unknown or inaccessible project returns 404.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "retireProject",
+        "description": "Active administrator required. Explicit delete_folder boolean required. Unfinished jobs block retirement with 409. Repeating retirement returns 404. Storage is quarantined before commit; restart restores uncommitted retirements or finishes committed cleanup. After 503, reload projects to resolve an uncertain commit.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetireProject"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Project retirement committed. Empty response. Retains IDs/history. With delete_folder=true, removes quarantined storage; locked files may require deferred cleanup at the next startup."
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/status": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        }
+      ],
+      "patch": {
+        "operationId": "setProjectStatus",
+        "description": "Administrator only. Idempotently set project workflow status.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Status"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Token obtained from the authenticated browser session. Same-origin request required."
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/members": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        }
+      ],
+      "get": {
+        "operationId": "listProjectMembers",
+        "description": "Administrator only. Assigned users, ordered by numeric user ID.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/members/{user_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required": true
+        }
+      ],
+      "put": {
+        "operationId": "assignProjectMember",
+        "description": "Administrator only. User must exist and be active. Repeating assignment is a no-op. Returns 204 without a body. Preserves explicit project roles; granting again restores access with those roles or the existing fallback.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Token obtained from the authenticated browser session. Same-origin request required."
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "revokeProjectMember",
+        "description": "Administrator only. User must exist; may be inactive. Repeating removal is a no-op. Returns 204 without a body. Revokes membership but retains explicit project roles and history. Administrators retain implicit access. Use PUT roles with an empty array to clear roles and revoke together.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Token obtained from the authenticated browser session. Same-origin request required."
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/languages": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        }
+      ],
+      "patch": {
+        "operationId": "setProjectLanguages",
+        "description": "Administrator only. Language pair cannot change after importing dialogue entries (409). Project prompt mode is configured through the configuration resource.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Languages"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Token obtained from the authenticated browser session. Same-origin request required."
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/members/{user_id}/roles": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required": true
+        }
+      ],
+      "get": {
+        "operationId": "getProjectRoles",
+        "description": "Administrator only. Existing project and user required; inactive users can be inspected.",
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Explicit project roles, sorted and unique. Empty roles revoke membership. Global roles are unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRoles"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "replaceProjectRoles",
+        "description": "Administrator only. Atomically replace explicit roles and membership. Nonempty roles grant an active user access; empty roles clear roles and revoke access, including inactive users. Last committed write wins.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectRoles"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected; success=false and a readable error. Service failures additionally include code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Explicit project roles, sorted and unique. Empty roles revoke membership. Global roles are unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRoles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/imports": {
+      "post": {
+        "operationId": "importProject",
+        "description": "Admin-only create-only source import. Use either one ZIP file or repeated files parts with paths containing a matching-order JSON array of relative POSIX paths. Loose sources support txt/json/csv/xls/xlsx/ods/xml/xliff/sc and png/jpg/jpeg. Optional import_kinds is a JSON array selecting dialogue and/or image, default both. Deselected recognized categories are not published or decoded. Images use the normal graphics decoder, thumbnail cache, permissions and immutable version/blob pipeline in the same database transaction as project creation. Optional source_locale/target_locale default en/pl. Receipt identity binds selection and language pair as well as actor/folder/name/upload_id/content; changing any bound field returns409. files lists only selectable dialogue sources; graphics_count is separately returned. Authorization precedes multipart decoding. Limits:5000 entries,512MiB aggregate staging,64MiB whole multipart including overhead,64MiB per loose file,32MiB/8192px edge/16MP per imported graphic. Malformed, mismatched PNG/JPEG or animated PNG rejects the complete import. ZIP receipt binds exact archive SHA256; collection receipt binds sorted NFC paths/sizes/SHA256 independently of multipart order. Historical text-only receipts never silently register new graphics. A transport-level413 may precede the JSON adapter.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "folder",
+                  "upload_id"
+                ],
+                "oneOf": [
+                  {
+                    "required": ["file"],
+                    "not": {"anyOf": [{"required": ["files"]}, {"required": ["paths"]}]}
+                  },
+                  {
+                    "required": ["files", "paths"],
+                    "not": {"required": ["file"]}
+                  }
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "folder": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "upload_id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "import_kinds": {
+                    "type": "string",
+                    "description": "JSON nonempty unique array in canonical dialogue,image order, e.g. [\"dialogue\",\"image\"]. Reversed order is rejected. Omission selects both. Selection becomes immutable for this upload_id and source content."
+                  },
+                  "source_locale": {"type": "string", "default": "en"},
+                  "target_locale": {"type": "string", "default": "pl"},
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "files": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5000,
+                    "items": {"type": "string", "format": "binary"}
+                  },
+                  "paths": {
+                    "type": "string",
+                    "maxLength": 4194304,
+                    "description": "JSON array of relative POSIX paths in the same order as repeated files parts; at most 1024 characters and 32 components per normalized path, each component at most 255 UTF-16 code units. The selected folder's root name is omitted by the client."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected with a safe error message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Replay; files were not written again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectImport"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "New draft published; Location identifies the project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectImport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/finalize": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "finalizeProject",
+        "description": "Admin-only draft to active transition. Requires existing recipes, preserves all other settings. Repeating identical recipes on an active project succeeds; other non-draft transitions conflict.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinalizeProject"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Completed project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/members/{user_id}/ai-chat": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required": true
+        }
+      ],
+      "patch": {
+        "operationId": "setProjectMemberAiChat",
+        "summary": "Explicitly grant or revoke bounded AI chat for an existing project member",
+        "description": "Administrator only, authorized before JSON parsing. Default false on every new membership. Complete command, integer revision/CAS and persistent operation receipt required. Does not change translation roles. Removing membership revokes chat; regrant never restores paid permission. Grant revision is monotonic across revoke/regrant. Effective budget is the minimum of installation, cross-project account and this member limits. Paid grants and receipts are installation security configuration and never transferred in project ZIP.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiChatMemberCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current member assistant grant or exact durable command replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiChatMemberResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid bounded command",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Active authenticated account required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current administrator required or CSRF rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Current project or active member not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale grant revision or reused operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds 16 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Project": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "folder",
+          "name",
+          "status",
+          "engine",
+          "templates",
+          "download_allow_user",
+          "source_locale",
+          "target_locale",
+          "prompt_mode",
+          "cover"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "folder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "draft"
+            ]
+          },
+          "engine": {
+            "type": "string"
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+            },
+            "uniqueItems": true,
+            "description": "Recipe names in selection priority order; no surrounding whitespace. The project field template is not supported."
+          },
+          "download_allow_user": {
+            "type": "boolean"
+          },
+          "source_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; normalized on save."
+          },
+          "target_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; immutable after importing entries."
+          },
+          "prompt_mode": {
+            "type": "string",
+            "enum": [
+              "default",
+              "custom"
+            ]
+          },
+          "import_kinds": {
+            "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+            "items": {"enum": ["dialogue", "image"]},
+            "description": "Frozen ordinary source-import selection; omitted for other project origins. Historical ordinary imports expose dialogue only."
+          },
+          "graphics_count": {
+            "type": "integer", "minimum": 0,
+            "description": "Number of originals registered by the ordinary source import; omitted for other project origins."
+          },
+          "dialogue_count": {
+            "type": "integer", "minimum": 0,
+            "description": "Frozen count of selectable dialogue sources in the ordinary import; omitted when historical evidence does not contain a count."
+          },
+          "cover": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "revision",
+                  "mime",
+                  "size",
+                  "sha256"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "mime": {
+                    "enum": [
+                      "image/png",
+                      "image/jpeg",
+                      "image/webp",
+                      "image/gif"
+                    ]
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5242880
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "CreateProject": {
+        "type": "object",
+        "description": "All text fields must contain Unicode scalar values encodable as UTF-8. Unpaired surrogates return 400 before database or filesystem mutation.",
+        "additionalProperties": false,
+        "required": [
+          "folder",
+          "name"
+        ],
+        "properties": {
+          "folder": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One portable directory component; no separators, traversal, reserved device names, colon, trailing dot/space. Casefold-unique even across retained historical projects."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "draft"
+            ]
+          },
+          "engine": {
+            "type": "string"
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+            },
+            "uniqueItems": true,
+            "description": "Recipe names in selection priority order; no surrounding whitespace. The project field template is not supported."
+          },
+          "source_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; normalized on save."
+          },
+          "target_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; immutable after importing entries."
+          },
+          "prompt_mode": {
+            "type": "string",
+            "enum": [
+              "default"
+            ],
+            "description": "New projects inherit the global project prompt. Set custom instructions through project configuration after creation."
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "draft"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid",
+              "unauthenticated",
+              "forbidden",
+              "not_found",
+              "conflict",
+              "unavailable"
+            ]
+          }
+        }
+      },
+      "Member": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "is_active",
+          "allow_ai_chat",
+          "ai_chat_revision",
+          "ai_chat_limits"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "username": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "translator"
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Current account activity, read from the same database snapshot as project membership. Inactive accounts retain membership records until explicitly revoked."
+          },
+          "allow_ai_chat": {
+            "type": "boolean"
+          },
+          "ai_chat_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ai_chat_limits": {
+            "$ref": "#/components/schemas/AiChatMemberLimits"
+          }
+        }
+      },
+      "ProjectPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "Members": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            }
+          }
+        }
+      },
+      "Languages": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; normalized on save."
+          },
+          "target_locale": {
+            "type": "string",
+            "description": "BCP 47 language tag; immutable after importing entries."
+          }
+        }
+      },
+      "ProjectRoles": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "roles"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "translator",
+                "editor",
+                "proofreader",
+                "graphics_editor",
+                "graphics_reviewer",
+                "graphics_ai"
+              ]
+            }
+          }
+        }
+      },
+      "RetireProject": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "delete_folder"
+        ],
+        "properties": {
+          "delete_folder": {
+            "type": "boolean",
+            "description": "True removes project storage; false retains files. No default."
+          }
+        }
+      },
+      "ProjectImport": {
+        "type": "object",
+        "required": [
+          "project",
+          "files",
+          "import_kinds",
+          "graphics_count",
+          "dialogue_count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "$ref": "#/components/schemas/Project"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "import_kinds": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": {"enum": ["dialogue", "image"]}},
+          "graphics_count": {"type": "integer", "minimum": 0},
+          "dialogue_count": {"type": "integer", "minimum": 0}
+        }
+      },
+      "FinalizeProject": {
+        "type": "object",
+        "required": [
+          "templates"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "templates": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+            },
+            "description": "Recipe names in selection priority order; no surrounding whitespace. Empty only for a verified graphics-only native import or an ordinary receipt with dialogue_count=0 and graphics_count>0, including the default selection of both kinds."
+          }
+        }
+      },
+      "AiChatMemberLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "daily_tokens",
+          "daily_calls",
+          "monthly_tokens"
+        ],
+        "properties": {
+          "daily_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "daily_calls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "monthly_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          }
+        }
+      },
+      "AiChatMemberCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "revision",
+          "allow_ai_chat",
+          "limits"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allow_ai_chat": {
+            "type": "boolean"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/AiChatMemberLimits"
+          }
+        }
+      },
+      "AiChatMemberResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "user_id",
+          "allow_ai_chat",
+          "ai_chat_revision",
+          "ai_chat_limits"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "user_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "allow_ai_chat": {
+            "type": "boolean"
+          },
+          "ai_chat_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ai_chat_limits": {
+            "$ref": "#/components/schemas/AiChatMemberLimits"
+          }
+        }
+      }
+    }
+  }
+}

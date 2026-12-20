@@ -1,0 +1,1982 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_mamiya_localization:steam-windows-english-and-raster-v1",
+      "version": "1.3.0",
+      "name": "MAMIYA — native English story/UI and lossless graphics",
+      "engine": "TyranoScript5; Electron7.1.2 / Chromium78.0.3904.113 ordinary ASAR",
+      "edition": "Steam Windows app1394930; exact SHA-256 local source edition",
+      "description": "Exact-source English profile: 34,955 editable values in 145 documents (34,766 story spans and 189 explicit-English UI fields), including 22,410 native speaker links. Inseparable ASAR + exact read-only MAMIYA.exe/version retain the qualified Chromium loader. All 751 JPEGs support lossless PNG promotion at original paths; also 1,807 static PNGs, 21 native APNGs with 223 patch views, and two GIFs with seven displayed views: 2,581 images / 2,788 views. GIF edits use native PNG/APNG bodies preserving displayed RGBA, timing, loop and the original GIF/XMP envelope. Native unfinished token tails and a proven empty terminal duplicate-else command remain unchanged; no TJS is evaluated. All other languages, dynamic expressions and opaque code remain immutable. Launcher ICO/ICNS stay read-only. No game execution, protection bypass, copied engine implementation or original assets; runtime, fonts and complete-localization acceptance are separate checks.",
+      "sources": [
+        {
+          "name": "resources/app.asar",
+          "package": {
+            "codec_id": "vn_tyrano_electron:asar-qualified-chromium-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "variant": "electron-7.1.2-chromium-78.0.3904.113-jpeg-png-v1",
+              "archive_file": "resources/app.asar"
+            }
+          },
+          "files": [
+            {
+              "name": "resources/app.asar",
+              "sha256": "0156e76f6d68d446f4507dcd5d8d6121a5f21685cb872300bf686ce4bc2d5aeb"
+            },
+            {
+              "name": "MAMIYA.exe",
+              "sha256": "2efc00e050ec9deedec601244bda96d0038f6ddf2a1f26b3fc834e7573d5322b"
+            },
+            {
+              "name": "version",
+              "sha256": "327c740fb0330528b4dd4afd1ea7f32129ac9e2ebf14224c6702f87943006962"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "data/scenario/000_setting/website.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/01_fd.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/03_ddd.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/04_dddkikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/04_dddminato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/04_dddmori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/04_dddsuo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/01_intro.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/02_kikuchi01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/03_minato01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/04_mori01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/05_suo01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/101_fd/06_outro.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d001.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d002.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d004.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_3.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_a1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_a2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_n1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_n2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_s1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_s2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_t1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d005_t2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_1_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_3.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_3k.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_3m.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d006_3t.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d007.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d008_k.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d008_m.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d008_t.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d008.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/d009.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/de1_001.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/102_df/de1_002.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/d003.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/d004_k01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/d004_m01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/d004_s01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/d004_t01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/select_d004.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/t001.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/103_tips/t002.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/104_ddd/ddd00_prologue.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/104_ddd/ddd01_prologue.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/104_ddd/ddd01_select.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm001_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm001_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm001_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm002_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm002_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm002_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm003_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm003_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm003_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm004_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm004_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm005_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm005_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm005_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm006_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm006_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm006_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm007_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm007_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm007_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm008_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm008_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm009_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm009_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm010_minato.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mm010_mori.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_minato01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_minato03.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_minato05.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_mori01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_mori02.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmend_mori04.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/105_doomsday/mmex.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks000_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks000_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks000_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks001_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks001_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks001_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks002_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks002_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks002_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks003_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks003_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks003_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks004_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks004_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks004_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks005_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks005_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks005_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_1.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_2.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_3.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_common.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks006_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks007_.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks007_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks007_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks008_kikuchi.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ks008_suo.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_kikuchi01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_kikuchi02.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_kikuchi03.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_suo01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_suo02.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksend_suo03.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/106_daydreams/ksex.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/107_ex/ex_01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/107_ex/ex_02.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g001.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g002.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g003.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g004.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g005.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g006.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g007.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g008.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g009.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g010.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g011.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g012.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g013.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g014.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g015.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/g016.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/gacha.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/201_gacya/gachatop.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/202_bonustrack/bt_01.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/300_outgame/config.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-native-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-native-english-story-ui-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/back_click.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/ddd_choice/base_battle_over2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_01-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_02-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_06-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_07-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_08-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_09-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_back-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_next-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_select--.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/flowchart/ep002_select-.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/menu_button_close_on.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/customBacklog/image/menu_button_close_on.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/customSaveLoad/image/menu_button_close_on.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/extra_cg/image/back_click.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/extra_cg/image/menu_button_close_on.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/extra_music/image/back_click.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/others/plugin/extra_music/image/menu_button_close_on.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tyrano/images/system/nextpage.gif",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tyrano/images/system/nextpage.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:apng",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "apng8-rgba-native-rectangles-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:chromium-jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "electron-7.1.2-chromium-78.0.3904.113-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.JPG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:chromium-jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "electron-7.1.2-chromium-78.0.3904.113-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "excludes": [
+                "data/image/back_click.png",
+                "data/image/ddd_choice/base_battle_over2.png",
+                "data/image/flowchart/ep002_01-.png",
+                "data/image/flowchart/ep002_02-.png",
+                "data/image/flowchart/ep002_06-.png",
+                "data/image/flowchart/ep002_07-.png",
+                "data/image/flowchart/ep002_08-.png",
+                "data/image/flowchart/ep002_09-.png",
+                "data/image/flowchart/ep002_back-.png",
+                "data/image/flowchart/ep002_next-.png",
+                "data/image/flowchart/ep002_select--.png",
+                "data/image/flowchart/ep002_select-.png",
+                "data/image/menu_button_close_on.png",
+                "data/others/plugin/customBacklog/image/menu_button_close_on.png",
+                "data/others/plugin/customSaveLoad/image/menu_button_close_on.png",
+                "data/others/plugin/extra_cg/image/back_click.png",
+                "data/others/plugin/extra_cg/image/menu_button_close_on.png",
+                "data/others/plugin/extra_music/image/back_click.png",
+                "data/others/plugin/extra_music/image/menu_button_close_on.png",
+                "tyrano/images/system/nextpage.png"
+              ],
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "data/scenario/002_chapter/02_df.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:ks-terminal-else-english-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tyrano5-terminal-duplicate-else-english-ui-v1"
+                }
+              }
+            },
+            {
+              "pattern": "data/image/config/c_btn.gif",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:chromium-gif-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "electron-7.1.2-chromium-78-gif-png-display-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tyrano/images/system/nextpage2.gif",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:chromium-gif-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "electron-7.1.2-chromium-78-gif-png-display-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_mamiya_localization:steam-windows-1394930-launcher-icons",
+      "version": "1.4.0",
+      "name": "MAMIYA — Windows launcher icons",
+      "engine": "Electron 7.1.2 Windows PE32+ fixed icon resources",
+      "edition": "Steam Windows App 1394930, exact stock MAMIYA.exe",
+      "description": "An explicit graphics-only recipe for five Windows launcher icon renditions. Fixed dimensions and alpha. Only the 256-pixel PNG that fits its original resource slot can be saved. Restore the stock launcher before importing the full story profile; this option requires the exact original MAMIYA.exe.",
+      "sources": [
+        {
+          "name": "MAMIYA.exe",
+          "sha256": "2efc00e050ec9deedec601244bda96d0038f6ddf2a1f26b3fc834e7573d5322b",
+          "archive": {
+            "codec_id": "vn_tyrano_electron:mamiya-windows-shell",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mamiya-steam-1394930-windows-group1-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "launcher/*.icon",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tyrano_electron:mamiya-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "mamiya-steam-1394930-windows-group1-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

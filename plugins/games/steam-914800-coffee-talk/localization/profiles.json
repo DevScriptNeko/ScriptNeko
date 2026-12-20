@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_coffee_talk_localization:windows-914800-en-pl-complete-native-v2",
+      "version": "2.0.0",
+      "name": "Coffee Talk — native English-to-Polish text and complete game graphics",
+      "engine": "Unity 2018.4.9f1; exact native English-to-Polish CSV and complete game graphics",
+      "edition": "Steam Windows app 914800; exact local SHA-256 source edition; depot/build unverified",
+      "description": "Complete reviewed native English-to-Polish localization: 7,067 dialogue fields with 16 native speakers and 602 UI fields, 558 game textures /684 mip views, plus 12 standalone flag PNGs. Streamed resources retain their original prefix; changed BC1/BC3 images use exact RGBA32 while raw masks retain semantics. All 35 native inputs passed byte-exact no-op, every text/image target edit, fresh registered SDK parsing and a real two-file patch. Loader files remain read-only; game runtime/fonts and Linux actual-corpus execution remain unverified.",
+      "sources": [
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/localizationSetting.json",
+          "package": {
+            "codec_id": "vn_coffee2_localization:coffee-original-polish-csv-group",
+            "version": "0.1.0",
+            "config": {
+              "variant": "coffee-original-polish-csv-group-v1",
+              "dialogues": [
+                "CoffeeTalk_Data/StreamingAssets/Localization/inGameLocalization.csv"
+              ],
+              "ui": "CoffeeTalk_Data/StreamingAssets/Localization/uiLocalization.csv",
+              "settings": "CoffeeTalk_Data/StreamingAssets/Localization/localizationSetting.json",
+              "enable_polish_when_ui_complete": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "CoffeeTalk_Data/StreamingAssets/Localization/inGameLocalization.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_coffee2_localization:coffee-original-standard-to-polish",
+                "version": "0.1.0",
+                "config": {
+                  "variant": "coffee-original-dialogue-standard-to-polish-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CoffeeTalk_Data/StreamingAssets/Localization/uiLocalization.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_coffee2_localization:ui-english-to-polish",
+                "version": "0.1.0",
+                "config": {
+                  "variant": "coffee2-ui-english-to-polish-lf-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "CoffeeTalk_Data/StreamingAssets/Localization/inGameLocalization.csv",
+              "sha256": "e09c4d21a52203145250b0a24b9f87f604876665a23237375b4fb9afd2e4c521"
+            },
+            {
+              "name": "CoffeeTalk_Data/StreamingAssets/Localization/uiLocalization.csv",
+              "sha256": "7dd680efe73e53eba617611abe0b8dcde0d38eb9a84be5660c879fefabc35574"
+            },
+            {
+              "name": "CoffeeTalk_Data/StreamingAssets/Localization/localizationSetting.json",
+              "sha256": "d2fbc35fea0cd64abc2a983e668ce0f70bccfb1b620aff91ea0c2da3e1b8d125"
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/globalgamemanagers.assets",
+          "files": [
+            {
+              "name": "CoffeeTalk_Data/globalgamemanagers.assets",
+              "sha256": "d8694b2f5110176459bc23318864f5bbcc183c7b1563ad38e51ce32f0ba25360"
+            },
+            {
+              "name": "CoffeeTalk_Data/Managed/Assembly-CSharp.dll",
+              "sha256": "e46c03ac8add20ab9801b528da9170be0a162d28f5ee58a99b9e4907fa586ccb"
+            },
+            {
+              "name": "CoffeeTalk_Data/globalgamemanagers.assets.resS",
+              "sha256": "0e8cae4dc06c6a6ffefd60e11209e3349024db4427e263b8decbd14d35ccb0eb"
+            },
+            {
+              "name": "CoffeeTalk_Data/resources.assets",
+              "sha256": "8446393a49a2ee52dd2e653cab064bb15019922433bb46bf17523877115310c8"
+            },
+            {
+              "name": "CoffeeTalk_Data/resources.assets.resS",
+              "sha256": "c5361e9394fe4878d5f06f48535153a2552ecb954c89c1e6d7f9c2670d40382f"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets0.assets",
+              "sha256": "a0961a63b80961436e907f2ed179bdd12e11cdffe437c1170acc8b390e077d1c"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets0.assets.resS",
+              "sha256": "1a2cacda8a2c159d23b8c3ce16e8fae41bb1bc70626d0cdb2c686f2a32607889"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets2.assets",
+              "sha256": "a4973b700336ed53b505673ba3f65a5e44e156574cbefdad8df51a242a0318ea"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets2.assets.resS",
+              "sha256": "4af5debd29265879bb77f476b4e7657c29aec6c7bb3be3b3594d344fa824a192"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets3.assets",
+              "sha256": "adc0fab0251ed38f02357713c07d0326c6e4e6b96ad47b8719dee9b0136fbc59"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets3.assets.resS",
+              "sha256": "de4a1d767bc17f5d551e7cbbd23d1c5b45bd6288971f1dbf48b81560ab81649f"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets4.assets",
+              "sha256": "8a3bc1394a723e9e54d29a088b04fe4856f01abfb9fe2b8f15e33de95c3c5f85"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets4.assets.resS",
+              "sha256": "16ac8a2443ca0fdaa79c4d67333e13463bac26d18be2bff3200919a98494969b"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets5.assets",
+              "sha256": "f5718c80344d459e0368a3884c6ad9366049027578fb60162f6afdedaaf8bdd6"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets5.assets.resS",
+              "sha256": "b13fb3950fee8f0ed5342815964f387129f4f012079e95e0971c4b13dd17a694"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets6.assets",
+              "sha256": "71c42c164bd8451852f5cdc71c275e6efcb1b49a3b2eda03d4d0727285d4f168"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets6.assets.resS",
+              "sha256": "2d7dc7fea6c6bd253fe3dc258cefe924e15d04fc9b305bc3b08fe6cc875f7d61"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets7.assets",
+              "sha256": "2d822133ce5dbf5124a0d037e6ef4baeff4e7f55be49716413790b290b7a6bb0"
+            },
+            {
+              "name": "CoffeeTalk_Data/sharedassets7.assets.resS",
+              "sha256": "342c951811b89815b34da8ae7961090044f9cfb4f88878a43e72d7f45e7f9ced"
+            },
+            {
+              "name": "UnityPlayer.dll",
+              "sha256": "4ccdbcf295d09918e4f006d3eb97553cbe1d69d55c53c01f732da57f820588e2"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_unity_container:coffee1-reviewed-native-graphics",
+            "version": "1.0.0",
+            "config": {
+              "variant": "coffee1-unity2018-reviewed-native-graphics-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:coffee1-lossless-rgba32",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "coffee1-unity2018-lossless-bc-rgba32-v1",
+                  "unity_version": "2018.4.9f1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_BRA.png",
+          "sha256": "c3df17c2cbca886770a7715b61019a4e2a2910c7d2907ca26359c51d9ad5c963",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_BRA.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_CHN.png",
+          "sha256": "7c3f7c26915d85cb8ccc338c964349702ab11289423ec3cfe885fb6036d4f105",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_CHN.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_DEU.png",
+          "sha256": "d16d352ccda8d9a68e317f0c94f7959a13567ca64a99bd87947ca7d8cfd1c3eb",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_DEU.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_ENG.png",
+          "sha256": "1b8cc965512b207d7b87fcf1b8f725d33d35136b01252f5e3fbf252b3865bad6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_ENG.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_ESP.png",
+          "sha256": "fc056ac796776fde8452c6244489ebe4292533df555a8234a40b056a25a364eb",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_ESP.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_FRA.png",
+          "sha256": "849f4a7489f5238eb2c87fdbb8942d3b89b432b805953d2b5dc4ec61c24472ae",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_FRA.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_JPN.png",
+          "sha256": "0dee26bb58cdf0fbc12e4b2964cb28bb253eae55bc06a8e524010a2d0f649cdd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_JPN.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_KOR.png",
+          "sha256": "7d690496ebd6a7c23fe74438a773ca031ca5116acf61297c6e23fbd92c7824ab",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_KOR.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_PL.png",
+          "sha256": "c570b7816a22f8d5b2635d293c5f8e59ba0d2c11649fb1e9d05a3f5af69e81fd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_PL.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_RUS.png",
+          "sha256": "0712429c67a7ac76ee35d45eca69a5bdebb91f59788d1d4eeb7cacb20a8143be",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_RUS.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_TUR.png",
+          "sha256": "3a0dc1436db5e6226c45794326d42397f72afca2303c3ed329858b65e1b85f69",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_TUR.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CoffeeTalk_Data/StreamingAssets/Localization/FlagImage/flag_TWN.png",
+          "sha256": "31e76767246e8426f9ee15a18b03bbca0e8b7658cd9d2a4bd8bb15f7e8a823da",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "flag_TWN.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

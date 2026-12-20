@@ -1,0 +1,40 @@
+{% set inline_library = game_library_inline|default(false) %}
+<dialog id="np-game-library" class="sn-game-library{% if inline_library %} sn-game-library-inline{% endif %}"{% if inline_library %} open data-inline="true"{% endif %} aria-labelledby="np-library-title" aria-describedby="np-library-help">
+    <header class="sn-game-library-header">
+        {% if inline_library %}<span class="sn-wizard-source-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10l3 9-3 2-3-4h-4l-3 4-3-2zM8 10v4m-2-2h4m5-1h.01m2 2h.01"/></svg></span>{% endif %}
+        <div><h2 id="np-library-title" data-i18n="gameLibrary.title">Installed games</h2><p id="np-library-help" data-i18n="gameLibrary.help">Choose a game from your local Steam, GOG or Epic library.</p></div>
+        <button id="np-library-close" type="button" class="btn btn-secondary btn-icon"{% if inline_library %} hidden{% endif %} aria-label="Close" data-i18n-aria-label="common.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="sn-game-library-toolbar">
+        <input id="np-library-search" type="search" class="form-input" maxlength="200" autocomplete="off" autofocus aria-label="Search installed games" placeholder="Search games…" data-i18n-aria-label="gameLibrary.search" data-i18n-placeholder="gameLibrary.search">
+        <select id="np-library-store" class="form-select" aria-label="Game store" data-i18n-aria-label="gameLibrary.store"><option value="all" data-i18n="gameLibrary.allStores">All stores</option><option value="steam">Steam</option><option value="gog">GOG</option><option value="epic">Epic Games</option></select>
+        <button id="np-library-refresh" type="button" class="btn btn-secondary" data-i18n="gameLibrary.refresh">Scan again</button>
+    </div>
+    <div class="sn-game-library-content">
+        <p id="np-library-status" class="sn-game-library-status" role="status" aria-live="polite"></p>
+        <p id="np-library-error" class="sn-game-library-error" role="alert" hidden></p>
+        <div id="np-library-list" class="sn-game-library-list" role="list" aria-label="Installed games" data-i18n-aria-label="gameLibrary.title"></div>
+        <button id="np-library-more" type="button" class="btn btn-secondary" hidden data-i18n="gameLibrary.more">Show more</button>
+        <section id="np-library-progress" class="sn-game-library-progress" hidden aria-labelledby="np-library-progress-title">
+            <picture aria-hidden="true">
+                <img src="{{ url_for('appearance.asset', tid='neko', name='nekogif4.gif') }}" loading="eager" width="224" height="126" alt="">
+            </picture>
+            <div class="sn-library-loading-copy">
+                <div class="sn-library-kicker">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10q3 0 4 6l1 5q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 4-6M6 11h4m-2-2v4m8-3h.1m2 2h.1"/></svg>
+                    <span id="np-library-platform"></span><span data-i18n="wizard.step.files">Game files</span>
+                </div>
+                <h3 id="np-library-progress-title"></h3>
+                <strong data-i18n="common.loading">Loading…</strong>
+                <span id="np-library-percent" dir="auto"></span>
+                <div class="sn-library-amount"><small data-i18n="gameLibrary.stageProgress">Stage progress</small><b id="np-library-ratio" dir="ltr"></b></div>
+                <progress id="np-library-meter" max="1" aria-labelledby="np-library-status"></progress>
+            </div>
+            <ol class="sn-library-steps" id="np-library-steps"></ol>
+            <div id="np-library-actions"></div>
+        </section>
+        <div id="np-library-candidates" class="sn-game-library-candidates" hidden role="list" aria-label="Game profiles" data-i18n-aria-label="gameLibrary.profiles"></div>
+        <details id="np-library-notes" class="sn-game-library-notes" hidden><summary data-i18n="gameLibrary.scanNotes">Library scan notes</summary><ul id="np-library-diagnostics"></ul></details>
+    </div>
+    <footer class="sn-game-library-footer"><span id="np-library-count"></span><button id="np-library-back" type="button" class="btn btn-secondary" hidden data-i18n="gameLibrary.back">Back to games</button><button id="np-library-cancel" type="button" class="btn btn-secondary"{% if inline_library %} hidden{% endif %} data-i18n="common.cancel">Cancel</button></footer>
+</dialog>

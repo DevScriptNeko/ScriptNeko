@@ -1,0 +1,3 @@
+# EPHEMERAL Windows configuration utility
+
+Use the exact original Steam config.exe. The twelve dialog templates contain 102 editable English, Spanish, and Traditional Chinese labels. Each edited label is capped at 160 UTF-16 units, and each set of controls must still fit its original dialog resource. The two indexed icons keep their stock palette and masks. The RGB PNG retains its original geometry and ancillary metadata. Its private encoder padding can also adjust the checksum while keeping approved pixels unchanged. The main window title, system IDs, and version and manifest resources remain fixed.

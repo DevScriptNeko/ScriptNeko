@@ -1,0 +1,11 @@
+'use strict';
+const {defineConfig}=require('@playwright/test');
+const path=require('node:path'),root=path.resolve(__dirname,'..'),port=20389;
+process.env.SCRIPTNEKO_GAME_LAUNCH_ORIGIN='http://127.0.0.1:'+port;
+const python=path.join(root,process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');
+module.exports=defineConfig({testDir:__dirname,testMatch:'test_game_launch_ui.cjs',workers:1,
+    retries:0,timeout:60000,reporter:'list',outputDir:path.join(root,'.artifacts/game-launch-ui/playwright'),
+    use:{headless:true,browserName:'chromium',trace:'retain-on-failure',screenshot:'only-on-failure'},
+    webServer:{command:'"'+python+'" tests/edit_preview.py --port '+port,cwd:root,
+        url:process.env.SCRIPTNEKO_GAME_LAUNCH_ORIGIN+'/__fixture_health',reuseExistingServer:false,
+        timeout:90000,stdout:'ignore',stderr:'ignore'}});

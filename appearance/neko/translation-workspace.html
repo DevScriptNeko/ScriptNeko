@@ -1,0 +1,65 @@
+<section id="v3-translator-panel" data-v3-panel="translator" class="v3-page-panel v3-translator" hidden aria-label="AI translator" data-i18n-aria-label="v3.translator.heading">
+    <nav class="sn-translator-sections" role="tablist" aria-label="Translator sections" data-i18n-aria-label="aiTeam.sections"><button id="ai-team-files-tab" type="button" role="tab" class="active" aria-selected="true" aria-controls="ai-team-files-section" data-translator-section="files" data-i18n="aiTeam.files">Files and logs</button><button id="ai-team-tab" type="button" role="tab" aria-selected="false" aria-controls="ai-team-workspace" tabindex="-1" data-translator-section="team" data-i18n="aiTeam.tab">AI team</button></nav>
+    <div id="ai-team-files-section" role="tabpanel" aria-labelledby="ai-team-files-tab">
+    <p class="v3-translator-permissions" id="v3-translator-permissions" hidden data-i18n="v3.translator.readOnly">AI jobs and translation controls are available to administrators. You can view the project's files and saved translations.</p>
+    <div id="v3-translator-status" class="v3-form-status" role="status" aria-live="polite"></div>
+    <div id="v3-translator-pending" class="job-control-pending" role="status" hidden></div>
+    <div class="v3-translator-workspace">
+        <section class="v3-translator-files-panel v3-card" aria-labelledby="v3-translator-files-heading">
+            <header class="v3-translator-card-heading"><div><h3 id="v3-translator-files-heading" data-i18n="v3.translator.projectFiles">Project files</h3><p data-i18n="v3.translator.manageFiles">Manage files and monitor translation progress.</p></div><div class="v3-translator-card-actions"><span id="v3-translator-filter-count" role="status"></span><button type="button" id="v3-translator-refresh" class="btn btn-secondary" aria-label="Refresh project files" data-i18n-aria-label="v3.translator.refresh" data-i18n-title="v3.translator.refresh" title="Refresh">↻</button></div></header>
+            <div class="v3-translator-toolbar">
+                <label><span class="sr-only" data-i18n="v3.translator.searchLabel">Search files</span><input id="v3-translator-search" type="search" data-i18n-placeholder="v3.translator.search" placeholder="Search files…"></label>
+                <label><span class="sr-only" data-i18n="v3.translator.statusFilter">AI job status</span><select id="v3-translator-filter">
+                    <option value="all" data-i18n="v3.translator.allStatuses">All statuses</option>
+                    <option value="not_started" data-i18n="v3.translator.notStarted">Not started</option>
+                    <option value="queued" data-i18n="v3.translator.queued">Queued</option>
+                    <option value="running" data-i18n="v3.translator.running">Running</option>
+                    <option value="paused" data-i18n="v3.translator.paused">Paused</option>
+                    <option value="uncertain" data-i18n="v3.translator.uncertain">Unconfirmed provider response</option>
+                    <option value="failed" data-i18n="v3.translator.failed">Failed</option>
+                    <option value="export_pending" data-i18n="v3.translator.exportPending">Export pending</option>
+                    <option value="completed" data-i18n="v3.translator.completed">Completed</option>
+                    <option value="cancelled" data-i18n="v3.translator.cancelled">Cancelled</option>
+                    <option value="missing" data-i18n="v3.translator.missing">Source missing</option>
+                </select></label>
+                <div class="v3-translator-project-controls" hidden>
+                    <button type="button" id="v3-translator-primary" class="btn btn-primary" hidden></button>
+                    <button type="button" id="v3-translator-pause" class="btn btn-secondary" hidden data-i18n="v3.translator.pause">Pause translation</button>
+                </div>
+            </div>
+            <div id="v3-translator-files" class="v3-translator-files" aria-busy="false">
+                <table class="v3-translator-table"><caption class="sr-only" data-i18n="v3.translator.projectFiles">Project files</caption><thead><tr>
+                    <th class="v3-translator-select-column"><label class="v3-translator-check" data-i18n-title="v3.translator.selectPage" title="Select files on this page"><input type="checkbox" id="v3-translator-select-page" data-i18n-aria-label="v3.translator.selectPage" aria-label="Select files on this page"></label></th>
+                    <th scope="col" data-i18n="v3.translator.fileColumn">File</th><th scope="col" data-i18n="v3.translator.statusColumn">Status</th><th scope="col" data-i18n="v3.translator.progressColumn">Progress</th><th scope="col" data-i18n="v3.translator.unitsColumn">Units</th><th scope="col" data-i18n="v3.translator.updatedColumn">Last updated</th><th scope="col" data-i18n="v3.translator.actionsColumn">Actions</th>
+                </tr></thead><tbody id="v3-translator-file-rows"></tbody></table>
+                <p id="v3-translator-empty" class="v3-translator-empty" hidden></p>
+            </div>
+            <footer class="v3-translator-table-footer">
+                <div id="v3-translator-selection" class="v3-translator-selection" hidden><span id="v3-translator-selected-count" role="status"></span><button type="button" id="v3-translator-selected-start" class="btn btn-secondary" data-i18n="v3.translator.startSelected">Start selected</button><button type="button" id="v3-translator-selected-pause" class="btn btn-secondary" data-i18n="v3.translator.pauseSelected">Pause selected</button><button type="button" id="v3-translator-selection-clear" class="btn btn-secondary" data-i18n="v3.translator.clearSelection">Clear selection</button></div>
+                <div class="v3-translator-pagination"><label><span data-i18n="v3.translator.perPage">Per page</span><select id="v3-translator-page-size"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label><button type="button" id="v3-translator-page-prev" class="btn btn-secondary" data-i18n-aria-label="v3.translator.previousPage" aria-label="Previous page">‹</button><span id="v3-translator-page-label" role="status"></span><button type="button" id="v3-translator-page-next" class="btn btn-secondary" data-i18n-aria-label="v3.translator.nextPage" aria-label="Next page">›</button></div>
+            </footer>
+        </section>
+        <aside class="v3-translator-insights">
+        <section id="v3-translator-logs-panel" class="v3-translator-logs-panel v3-card" hidden aria-labelledby="v3-translator-logs-heading">
+            <header class="v3-translator-card-heading"><div><h3 id="v3-translator-logs-heading" data-i18n="v3.translator.logsHeading">Translation logs</h3></div><button type="button" id="v3-translator-logs-refresh" class="btn btn-secondary" data-i18n="v3.translator.refresh">Refresh</button></header>
+            <div class="v3-translator-log-toolbar"><label><span data-i18n="v3.translator.logFile">File</span><select id="v3-translator-log-file"></select></label><label><span class="sr-only" data-i18n="v3.translator.batchFilter">Batch status filter</span><select id="v3-translator-log-filter"><option value="all" data-i18n="v3.translator.allBatches">All batches</option><option value="error" data-i18n="v3.translator.errorBatches">Errors</option><option value="success" data-i18n="v3.translator.translatedBatches">Translated</option></select></label></div>
+            <div id="v3-translator-log-status" class="v3-form-status" role="status" aria-live="polite"></div>
+            <div id="v3-translator-log-entries" class="v3-translator-log-entries" aria-busy="false" aria-label="Translation batches" data-i18n-aria-label="v3.translator.batchLogsLabel"></div>
+            <div class="v3-translator-log-pagination"><button type="button" id="v3-translator-log-prev" class="btn btn-secondary" data-i18n-aria-label="v3.translator.previousPage" aria-label="Previous page">‹</button><span id="v3-translator-log-page" role="status"></span><button type="button" id="v3-translator-log-next" class="btn btn-secondary" data-i18n-aria-label="v3.translator.nextPage" aria-label="Next page">›</button></div>
+        </section>
+        </aside>
+    </div>
+    <dialog id="v3-translator-start-dialog" class="sn-translator-start" aria-labelledby="v3-translator-start-title">
+        <header class="modal-hd"><h3 id="v3-translator-start-title" data-i18n="v3.translator.start">Start translation</h3><button type="button" class="modal-close" data-translator-start-cancel aria-label="Close" data-i18n-aria-label="common.close">×</button></header>
+        <div class="sn-translator-start-body"><dl id="v3-translator-start-details"></dl></div>
+        <footer class="sn-translator-start-footer"><button type="button" class="btn btn-secondary" data-translator-start-cancel data-i18n="common.cancel">Cancel</button><button type="button" id="v3-translator-start-confirm" class="btn btn-primary" data-i18n="v3.translator.start">Start translation</button></footer>
+    </dialog>
+    <dialog id="v3-translator-job-dialog" class="sn-translator-job" aria-labelledby="v3-translator-job-title">
+        <header class="modal-hd"><h3 id="v3-translator-job-title" data-i18n="v3.translator.jobDetails">AI job details</h3><button type="button" id="v3-translator-job-close" class="modal-close" aria-label="Close" data-i18n-aria-label="common.close">×</button></header>
+        <div id="v3-translator-job-details"></div>
+        <footer id="v3-translator-job-actions" class="sn-translator-job-actions"></footer>
+    </dialog>
+    </div>
+    {% include 'ai-team-workspace.html' %}
+</section>
+

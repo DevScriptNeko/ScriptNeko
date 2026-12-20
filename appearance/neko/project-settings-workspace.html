@@ -1,0 +1,194 @@
+{% if is_logged_in and not guest_link_only | default(false) %}
+<div class="v3-page-panel v3-docked sn-settings" id="settings-modal" data-v3-panel="settings" role="region" aria-label="Settings" data-i18n-aria-label="editor.settingsTitle" hidden data-ui-slot="project-settings" style="display:none">
+    <div class="modal-box modal-box-lg sn-settings-panel">
+        <label class="sn-settings-mobile" for="project-settings-section-select"><span data-i18n="v3.settingsDesign.section">Sekcja ustawień</span><select id="project-settings-section-select"><option value="general" data-i18n="v3.projectSettings.general">General</option><option value="translation" data-i18n="v3.projectSettings.translation">Translation</option><option value="tools" data-i18n="v3.projectSettings.tools">Tools</option>{% if is_admin %}<option value="team" data-i18n="v3.config.team">Team and roles</option><option value="access" data-i18n="editor.tabAccess">Access</option><option value="transfer" data-i18n="packages.title">Project packages</option><option value="info" data-i18n="editor.tabInfo">Info</option>{% endif %}</select></label>
+        <div class="settings-tabs v3-settings-tabs sn-settings-tabs" role="tablist" aria-label="Project settings sections" data-i18n-aria-label="v3.projectSettings.sections">
+            <button type="button" id="project-settings-tab-general" class="settings-tab active" role="tab" aria-selected="true" aria-controls="v3-settings-general v3-project-cover{% if is_admin %} project-graphics-settings{% endif %}" data-project-settings-tab="general" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'general')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7m5 0h4M4 12h2m5 0h9M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg><span data-i18n="v3.projectSettings.general">General</span></button>
+            <button type="button" id="project-settings-tab-translation" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="v3-settings-translation v3-config-preview" data-project-settings-tab="translation" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'translation')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11m-6-3v3M5 5c0 5 3 8 7 11M12 5c0 5-3 8-7 11m7 6 5-13 5 13m-8-4h6"/></svg><span data-i18n="v3.projectSettings.translation">Translation</span></button>
+            <button type="button" id="project-settings-tab-tools" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="v3-settings-tools" data-project-settings-tab="tools" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'tools')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4m-4-4 2-3a5 5 0 0 0-7 6L3 15l6 6 6-6a5 5 0 0 0 6-7l-3 2"/></svg><span data-i18n="v3.projectSettings.tools">Tools</span></button>
+            {% if is_admin %}
+            <button type="button" id="project-settings-tab-team" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="v3-config-members" data-project-settings-tab="team" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'team')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3m2-7a5 5 0 0 1 6 5v2"/></svg><span data-i18n="v3.config.team">Team and roles</span></button>
+            <button type="button" id="project-settings-tab-access" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="settings-pane-access" data-project-settings-tab="access" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'access')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-i18n="editor.tabAccess">Access</span></button>
+            <button type="button" id="project-settings-tab-info" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="settings-pane-info" data-project-settings-tab="info" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'info')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.1"/></svg><span data-i18n="editor.tabInfo">Info</span></button>
+            <button type="button" id="project-settings-tab-transfer" class="settings-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="settings-pane-transfer" data-project-settings-tab="transfer" onclick="ScriptNekoEditor.actions.switchEditorSettingsTab(event,'transfer')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2-3h7v16H3V7zm5 6h8m-3-3 3 3-3 3"/></svg><span data-i18n="packages.title">Project packages</span></button>
+            {% endif %}
+        </div>
+
+        <div class="modal-body v3-settings-body sn-settings-content">
+            {% if is_admin %}<div class="settings-pane" id="settings-pane-transfer" data-project-settings-section="transfer" role="tabpanel" aria-labelledby="project-settings-tab-transfer" hidden>{% with package_project_id=project_id %}{% include 'project-packages.html' %}{% endwith %}</div>{% endif %}
+            {% include "@host/runtime/project-configuration.html" %}
+            {% if is_admin %}
+
+            <div class="settings-pane sn-settings-grid" id="settings-pane-access" data-project-settings-section="access" role="tabpanel" aria-labelledby="project-settings-tab-access" hidden>
+              <div class="sn-settings-stack">
+              <section class="sn-settings-card sn-project-link-card" id="project-link-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-7 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m-3 10a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1"/></svg></span><div><h3 data-i18n="v3.sharing.title">People with the link</h3><p data-i18n="v3.sharing.description">A private editing link for this project. Anyone who has it can edit dialogues until it expires.</p></div></header>
+                <label class="sn-settings-field" for="project-link-days"><span data-i18n="v3.sharing.days">Link validity</span><select id="project-link-days"><option value="7" data-i18n="v3.wizard.linkDays7">7 days</option><option value="30" selected data-i18n="v3.wizard.linkDays30">30 days</option><option value="90" data-i18n="v3.wizard.linkDays90">90 days</option></select></label>
+                <p id="project-link-status" class="v3-form-status" role="status" aria-live="polite"></p>
+                <div class="sn-project-link-actions"><button type="button" class="btn-editor btn-editor-primary" id="project-link-create" disabled data-i18n="v3.sharing.create">Generate link</button><button type="button" class="btn-editor" id="project-link-revoke" hidden data-i18n="v3.sharing.revoke">Revoke link</button><button type="button" class="btn-editor" id="project-link-reload" data-i18n="editor.settingsReload">Reload settings</button></div>
+                <div class="sn-project-link-result" id="project-link-result" hidden><label for="project-link-value" data-i18n="v3.sharing.title">People with the link</label><div class="sn-project-link-copy"><input type="text" class="gls-in" id="project-link-value" readonly autocomplete="off" spellcheck="false"><button type="button" class="btn-editor" id="project-link-copy" data-i18n="editor.copy">Copy</button></div><p class="form-help" data-i18n="v3.sharing.tokenOnce">Copy and save this link now. Its key is only shown once; replacing it revokes the previous link and its sessions.</p><p class="form-help" data-i18n="v3.sharing.localHint">For access outside this computer, use an HTTPS address or Cloudflare tunnel.</p></div>
+              </section>
+              <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span><div><h3 data-i18n="editor.guestEditing">Guest editing</h3><p data-i18n="editor.guestEditingDesc">When enabled, anyone with this project's link can edit dialogues without login.</p></div></header>
+                <label class="guest-toggle-row sn-settings-permission">
+                    <input type="checkbox" id="guest-edit-toggle" onchange="ScriptNekoEditor.actions.toggleGuestEdit(this.checked)">
+                    <span><span data-i18n="editor.allowGuest">Allow guest editing for</span> <code>{{ folder }}</code></span>
+                </label>
+
+                <p class="sn-access-note" data-i18n="editor.guestAccessHelp">When guest editing is on, anyone with the project address can edit unless you set a password.</p>
+                <div class="guest-password-row">
+                    <input type="password" id="guest-password-input" class="gls-in" minlength="15" maxlength="1024" autocomplete="new-password" placeholder="Optional password — leave empty for open access" data-i18n-placeholder="editor.guestPasswordPlaceholder">
+                    <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.setGuestPassword()" data-i18n="editor.set">Set</button>
+                    <button class="btn-editor" onclick="ScriptNekoEditor.actions.clearGuestPassword()" data-i18n="editor.clear">Clear</button>
+                </div>
+                <p id="guest-password-status" class="v3-form-status" role="status"></p>
+              </section>
+
+                {% if 'cloudflare_quick_tunnel' in enabled_plugin_ids|default([]) %}
+                <section id="editor-public-link-section" class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></span><div><h3 data-i18n="editor.publicLink">Public link</h3><p data-i18n="editor.publicLinkDesc">Creates a temporary public address pointing at this server. Combine with guest editing.</p></div></header>
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <button type="button" class="btn-editor btn-editor-primary" id="btn-tunnel-toggle" onclick="ScriptNekoEditor.actions.toggleTunnel()" data-i18n="editor.tunnelStart">🌐 Generate public link</button>
+                    <span id="tunnel-status" style="font-size:12px;color:var(--muted);"></span>
+                </div>
+                <div id="tunnel-link-row" style="display:none; margin-top:8px; align-items:center; gap:8px;">
+                    <input type="text" id="tunnel-link-input" class="gls-in" readonly style="font-family:monospace; font-size:12px;">
+                    <button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.copyTunnelLink()" data-i18n="editor.copy">📋 Copy</button>
+                </div>
+
+                </section>
+                {% endif %}
+              </div>
+              <div class="sn-settings-stack">
+              <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h7m5 0h4M4 12h2m5 0h9M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></span><div><h3 data-i18n="v3.settingsDesign.projectFeatures">Funkcje projektu</h3></div></header>
+                <div class="settings-section-title" data-i18n="editor.statsPage">Stats page</div>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">
+                    <span data-i18n="editor.publicUrl">Public URL:</span> <a href="{{ url_for('editor.stats_page',folder=folder,project_id=project_id) }}" target="_blank" style="color:var(--primary)">{{ url_for('editor.stats_page',folder=folder,project_id=project_id) }}</a>
+                </p>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" id="stats-public-toggle" onchange="ScriptNekoEditor.actions.toggleStatsPublic(this.checked)">
+                    <span data-i18n="editor.statsPublicLabel">Make stats page publicly visible (no login required)</span>
+                </label>
+
+                <div class="settings-section-title" style="margin-top:20px;" data-i18n="editor.uploadsTitle">Image uploads</div>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" id="user-uploads-toggle" checked onchange="ScriptNekoEditor.actions.toggleUserUploads(this.checked)">
+                    <span data-i18n="editor.allowUserUploads">Allow logged-in users to upload images</span>
+                </label>
+
+                <div class="settings-section-title" style="margin-top:20px;" data-i18n="chat.settingsTitle">Chat</div>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" id="chat-enabled-toggle" checked onchange="ScriptNekoEditor.actions.toggleChatEnabled(this.checked)">
+                    <span data-i18n="chat.allowLabel">Enable chat for admins and logged-in users</span>
+                </label>
+
+              </section>
+              <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span><div><h3 data-i18n="editor.downloadAccessTitle">Downloading files</h3><p data-i18n="editor.downloadAccessDesc">Who can use ZIP export. Admins can always download.</p></div></header>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" checked disabled>
+                    <span data-i18n="editor.downloadAllowAdmin">Admins</span>
+                </label>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" id="download-allow-user-toggle" checked onchange="ScriptNekoEditor.actions.toggleDownloadAccess()">
+                    <span data-i18n="editor.downloadAllowUser">Logged-in users</span>
+                </label>
+                <label class="guest-toggle-row">
+                    <input type="checkbox" id="download-allow-guest-toggle" onchange="ScriptNekoEditor.actions.toggleDownloadAccess()">
+                    <span data-i18n="editor.downloadAllowGuest">Guests</span>
+                </label>
+
+              </section>
+              </div>
+            </div>
+
+
+            {% endif %}
+            <div id="v3-settings-tools" data-project-settings-section="tools" role="tabpanel" aria-labelledby="project-settings-tab-tools" hidden>
+            <section class="v3-settings-section sn-settings-card" id="project-import-tools">
+                <header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-15-6L3 8m0-5v5h5M3 13a9 9 0 0 0 15 6l3-3m0 5v-5h-5"/></svg></span><div><h3 data-i18n="imports.heading">Source file changes</h3><p data-i18n="imports.toolsHint">Scan source changes and review before importing. Saved translations are preserved.</p></div></header>
+                <p id="project-import-feedback" role="status" aria-live="polite"></p>
+                <div class="v3-project-import-actions">
+                    <button type="button" id="sync-btn" class="btn-editor" onclick="ScriptNekoEditor.actions.syncAll()" data-i18n="imports.scan">Scan source files</button>
+                    <button type="button" id="import-review-btn" class="btn-editor" onclick="ScriptNekoEditor.actions.openImportReview()"><span data-i18n="imports.review">Review import</span><span id="import-review-count" class="import-review-count" hidden></span></button>
+                </div>
+            </section>
+            {% if is_admin %}
+            <div class="sn-settings-grid sn-settings-tools-grid">
+            <div class="settings-pane v3-settings-section sn-settings-card" id="settings-pane-groups" data-project-settings-section="tools" hidden>
+                <header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h7l2-3h7a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 3h18"/></svg></span><div><h3 id="group-form-title" data-i18n="editor.createGroup">Create group</h3><p data-i18n="editor.createGroupDesc">Select files and give the group a name.</p></div></header>
+                <input type="text" id="new-group-name" maxlength="255" class="gls-in" placeholder="Group name (e.g. Adam, Chapter 1…)" data-i18n-placeholder="editor.groupNamePlaceholder">
+                <div class="group-selector-actions">
+                    <button class="btn-editor" onclick="ScriptNekoEditor.actions.groupSelectAll(true)" data-i18n="editor.selectAll">Select all</button>
+                    <button class="btn-editor" onclick="ScriptNekoEditor.actions.groupSelectAll(false)" data-i18n="editor.deselectAll">Deselect all</button>
+                </div>
+                <div id="group-file-selector" class="group-file-selector">
+                    <p style="color:var(--muted);font-size:12px;padding:4px" data-i18n="editor.loadingFiles">Loading files…</p>
+                </div>
+                <button class="btn-editor btn-editor-primary" style="margin-top:4px" onclick="ScriptNekoEditor.actions.createGroup()" data-i18n="editor.saveGroup">Save Group</button>
+                <button id="group-cancel-edit" class="btn-editor" hidden onclick="ScriptNekoEditor.actions.cancelGroupEdit()" data-i18n="common.cancel">Cancel</button>
+
+                <div class="settings-section-title" style="margin-top:20px" data-i18n="editor.existingGroups">Existing groups</div>
+                <div id="groups-settings-list"><p style="color:var(--muted);font-size:12px" data-i18n="editor.noGroups">No groups yet.</p></div>
+            </div>
+
+            <div class="settings-pane v3-settings-section sn-settings-card" id="settings-pane-bulk" data-project-settings-section="tools" hidden>
+                <header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6 4 4m-4-4 2-3a5 5 0 0 0-7 6L3 15l6 6 6-6a5 5 0 0 0 6-7l-3 2"/></svg></span><div><h3 data-i18n="v3.settingsDesign.bulkTools">Operacje masowe</h3></div></header>
+                <div class="sn-settings-tool-tabs"><button type="button" data-settings-tool="replace" aria-pressed="true" class="is-selected" data-i18n="editor.bulkReplace">Bulk find &amp; replace</button><button type="button" data-settings-tool="copy" aria-pressed="false" data-i18n="editor.copySrcTitle">Copy originals as translations</button></div>
+                <div data-settings-tool-pane="replace">
+                <p style="font-size:12px;color:var(--muted);margin:0 0 12px;" data-i18n="editor.bulkReplaceDesc">Replace text across every translated line in this project. Always preview before applying.</p>
+                <label class="bulk-label" for="bulk-scope" data-i18n="editor.batchScope">Files</label>
+                <select id="bulk-scope" class="gls-in" aria-describedby="bulk-scope-note"></select>
+                <p id="bulk-scope-note" class="bulk-scope-note"></p>
+                <label class="bulk-label" for="bulk-status" data-i18n="editor.batchStatus">Entry status</label>
+                <select id="bulk-status" class="gls-in">
+                    <option value="" data-i18n="editor.batchAllStatuses">All statuses</option>
+                    <option value="untranslated" data-i18n="editor.psUntranslated">Untranslated</option>
+                    <option value="translated" data-i18n="editor.psTranslated">Translated</option>
+                    <option value="edited" data-i18n="editor.psEdited">Edited</option>
+                    <option value="approved" data-i18n="editor.psApproved">Approved</option>
+                </select>
+                <p class="bulk-scope-note" data-i18n="editor.batchScopeHelp">Only these controls limit replacement; the editor's list filters do not.</p>
+                <label class="bulk-label" for="bulk-find" data-i18n="editor.find">Find</label>
+                <input type="text" id="bulk-find" maxlength="2000" class="gls-in" placeholder="Text to find" data-i18n-placeholder="editor.findPlaceholder">
+                <label class="bulk-label" for="bulk-replace" style="margin-top:8px;" data-i18n="editor.replaceWith">Replace with</label>
+                <input type="text" id="bulk-replace" maxlength="10000" class="gls-in" placeholder="Replacement text (leave empty to delete matches)" data-i18n-placeholder="editor.replacePlaceholder">
+                <div class="bulk-options">
+                    <label><input type="checkbox" id="bulk-case-sensitive"> <span data-i18n="editor.caseSensitive">Case sensitive</span></label>
+                    <label><input type="checkbox" id="bulk-whole-word"> <span data-i18n="editor.wholeWord">Whole word</span></label>
+                    <label><input type="checkbox" id="bulk-use-regex"> <span data-i18n="editor.regex">Regex</span></label>
+                </div>
+                <p id="bulk-regex-note" class="bulk-scope-note" data-i18n="editor.batchRegexHelp" hidden>Regex uses Python syntax. Whole word is ignored in this mode.</p>
+                <p class="sn-access-note" data-i18n="editor.emptyReplacementHelp">An empty replacement removes the matches.</p>
+                <div class="bulk-actions">
+                    <button class="btn-editor" onclick="ScriptNekoEditor.actions.previewBulkReplace()" data-i18n="editor.preview">Preview</button>
+                    <button class="btn-editor btn-editor-primary" id="bulk-apply-btn" style="display:none" onclick="ScriptNekoEditor.actions.applyBulkReplace()" data-i18n="editor.apply">Apply</button>
+                </div>
+                <div id="bulk-result"></div>
+
+                </div>
+                <div data-settings-tool-pane="copy" hidden>
+                <p class="bulk-scope-note" data-i18n="editor.batchCopyScope">Copying originals applies to the whole project; the replacement filters above do not apply.</p>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 10px;" data-i18n="editor.copySrcDesc">Fills the Translation field with the Original (reference) text. Useful as a starting point, or when a line should stay as-is.</p>
+                <label class="bulk-options" style="display:block;margin-bottom:10px;"><input type="checkbox" id="copy-src-only-empty" checked> <span data-i18n="editor.copySrcOnlyEmpty">Only fill empty translations (don't overwrite existing)</span></label>
+                <p class="sn-access-note" data-i18n="editor.overwriteWarning">Uncheck this option to overwrite existing translations across all files.</p>
+                <button class="btn-editor" onclick="ScriptNekoEditor.actions.copySourceToTarget()" data-i18n="editor.preview">Preview</button>
+                <div id="copy-src-result" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+                </div>
+            </div>
+            </div>
+            {% endif %}
+            </div>
+
+            {% if is_admin %}
+            <div class="settings-pane sn-settings-grid" id="settings-pane-info" data-project-settings-section="info" role="tabpanel" aria-labelledby="project-settings-tab-info" hidden>
+              <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.1"/></svg></span><div><h3 id="project-info-label" data-i18n="editor.projectInfo">Project info</h3><p data-i18n="editor.projectInfoDesc">Text displayed above the file list. Visible to all users.</p></div></header>
+                <textarea id="project-info-ta" aria-labelledby="project-info-label" class="gls-in" rows="8" placeholder="Enter info text…" data-i18n-placeholder="editor.infoPlaceholder" style="width:100%;resize:vertical;font-family:inherit"></textarea>
+                <div style="margin-top:10px;display:flex;gap:8px">
+                    <button class="btn-editor btn-editor-primary" onclick="ScriptNekoEditor.actions.saveProjectInfo()" data-i18n="editor.save">Save</button>
+                    <span id="project-info-status" style="font-size:12px;color:var(--muted);align-self:center"></span>
+                </div>
+              </section>
+              <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></svg></span><div><h3 data-i18n="v3.settingsDesign.infoPreview">Podgląd informacji</h3><p data-i18n="v3.settingsDesign.infoPreviewHint">Wiadomość wyświetlana nad listą plików.</p></div></header><div id="project-info-preview" class="sn-settings-info-preview" aria-live="polite"></div></section>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_tokyo_dark_selected:english-windows-local-v1",
+      "version": "1.0.0",
+      "name": "Tokyo Dark \u2014 english selected XML",
+      "engine": "Construct2 NW.js",
+      "edition": "Local Windows build, exact three-file SHA-256; distribution unverified",
+      "description": "Experimental text subset derived from exact Construct2 loader and conservative XML selectors. Source and destination languages are not paired. No runtime, complete dialogue, graphics or engine-variant compatibility claim. XML text and callback budgets may refuse unusual inputs; import/export is computationally expensive. Use through workspace-owned output streams only; direct registry/codec APIs do not isolate arbitrary output wrappers.",
+      "sources": [
+        {
+          "name": "package.nw/data.js",
+          "package": {
+            "codec_id": "vn_tokyo_dark_selected:package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "tokyo-dark-construct2-pinned-v1",
+              "language": "english"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "package.nw/english.xml",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tokyo_dark_selected:virtual-xml",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tokyo-dark-selected-xml-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "package.nw/data.js",
+              "sha256": "d7f84a1b27a954266a0e8e094cd1adcdfe28dc6448d711e13b7485bd7aaad1a1"
+            },
+            {
+              "name": "package.nw/c2runtime.js",
+              "sha256": "c159d8610b96c25d76ac752acd5466aba8814083cec3690dc71866f8474a9fcc"
+            },
+            {
+              "name": "package.nw/english.xml",
+              "sha256": "f37e0b621070b2502cad57d911478e3a7bd062dda6a7cdd7d7bda18ce718f526"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_tokyo_dark_selected:japanese-windows-local-v1",
+      "version": "1.0.0",
+      "name": "Tokyo Dark \u2014 japanese selected XML",
+      "engine": "Construct2 NW.js",
+      "edition": "Local Windows build, exact three-file SHA-256; distribution unverified",
+      "description": "Experimental text subset derived from exact Construct2 loader and conservative XML selectors. Source and destination languages are not paired. No runtime, complete dialogue, graphics or engine-variant compatibility claim. XML text and callback budgets may refuse unusual inputs; import/export is computationally expensive. Use through workspace-owned output streams only; direct registry/codec APIs do not isolate arbitrary output wrappers.",
+      "sources": [
+        {
+          "name": "package.nw/data.js",
+          "package": {
+            "codec_id": "vn_tokyo_dark_selected:package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "tokyo-dark-construct2-pinned-v1",
+              "language": "japanese"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "package.nw/japanese.xml",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_tokyo_dark_selected:virtual-xml",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tokyo-dark-selected-xml-v1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "package.nw/data.js",
+              "sha256": "d7f84a1b27a954266a0e8e094cd1adcdfe28dc6448d711e13b7485bd7aaad1a1"
+            },
+            {
+              "name": "package.nw/c2runtime.js",
+              "sha256": "c159d8610b96c25d76ac752acd5466aba8814083cec3690dc71866f8474a9fcc"
+            },
+            {
+              "name": "package.nw/japanese.xml",
+              "sha256": "4eee256d58bae042334786728b76d17d06aa5e1ad16dd629d038a3a7537b53fe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

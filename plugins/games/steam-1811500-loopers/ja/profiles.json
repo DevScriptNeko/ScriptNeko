@@ -1,0 +1,986 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_loopers_ja:windows-1811500-native-v1",
+      "version": "1.0.0",
+      "vndb_id": "v29445",
+      "name": "LOOPERS — Japanese dialogue, artwork and glyph atlases",
+      "engine": "LUCA PAK, CZ and voice-linked SCRIPT",
+      "edition": "Exact local Windows Steam 1811500 (Japanese source)",
+      "description": "5,834 native messages, 17 chapter titles and 4,334 source speaker or collective labels. Includes 2,043 CZ graphics and 114 indexed glyph atlases. Enable one LOOPERS profile plugin at a time for a unique match in the installed-game picker.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:loopers-localized-story-ja",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-localized-story-v1-ja"
+            }
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "b3e95c2ddb46a0d8d26651a83c18eb36151285f59559e4fa75105c5737b3cf58"
+            },
+            {
+              "name": "files/PARAM.PAK",
+              "sha256": "31be9d8053a195ae6105245072f4647704cb5bdd6933fd75447f60c3a38b5550"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "LOOPERS_scenario_*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:loopers-localized-dialogue-ja",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "loopers-localized-chapters-v1-ja"
+                }
+              }
+            },
+            {
+              "pattern": "_varstr",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:loopers-localized-dialogue-ja",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "loopers-localized-chapters-v1-ja"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/BGCG.PAK",
+          "sha256": "20ee7d42852becf8d3b4eb3d9991c1306275ec11783a07f3107c43d2d44ce591",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "sha256": "411d16713b0a946e7dc4b8ccf4054af4c831a0cb5d4f0b8dacd4cd6e9d880233",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "sha256": "c5d965f049e19249f7a4e6aaef7a172b38ca8e84aa61ebcbda2e910d8cd39446",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/FACECG.PAK",
+          "sha256": "eeca6f06739e1d01691d72d34eadcc753095268ef302c4fbd57032f12a23bda9",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "sha256": "6a8b84dbfd06f2fd27bf9186fede0f6c9cb22f846331e48e0eeebcc18e83e166",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MOVCG.PAK",
+          "sha256": "1daefc22d0149e60a0700ebd8f9a81bc20508804adb54c523baf605ffb3b6990",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0-loopers-512/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "sha256": "887e662d4b3e51d69e2f9db57433b8515d9cd69fab60a22761ad99da6c543fb5",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "sha256": "4f8c2c37632da9072bf8f1fd67d1570c9a2589ae5db68703fb9aa2553bd48701",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS2.PAK",
+          "sha256": "8d271b80554adcd8f097666e672b28b4fc8a1ba04b19d6a293dcf213c1c6de6a",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "sha256": "bfb4545e09b3cf72f57f25aad5ddd424ac95ffacae1278a3143d26d40fcdd653",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "sha256": "fa422818912ec24af7e59884a4da0e3bfc8d8a2339c28608b51c68ad8258d64a",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG3.PAK",
+          "sha256": "796f452dac5adf5fd53ccdb36bbd451fe7ea73564060e328a239c8ac1048b7f2",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FONT.PAK",
+          "sha256": "715dba7001cf2f129f7439552ae97295acef0c4091cee0ad3faa00071e327acd",
+          "archive": {
+            "codec_id": "vn_luca:loopers-font-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-indexed-font-native-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz2-font/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FONT_ZC.PAK",
+          "sha256": "7e0863dbf071af8d5b0f3b2e07339a1174a1bfda3fd87002ce61f7af320dd7d8",
+          "archive": {
+            "codec_id": "vn_luca:loopers-font-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-indexed-font-native-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz2-font/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_loopers_ja:windows-1811500-prepared-mvt-v2",
+      "version": "1.1.0",
+      "vndb_id": "v29445",
+      "name": "LOOPERS — Japanese dialogue, artwork and glyph atlases with prepared movies",
+      "engine": "LUCA PAK, CZ and voice-linked SCRIPT",
+      "edition": "Exact local Windows Steam 1811500 (Japanese source)",
+      "description": "5,834 native messages, 17 chapter titles and 4,334 source speaker or collective labels. Includes 2,043 CZ graphics and 114 indexed glyph atlases. Enable one LOOPERS profile plugin at a time for a unique match in the installed-game picker. A pinned BGMOVIE.PAK can be replaced from patch creation.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:loopers-localized-editor-story-ja",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-localized-editor-story-v1-ja"
+            }
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "b3e95c2ddb46a0d8d26651a83c18eb36151285f59559e4fa75105c5737b3cf58"
+            },
+            {
+              "name": "files/PARAM.PAK",
+              "sha256": "31be9d8053a195ae6105245072f4647704cb5bdd6933fd75447f60c3a38b5550"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "LOOPERS_scenario_*.snt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:loopers-localized-dialogue-ja",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "loopers-localized-chapters-v1-ja"
+                }
+              }
+            },
+            {
+              "pattern": "_varstr.snt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:loopers-localized-dialogue-ja",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "loopers-localized-chapters-v1-ja"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/BGCG.PAK",
+          "sha256": "20ee7d42852becf8d3b4eb3d9991c1306275ec11783a07f3107c43d2d44ce591",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "sha256": "411d16713b0a946e7dc4b8ccf4054af4c831a0cb5d4f0b8dacd4cd6e9d880233",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "sha256": "c5d965f049e19249f7a4e6aaef7a172b38ca8e84aa61ebcbda2e910d8cd39446",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/FACECG.PAK",
+          "sha256": "eeca6f06739e1d01691d72d34eadcc753095268ef302c4fbd57032f12a23bda9",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "sha256": "6a8b84dbfd06f2fd27bf9186fede0f6c9cb22f846331e48e0eeebcc18e83e166",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MOVCG.PAK",
+          "sha256": "1daefc22d0149e60a0700ebd8f9a81bc20508804adb54c523baf605ffb3b6990",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz0-loopers-512/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-loopers-512-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "sha256": "887e662d4b3e51d69e2f9db57433b8515d9cd69fab60a22761ad99da6c543fb5",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "sha256": "4f8c2c37632da9072bf8f1fd67d1570c9a2589ae5db68703fb9aa2553bd48701",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS2.PAK",
+          "sha256": "8d271b80554adcd8f097666e672b28b4fc8a1ba04b19d6a293dcf213c1c6de6a",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "sha256": "bfb4545e09b3cf72f57f25aad5ddd424ac95ffacae1278a3143d26d40fcdd653",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1-indexed8-tag248/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz3/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "cz4/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "sha256": "fa422818912ec24af7e59884a4da0e3bfc8d8a2339c28608b51c68ad8258d64a",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG3.PAK",
+          "sha256": "796f452dac5adf5fd53ccdb36bbd451fe7ea73564060e328a239c8ac1048b7f2",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz1/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FONT.PAK",
+          "sha256": "715dba7001cf2f129f7439552ae97295acef0c4091cee0ad3faa00071e327acd",
+          "archive": {
+            "codec_id": "vn_luca:loopers-font-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-indexed-font-native-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz2-font/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/FONT_ZC.PAK",
+          "sha256": "7e0863dbf071af8d5b0f3b2e07339a1174a1bfda3fd87002ce61f7af320dd7d8",
+          "archive": {
+            "codec_id": "vn_luca:loopers-font-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-indexed-font-native-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "cz2-font/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/BGMOVIE.PAK",
+          "sha256": "b37b7eab925237ff3f288022e48c67c68abcbf63b08ce230153920ce56cc8b3d",
+          "archive": {
+            "codec_id": "vn_luca:loopers-pak",
+            "version": "1.0.0",
+            "config": {
+              "variant": "loopers-cz-stable-headers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "opaque/*",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

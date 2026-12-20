@@ -1,0 +1,4079 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_summer_pockets_rb_cinema:steam-english-prepared-credits-22108909",
+      "version": "1.10.0",
+      "name": "Summer Pockets REFLECTION BLUE — English dialogue, stills and prepared credits",
+      "engine": "LUCA Steam SCRIPT fixed-width dialogue and verified CZ0 graphics",
+      "edition": "Windows local folder 3418571 / build 22108909, PE 1.4.2.1; Steam-format dialect, distribution unverified",
+      "description": "Includes the exact localized stills and English dialogue of the 1.9 recipe. Four English movies accept prepared local VP9 caption groups in their approved rectangles. Enable LUCA, the localized still codec and Loose raster images. Select this optional profile explicitly.",
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:summer-rb-en-variable-story",
+            "config": {
+              "variant": "summer-rb-native-relocation-en-1.4.2.1"
+            },
+            "version": "1.0.0"
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "09b4feaac95fd304cc3c618c69909e455e16d4c011f87d382cc4d23812b655e5"
+            },
+            {
+              "name": "files/PARAM.PAK",
+              "sha256": "6fdcec347f2031afff3bcf0cec1d698f6c612ee63431cb34f0c431a8d7e3c7e4"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:summer-rb-en-variable-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "summer-rb-native-relocation-en-1.4.2.1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MOVCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:pak",
+            "version": "1.1.0",
+            "config": {
+              "variant": "luca-pak-xxh64-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "sha256": "3903ccb89832420396b9f555e1169f281d230001dde37c3d8cacb3e42c3725d6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/BGCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-gallery",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-background-cz4"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "544de21492dc4ef25f5ad01b817a20ddacb2f0ceb367be7477ecade3a71ffc5b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-gallery",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-system2-cz1"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "09f25899b4903674964b079c25741ab6b72334da72a42258de615ad3d2ab2f4b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC1.PAK",
+          "sha256": "babb5866aea1d6e75cf4f73b155804070b8c6ff2178644098bcfa4b71f99c7e2",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC2.PAK",
+          "sha256": "0dfde3a16b70b26a6caf466f7d3278e507ff07c36a2c8bb4d37675f67932e2d5",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC3.PAK",
+          "sha256": "0a04bb50a7646a74bf39e1c5c46d15cbbba97cc519142d5e128307a1edd75b12",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_MINCHO.PAK",
+          "sha256": "acde3d1c69880b04ac3cd193c2a38f4033b6527802076fd580ae3141b9bacc51",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_MODERN.PAK",
+          "sha256": "9d6f643aca96ce9b37c44c93ccd094a3a94415f392466f00ee26bcd7154c533b",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC1.PAK",
+          "sha256": "32e7c9cd3f3eb6a18fb9145bc1a55340eaabf4bdf87f9cd0c3004ea8986c0e02",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC2.PAK",
+          "sha256": "939e75f5ead44da25139f48f81b3386588547c89e55fd9d8fae4e5e99f045212",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC3.PAK",
+          "sha256": "5ab440f8ada04a56b7847fb080412216a0c99adeecb404cfb9ec32dd5fba1801",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_MINCHO.PAK",
+          "sha256": "216c1095b88a92ed79e2bafcccaa77a859e679c03607237736676fc0483eb7c3",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_MODERN.PAK",
+          "sha256": "cb625d759438a96918d8e27ddb67920ade7b8ad6fdf3a66feed950c5cd44a561",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_GOTHIC1.PAK",
+          "sha256": "67a7f1c2fb923d78a4af6d47bd7dd320d676024e71bee17b0da84554bc87dc78",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_GOTHIC2.PAK",
+          "sha256": "cc7165b71a29477e69ecc14fc4071bb8303412097a95e0f6694bd33e4a9abbe1",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_MINCHO.PAK",
+          "sha256": "7ab77edc41fd337d39208684b3c397f0e79d1cac7b4d46ca51b56e1f64b69f17",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_GOTHIC1.PAK",
+          "sha256": "48066c99cf32020ca4218b0868eb008b837b79cdb408bb3bc2ec441994722119",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_GOTHIC2.PAK",
+          "sha256": "9285778d5d8726048c0ab873228d6e48b868089f90da8b792b261d5d92902a2d",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_MINCHO.PAK",
+          "sha256": "68d651f726954ad2d43cc08c738b7609cc44ead3b38c4b7f227723a025c9c61e",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-character-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "f003b134079188d2c79a59703bc35a7b28640fa16a76ce3b23a00ce6fd0982ca",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-manual-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "5fa960d2843558d6e41fc45e551435da953916835909c687489733a04485f2e6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL_DECK.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-manual-deck-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "c2ce6cfa3fe03abd397d83bf5528142288e6c2492a6784b82fdfb96c0504a054",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-event-stills"
+            }
+          },
+          "sha256": "32df6e6ee090dd3610112f47dd7130161eb1662f1126b25d0f8b946c4970abff",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              },
+              "excludes": [
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-other-stills"
+            }
+          },
+          "sha256": "3f21b73385119361e959d8845e07e0691f60e73c96799718cd3ae1103c31057d",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              },
+              "excludes": [
+                "__sys_day_filter01_000284",
+                "__sys_day_filter01_mk285",
+                "_mask_sp01",
+                "_MASK00",
+                "_MASK02",
+                "_MASK03",
+                "BS_FACE_MASK01",
+                "CUTIN_M3",
+                "CUTIN_M4",
+                "ef_watergun09b",
+                "RB_mask1",
+                "RB_mask2",
+                "RB_table_tennis_cutin_effect10",
+                "RB_table_tennis_equip_hp_gauge_mask01",
+                "RB_table_tennis_equip_hp_gauge_mask02",
+                "RB_table_tennis_mw_bg",
+                "RB_table_tennis_pause_dialog_bg1",
+                "RB_table_tennis_pause_dialog_tweet_btn",
+                "RB_table_tennis_special_shot_ef04",
+                "RB_table_tennis_team_life_gauge_mask01",
+                "RB_table_tennis_team_life_gauge_mask02",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY01",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY02",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY03",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY04",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY05",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY06",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY07",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY08",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "__sys_day_filter01_000284",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "__sys_day_filter01_mk285",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_mask_sp01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK00",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK03",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "BS_FACE_MASK01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CUTIN_M3",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CUTIN_M4",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ef_watergun09b",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_mask1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_mask2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_cutin_effect10",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_equip_hp_gauge_mask01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_equip_hp_gauge_mask02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_mw_bg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_pause_dialog_bg1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_pause_dialog_tweet_btn",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_special_shot_ef04",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_team_life_gauge_mask01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_team_life_gauge_mask02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY03",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY04",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY05",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY06",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY07",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY08",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-part-stills"
+            }
+          },
+          "sha256": "9bb7c83cffde8556b6f20da49bce3ae82e66912fcd3e571fa1c1b6cbbec941ca",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              },
+              "excludes": [
+                "load_bg_text_1280",
+                "load_bg_text_1920",
+                "LOAD_CURSOR_1280",
+                "LOAD_CURSOR_1920",
+                "MWIN1280_0",
+                "MWIN1280_1",
+                "mwin1920_0",
+                "mwin1920_1",
+                "NUM014",
+                "NUM015",
+                "NUM016",
+                "NUM017",
+                "NUM018",
+                "NUM019",
+                "NUM020",
+                "NUM030",
+                "save_bg_text_1280",
+                "save_bg_text_1920",
+                "system_icon_1280",
+                "system_icon_1280_en",
+                "system_icon_1280_zc",
+                "system_icon_1920",
+                "system_icon_1920_en",
+                "system_icon_1920_zc",
+                "tcdata.tcr",
+                "トーンカーブ_夕",
+                "トーンカーブ_夜",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "load_bg_text_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "load_bg_text_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "LOAD_CURSOR_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "LOAD_CURSOR_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MWIN1280_0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MWIN1280_1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mwin1920_0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mwin1920_1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM014",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM015",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM016",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM017",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM018",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM019",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM020",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM030",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "save_bg_text_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "save_bg_text_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-system-stills"
+            }
+          },
+          "sha256": "7c8895d24b2eea01ecd761d3debf25cb609c500de4901c29c139f8c1a175cdb3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              },
+              "excludes": [
+                "BAR",
+                "CGM_cursor",
+                "CGM_SELECT",
+                "CGM_SELECTen",
+                "CGM_SELECTzc",
+                "extra_bg00",
+                "extra_cg_pt_black_1280",
+                "extra_cg_pt_black_1920",
+                "extra_cg_pt_white_1280",
+                "extra_cg_pt_white_1920",
+                "extra_cg_scroll_mark_LR_black_1280",
+                "extra_cg_scroll_mark_LR_black_1920",
+                "extra_cg_scroll_mark_LR_white_1280",
+                "extra_cg_scroll_mark_LR_white_1920",
+                "extra_cg_scroll_mark_UD_black_1280",
+                "extra_cg_scroll_mark_UD_black_1920",
+                "extra_cg_scroll_mark_UD_white_1280",
+                "extra_cg_scroll_mark_UD_white_1920",
+                "extra_pt",
+                "Extra_pt_tn_vscroll",
+                "Extra_pt_vscroll",
+                "legacy_select",
+                "legacy_select_en",
+                "legacy_select_zc",
+                "legacy_selectBG",
+                "logo0",
+                "logo1",
+                "logo2",
+                "logo2_glow",
+                "logo2b",
+                "MCM_LIST",
+                "MCM_LIST__en",
+                "MCM_LIST__zc",
+                "MCM_LIST_2",
+                "MCM_LIST_2__en",
+                "MCM_LIST_2__zc",
+                "mcm_page_window",
+                "music_icon",
+                "music_shadow",
+                "TITLE_ARROW",
+                "TITLE_MENU01",
+                "TITLE_MENU01_GLOW",
+                "TITLE_MENU01B",
+                "TITLE_MENU01B_GLOW",
+                "TITLE_MENUBG",
+                "warning",
+                "warning_en",
+                "warning_zc",
+                "warningc",
+                "warningc_en",
+                "warningc_zc",
+                "warningg",
+                "warningg_en",
+                "warningg_zc",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "BAR",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_cursor",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECT",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECTen",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECTzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_bg00",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_pt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Extra_pt_tn_vscroll",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Extra_pt_vscroll",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_selectBG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2_glow",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2b",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST__en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST__zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2__en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2__zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mcm_page_window",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "music_icon",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "music_shadow",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_ARROW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01_GLOW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01B",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01B_GLOW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENUBG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/movie/RB_ED01_en.webm",
+          "sha256": "05647b5bb505c78a242351a1c4494fa0b3734b7791900689bea9e917a2eca7e5",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/RB_ED01_en.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/RB_ED01_en.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/movie/RB_ED02_en.webm",
+          "sha256": "8c292abd2442c421747ba75b2383b83bdba86c54d5722e7aaa3e3d0ea1883084",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/RB_ED02_en.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/RB_ED02_en.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/movie/RB_OP00_en.webm",
+          "sha256": "640d00020d36b2900f8d7627b25aaa32a7b2ce03dd453933ec5971ab62f11f73",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/RB_OP00_en.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/RB_OP00_en.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/movie/SHIKIED_en.webm",
+          "sha256": "3e49df7823e02ba6225b4c908764b1c73af8b885990622defa88cbb0e8b7bf73",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/SHIKIED_en.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/SHIKIED_en.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_summer_pockets_rb_cinema:steam-regional-prepared-credits-22108909",
+      "version": "1.11.0",
+      "name": "Summer Pockets REFLECTION BLUE — English dialogue, stills and prepared regional credits",
+      "engine": "LUCA Steam SCRIPT fixed-width dialogue and verified CZ0 graphics",
+      "edition": "Windows local folder 3418571 / build 22108909, PE 1.4.2.1; Steam-format dialect, distribution unverified",
+      "description": "This optional profile retains the English dialogue and still-image sources. Select it manually for the explicitly listed regional stock movie slots. The game’s choice of localized movie at playback remains unverified.",
+      "sources": [
+        {
+          "name": "files/SCRIPT.PAK",
+          "package": {
+            "codec_id": "vn_luca:summer-rb-en-variable-story",
+            "config": {
+              "variant": "summer-rb-native-relocation-en-1.4.2.1"
+            },
+            "version": "1.0.0"
+          },
+          "files": [
+            {
+              "name": "files/SCRIPT.PAK",
+              "sha256": "09b4feaac95fd304cc3c618c69909e455e16d4c011f87d382cc4d23812b655e5"
+            },
+            {
+              "name": "files/PARAM.PAK",
+              "sha256": "6fdcec347f2031afff3bcf0cec1d698f6c612ee63431cb34f0c431a8d7e3c7e4"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_luca:summer-rb-en-variable-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "summer-rb-native-relocation-en-1.4.2.1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MOVCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:pak",
+            "version": "1.1.0",
+            "config": {
+              "variant": "luca-pak-xxh64-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "sha256": "3903ccb89832420396b9f555e1169f281d230001dde37c3d8cacb3e42c3725d6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/BGCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-gallery",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-background-cz4"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "544de21492dc4ef25f5ad01b817a20ddacb2f0ceb367be7477ecade3a71ffc5b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG2.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-gallery",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-system2-cz1"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "09f25899b4903674964b079c25741ab6b72334da72a42258de615ad3d2ab2f4b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC1.PAK",
+          "sha256": "babb5866aea1d6e75cf4f73b155804070b8c6ff2178644098bcfa4b71f99c7e2",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC2.PAK",
+          "sha256": "0dfde3a16b70b26a6caf466f7d3278e507ff07c36a2c8bb4d37675f67932e2d5",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_GOTHIC3.PAK",
+          "sha256": "0a04bb50a7646a74bf39e1c5c46d15cbbba97cc519142d5e128307a1edd75b12",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_MINCHO.PAK",
+          "sha256": "acde3d1c69880b04ac3cd193c2a38f4033b6527802076fd580ae3141b9bacc51",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_MODERN.PAK",
+          "sha256": "9d6f643aca96ce9b37c44c93ccd094a3a94415f392466f00ee26bcd7154c533b",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC1.PAK",
+          "sha256": "32e7c9cd3f3eb6a18fb9145bc1a55340eaabf4bdf87f9cd0c3004ea8986c0e02",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC2.PAK",
+          "sha256": "939e75f5ead44da25139f48f81b3386588547c89e55fd9d8fae4e5e99f045212",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_GOTHIC3.PAK",
+          "sha256": "5ab440f8ada04a56b7847fb080412216a0c99adeecb404cfb9ec32dd5fba1801",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_MINCHO.PAK",
+          "sha256": "216c1095b88a92ed79e2bafcccaa77a859e679c03607237736676fc0483eb7c3",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/font_win32_1920/FONT_PATCH_MODERN.PAK",
+          "sha256": "cb625d759438a96918d8e27ddb67920ade7b8ad6fdf3a66feed950c5cd44a561",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_GOTHIC1.PAK",
+          "sha256": "67a7f1c2fb923d78a4af6d47bd7dd320d676024e71bee17b0da84554bc87dc78",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_GOTHIC2.PAK",
+          "sha256": "cc7165b71a29477e69ecc14fc4071bb8303412097a95e0f6694bd33e4a9abbe1",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC2_MINCHO.PAK",
+          "sha256": "7ab77edc41fd337d39208684b3c397f0e79d1cac7b4d46ca51b56e1f64b69f17",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_GOTHIC1.PAK",
+          "sha256": "48066c99cf32020ca4218b0868eb008b837b79cdb408bb3bc2ec441994722119",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_GOTHIC2.PAK",
+          "sha256": "9285778d5d8726048c0ab873228d6e48b868089f90da8b792b261d5d92902a2d",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/fontzc_win32_1920/FONTZC_MINCHO.PAK",
+          "sha256": "68d651f726954ad2d43cc08c738b7609cc44ead3b38c4b7f227723a025c9c61e",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-existing-font-atlases",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-frozen-cz2-atlases"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:kanon-cz2-font",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kanon-cz2-indexed8-frozen-header-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/CHARCG.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-character-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "f003b134079188d2c79a59703bc35a7b28640fa16a76ce3b23a00ce6fd0982ca",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-manual-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "5fa960d2843558d6e41fc45e551435da953916835909c687489733a04485f2e6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/MANUAL_DECK.PAK",
+          "archive": {
+            "codec_id": "vn_luca:summer-rb-fixed-layer-art",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-manual-deck-layers"
+            },
+            "version": "1.0.0"
+          },
+          "sha256": "c2ce6cfa3fe03abd397d83bf5528142288e6c2492a6784b82fdfb96c0504a054",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/EVENTCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-event-stills"
+            }
+          },
+          "sha256": "32df6e6ee090dd3610112f47dd7130161eb1662f1126b25d0f8b946c4970abff",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              },
+              "excludes": [
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/image/OTHCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-other-stills"
+            }
+          },
+          "sha256": "3f21b73385119361e959d8845e07e0691f60e73c96799718cd3ae1103c31057d",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              },
+              "excludes": [
+                "__sys_day_filter01_000284",
+                "__sys_day_filter01_mk285",
+                "_mask_sp01",
+                "_MASK00",
+                "_MASK02",
+                "_MASK03",
+                "BS_FACE_MASK01",
+                "CUTIN_M3",
+                "CUTIN_M4",
+                "ef_watergun09b",
+                "RB_mask1",
+                "RB_mask2",
+                "RB_table_tennis_cutin_effect10",
+                "RB_table_tennis_equip_hp_gauge_mask01",
+                "RB_table_tennis_equip_hp_gauge_mask02",
+                "RB_table_tennis_mw_bg",
+                "RB_table_tennis_pause_dialog_bg1",
+                "RB_table_tennis_pause_dialog_tweet_btn",
+                "RB_table_tennis_special_shot_ef04",
+                "RB_table_tennis_team_life_gauge_mask01",
+                "RB_table_tennis_team_life_gauge_mask02",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY01",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY02",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY03",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY04",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY05",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY06",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY07",
+                "TABLE_TENNIS_TENSION_GAUGE_OVERLAY08",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "__sys_day_filter01_000284",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "__sys_day_filter01_mk285",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_mask_sp01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK00",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "_MASK03",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "BS_FACE_MASK01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CUTIN_M3",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CUTIN_M4",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ef_watergun09b",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_mask1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_mask2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_cutin_effect10",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_equip_hp_gauge_mask01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_equip_hp_gauge_mask02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_mw_bg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_pause_dialog_bg1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_pause_dialog_tweet_btn",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_special_shot_ef04",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_team_life_gauge_mask01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "RB_table_tennis_team_life_gauge_mask02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY02",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY03",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY04",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY05",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY06",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY07",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TABLE_TENNIS_TENSION_GAUGE_OVERLAY08",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/PARTS.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-part-stills"
+            }
+          },
+          "sha256": "9bb7c83cffde8556b6f20da49bce3ae82e66912fcd3e571fa1c1b6cbbec941ca",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              },
+              "excludes": [
+                "load_bg_text_1280",
+                "load_bg_text_1920",
+                "LOAD_CURSOR_1280",
+                "LOAD_CURSOR_1920",
+                "MWIN1280_0",
+                "MWIN1280_1",
+                "mwin1920_0",
+                "mwin1920_1",
+                "NUM014",
+                "NUM015",
+                "NUM016",
+                "NUM017",
+                "NUM018",
+                "NUM019",
+                "NUM020",
+                "NUM030",
+                "save_bg_text_1280",
+                "save_bg_text_1920",
+                "system_icon_1280",
+                "system_icon_1280_en",
+                "system_icon_1280_zc",
+                "system_icon_1920",
+                "system_icon_1920_en",
+                "system_icon_1920_zc",
+                "tcdata.tcr",
+                "トーンカーブ_夕",
+                "トーンカーブ_夜",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "load_bg_text_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "load_bg_text_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "LOAD_CURSOR_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "LOAD_CURSOR_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MWIN1280_0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MWIN1280_1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mwin1920_0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mwin1920_1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM014",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM015",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM016",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM017",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM018",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM019",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM020",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "NUM030",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "save_bg_text_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "save_bg_text_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1280_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "system_icon_1920_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/image/SYSCG.PAK",
+          "archive": {
+            "codec_id": "vn_summer_rb_locale_stills:localized-still-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "summer-rb-1.4.2.1-safe-system-stills"
+            }
+          },
+          "sha256": "7c8895d24b2eea01ecd761d3debf25cb609c500de4901c29c139f8c1a175cdb3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-v1"
+                }
+              },
+              "excludes": [
+                "BAR",
+                "CGM_cursor",
+                "CGM_SELECT",
+                "CGM_SELECTen",
+                "CGM_SELECTzc",
+                "extra_bg00",
+                "extra_cg_pt_black_1280",
+                "extra_cg_pt_black_1920",
+                "extra_cg_pt_white_1280",
+                "extra_cg_pt_white_1920",
+                "extra_cg_scroll_mark_LR_black_1280",
+                "extra_cg_scroll_mark_LR_black_1920",
+                "extra_cg_scroll_mark_LR_white_1280",
+                "extra_cg_scroll_mark_LR_white_1920",
+                "extra_cg_scroll_mark_UD_black_1280",
+                "extra_cg_scroll_mark_UD_black_1920",
+                "extra_cg_scroll_mark_UD_white_1280",
+                "extra_cg_scroll_mark_UD_white_1920",
+                "extra_pt",
+                "Extra_pt_tn_vscroll",
+                "Extra_pt_vscroll",
+                "legacy_select",
+                "legacy_select_en",
+                "legacy_select_zc",
+                "legacy_selectBG",
+                "logo0",
+                "logo1",
+                "logo2",
+                "logo2_glow",
+                "logo2b",
+                "MCM_LIST",
+                "MCM_LIST__en",
+                "MCM_LIST__zc",
+                "MCM_LIST_2",
+                "MCM_LIST_2__en",
+                "MCM_LIST_2__zc",
+                "mcm_page_window",
+                "music_icon",
+                "music_shadow",
+                "TITLE_ARROW",
+                "TITLE_MENU01",
+                "TITLE_MENU01_GLOW",
+                "TITLE_MENU01B",
+                "TITLE_MENU01B_GLOW",
+                "TITLE_MENUBG",
+                "warning",
+                "warning_en",
+                "warning_zc",
+                "warningc",
+                "warningc_en",
+                "warningc_zc",
+                "warningg",
+                "warningg_en",
+                "warningg_zc",
+                "native-preserved/*"
+              ]
+            },
+            {
+              "pattern": "native-preserved/*",
+              "kind": "passthrough"
+            },
+            {
+              "pattern": "BAR",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_cursor",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECT",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECTen",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "CGM_SELECTzc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_bg00",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_pt_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_LR_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_black_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_black_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_white_1280",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_cg_scroll_mark_UD_white_1920",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "extra_pt",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Extra_pt_tn_vscroll",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Extra_pt_vscroll",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_select_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "legacy_selectBG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo1",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2_glow",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "logo2b",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz3-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST__en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST__zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2__en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "MCM_LIST_2__zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "mcm_page_window",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "music_icon",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "music_shadow",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_ARROW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01_GLOW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01B",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENU01B_GLOW",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz0-summer-rb-v1"
+                }
+              }
+            },
+            {
+              "pattern": "TITLE_MENUBG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz1-indexed8-tag248-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warning_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningc_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg_en",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            },
+            {
+              "pattern": "warningg_zc",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_luca:cz",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "cz4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "files/movie/SHIKIED_zc.webm",
+          "sha256": "ff69af14703108829417afc9f5dd4ed41b68c4d2e777e8338ca162b3876c6c97",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/SHIKIED_zc.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/SHIKIED_zc.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "files/movie/RB_ED02_zc.webm",
+          "sha256": "5015f84c4650efe54e208f2a5ad037c3ec850740b9624e3a004a609f4d6b3d5b",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "files/movie/RB_ED02_zc.webm"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "files/movie/RB_ED02_zc.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

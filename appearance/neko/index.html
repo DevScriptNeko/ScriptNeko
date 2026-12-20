@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html class="neko-base neko-workspace neko-tools" data-neko-page="index" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="v3.projects.title">Projekty — ScriptNeko V3</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='module-access-settings.css') }}">
+
+    {% include '@host/runtime/index_1.html' %}
+
+    <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='papaparse.min.js') }}"></script>
+{% include '@host/runtime/localization.html' %}
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='workspace-i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='script2.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='advanced_features.js') }}" defer></script>
+
+    {% include '@host/runtime/index_2.html' %}
+
+
+
+    <script src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+{% include '@host/plugin_assets.html' %}
+{% if user_role == 'admin' %}<script src="{{ url_for('static', filename='plugin-settings.js') }}" defer></script>{% endif %}
+{% if user_role == 'admin' %}<script src="{{ url_for('static', filename='appearance-settings.js') }}" defer></script>{% endif %}
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="v3-app" data-v3-scope="global">
+{% include "workspace-sidebar.html" %}
+    <div class="container">
+        <div class="app-shell">
+        <main class="app-main v3-main">
+<section id="v3-projects-panel" data-v3-panel="projects" class="v3-page-panel">
+
+            <!-- ============ TOPBAR ============ -->
+            <div class="topbar v3-topbar">
+<button type="button" class="v3-menu-toggle btn-editor" aria-controls="v3-sidebar" aria-expanded="false" aria-label="Otwórz nawigację" data-i18n-aria-label="v3.shell.openNavigation">☰</button>
+                <div class="topbar-search">
+                    <svg class="topbar-search-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="search" id="project-search" placeholder="Szukaj projektu…" data-i18n-placeholder="v3.projects.search" aria-label="Szukaj projektu" data-i18n-aria-label="v3.projects.searchLabel">
+                </div>
+                <div class="v3-topbar-actions">
+                    <button type="button" class="rail-icon-btn btn-theme-toggle" onclick="toggleTheme()" data-i18n-aria-label="v3.shell.changeTheme" aria-label="Zmień motyw">◐</button>
+                    <div class="sn-project-actions">
+                    <button type="button" class="btn-new-project" onclick="openNewProjectModal()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="v3.projects.new">Nowy projekt</span></button>
+                    {% if user_role == 'admin' %}<button type="button" class="btn btn-secondary sn-project-import" aria-controls="settings-project-packages" onclick="openSettings(); switchSettingsTab(event, 'project-packages'); document.querySelector('#settings-project-packages [data-package-file]').focus()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span data-i18n="packages.openImport">Import project</span></button>{% endif %}
+                    </div>
+                    {% include 'workspace-account.html' %}
+                </div>
+            </div>
+
+            <!-- ============ HERO ============ -->
+            <div class="v3-page-heading"><div><h1 data-i18n="v3.projects.heading">Projekty</h1><p data-i18n="v3.projects.description">Zarządzaj projektami, śledź postęp i recenzuj tłumaczenia w jednym miejscu.</p></div></div>
+{% include 'project-list-controls.html' %}
+        <div id="projects-loading" class="projects-loading" role="status" aria-live="polite" aria-atomic="true"><picture aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="{{ url_for('appearance.asset', tid='neko', name='nekogif4.gif') }}"><img class="projects-loading-art" src="{{ url_for('appearance.asset', tid='neko', name='nekogif1.gif') }}" data-animations="{{ url_for('appearance.asset', tid='neko', name='nekogif1.gif') }} {{ url_for('appearance.asset', tid='neko', name='nekogif2.gif') }} {{ url_for('appearance.asset', tid='neko', name='nekogif3.gif') }}" alt="" draggable="false" width="270" height="180"></picture><span data-i18n="projects.loading">Loading projects…</span></div>
+        <div class="files-grid" id="projects-container" data-ui-slot="projects" aria-busy="true">
+            </div>
+        {% from 'project-card.html' import project_card with context %}
+        <template id="v3-project-card-template">{{ project_card() }}</template>
+
+        <footer class="sn-project-page-footer" id="v3-project-kpis"><span><span data-i18n="v3.projects.heading">Projekty</span> · <strong data-project-count="all">0</strong></span><span data-i18n="v3.design.projects.footer">Your team's work in one place</span></footer>
+
+</section>
+{% with global_settings_docked=true %}{% include 'global-settings-workspace.html' %}{% endwith %}
+</main>
+
+        <!-- ============ PRAWY PANEL (RAIL) ============ -->
+
+
+        </div><!-- /app-shell -->
+    </div>
+
+    <div class="modal-overlay" id="logs-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-filename" data-i18n="logs.filename">Nazwa pliku</div>
+                <button class="modal-close" onclick="closeLogsModal()">&times;</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-log-tab="translation" onclick="switchLogsTab(event, 'translation')" data-i18n="logs.translation">📝 Historia prób</button>
+                <button class="modal-tab" data-log-tab="errors" onclick="switchLogsTab(event, 'errors')" data-i18n="logs.errors">Diagnostyka</button>
+            </div>
+            <div class="modal-content">
+                <div class="log-section active" id="translation-logs">
+                    <div class="modal-loading"><div class="spinner"></div></div>
+                </div>
+                <div class="log-section" id="error-logs">
+                    <div class="modal-loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    {% include 'project-wizard.html' %}
+
+    {% include 'recipe-editor.html' %}
+
+    {% include 'review-modal.html' %}
+
+    <!-- ===== User Management Modal ===== -->
+    <div class="modal-overlay" id="user-mgmt-modal">
+        <div class="modal" style="width: 680px; max-width: 95vw;">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="users.title">👥 User Management</div>
+                <button class="modal-close" onclick="closeUserManagement()">&times;</button>
+            </div>
+            <div class="modal-content" style="padding: 24px;">
+
+                <!-- Create user form -->
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:20px;">
+                    <h4 style="margin:0 0 12px; font-size:14px; color:#475569;" data-i18n="users.createTitle">Create new account</h4>
+                    <form onsubmit="createUser(event)" style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <input name="username" class="form-input" placeholder="Username" data-i18n-placeholder="users.phUsername" style="flex:1; min-width:120px;" autocomplete="off">
+                        <input name="password" type="text" class="form-input masked-input" placeholder="Password" data-i18n-placeholder="users.phPassword" style="flex:1; min-width:120px;" autocomplete="off">
+                        <select name="role" class="form-select" style="flex:0 0 120px;">
+                            <option value="translator" data-i18n="roles.translator">translator</option>
+                            <option value="admin" data-i18n="roles.admin">admin</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm" style="white-space:nowrap;" data-i18n="users.createBtn">➕ Create</button>
+                    </form>
+                </div>
+
+                <!-- Users table -->
+                <div style="max-height:340px; overflow:auto;">
+                    <table class="modal-user-table">
+                        <thead><tr><th data-i18n="users.usernameColumn">Username</th><th data-i18n="users.roleColumn">Role</th><th data-i18n="users.statusColumn">Status</th><th data-i18n="users.actionsColumn">Actions</th></tr></thead>
+                        <tbody id="user-table-body">
+                            <tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:20px;" data-i18n="common.loading">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Project Access Modal ===== -->
+    <div class="modal-overlay" id="project-access-modal">
+        <div class="modal" style="width: 560px; max-width: 95vw;">
+            <div class="modal-header">
+                <div class="modal-title"><span data-i18n="users.accessTitle">Project access</span> — <span id="access-project-name"></span></div>
+                <button class="modal-close" onclick="closeProjectAccess()">&times;</button>
+            </div>
+            <div class="modal-content" style="padding: 24px;">
+                <p style="font-size:13px; color:#64748b; margin:0 0 16px;">
+                    <span data-i18n="users.accessHint">Accounts listed below can be granted access to this project. Administrators always have access.</span>
+                </p>
+                <div id="access-user-list" style="max-height:360px; overflow:auto;">
+                    <div style="text-align:center; color:#94a3b8; padding:20px;" data-i18n="common.loading">Loading…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Download Choice Modal ===== -->
+    <div class="modal-overlay" id="download-choice-modal">
+        <div class="modal" style="width: 420px; max-width: 95vw;">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="download.title">⬇️ Download</div>
+                <button class="modal-close" onclick="closeDownloadChoice()">&times;</button>
+            </div>
+            <div class="modal-content" style="padding: 20px;">
+                <div class="download-choice-list">
+                <button class="btn btn-secondary download-choice-option" onclick="confirmDownloadChoice('ai')">
+                    <div class="download-choice-title" data-i18n="download.aiTitle">🤖 AI-translated</div>
+                    <div class="download-choice-desc" data-i18n="download.aiDesc">What the AI translation pipeline last produced.</div>
+                </button>
+                <button class="btn btn-secondary download-choice-option" onclick="confirmDownloadChoice('edited')">
+                    <div class="download-choice-title" data-i18n="download.editedTitle">✏️ Corrected in the editor</div>
+                    <div class="download-choice-desc" data-i18n="download.editedDesc">Current state from the Dialogue Editor, including manual corrections.</div>
+                </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ DASHBOARD GLUE (pierścień postępu, paski, wyszukiwarka) ============ -->
+    {% include '@host/runtime/index_3.html' %}
+{% include '@host/runtime/workspace.html' %}
+</body>
+</html>

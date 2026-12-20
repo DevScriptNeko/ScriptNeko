@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ddlc_graphics:rpa3-py2-build-2691100",
+      "version": "1.0.0",
+      "name": "DDLC — verified packed PNG/JPEG graphics subset",
+      "engine": "Ren'Py 6.99 protocol2 RPA-3.0: standard PNG/JPEG only",
+      "edition": "Windows local folder 698781/build 2691100; DDLC bundle 1.1.1; RenPy 6.99.12.4.2187; distribution unverified",
+      "description": "Only 455 verified raster members in one fingerprinted images.rpa: 442 PNG and 13 JPEG. All decoded and passed exact empty/equal no-op; one PNG pixel/native archive change and all 455 rereads passed. Image geometry is fixed; JPEG edits must be exactly representable and arbitrary edits can be refused. No game scripts, RPYC, CHR/text payloads, loose engine images, fonts, audio, inferred dialogue or runtime certification. Distribution unknown; no assets bundled.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "6c3dccd4f35723ca1679b95710d4d09cec3d22439e24264bc6ff60d90640d393",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.JPG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

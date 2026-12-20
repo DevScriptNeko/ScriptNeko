@@ -1,0 +1,455 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko experimental Madman orchestration",
+    "version": "1.0.0",
+    "description": "Project-admin-only finite parent runs over canonical imports, source-derived context, exact/fixed-host research, AI team, graphics QA and native export/patch. Strict monetary mode fails closed without a verified total provider request bound. Estimated mode requires explicit approval and is not an invoice cap. Turns, tokens and input/output caps are always enforced; uncertain charges persist. Pause/stop/resume preserve run identity and counters. No automatic game launch/apply/share."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/automation/config": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getMadmanConfiguration",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/automation/preflight": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "preflightMadman",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "plan"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "plan": {
+                    "$ref": "#/components/schemas/Plan"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/automation/runs": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listMadmanRuns",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "startMadman",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operation_id",
+                  "confirm_cost",
+                  "plan"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                  },
+                  "confirm_cost": {
+                    "const": true
+                  },
+                  "plan": {
+                    "$ref": "#/components/schemas/Plan"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/automation/runs/{run_id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "in": "path",
+          "name": "run_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readMadmanRun",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Bounded committed-event cursor; up to100 events and500 projected steps returned"
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/automation/runs/{run_id}/control": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "in": "path",
+          "name": "run_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "controlMadmanRun",
+        "responses": {
+          "200": {
+            "description": "Canonical state"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator/module authority required"
+          },
+          "409": {
+            "description": "Revision, state or finite-budget conflict"
+          },
+          "413": {
+            "description": "Body limit"
+          },
+          "428": {
+            "description": "Preflight or verified provider cost bound missing"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operation_id",
+                  "expected_revision",
+                  "action"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "action": {
+                    "enum": [
+                      "pause",
+                      "stop",
+                      "resume"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Plan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "preset",
+          "max_turns",
+          "max_tokens",
+          "max_cost_micros",
+          "max_seconds",
+          "max_output_tokens",
+          "max_input_bytes",
+          "cost_per_turn_micros",
+          "include_graphics",
+          "create_patch",
+          "allow_partial",
+          "enrich",
+          "provider",
+          "model",
+          "strict_cost"
+        ],
+        "properties": {
+          "preset": {
+            "enum": [
+              "economy",
+              "balanced",
+              "thorough"
+            ]
+          },
+          "max_turns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_cost_micros": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_output_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_input_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cost_per_turn_micros": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "include_graphics": {
+            "type": "boolean"
+          },
+          "create_patch": {
+            "type": "boolean"
+          },
+          "allow_partial": {
+            "type": "boolean"
+          },
+          "enrich": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "strict_cost": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

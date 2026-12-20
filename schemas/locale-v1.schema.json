@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scriptneko.dev/schemas/locale-v1.schema.json",
+  "title": "ScriptNeko UI language file v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "language", "name", "native_name", "direction", "messages"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "language": {"type": "string", "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "native_name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "direction": {"enum": ["ltr", "rtl"]},
+    "messages": {
+      "type": "object", "maxProperties": 20000,
+      "propertyNames": {"maxLength": 256, "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*)*$", "not": {"pattern": "(?:^|\\.)(?:constructor|prototype|__proto__)(?:\\.|$)"}},
+      "additionalProperties": {"type": "string", "maxLength": 16384}
+    }
+  },
+  "$comment": "Runtime additionally enforces UTF-8, 2 MiB file size, matching filename, duplicate-property rejection, English source keys, matching {parameters}, regular contained files and control-character restrictions."
+}

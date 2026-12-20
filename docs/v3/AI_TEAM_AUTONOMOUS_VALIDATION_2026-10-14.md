@@ -1,0 +1,9 @@
+# AI team autonomous execution: 14 October 2026
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/AI_TEAM_AUTONOMOUS_VALIDATION_2026-10-14.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `6dd570d4190577212df4f76c088fece8ff9aaf59bc387cf5024e6e0adcc4cadd`. This records the dated implementation, not new release acceptance.
+
+V58 replaced manual proposal grading with compact configuration/history/details showing one result at a time: source/before/AI/reason/actual execution outcome. The last active role decided; valid changes went through canonical dialogue/graphics services. Conflict/lock/permission/protocol failures skipped writes with reasons; unfinished multistage results could not publish when budget ended. Identical text produced no new history. This superseded earlier human-approval assumptions.
+
+MCP submit_ai_team_decisions checked current OAuth even on receipt replay. Prepared-image decoding occurred outside write transactions. Prior decision endpoints/tool names/hidden old chat execution were removed. Text-run consent did not authorize extra paid image generation; model-chosen extra cost was skipped. Valid bound prepared PNGs used existing publication permissions.
+
+Tests used synthetic providers/temp databases, no paid model. Read-only demo used authorized real project dialogue but marked simulated dates/status/tokens/decisions and made no mutations. Desktop 1440/mobile 390 both themes retained one-result pagination/no horizontal overflow/JS errors. A Tags button before Task offered edit/browser/current labels/highlighting; five GUI, two final menu checks, four client cases/types passed, covering Escape/outside click/modal focus/keyboard/literal names. Exact gate counts and intermediate outcomes remain archived; [team contract](../development/AI_TEAM.md) is current.

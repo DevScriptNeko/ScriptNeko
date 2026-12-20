@@ -1,0 +1,438 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Entry attachments",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/entries/{entry_id}/attachments": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "entry_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listEntryAttachments",
+        "description": "Current editor access, including unlocked guests. No query parameters.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed request or damaged image, 401/403 current access/role/CSRF, 404 resource, 409 operation conflict or expired unfinished upload, 413 over 8 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "uploadEntryAttachment",
+        "description": "Active account and current editor access; allow_user_uploads applies except to admin. Exactly one file and operation_id. PNG/JPEG/WEBP/GIF extension and decoded content, max 8 MiB. New uploads: max 8192 px per side, 16 million pixels per frame, 100 frames and 64 million total pixels. Every frame is decoded before reservation; original bytes and metadata are preserved. Historical reads do not re-decode. Same actor/operation/entry/bytes returns the original result; mismatched reuse is 409. Retry reauthorizes. Incomplete reservations expire after 24 hours; completed receipts do not expire. No automatic retry.",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "operation_id"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed request or damaged image, 401/403 current access/role/CSRF, 404 resource, 409 operation conflict or expired unfinished upload, 413 over 8 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/entries/{entry_id}/attachments/{attachment_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "entry_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        {
+          "name": "attachment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      ],
+      "delete": {
+        "operationId": "deleteEntryAttachment",
+        "description": "Active administrator; logical deletion and durable file cleanup commit together. Physical cleanup may finish later. Repeated identical command returns receipt even after deletion, with current project/entry access. No query parameters.",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed request or damaged image, 401/403 current access/role/CSRF, 404 resource, 409 operation conflict or expired unfinished upload, 413 over 8 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/entries/{entry_id}/attachments/{attachment_id}/content": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "entry_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        {
+          "name": "attachment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readEntryAttachment",
+        "description": "Bounded image bytes; current project and entry access rechecked after I/O. no-store and nosniff. Missing/deleted/unsupported images return 404. No query parameters.",
+        "responses": {
+          "200": {
+            "description": "Image",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/gif": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed request or damaged image, 401/403 current access/role/CSRF, 404 resource, 409 operation conflict or expired unfinished upload, 413 over 8 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/entries/{entry_id}/attachments/{attachment_id}/thumbnail": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "entry_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        {
+          "name": "attachment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readEntryAttachmentThumbnail",
+        "description": "Authorized static WebP thumbnail, at most 256 pixels per side, no upscaling, EXIF orientation applied. Original content is unchanged. Private no-store, nosniff, derivative SHA-256 ETag. No query parameters.",
+        "responses": {
+          "200": {
+            "description": "Authorized static WebP thumbnail, at most 256 pixels per side, no upscaling, EXIF orientation applied. Original content is unchanged. Private no-store, nosniff, derivative SHA-256 ETag. No query parameters.",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 malformed request or damaged image, 401/403 current access/role/CSRF, 404 resource, 409 operation conflict or expired unfinished upload, 413 over 8 MiB or upload pixel/frame limits, 503 storage/database unavailable or decoder slots busy (2 slots per process, 2 second wait).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AttachmentList": {
+        "type": "object",
+        "required": [
+          "success",
+          "attachments"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "entry_id",
+                "filename",
+                "created_at",
+                "username"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "entry_id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "CommandResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "attachment_id",
+          "operation_id"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "attachment_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        }
+      },
+      "DeleteCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

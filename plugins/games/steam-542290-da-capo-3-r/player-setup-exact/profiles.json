@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_dacapo3r_player_setup_exact:windows-542290-player-setup-and-icons",
+      "version": "1.0.0",
+      "name": "Da Capo III R — Windows setup and icons",
+      "engine": "Windows PE32 fixed-width player resources",
+      "edition": "Exact Windows Steam app 542290 player executable",
+      "description": "Thirteen fixed-width Windows setup labels and nine fixed-dimension stock icon components.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "DC3.exe",
+          "sha256": "c6b3cf207789b459247f5ae80df7788a7eca4df49bca334e85241b209058e9d3",
+          "archive": {
+            "codec_id": "vn_dacapo3r_player_setup_exact:stock-pe-shell-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dacapo3r-exact-pe32-shell-1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DIALOG/9.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_dacapo3r_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dacapo3r-exact-pe32-shell-1",
+                  "template": 9
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/105.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_dacapo3r_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dacapo3r-exact-pe32-shell-1",
+                  "template": 105
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/107.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_dacapo3r_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dacapo3r-exact-pe32-shell-1",
+                  "template": 107
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/108.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_dacapo3r_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dacapo3r-exact-pe32-shell-1",
+                  "template": 108
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/109.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_dacapo3r_player_setup_exact:fixed-shell-caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dacapo3r-exact-pe32-shell-1",
+                  "template": 109
+                }
+              }
+            },
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

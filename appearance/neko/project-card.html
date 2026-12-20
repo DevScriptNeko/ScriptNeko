@@ -1,0 +1,45 @@
+{% macro project_card(p=none, provider_name=none) -%}
+{% set p = p or {} %}
+{% set progress = p.get('progress', {}) %}
+{% set translation = progress.get('translation', {'done':0,'total':0,'percent':0,'status':'pending'}) %}
+{% set state = translation.status %}
+{% set editor_url = url_for('editor.editor_page', folder=p.folder, project_id=p.id) if p else '' %}
+<article class="project-section v3-project-card{% if state == 'paused' %} paused{% endif %}" data-project-id="{{ p.id|default('') }}" data-project-name="{{ p.name|default('') }}" data-folder="{{ p.folder|default('') }}" data-project-status="{{ state }}" data-project-progress="{{ translation.percent }}" data-project-open-tasks="{{ progress.get('tasks', {}).get('total', 0) - progress.get('tasks', {}).get('done', 0) }}">
+    <a class="project-bar v3-project-entry" href="{{ editor_url }}" data-card-entry aria-label="{{ p.name|default('') }}" draggable="false">
+        <div class="v3-project-identity">
+            <span class="v3-project-cover" data-card-cover>
+                {% if p.cover %}<img src="{{ url_for('project_covers_v1.content', project_id=p.id, revision=p.cover.revision) }}" alt="" loading="lazy" decoding="async">{% endif %}
+                <svg data-card-cover-fallback viewBox="0 0 96 112" fill="none" aria-hidden="true"{% if p.cover %} hidden{% endif %}><circle cx="70" cy="24" r="14" fill="currentColor" opacity=".16"/><path d="m0 86 30-35 24 29 19-21 23 33v20H0Z" fill="currentColor" opacity=".16"/><path d="m0 94 33-24 24 19 39-19v42H0Z" fill="currentColor" opacity=".24"/><path d="M40 52h17v38H40Z" fill="currentColor" opacity=".65"/><path d="m34 54 15-14 15 14Z" fill="currentColor" opacity=".8"/><path d="M49 29v14" stroke="currentColor" stroke-width="3"/><path d="M46 64h6v8" stroke="white" stroke-width="2" opacity=".9"/><path d="M0 102h96" stroke="currentColor" opacity=".2"/></svg>
+            </span>
+            <div class="project-name-container">
+                <span class="project-name v3-project-link" data-card-name>{{ p.name|default('') }}</span>
+                <span class="v3-project-caption" data-card-folder>{{ p.folder|default('') }}</span>
+                <div class="v3-project-meta">
+                    <span class="provider-badge" data-card-provider>{{ provider_name or p.engine|default('') }}</span>
+                    <span class="project-meta-info" data-card-status></span>
+                </div>
+            </div>
+        </div>
+        <div class="v3-project-meters">
+            {% for kind, key, count_key, hint, icon in [
+                ('translation','v3.projects.translation','v3.projects.dialoguesCount','v3.projects.translationHint','play'),
+                ('review','v3.projects.dialogueReview','v3.projects.dialoguesCount','v3.projects.dialogueReviewHint','document'),
+                ('tasks','v3.tasks.heading','v3.projects.tasksCount','v3.projects.tasksHint','check')
+            ] %}
+            {% set meter = progress.get(kind, {'done':0,'total':0,'percent':0}) %}
+            <div class="v3-project-meter" data-project-meter="{{ kind }}">
+                <span class="v3-project-meter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{% if icon == 'play' %}<path d="m9 6 9 6-9 6Z" fill="currentColor" stroke="none"/>{% elif icon == 'document' %}<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h4M9 12h6M9 16h4"/>{% else %}<path d="m6 12 4 4 8-9"/>{% endif %}</svg></span>
+                <span class="v3-project-meter-label" data-i18n="{{ key }}" title="" data-i18n-title="{{ hint }}">{% if kind == 'translation' %}Translation{% elif kind == 'review' %}Dialogue review{% else %}Tasks{% endif %}</span>
+                <span class="project-progress-text">{{ meter.percent }}%</span>
+                <div class="project-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ meter.percent }}" data-i18n-aria-label="{{ key }}" aria-label="{{ kind }}"><div class="project-progress-fill" style="width:{{ meter.percent }}%"></div></div>
+                <span class="v3-project-meter-count" data-count-key="{{ count_key }}">{{ meter.done }} / {{ meter.total }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="project-controls">
+            <span class="btn-editor btn-editor-primary v3-project-open" data-project-action="editor"><span data-i18n="v3.projects.openProject">Open project</span><span aria-hidden="true">→</span></span>
+        </div>
+    </a>
+    {% if user_role == 'admin' %}<button type="button" class="v3-project-delete" data-project-action="delete" aria-label="Delete" data-i18n-aria-label="common.delete" title="Delete" data-i18n-title="common.delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>{% endif %}
+</article>
+{%- endmacro %}

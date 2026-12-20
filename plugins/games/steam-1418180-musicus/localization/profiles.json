@@ -1,0 +1,1834 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-v1",
+      "version": "1.0.0",
+      "name": "MUSICUS! — English dialogue, voice groups and graphics",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "12,385 editable English messages, 7,501 native voice links in 31 groups, and 2,141 BMP images. CP932 and original controls required. Two opaque SCE resources and runtime outside scope.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:sce",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-v2",
+      "version": "1.1.0",
+      "name": "MUSICUS! — English dialogue, native IDs, graphics and voice settings",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "12,385 messages, 7,501 source character-number bindings, 2,141 native images and 32 editable voice settings labels. Original actor-number controls and neighboring configuration bytes are preserved.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:sce",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-voice-settings",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-config-v1"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-settings.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:voice-settings-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-v3",
+      "version": "1.2.0",
+      "name": "MUSICUS! — English dialogue and native character aliases",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native character aliases, English dialogue, BMP images and fixed voice settings and track labels.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v2"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-and-track-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-v4",
+      "version": "1.3.0",
+      "name": "MUSICUS! — English dialogue and native character aliases",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native character aliases, English dialogue, BMP images and fixed voice settings and track labels. Adds six source-pinned confirmation and music status labels.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v3"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-track-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-graphics-routine-voices",
+      "version": "1.5.0",
+      "name": "MUSICUS! — English dialogue and three additional source-linked voices",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native character aliases, English dialogue, BMP images and fixed voice settings and track labels. Adds six source-pinned confirmation and music status labels.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols-graphics-routines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v3"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-track-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-prepared-ending-credits",
+      "version": "1.6.0",
+      "name": "MUSICUS! — English dialogue and four prepared ending credit windows",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native character aliases, English dialogue, BMP images and fixed voice settings and track labels. Adds six source-pinned confirmation and music status labels. Includes four optional, exact-stock MPEG credit picture windows.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols-graphics-routines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v3"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-track-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_a.mpg",
+          "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 201078788,
+              "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_a.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_b.mpg",
+          "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 252776452,
+              "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_b.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_c.mpg",
+          "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 382652420,
+              "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_c.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_d.mpg",
+          "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 229523460,
+              "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_d.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-prepared-adjacent-ending-credits",
+      "version": "1.7.0",
+      "name": "MUSICUS! — English and prepared adjacent ending-credit pictures",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native character aliases, English dialogue, BMP images and fixed voice settings and track labels. Adds six source-pinned confirmation and music status labels. Includes four optional, exact-stock MPEG credit picture windows. This manual option also admits the exact adjacent ed_b credit pair at zero-based frames 5950–5951.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols-graphics-routines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v3"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-track-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_a.mpg",
+          "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 201078788,
+              "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_a.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_b.mpg",
+          "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 252776452,
+              "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_b.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_c.mpg",
+          "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 382652420,
+              "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_c.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_d.mpg",
+          "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 229523460,
+              "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_d.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-direct-use-labels",
+      "version": "1.8.0",
+      "name": "MUSICUS! — English static scope and direct UI labels",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact prior English static scope and 18 additional fixed direct-use interface labels.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-symbols-graphics-routines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-character-symbols-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "resource_musicus_direct_ui:fixed-ui-direct-use",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-ui-direct-use-v1"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "resource_musicus_direct_ui:direct-use-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-direct-use-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-cast-display-names",
+      "version": "1.9.0",
+      "name": "MUSICUS! — English dialogue with verified cast names",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Opt-in names for 30 native speaker roles and two proven unvoiced Kei lines. The shared MOB/UNI role remains visible.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-character-display-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-exact-cast-display-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  },
+                  "display_names": {
+                    "00": "Mikazuki Hanai",
+                    "01": "Yako Ozaki",
+                    "02": "Meguru Kosaka",
+                    "03": "Kyoka Tazaki",
+                    "04": "Kaneda",
+                    "05": "Fuga Takahashi",
+                    "06": "Mirai Sato",
+                    "07": "Ryuichi Murata",
+                    "08": "Korekiyo Hanai",
+                    "09": "Yagihara",
+                    "10": "Naomi",
+                    "11": "Shusaku Tsushima",
+                    "12": "Rei Tamura",
+                    "13": "Shinozaki",
+                    "14": "Mizumura",
+                    "15": "Kisa",
+                    "16": "Daisuke Torii",
+                    "17": "Shuhei Nideh",
+                    "18": "Kota Higaki",
+                    "19": "Kaori",
+                    "20": "Ogawa",
+                    "21": "Toyosawa",
+                    "22": "Takahashi-kun",
+                    "23": "Toriyama",
+                    "24": "Yamamoto",
+                    "25": "Shu Asakawa",
+                    "26": "Rin Sawamura",
+                    "27": "Yoshizawa",
+                    "28": "Hoshizaki",
+                    "29": "Sumi Kishima"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "resource_musicus_direct_ui:fixed-ui-direct-use",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-ui-direct-use-v1"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "resource_musicus_direct_ui:direct-use-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-direct-use-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-narrated-roles",
+      "version": "1.10.0",
+      "name": "MUSICUS! — EN cast and narrated supporting roles",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Manual English profile. Keeps the 1.9 text, images and UI. In eight shared voice records the narrator names the speaker or relationship. The other 396 keep MOB/UNI.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-narrated-roles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-exact-cast-display-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  },
+                  "display_names": {
+                    "00": "Mikazuki Hanai",
+                    "01": "Yako Ozaki",
+                    "02": "Meguru Kosaka",
+                    "03": "Kyoka Tazaki",
+                    "04": "Kaneda",
+                    "05": "Fuga Takahashi",
+                    "06": "Mirai Sato",
+                    "07": "Ryuichi Murata",
+                    "08": "Korekiyo Hanai",
+                    "09": "Yagihara",
+                    "10": "Naomi",
+                    "11": "Shusaku Tsushima",
+                    "12": "Rei Tamura",
+                    "13": "Shinozaki",
+                    "14": "Mizumura",
+                    "15": "Kisa",
+                    "16": "Daisuke Torii",
+                    "17": "Shuhei Nideh",
+                    "18": "Kota Higaki",
+                    "19": "Kaori",
+                    "20": "Ogawa",
+                    "21": "Toyosawa",
+                    "22": "Takahashi-kun",
+                    "23": "Toriyama",
+                    "24": "Yamamoto",
+                    "25": "Shu Asakawa",
+                    "26": "Rin Sawamura",
+                    "27": "Yoshizawa",
+                    "28": "Hoshizaki",
+                    "29": "Sumi Kishima"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "resource_musicus_direct_ui:fixed-ui-direct-use",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-ui-direct-use-v1"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "resource_musicus_direct_ui:direct-use-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-direct-use-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_musicus_localization:windows-steam-1418180-yox-en-source-roles",
+      "version": "1.11.0",
+      "name": "MUSICUS! (English, source-linked speakers)",
+      "engine": "ADV+++ plain YOX / SCE v16 / BMP",
+      "edition": "Windows Steam app 1418180; exact local archives; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Steam English messages and BMP graphics, with voice and music settings. Only an explicit primary role is shown. Unresolved shared, unvoiced and conflicting cues remain unassigned. Four original MPEG endings are passed through unchanged.",
+      "sources": [
+        {
+          "name": "base/script_en.dat",
+          "sha256": "432b2022cbd5e2f98bbb0dbc5512a1d9fbc74dca0cf21237be70982deb2255f9",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "scripts/*.sce",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-sce-source-roles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "advppp-musicus-sce-v16-cp932-exact-cast-display-v1",
+                  "character_aliases": {
+                    "00": "MIK",
+                    "01": "YAK",
+                    "02": "MEG",
+                    "03": "KYO",
+                    "04": "KAN",
+                    "05": "FUG",
+                    "06": "MIR",
+                    "07": "RYU",
+                    "08": "HAN",
+                    "09": "YAG",
+                    "10": "NAO",
+                    "11": "SHU",
+                    "12": "REI",
+                    "13": "SIN",
+                    "14": "MIZ",
+                    "15": "KIS",
+                    "16": "TOR",
+                    "17": "NIR",
+                    "18": "HIG",
+                    "19": "KAO",
+                    "20": "KUR",
+                    "21": "MIS",
+                    "22": "TAK",
+                    "23": "TRY",
+                    "24": "YAM",
+                    "25": "ASA",
+                    "26": "RIN",
+                    "27": "YOS",
+                    "28": "HOS",
+                    "29": "SUM",
+                    "30": "MOB/UNI"
+                  },
+                  "display_names": {
+                    "00": "Mikazuki Hanai",
+                    "01": "Yako Ozaki",
+                    "02": "Meguru Kosaka",
+                    "03": "Kyoka Tazaki",
+                    "04": "Kaneda",
+                    "05": "Fuga Takahashi",
+                    "06": "Mirai Sato",
+                    "07": "Ryuichi Murata",
+                    "08": "Korekiyo Hanai",
+                    "09": "Yagihara",
+                    "10": "Naomi",
+                    "11": "Shusaku Tsushima",
+                    "12": "Rei Tamura",
+                    "13": "Shinozaki",
+                    "14": "Mizumura",
+                    "15": "Kisa",
+                    "16": "Daisuke Torii",
+                    "17": "Shuhei Nideh",
+                    "18": "Kota Higaki",
+                    "19": "Kaori",
+                    "20": "Ogawa",
+                    "21": "Toyosawa",
+                    "22": "Takahashi-kun",
+                    "23": "Toriyama",
+                    "24": "Yamamoto",
+                    "25": "Shu Asakawa",
+                    "26": "Rin Sawamura",
+                    "27": "Yoshizawa",
+                    "28": "Hoshizaki",
+                    "29": "Sumi Kishima"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/ui_en.dat",
+          "sha256": "deea71fe43852d4fe08e42bb3ce51c86a7ac6ff802ea042b8220c00c8ff5ad9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/graphic_en.dat",
+          "sha256": "e6bb0702d9a7e4f419d83d317e8bc8eaace8fec7dc2fa3fa8e7eae6c8590dd94",
+          "archive": {
+            "codec_id": "vn_yox_plain:yox",
+            "version": "1.0.0",
+            "config": {
+              "variant": "advppp-yox-terminal-zlib-key-zero-v1",
+              "kind": "image"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_yox_plain:bmp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/config_en.dat",
+          "sha256": "095b49c9ce9516c595180b5b32f28d4cfab8ea725b425aca75f272de075d46ad",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-fixed-ui-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-plain-yox-fixed-en-ui-v3"
+            }
+          },
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "ui/voice-and-track-labels.txtcfg",
+              "codec": {
+                "codec_id": "vn_yox_plain:musicus-fixed-modal-ui-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "musicus-en-voice-track-modal-labels-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_a.mpg",
+          "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 201078788,
+              "sha256": "df5ac5600618a8f43e578992d65ace6f3f7b7d68bf741503c8c5fb533084de9f"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_a.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_b.mpg",
+          "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 252776452,
+              "sha256": "4eedbf23cb8cbfd4d21356cdd59dfed57f4983a6e70e871ee882c695b9d366b3"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_b.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_c.mpg",
+          "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 382652420,
+              "sha256": "88e7691b2a5531dfb49f19fc3c4a3eef0cf7f2eb33cc25b1bcf03b0ebf132b72"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_c.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "base/movie/ed_d.mpg",
+          "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b",
+          "archive": {
+            "codec_id": "vn_yox_plain:musicus-mpeg-ending-original",
+            "version": "1.0.0",
+            "config": {
+              "variant": "musicus-mpeg1-fixed-ending-v1",
+              "size": 229523460,
+              "sha256": "c085f844455886f5e66fbf037da96abebd0c1756a750a8d49057771cad9c911b"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "base/movie/ed_d.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vn_circus_crx",
+  "name": "Circus — explicit CRXG graphics and MES scripts",
+  "version": "1.9.0",
+  "api_version": 2,
+  "min_sdk": "2.27.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Independent explicit CRXG compression2/direct or indexed256 and compression3/count1/opaque-record/compressed-extent variants. Preserved prefixes, palette-limited edits and stable atlas tiles. Includes exact Nightshade and Dal Segno MES dialogue variants.",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_circus_crx:nightshade-mes",
+    "vn_circus_crx:dal-segno-mes",
+    "vn_circus_crx:nightshade-mes-choices",
+    "vn_circus_crx:nightshade-mes-menu",
+    "vn_circus_crx:dal-segno-source-ui-and-choices",
+    "vn_circus_crx:nightshade-mes-choices-pl",
+    "vn_circus_crx:nightshade-mes-menu-pl",
+    "vn_circus_crx:nightshade-mes-literal-name-boxes"
+  ],
+  "archive_codecs": [
+    "vn_circus_crx:loose",
+    "vn_circus_crx:dal-segno-ending-pck",
+    "vn_circus_crx:dal-segno-independent-sprite-archive"
+  ],
+  "image_codecs": [
+    "vn_circus_crx:crxg",
+    "vn_circus_crx:dal-segno-independent-sprite",
+    "vn_circus_crx:nightshade-bitmap-font"
+  ]
+}

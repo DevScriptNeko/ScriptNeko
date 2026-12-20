@@ -1,0 +1,14 @@
+{
+  "id": "vn_advhd_plain",
+  "name": "AdvHD — plain WillV2 image transport",
+  "version": "1.1.0",
+  "api_version": 2,
+  "min_sdk": "2.20.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Independent strict WillV2 transport with PNG and qualified PNAP layers. Scripts remain opaque; optional profiles specify exact sources and limitations.",
+  "capabilities": ["archive_codecs", "image_codecs"],
+  "archive_codecs": ["vn_advhd_plain:will-v2", "vn_advhd_plain:will-v2-pnap", "vn_advhd_plain:wings-grouped-pnap"],
+  "image_codecs": ["vn_advhd_plain:raster", "vn_advhd_plain:pnap"],
+  "settings": {}
+}

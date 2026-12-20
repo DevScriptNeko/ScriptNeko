@@ -1,0 +1,1496 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ever17_en_ui:english-mes-sc3-art",
+      "version": "1.0.0",
+      "name": "Ever17 - English dialogue, SC3 interface and graphics",
+      "engine": "MAGES MPK 2.0, MES English, SC3, PNG and WebP",
+      "edition": "Windows Steam app 2392500 build 18121027",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact English MES build including source speaker names, static art and 62 supplemental SC3 interface fields. Keep protected native tokens intact. Scenario labels require fixed widths. Some UI labels originate in Japanese. No new fonts.",
+      "sources": [
+        {
+          "name": "Data/achievement.mpk",
+          "sha256": "5971d0e27930c6fe5f91dab8f6b138bc0018df31bcedbedb7b6b89757e500f0f",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/bg.mpk",
+          "sha256": "44838eab13b924676eac1bc5b0f35900a09f38c773972f6688d85df6c43387ec",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_ever17_local:webp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/bg_cht.mpk",
+          "sha256": "0e5e92bf98e9a9d3613c38de74494c19dbb70cb999cad92e8949e40f829ba1e9",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_ever17_local:webp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/bg_eng.mpk",
+          "sha256": "cf2bfb3de3db73ecc4e02fd8438e88529c84d8a53c4cc6e3916bcade5a8bbf5a",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_ever17_local:webp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/bg_jpn.mpk",
+          "sha256": "ebfc2251230d3c4c05c88725bf1522f0cf89284f5cbf155d4b12031c0e74e915",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_ever17_local:webp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/chara.mpk",
+          "sha256": "3750f2f16dac4e37745c2fb1955ece4f6d0a9ea2513a527d6e9b82914d1e4d59",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_ever17_local:webp",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/mask.mpk",
+          "sha256": "9363c134feda0f4a9e51c418bf8cd587861d19e24736fc34624e5325dddf63ef",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/system.mpk",
+          "sha256": "3d8ba4613986d78666258a4d4098430f08d2193679d6426dbf572bd3027cc9f5",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/system_cht_win.mpk",
+          "sha256": "de0a7244efae4ba29b0f3f2ba5873cd661318789f2764a5faaa1d96c627d4a71",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/system_eng_win.mpk",
+          "sha256": "dec09f5cfd643a79146a402d4530356a88dde565e00afecba238adb63e2d42ec",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/system_jpn_win.mpk",
+          "sha256": "ad9648f3c61aa6caa7b9b000d3795bb8fd9f0bd9e17d7e79497a7a4eedf8e324",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_mages_container:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/mes01.mpk",
+          "sha256": "f681e231610c1a24eb1585b837fe08ae97fc850648db0202f6abf5151c39ea5a",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "_startup.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "_system.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "clrflg.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "macrosys2.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_01_op00.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_02_tk01.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_03_tk02a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_04_tk02b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_05_tk03.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_06_tk04a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_07_tk04b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_08_tk04c.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_09_tkbad.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_10_tt05a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_11_tt05b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_12_tt06a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_13_tt06b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_14_tt07.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_15_ts05a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_16_ts05b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_17_ts06a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_18_ts06b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_19_ts07.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_20_sk01a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_21_sk01b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_22_sk02a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_23_sk02b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_24_sy03.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_25_sy04.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_26_sy05.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_27_sy06.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_28_sy07.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_29_sybad.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_30_syepl.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_31_ss03.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_32_ss04.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_33_ss05.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_34_ss06.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_35_ss07.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_36_ssbad.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_37_ssepl.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_38_cc1a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_39_cc1b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_40_cc1c.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_41_cc2a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_42_cc2b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_43_cc2c.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_44_cc2d.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_45_cc2e.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_46_cc3a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_47_cc3b.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_48_cc3c.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_49_cc4a.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_50_bw01.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "e17_51_bw02.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            },
+            {
+              "pattern": "zzzz.msb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_local:english-mes-expanded",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-mes-english-preserved-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Data/script.mpk",
+          "sha256": "82b45820d275baa8547fea5d160c2890ae8464c62b60c76b12b2646e4d1b5583",
+          "archive": {
+            "codec_id": "vn_mages_container:mpk",
+            "version": "1.0.0",
+            "config": {
+              "variant": "mpk-2.0-raw-aligned2048-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "_startup.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-startup-system-message-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_01_op00.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_02_tk01.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_03_tk02a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_04_tk02b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_05_tk03.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_06_tk04a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_07_tk04b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_08_tk04c.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_09_tkbad.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_10_tt05a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_11_tt05b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_12_tt06a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_13_tt06b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_14_tt07.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_15_ts05a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_16_ts05b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_17_ts06a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_18_ts06b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_19_ts07.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_20_sk01a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_21_sk01b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_22_sk02a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_23_sk02b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_24_sy03.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_25_sy04.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_26_sy05.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_27_sy06.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_28_sy07.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_29_sybad.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_30_syepl.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_31_ss03.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_32_ss04.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_33_ss05.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_34_ss06.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_35_ss07.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_36_ssbad.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_37_ssepl.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_38_cc1a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_39_cc1b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_40_cc1c.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_41_cc2a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_42_cc2b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_43_cc2c.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_44_cc2d.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_45_cc2e.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_46_cc3a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_47_cc3b.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_48_cc3c.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_49_cc4a.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_50_bw01.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            },
+            {
+              "pattern": "e17_51_bw02.scx",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "resource_ever17_sc3:supplemental-sc3-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ever17-18121027-scenario-selection-label-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

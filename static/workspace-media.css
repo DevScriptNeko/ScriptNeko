@@ -1,0 +1,200 @@
+
+/* Action status belongs next to the button, and stays available when the menu closes. */
+#game-apply-menu {width:min(380px,calc(100vw - 24px)); gap:10px;}
+#game-apply-folder-name, #game-launch-name {white-space:normal; overflow-wrap:anywhere; color:var(--text); font-weight:600;}
+#game-apply-status, #game-launch-status {font-size:14px; font-weight:500; color:var(--text);}
+#game-apply-status[data-error], #game-launch-status[data-error] {color:var(--red);font-weight:650;}
+#game-apply-meter {inset-block:auto max(16px,env(safe-area-inset-bottom)); width:min(340px,calc(100vw - 32px)); padding:16px; gap:10px; border-inline-start:4px solid var(--primary);}
+#game-apply-meter small {font-size:14px; color:var(--text); font-weight:600;}
+#game-apply-meter progress {height:12px; order:1;}
+#game-apply-meter #game-apply-cancel {min-height:38px; order:2; font-size:14px;}
+#game-apply-meter[data-error] {border-inline-start-color:var(--red);}
+#game-apply-meter[data-error] small {color:var(--red);}
+#game-apply-meter[data-phase="completed"]:not([data-error]) {border-inline-start-color:var(--green);}
+#game-apply-meter[data-phase="cancelled"] progress, #game-apply-meter[data-error] progress {display:none;}
+@media (max-width:740px) {
+  #game-apply-meter {inset-block:max(8px,env(safe-area-inset-top)) auto; inset-inline:12px; width:auto;}
+}
+#editor-download-choice #native-game-export-status {display:block; padding:12px 0; font-size:15px; font-weight:600;}
+#editor-download-choice #native-game-export-status[hidden] {display:none;}
+#editor-download-choice .native-game-export-toggle {display:flex; align-items:center; justify-content:space-between;}
+#editor-download-choice .native-game-export-toggle::-webkit-details-marker {display:none;}
+
+/* Packages and transfer feedback */
+[data-project-packages] .sn-package-grid > section > .form-help,
+[data-project-packages] .sn-package-upload-hint {
+    margin:10px 0 15px; font-size:14px; color:var(--text); line-height:1.55;
+}
+[data-project-packages]:is([data-import-first],[data-no-projects]) .sn-package-import {order:-1;}
+[data-project-packages][data-no-projects] .sn-package-grid > section:not(.sn-package-import) {display:none;}
+[data-project-packages][data-no-projects] .sn-package-grid {grid-template-columns:1fr;}
+[data-package-operation] {scroll-margin-block:14px;}
+[data-project-packages] [data-package-operation]:not([hidden]) {padding:20px; border-inline-start:4px solid var(--primary);}
+[data-project-packages] [data-package-operation][data-warning] {border-inline-start-color:var(--red);}
+[data-project-packages] [data-package-operation][data-warning] [data-package-status] {color:var(--red);}
+[data-package-status] {font-size:15px; line-height:1.45; font-weight:600; margin-block:8px 12px;}
+[data-project-packages] [data-package-progress]:not([hidden]) {height:14px;}
+[data-project-packages] [data-package-warnings]:not([hidden]) {
+    background:var(--red-bg); color:var(--red); border:1px solid var(--red-line);
+    padding:12px 12px 12px 30px; border-radius:9px; margin:14px 0 0; font-size:14px; font-weight:600;
+}
+[data-project-packages] .sn-package-transcript {
+    white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); font-size:14px;
+    background:var(--surface-2); padding:12px; border-radius:10px; margin-bottom:12px;
+}
+[data-package-ai-list] summary {padding-block:8px;}
+[data-project-packages] [hidden] {display:none!important;}
+@media (max-width:760px){
+    [data-project-packages]:has([data-package-operation]:not([hidden])) > .sn-package-grid {order:1;}
+    [data-project-packages] .sn-settings-actions [data-package-download],
+    [data-project-packages] .sn-settings-actions [data-package-open] {order:-1;}
+}
+
+/* Patch builder. Keep the actual release progress separate from the preview. */
+#game-patch-dialog .sn-game-patch-banner-input {position:relative;}
+#game-patch-dialog .sn-game-patch-banner-input input[type=file] {position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);}
+#game-patch-dialog .sn-patch-picker {justify-self:start; cursor:pointer; padding:9px 14px; border:1px solid var(--border); background:var(--surface-2);border-radius:8px; color:var(--text); font-weight:600;}
+#game-patch-dialog .sn-game-patch-banner-input:focus-within .sn-patch-picker {outline:2px solid var(--primary);}
+#game-patch-dialog .sn-game-patch-banner-input:has(input[aria-invalid=true]) .sn-patch-picker,
+#game-patch-extra-list input[aria-invalid=true] {border:2px solid var(--red);background:var(--red-bg);}
+#game-patch-dialog output {font-size:13px;font-weight:600;overflow-wrap:anywhere;}
+#game-patch-dialog output:empty {display:none;}
+#game-patch-extra-list {padding:4px;}
+#game-patch-extra-status, #game-patch-dialog .sn-game-patch-preview-title, #game-patch-dialog .sn-game-patch-fields small {font-size:13px;}
+#game-patch-dialog .sn-game-patch-status p {font-size:14px;line-height:1.45;color:var(--text);font-weight:550;}
+#game-patch-dialog .sn-game-patch-status p[data-error] {color:var(--red);font-weight:650;}
+#game-patch-dialog .sn-game-patch-status progress {height:16px;accent-color:var(--primary);}
+#game-patch-dialog .sn-game-patch-status:has(progress:not([hidden])) p {font-size:16px;}
+#game-patch-dialog .sn-game-patch-footer:has([data-error]) {border-top:2px solid var(--red); background:var(--red-bg);}
+#game-patch-dialog:has(#game-patch-progress:not([hidden])) .sn-game-patch-preview-progress {visibility:hidden;}
+#game-patch-dialog:has(#game-patch-download:not([hidden])) #game-patch-create {background:var(--surface);color:var(--text);border-color:var(--border);}
+#game-patch-dialog[data-unavailable] .sn-game-patch-footer {order:-1;}
+#game-patch-dialog[data-unavailable] .sn-game-patch-header {order:-2;}
+#game-patch-dialog[data-unavailable] .sn-game-patch-body {opacity:.72;}
+#game-patch-error-details summary {font-size:14px;}
+#game-patch-error-text {font-size:13px;}
+@media (min-width:800px) and (min-height:720px) {
+  #game-patch-dialog .sn-game-patch-preview {position:sticky;top:0;align-self:start;}
+}
+
+#game-apply-meter .sn-meter-dismiss {display:none;}
+#game-apply-meter:is([data-error],[data-phase="completed"],[data-phase="cancelled"]) {
+    grid-template-columns:minmax(0,1fr) 32px;align-items:center;
+}
+#game-apply-meter:is([data-error],[data-phase="completed"],[data-phase="cancelled"]) .sn-meter-dismiss {
+    display:grid;place-items:center; grid-row:1;grid-column:2; height:32px; padding:0; font-size:20px;
+}
+#game-apply-meter :is(progress,#game-apply-cancel) {grid-column:1/-1;}
+
+/* Task list, board, editor and discussion. */
+.v3-app #tasks-list-view .v3-tasks-toolbar { padding-inline-end: 28px; }
+.v3-app #tasks-list-view #tasks-list-body .tasks-empty { grid-column:1/-1; margin:0; text-align:center; font-size:16px; color:var(--text); padding:24px; }
+.v3-app #tasks-list-view #tasks-list-body.has-task-error { display:block; min-height:0; padding:16px; color:var(--danger,#b62543); font-weight:600; }
+.v3-app #tasks-list-view #tasks-list-body.has-task-error + #tasks-pagination { justify-content:flex-start; padding-top:0; }
+.v3-app #tasks-list-view #tasks-jump { display:none; }
+.v3-app #tasks-list-view .tasks-board-column .task-card { width:100%; min-width:0; }
+.v3-app #tasks-list-view .tasks-board-column .v3-task-title-line strong { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; white-space:normal; overflow:hidden; overflow-wrap:anywhere; }
+@container task-list (min-width:761px) {
+    .v3-app #tasks-list-view :is(.task-table-header,.sn-task-list-row) { grid-template-columns:22px minmax(112px,2fr) minmax(118px,1.05fr) minmax(155px,1.25fr) minmax(88px,1.15fr) minmax(70px,.85fr) minmax(68px,1fr) 32px; gap:7px; padding-inline:10px; }
+}
+@container task-list (max-width:760px) {
+    .v3-app #tasks-list-view .v3-tasks-toolbar { padding-inline-end:0; }
+    .v3-app #tasks-list-view .v3-tasks-toolbar select { padding-inline:4px; font-size:13px; }
+    .v3-app #tasks-list-view #tasks-jump:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px; margin-block:8px; }
+    .v3-app #tasks-list-view #tasks-jump .btn-editor { flex:auto; padding-inline:5px; font-size:12px; min-height:44px; }
+    .v3-app #tasks-list-view .sn-task-list-row .sn-task-control-wrap select { padding-inline:5px; font-size:13px; }
+    .v3-app #tasks-list-view .sn-task-control-wrap :is(svg,.sn-task-status-dot) { display:none; }
+}
+.v3-app #tasks-modal:has(.sn-task-form-overlay:not([style*="display:none"]):not([style*="display: none"])) { overflow:hidden; }
+.v3-app #tasks-modal .sn-task-form-dialog { box-sizing:border-box; padding-bottom:0; scroll-padding-block:20px 96px; }
+.v3-app #tasks-modal .sn-task-form-dialog .tasks-form-actions { position:sticky; bottom:0; z-index:3; background:var(--surface); padding-block:14px; }
+.v3-app #tasks-modal .sn-task-form-close { min-width:40px; min-height:40px; font-size:22px; }
+.v3-app #tasks-modal .sn-task-form-dialog input[aria-invalid=true] { border-color:var(--danger,#bf263b); outline-color:var(--danger,#bf263b); }
+.v3-app #tasks-modal .sn-task-warning { color:var(--danger,#bf263b); font-size:14px; font-weight:600; }
+.v3-app #tasks-modal :is(.sn-task-warning,#tasks-saved):empty, .v3-app #tasks-checklist-summary[hidden]+small { display:none; }
+.v3-app #tasks-modal #tasks-saved { margin:0; padding:8px 12px; background:var(--primary-soft); color:var(--text); font-weight:600; }
+.v3-app #tasks-modal #tasks-new-context { font-size:14px; text-decoration:none; padding:10px; border-radius:8px; background:var(--primary-soft); color:var(--text); }
+.v3-app #tasks-modal #tasks-checklist-summary+small { font-size:13px; line-height:1.4; }
+.v3-app #tasks-modal #tasks-attachments-status { margin-block:12px; }
+.v3-app #tasks-modal #tasks-activity-list .v3-task-history-chip { padding:5px 8px; font-size:12px; white-space:normal; }
+.v3-app #tasks-modal #tasks-activity-list .v3-task-history-time,.v3-app #tasks-modal .v3-task-history-footer { font-size:13px; }
+.v3-app #tasks-modal #tasks-detail-view .v3-task-discussion-header { position:sticky; top:0; z-index:2; justify-content:center; background:var(--surface); padding:4px; }
+#v3-editor-panel.sn-editor-workspace #entry-tasks .sn-entry-task-title { white-space:normal; overflow-wrap:anywhere; font-size:max(13px,calc(13 * var(--sn-unit,1px))); }
+#v3-editor-panel.sn-editor-workspace #entry-tasks .task-status-badge { font-size:max(12px,calc(12 * var(--sn-unit,1px))); }
+@media (max-width:650px) {
+    .v3-app #tasks-modal #tasks-detail-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .v3-app #tasks-modal #tasks-detail-tabs [role=tab] { justify-content:center; padding-inline:2px; }
+    .v3-app #tasks-modal #tasks-detail-view #tasks-comments-pagination { gap:3px; flex-wrap:wrap; font-size:13px; }
+}
+
+/* Conversation feedback stays with the failed message. */
+.v3-app .sn-chat-window .chat-msg .chat-msg-time { color:inherit; font-size:12px; opacity:1; margin-top:5px; }
+.v3-app .sn-chat-window .sn-chat-send-error { color:var(--danger,#b42039); font-size:14px; padding:8px 12px; margin:0; flex:none; overflow-wrap:anywhere; }
+.v3-app #managegroup-delete-btn:enabled { color:var(--danger,#ba203d); border:1px solid currentColor; background:var(--surface); opacity:1; }
+.v3-app #draw-modal #draw-zoom[aria-pressed=true] { color:white; background:var(--primary); }
+@media (max-width:1024px) { .v3-app #draw-modal #draw-zoom { display:none; } }
+
+/* Local integration setup */
+#hook-settings-modal .sn-luna-setup.is-installed #luna-select-folder { color:var(--text) !important; background:var(--surface) !important; min-height:36px; border:1px solid var(--primary); font-size:14px; }
+#hook-settings-modal #luna-install-status.is-error { display:block; font-size:15px; font-weight:650; color:var(--danger,#b82040); padding:10px; background:color-mix(in srgb,currentColor 8%,transparent); border-inline-start:4px solid currentColor; }
+#hook-settings-modal .sn-luna-manual-actions p { flex:1 0 100%; margin:0; color:var(--text); font-size:14px; line-height:1.55; }
+@media (max-width:520px) { #hook-settings-modal #launch-luna-exec::placeholder { font-size:12px; } }
+
+.v3-app #tasks-list-view .sn-task-control-wrap[data-control=category] svg { display:none; }
+.v3-app #tasks-list-view .sn-task-control-wrap[data-control=category] select { padding-inline:5px; }
+@container task-list (max-width:520px) {
+    .v3-app #tasks-list-view .sn-task-selection-tools { flex:0 1 auto; margin-inline-start:auto; }
+    .v3-app #tasks-list-view .sn-task-list-tools { gap:3px; }
+    .v3-app #tasks-list-view .sn-task-list-row .sn-task-list-category { grid-column:1/-1; }
+}
+.v3-app:has(#tasks-new-view:not([style*="display"]),#tasks-edit-view:not([style*="display"])) { overflow:hidden; }
+.sn-package-picker { position:relative; display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-height:46px; border:1px solid var(--border); border-radius:9px; padding:8px 12px; color:var(--text); background:var(--surface-2); overflow:hidden; }
+.sn-package-picker strong { overflow-wrap:anywhere; }
+.sn-package-picker input[type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.sn-package-picker:focus-within { outline:2px solid var(--primary); }
+.sn-package-picker:has(:disabled) { opacity:.65; }
+#game-patch-create[data-i18n="gamePatch.retryRuntime"] { color:var(--text); background:var(--surface); border:1px solid currentColor; }
+
+@media (max-width:680px) {
+    .v3-app #overlay-settings-menu:popover-open { position:fixed; inset:auto 12px 12px !important; width:auto; max-width:none; margin:0; }
+}
+
+/* Gallery, import feedback, versions and preview. */
+#graphics-workspace-content .sn-graphics-import-card small, #graphics-workspace-content .sn-graphics-import-card>span:not(.sn-graphics-import-plus) { font-size:13px; line-height:1.5; }
+#graphics-workspace-content .sn-graphics-empty, #graphics-ai-panel .sn-ai-team-empty { font-size:15px; color:var(--text); line-height:1.55; padding:16px; }
+#graphics-ai-panel:has(#ai-team-runs-count) .sn-settings-card-head:has([data-i18n="graphicsAI.workflow"]) [data-automation-open] { display:none; }
+#graphics-quick-actions #graphics-status-shortcuts { flex-wrap:wrap; gap:5px; overflow:visible; }
+#graphics-quick-actions #graphics-status-shortcuts button { font-size:12px; min-height:32px; flex:1 1 auto; }
+#graphics-workspace-content .sn-graphics-version-strip .sn-graphics-version-copy > :is(strong,span,small) { font-size:12px; overflow-wrap:anywhere; white-space:normal; line-height:1.3; }
+#graphics-workspace-content .sn-graphics-version-strip .sn-graphics-version-row { flex-basis:clamp(210px,42%,310px); height:auto; }
+#graphics-workspace-content .sn-preview-status:not(:empty) { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); background:var(--surface); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; font-weight:600; text-align:center; pointer-events:none; }
+#graphics-local-editor-status:is([data-i18n="graphics.localEditor.localOnly"],[data-i18n="graphics.localEditor.unavailable"]),
+#graphics-import-error:not(:empty), #graphics-import-dialog .sn-graphics-import-item:is([data-state="failed"],[data-state="uncertain"]) { color:var(--danger,#b82040); font-size:15px; line-height:1.45; padding:12px; border-inline-start:4px solid currentColor; background:color-mix(in srgb,currentColor 8%,transparent); }
+#graphics-import-error:empty, #graphics-local-editor-hint:has(~ #graphics-local-editor-status:is([data-i18n="graphics.localEditor.localOnly"],[data-i18n="graphics.localEditor.unavailable"])) { display:none; }
+#graphics-import-dialog .sn-graphics-picker { position:relative; display:block; padding:10px 12px; overflow:hidden; background:var(--primary-soft); border:1px solid var(--primary); border-radius:8px; font-size:15px; font-weight:600; text-align:center; }
+#graphics-import-dialog #graphics-import-files { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; opacity:0; }
+#graphics-import-dialog .sn-graphics-picker:focus-within { outline:2px solid var(--primary); }
+#graphics-import-dialog .sn-graphics-import-item, #graphics-import-dialog .sn-graphics-import-item > *, #graphics-import-dialog .sn-graphics-drop small { font-size:14px; color:inherit; line-height:1.45; overflow-wrap:anywhere; }
+@media (min-width:900px) {
+    #graphics-workspace-content #graphics-detail-view { padding-inline-end:30px; }
+    #graphics-details-pane #graphics-localization-disclosure[open] { padding-bottom:16px; }
+    #graphics-details-pane { scroll-padding-bottom:16px; }
+}
+
+#graphics-workspace-content #graphics-detail-meta { white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
+@media (min-width:901px) { #graphics-workspace-content #graphics-list-view { padding-inline-end:30px; } }
+html[data-theme="dark"] #graphics-local-editor-status:is([data-i18n="graphics.localEditor.localOnly"],[data-i18n="graphics.localEditor.unavailable"]),
+html[data-theme="dark"] #graphics-import-error:not(:empty),
+html[data-theme="dark"] #graphics-import-dialog .sn-graphics-import-item:is([data-state="failed"],[data-state="uncertain"]) { color:#ffb1b8; border-inline-start-color:#ff8599; }
+
+/* The executable picker stays inside the scrollable application menu. */
+#game-apply-menu #game-launch-menu:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+#game-apply-menu #game-launch-status { order:-1; color:var(--text); background:var(--primary-soft); padding:9px 11px; border-inline-start:3px solid var(--primary); border-radius:7px; line-height:1.45; }
+#game-apply-menu #game-launch-status:is([data-i18n="gameLaunch.state.launched"],[data-i18n="gameLaunch.state.selected"]) { background:color-mix(in srgb,#17b47d 14%,var(--surface)); border-inline-start-color:#149a69; }
+#game-apply-menu #game-launch-status[data-error] { background:color-mix(in srgb,#e53959 13%,var(--surface)); border-inline-start-color:#e53959; }
+#game-apply-menu #game-launch-menu .btn { color:var(--text); background:var(--surface-2); border:1px solid var(--border); min-height:40px; }
+#game-apply-menu #game-launch-menu .btn:not(:disabled):hover { background:var(--primary-soft); border-color:var(--primary); }
+#game-apply-menu #game-launch-menu :is(#game-launch-confirm,#game-launch-reconcile):not(:disabled) { background:#6441d9; border-color:#6441d9; color:white; }
+#game-apply-menu #game-launch-menu :is(#game-launch-confirm,#game-launch-reconcile):not(:disabled):hover { background:#5130c2; }
+#game-apply-menu #game-launch-menu button:disabled { opacity:.64; cursor:not-allowed; }
+@media (max-width:520px) { #game-apply-menu { max-width:100%; min-width:0; } }

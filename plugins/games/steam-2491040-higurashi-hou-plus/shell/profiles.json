@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_higurashi_hou_plus_shell:windows-steam-2491040-unsigned-x64-launcher-icons",
+      "version": "1.0.0",
+      "name": "Higurashi Hou+ — Windows launcher icons",
+      "engine": "Unsigned PE32+ fixed-size icon resources",
+      "edition": "Exact Windows x64 stock launcher for Steam app 2491040",
+      "description": "Edit the RGB colors in the nine icon components. Dimensions and alpha stay fixed.",
+      "source_locales": [
+        "en",
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "HigurashiEp10.exe",
+          "sha256": "ecccc7721046cba94d763156a2c96f8f703500b8b01c1b07d5dd9611ee7468d6",
+          "archive": {
+            "codec_id": "vn_higurashi_hou_plus_shell:icons-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "hou-plus-2491040-unsigned-x64-launcher-icons-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_higurashi_hou_plus_shell:icon-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

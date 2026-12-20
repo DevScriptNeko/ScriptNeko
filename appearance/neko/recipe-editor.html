@@ -1,0 +1,141 @@
+<div id="template-editor-modal" class="modal-overlay sn-settings-wizard sn-format-workspace">
+    <div class="modal modal-xl sn-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="recipe-editor-title">
+        <header class="modal-header sn-settings-wizard-head">
+            <div class="sn-format-heading">
+                <span class="sn-format-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v5h5M9 12h6M9 16h6M9 8h2"/></svg></span>
+                <div>
+                    <small class="sn-settings-eyebrow" data-i18n="v3.settingsDesign.formatsScope">File format</small>
+                    <h2 id="recipe-editor-title" class="modal-title" data-i18n="tpl.title">File format editor</h2>
+                    <p data-i18n="v3.formatEditor.intro">Teach Neko where dialogue lives and where translations should be written.</p>
+                </div>
+            </div>
+            <nav class="wizard-progress sn-settings-wizard-progress" role="tablist" aria-label="File format steps" data-i18n-aria-label="v3.settingsDesign.recipeSteps">
+                <button type="button" class="step active" id="step-indicator-1" role="tab" aria-selected="true" aria-controls="editor-step-1" onclick="navigateRecipeStep(1)"><span class="step-icon">1</span><span data-i18n="tpl.step.select">Sample</span></button>
+                <button type="button" class="step" id="step-indicator-2" role="tab" aria-selected="false" aria-controls="editor-step-2" onclick="navigateRecipeStep(2)" disabled><span class="step-icon">2</span><span data-i18n="tpl.step.mapping">Dialogue fields</span></button>
+                <button type="button" class="step" id="step-indicator-3" role="tab" aria-selected="false" aria-controls="editor-step-3" onclick="navigateRecipeStep(3)" disabled><span class="step-icon">3</span><span data-i18n="tpl.step.save">Check and save</span></button>
+            </nav>
+            <button type="button" class="modal-close" onclick="closeTemplateEditor()" aria-label="Close" data-i18n-aria-label="common.close">×</button>
+        </header>
+        <div id="template-editor-alert" class="sn-settings-status" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="modal-content sn-settings-wizard-content">
+            <section id="editor-step-1" class="editor-step active sn-settings-wizard-source" role="tabpanel" aria-labelledby="step-indicator-1">
+                <div class="sn-format-source-intro">
+                    <div><h3 data-i18n="v3.formatEditor.chooseSample">Start with a representative sample</h3><p class="sn-settings-helper" data-i18n="v3.settingsDesign.recipeSourceHint">Load a sample to map the dialogue fields. Previewing does not change the project.</p></div>
+                    <label class="sn-settings-field sn-settings-encoding" for="recipe-source-encoding"><span data-i18n="tpl.encoding">Sample encoding</span>
+                        <select class="form-select" id="recipe-source-encoding" onchange="changeRecipeSourceEncoding()">
+                            <option value="utf-8">UTF-8 / BOM</option><option value="cp1250">Windows-1250</option><option value="cp1252">Windows-1252</option>
+                            <option value="shift_jis">Shift JIS</option><option value="cp932">Windows-932</option>
+                            <option value="utf-16-le">UTF-16 LE</option><option value="utf-16-be">UTF-16 BE</option>
+                            <option value="utf-32-le">UTF-32 LE</option><option value="utf-32-be">UTF-32 BE</option><option value="iso-8859-1">ISO-8859-1</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="sn-settings-grid sn-format-source-grid">
+                    <section class="sn-settings-card" id="editor-server-selector">
+                        <header class="sn-settings-card-head"><div><h3 data-i18n="tpl.selectServerFile">File from a project</h3><p data-i18n="v3.formatEditor.projectSampleHint">Choose a project, then find a file by its path.</p></div></header>
+                        <div class="sn-settings-fields">
+                            <label class="sn-settings-field" for="editor-project-list"><span data-i18n="tpl.project">Project</span><select id="editor-project-list" class="form-select" onchange="onEditorProjectChange(this.value)"><option value="" data-i18n="tpl.selectProject">Choose a project</option></select></label>
+                            <label class="sn-settings-field" for="editor-file-list"><span data-i18n="tpl.file">File</span><select id="editor-file-list" class="form-select" disabled><option value="" data-i18n="tpl.projectFirst">Choose a project first</option></select></label>
+                        </div>
+                        <div class="sn-settings-actions"><button type="button" id="recipe-load-source" class="btn btn-primary" onclick="loadSelectedServerFileInternal()" data-i18n="tpl.load">Load</button></div>
+                    </section>
+                    <section class="sn-settings-card sn-format-local-source">
+                        <header class="sn-settings-card-head"><div><h3 data-i18n="v3.settingsDesign.localSample">File from your computer</h3><p data-i18n="v3.formatEditor.localFormats">JSON, XML / XLIFF, CSV, SC and Unity text dumps.</p></div></header>
+                        <button type="button" class="upload-zone sn-settings-upload" onclick="document.getElementById('sample-file-input').click()">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>
+                            <strong data-i18n="tpl.uploadFromPc">Choose a local sample</strong>
+                            <small data-i18n="v3.settingsDesign.localSampleHint">The file is used only for analysis and preview.</small>
+                        </button>
+                        <input type="file" id="sample-file-input" hidden onchange="analyzeSampleFile()">
+                    </section>
+                </div>
+                <aside class="sn-format-source-guide"><h4 data-i18n="v3.formatEditor.sampleGuideTitle">A useful sample contains a few different lines</h4><p data-i18n="v3.formatEditor.sampleGuide">Include dialogue IDs, speakers, and an existing translation if your format supports one. You can inspect multiple lines before saving.</p></aside>
+            </section>
+            <section id="editor-step-2" class="editor-step" role="tabpanel" aria-labelledby="step-indicator-2" style="display:none">
+                <nav id="recipe-pane-tabs" class="sn-format-pane-tabs" role="tablist" aria-label="Editor panels" data-i18n-aria-label="v3.formatEditor.panels">
+                    <button type="button" id="recipe-pane-tab-source" role="tab" aria-controls="recipe-source-pane" aria-selected="false" onclick="selectRecipePane('source')" data-i18n="v3.formatEditor.structureTab">Structure</button>
+                    <button type="button" id="recipe-pane-tab-fields" role="tab" aria-controls="recipe-fields-pane" aria-selected="true" onclick="selectRecipePane('fields')" data-i18n="v3.formatEditor.fieldsTab">Fields</button>
+                    <button type="button" id="recipe-pane-tab-preview" role="tab" aria-controls="recipe-preview-pane" aria-selected="false" onclick="selectRecipePane('preview')" data-i18n="tpl.preview">Preview</button>
+                </nav>
+                <div class="editor-split-view sn-settings-wizard-mapping sn-format-columns" data-active-pane="fields">
+                    <section id="recipe-source-pane" class="editor-panel left-panel sn-settings-card sn-format-pane" data-recipe-pane="source" aria-labelledby="recipe-source-title">
+                        <header class="sn-settings-card-head"><div><h3 id="recipe-source-title" data-i18n="v3.settingsDesign.sourceStructure">Source structure</h3><p data-i18n="v3.formatEditor.structureHint">Pick a field, then choose a value here.</p></div></header>
+                        <div class="sn-format-sample-bar" id="recipe-sample-bar" hidden>
+                            <span id="structure-type-badge" class="sn-format-type"></span>
+                            <span id="recipe-sample-name"></span>
+                            <span id="recipe-sample-encoding"></span>
+                            <button type="button" class="btn sn-settings-ghost" onclick="navigateRecipeStep(1)" data-i18n="v3.formatEditor.changeSample">Change sample</button>
+                        </div>
+                        <p id="recipe-pick-status" class="sn-format-pick-status" role="status" aria-live="polite"></p>
+                        <div id="recipe-tabular-settings" class="sn-format-tabular-settings" hidden></div>
+                        <div id="file-structure-tree" class="tree-view tree-container"></div>
+                    </section>
+                    <section id="recipe-fields-pane" class="editor-panel right-panel sn-settings-card sn-format-pane" data-recipe-pane="fields" aria-labelledby="recipe-fields-title">
+                        <header class="sn-settings-card-head"><span class="sn-format-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg></span><div><h3 id="recipe-fields-title" data-i18n="tpl.step.mapping">Dialogue fields</h3><p data-i18n="v3.formatEditor.fieldsHint">Type a field or path, or use the picker beside it.</p></div></header>
+                        <form id="template-recipe-form" onsubmit="event.preventDefault()"></form>
+                    </section>
+                    <section id="recipe-preview-pane" class="sn-settings-card sn-format-pane" data-recipe-pane="preview" aria-labelledby="recipe-preview-title">
+                        <header class="sn-settings-card-head">
+                            <span class="sn-format-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                            <div><h3 id="recipe-preview-title" data-i18n="v3.settingsDesign.readPreview">Read preview</h3><p data-i18n="v3.formatEditor.previewHint">This is how Neko reads the selected sample line.</p></div>
+                            <p id="recipe-preview-status" class="sn-format-preview-status" role="status" aria-live="polite"></p>
+                            <button type="button" id="recipe-preview-refresh" class="btn sn-settings-ghost" onclick="refreshRecipePreview()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-3l2 2M19 16a8 8 0 0 1-13 3l-2-2"/></svg><span data-i18n="v3.translator.refresh">Refresh</span></button>
+                        </header>
+                        <div class="sn-format-preview-table-wrap">
+                            <table id="recipe-preview-table" aria-labelledby="recipe-preview-title">
+                                <thead><tr><th scope="col">#</th><th scope="col" data-i18n="review.id">ID</th><th scope="col" data-i18n="v3.formatEditor.speakerColumn">Speaker</th><th scope="col" data-i18n="review.original">Original</th><th scope="col" data-i18n="v3.formatEditor.genderColumn">Gender</th></tr></thead>
+                                <tbody id="recipe-preview-rows"></tbody>
+                            </table>
+                        </div>
+                        <details class="sn-format-preview-details">
+                            <summary data-i18n="v3.formatEditor.previewDetails">Dialogue details</summary>
+                            <dl class="sn-format-preview-values">
+                                <div><dt data-i18n="tpl.fieldId">ID</dt><dd id="preview-dialog-id" class="preview-val">—</dd></div>
+                                <div><dt data-i18n="tpl.fieldSpeaker">Speaker</dt><dd id="preview-speaker" class="preview-val">—</dd></div>
+                                <div><dt data-i18n="v3.formatEditor.genderColumn">Gender</dt><dd id="preview-gender" class="preview-val">—</dd></div>
+                                <div class="sn-format-preview-source"><dt data-i18n="review.original">Original</dt><dd id="preview-dialog" class="preview-val">—</dd></div>
+                                <div class="sn-format-preview-target"><dt data-i18n="tpl.jsonTargetPreview">Translation preview</dt><dd id="preview-target" class="preview-val">—</dd></div>
+                                <div id="recipe-preview-write-field"><dt data-i18n="tpl.jsonWriteField">Write field</dt><dd id="preview-target-field" class="preview-val">—</dd></div>
+                            </dl>
+                        </details>
+                    </section>
+                </div>
+            </section>
+            <section id="editor-step-3" class="editor-step sn-settings-wizard-save" role="tabpanel" aria-labelledby="step-indicator-3" style="display:none">
+                <div class="sn-format-review-heading"><h3 data-i18n="v3.formatEditor.reviewTitle">Give this format a name and review the result</h3><p data-i18n="v3.formatEditor.reviewHint">The format can be reused when importing matching project files.</p></div>
+                <div class="sn-settings-grid sn-format-review-grid">
+                    <section class="sn-settings-card">
+                        <header class="sn-settings-card-head"><h3 data-i18n="v3.settingsDesign.formatDetails">Format details</h3></header>
+                        <div class="sn-settings-stack">
+                            <label class="sn-settings-field" for="recipe-name"><span data-i18n="tpl.name">Format name</span><input type="text" class="form-input" id="recipe-name" placeholder="Main dialogue" data-i18n-placeholder="tpl.namePlaceholder" required><small id="recipe-name-hint" data-i18n="v3.formatEditor.nameHint">Use a name that helps you recognize these files later.</small></label>
+                            <label class="sn-settings-field" for="recipe-description"><span data-i18n="tpl.descOptional">Description (optional)</span><input type="text" class="form-input" id="recipe-description" placeholder="Short description…" data-i18n-placeholder="tpl.descriptionPlaceholder"></label>
+                            <label class="sn-settings-field" for="recipe-extension"><span data-i18n="tpl.extension">File extension</span><input type="text" class="form-input" id="recipe-extension" readonly></label>
+                        </div>
+                        <p id="recipe-save-behavior" class="sn-format-save-behavior"></p>
+                    </section>
+                    <section class="sn-settings-card">
+                        <header class="sn-settings-card-head"><div><h3 data-i18n="v3.settingsDesign.readPreview">Read preview</h3><p id="recipe-review-sample"></p></div></header>
+                        <dl class="sn-settings-preview-summary">
+                            <div><dt data-i18n="tpl.fieldId">ID</dt><dd id="recipe-summary-id"></dd></div>
+                            <div><dt data-i18n="tpl.fieldSpeaker">Speaker</dt><dd id="recipe-summary-speaker"></dd></div>
+                            <div><dt data-i18n="review.original">Original</dt><dd id="recipe-summary-source"></dd></div>
+                            <div><dt data-i18n="editor.translation">Translation</dt><dd id="recipe-summary-target"></dd></div>
+                        </dl>
+                        <details class="sn-format-review-details"><summary data-i18n="v3.formatEditor.mappingSummary">Mapping summary</summary><dl id="recipe-review-mapping"></dl></details>
+                    </section>
+                </div>
+                <textarea id="generated-recipe-json" hidden></textarea>
+            </section>
+        </div>
+        <footer class="panel-footer sn-format-footer" id="editor-footer">
+            <p id="recipe-footer-hint" class="sn-format-footer-hint" aria-live="polite"></p>
+            <div class="sn-format-footer-actions">
+                <button type="button" id="recipe-back" class="btn btn-secondary" onclick="navigateRecipeStep(editorState.currentStep - 1)" data-i18n="common.back" hidden>Back</button>
+                <button type="button" id="recipe-continue-map" class="btn btn-primary" onclick="navigateRecipeStep(2)" data-i18n="v3.formatEditor.continueFields" disabled>Continue to fields</button>
+                <button type="button" id="recipe-validate" class="btn btn-secondary" onclick="validateRecipeMapping()" data-i18n="v3.formatEditor.validate" hidden>Validate mapping</button>
+                <button type="button" id="recipe-review" class="btn btn-primary" onclick="goToStep3()" data-i18n="v3.formatEditor.review" hidden>Review and save</button>
+                <button type="button" id="recipe-save" class="btn btn-primary" onclick="saveAndCloseEditor()" data-i18n="tpl.saveTemplate" hidden>Save format</button>
+            </div>
+        </footer>
+    </div>
+</div>

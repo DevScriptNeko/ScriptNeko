@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_wee3_legacy:windows-527190-original-en-v1",
+      "version": "1.0.0",
+      "name": "WORLD END ECONOMiCA episode.03 — original English edition",
+      "engine": "KiriKiri XP3, KAG and TJS literal Tips data",
+      "edition": "Windows Steam app 527190, original KiriKiri edition; exact data.xp3 SHA-256",
+      "description": "Local editing of exact English scenario text with original speaker links, Tips literals, and native PNG graphics. Existing audio, video and opaque archive members are preserved. This profile grants no permission to redistribute game content.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "sha256": "9587c61069ee4eee67791b9a525237e63aa3848da9ea550bd97e21d447bbb8e8",
+          "archive": {
+            "codec_id": "vn_kirikiri:wee3-legacy-xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "wee3-legacy-unprotected-opaque-movie-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-authored-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-kag-visible-names-v1",
+                  "encoding": "utf-16-le"
+                }
+              }
+            },
+            {
+              "pattern": "main/tipsdata.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-tips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-tjs-tips-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_wee3_legacy:windows-527190-original-en-iend-v1",
+      "version": "1.1.0",
+      "name": "WORLD END ECONOMiCA episode.03 — original English edition (including the repaired PNG)",
+      "engine": "KiriKiri XP3, KAG and TJS literal Tips data",
+      "edition": "Windows Steam app 527190, original KiriKiri edition; exact data.xp3 SHA-256",
+      "description": "Local edits for the exact original English edition, including all 1646 PNG graphics. The one missing PNG end marker is restored only after an actual image edit, keeping the original 12-byte trailer. Other native data and the original installation are retained. This profile grants no permission to redistribute game content.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "sha256": "9587c61069ee4eee67791b9a525237e63aa3848da9ea550bd97e21d447bbb8e8",
+          "archive": {
+            "codec_id": "vn_kirikiri:wee3-legacy-iend-xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "wee3-legacy-unprotected-pinned-iend-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-authored-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-kag-visible-names-v1",
+                  "encoding": "utf-16-le"
+                }
+              }
+            },
+            {
+              "pattern": "main/tipsdata.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-tips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-tjs-tips-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "evimage/evcg51_02.png"
+              ]
+            },
+            {
+              "pattern": "evimage/evcg51_02.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-exact-iend-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-exact-iend-trailer-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_wee3_legacy:windows-527190-original-en-prepared-mpeg-v1",
+      "version": "1.2.0",
+      "name": "WORLD END ECONOMiCA episode.03 — original English prepared MPEG edition",
+      "engine": "KiriKiri XP3, KAG and TJS literal Tips data",
+      "edition": "Windows Steam app 527190, original KiriKiri edition; exact data.xp3 SHA-256",
+      "description": "Local edits for the exact original English edition, including all 1646 PNG graphics. The one missing PNG end marker is restored only after an actual image edit, keeping the original 12-byte trailer. Other native data and the original installation are retained. This profile grants no permission to redistribute game content. Optional exact stock opening and ending B-picture extents; native MPEG clocks and audio are preserved.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "sha256": "9587c61069ee4eee67791b9a525237e63aa3848da9ea550bd97e21d447bbb8e8",
+          "archive": {
+            "codec_id": "vn_kirikiri:wee3-legacy-iend-xp3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "wee3-legacy-unprotected-pinned-iend-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.ks",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-authored-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-kag-visible-names-v1",
+                  "encoding": "utf-16-le"
+                }
+              }
+            },
+            {
+              "pattern": "main/tipsdata.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-legacy-tips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-tjs-tips-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "evimage/evcg51_02.png"
+              ]
+            },
+            {
+              "pattern": "evimage/evcg51_02.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:wee3-exact-iend-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "wee3-exact-iend-trailer-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

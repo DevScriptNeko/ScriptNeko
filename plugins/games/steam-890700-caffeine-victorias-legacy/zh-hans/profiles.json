@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_caffeine_zh_hans:windows-zh-hans-localized-script-v1",
+      "version": "1.4.0",
+      "name": "Caffeine: Victoria's Legacy — zh-Hans localized scripts and graphics (partial)",
+      "engine": "RenPy; RPA3 protocol2; PNG/JPEG/WebP/ICO",
+      "edition": "Steam Windows app 890700; exact SHA-256 local source edition",
+      "description": "Exact local localized RPYC literals and native aliases. Pinned shared static rasters and PNG ICOs. Animated graphics and voice/audio stay outside the profile.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "929702ba1f5c6fe527847b8a3a1eb302003a8a86aa09e1a96a9536dba12d716e",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              },
+              "excludes": [
+                "images/cg/golden.jpg"
+              ]
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "images/cg/golden.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "e9e5fd79eedd31072276c6597f412b350b7a9171808cd6584782b6f91c06c026",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/chinese/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/chapterone_final.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/father_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/trading_house_aksumite_2_2_3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/review_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/characters.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/trading_house_cuppers_2_2_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/cupping_room_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/adeen_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/finalchapter_eliza.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/prologue_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/prologue_0.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/true_ending_epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/trading_house_auction_2_3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/mel_interlude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/interlude_prologue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/prologue_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/trading_house_2_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/mohkan.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.4.596-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui/icon.ico",
+          "sha256": "d95c58457b0d44e2ae06cf8708f3599c80a0fba0e20822872ce42eb026a68b10",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/gui/icon.ico"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/gui/icon.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:ico-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ico-single-rgba-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.ico",
+          "sha256": "d95c58457b0d44e2ae06cf8708f3599c80a0fba0e20822872ce42eb026a68b10",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.ico"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:ico-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ico-single-rgba-png-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "zh-Hans"
+      ]
+    }
+  ]
+}

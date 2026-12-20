@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "retrieved_utc": "2026-10-21",
+  "files": [
+    {
+      "file": "OpenSSL-LICENSE.txt",
+      "component": "OpenSSL",
+      "version": "3.5.9",
+      "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/LICENSE.txt",
+      "size": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "file": "OpenSSL-AUTHORS.txt",
+      "component": "OpenSSL copyright authors",
+      "version": "3.5.9",
+      "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/AUTHORS.md",
+      "size": 1022,
+      "sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e"
+    },
+    {
+      "file": "libffi-LICENSE.txt",
+      "component": "libffi",
+      "version": "3.4.2 (CPython Windows snapshot 16fad4855b3d8c03b5910e405ff3a04395b39a98)",
+      "url": "https://raw.githubusercontent.com/libffi/libffi/v3.4.2/LICENSE",
+      "size": 1132,
+      "sha256": "a61d06e8f7be57928e71e800eb9273b05cb8868c484108afe41e4305bb320dde"
+    },
+    {
+      "file": "zlib-ng-LICENSE.txt",
+      "component": "zlib-ng",
+      "version": "2.2.4 (zlib-compatible runtime 1.3.1.zlib-ng)",
+      "url": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.2.4/LICENSE.md",
+      "size": 867,
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee"
+    }
+  ],
+  "runtime_versions": {
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "zlib": "1.3.1.zlib-ng",
+    "libffi": "3.4.2"
+  },
+  "dll_sha256": {
+    "libcrypto-3-x64.dll": "af27ad795e7064b91e5ca679b1d5efc17b5c2a7930a81fac61a8a5172d005571",
+    "libssl-3-x64.dll": "5a799adf8b046ff7a032d30f36cfc743ae6e21a28a103fabfc1a4027afe7be02",
+    "libffi-8.dll": "ccc5bbdbe791700f859710d5bb7089f6ba17b92f26c5ec9c2b308e958266dd27",
+    "zlib1.dll": "f07195206534ebb1fe75093d4ec6c54a7a9227281b0c09d2113465b71da9e900"
+  },
+  "version_evidence": [
+    {
+      "component": "OpenSSL",
+      "method": "ssl.OPENSSL_VERSION"
+    },
+    {
+      "component": "zlib-ng",
+      "method": "zlib.ZLIB_RUNTIME_VERSION and pinned Windows download recipe",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261009/pythonbuild/downloads.json"
+    },
+    {
+      "component": "libffi",
+      "method": "Windows build_libffi checks out commit 16fad4855b3d8c03b5910e405ff3a04395b39a98; configure.ac identifies 3.4.2; DLL has no version resource/export",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261009/cpython-windows/build.py"
+    },
+    {
+      "component": "libffi",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/16fad4855b3d8c03b5910e405ff3a04395b39a98/configure.ac"
+    },
+    {
+      "component": "libffi",
+      "method": "Pinned Windows snapshot LICENSE is byte-identical to vendored upstream v3.4.2 LICENSE",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/16fad4855b3d8c03b5910e405ff3a04395b39a98/LICENSE"
+    },
+    {
+      "component": "OpenSSL NOTICE",
+      "method": "Release root has LICENSE.txt and AUTHORS.md; no NOTICE file",
+      "url": "https://api.github.com/repos/openssl/openssl/contents?ref=openssl-3.5.9"
+    }
+  ]
+}

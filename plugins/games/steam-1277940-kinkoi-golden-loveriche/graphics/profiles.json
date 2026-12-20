@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_kinkoi_graphics:windows-steam-build-6903191-native-ui-v1",
+      "version": "1.0.0",
+      "name": "Kinkoi: Golden Loveriche — selected native graphics",
+      "engine": "Unity Windows player; explicit raw Texture2D subset",
+      "edition": "Windows Steam app 1277940; supplied depot 1277941 / build 6903191; exact source SHA-256",
+      "description": "6 selected graphics; no dialogue. Six RGBA32 UI textures in data.unity3d. The nine DAT resources, seven qualified Font Texture/SDF font objects, four video bundles, dialogue and GPU-compressed textures remain outside the editable selection. No relevant supplied external manifest relationship was observed; this is not proof of loader/runtime acceptance. Complete selected image decode and empty/equal no-op, representative native preservation and bounded actual filesystem host+shared-delta flows are verified. Fixed geometry only; runtime/font/loader acceptance and full localization are unverified.",
+      "sources": [
+        {
+          "name": "Kinkoi_Data/data.unity3d",
+          "archive": {
+            "codec_id": "vn_unity_container:bundle-raw-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "unityfs-native-raw-texture-objects-v1"
+            }
+          },
+          "sha256": "b931061304ba1cb08a08e25ec7526a933bf18dee6fb921a22196102f3cafa348",
+          "rules": [
+            {
+              "pattern": "node-000003/class-28/path-p26.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            },
+            {
+              "pattern": "node-000003/class-28/path-p27.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            },
+            {
+              "pattern": "node-000003/class-28/path-p28.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            },
+            {
+              "pattern": "node-000003/class-28/path-p29.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            },
+            {
+              "pattern": "node-000003/class-28/path-p30.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            },
+            {
+              "pattern": "node-000003/class-28/path-p35.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2020.3.8f1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_love_money_english_fallback_supplement:windows-steam-615530-english-key-repair-and-empty-value",
+      "version": "1.0.0",
+      "engine": "Unity 6 Addressables and TextAsset",
+      "edition": "Exact Windows Steam app 615530",
+      "name": "Love, Money, Rock’n’Roll — two English scenario values",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/StandaloneWindows64/46461dd536697acd3c4520cbd92c692e.bundle",
+          "files": [
+            {
+              "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/StandaloneWindows64/46461dd536697acd3c4520cbd92c692e.bundle",
+              "sha256": "7fa4f474b83087a67c4c37877ed4329529a903d8ca86a3489b7fe9ec1f6e5114"
+            },
+            {
+              "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/StandaloneWindows64/1b413943a8ee1bb2c2165c3a3e9d3cfa.bundle",
+              "sha256": "ad035f130e6d26cb33fb8bf204357b3f86d24304d188d772a5a5161c3c0d33d9"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_love_money_english_fallback_supplement:linked-two-english-scenario-repairs",
+            "version": "1.0.0",
+            "config": {
+              "variant": "love-money-unity6-english-key-repair-and-empty-value-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "el/day17.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_love_money_english_fallback_supplement:two-english-scenario-repairs",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "love-money-unity6-english-key-repair-and-empty-value-v1"
+                }
+              }
+            },
+            {
+              "pattern": "el/day28.csv",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_love_money_english_fallback_supplement:two-english-scenario-repairs",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "love-money-unity6-english-key-repair-and-empty-value-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/catalog.json",
+          "sha256": "69f05bf0e9a7ad7fe35a001200ddea6dba6b61eb9269a845d2a4e4bfeb4aaa4c",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "catalog.json"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "catalog.json",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/catalog.hash",
+          "sha256": "2eef89df6cc1d8c984013daf6f4fa13c9c0b30b978d5e0877fe948338aee8231",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "catalog.hash"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "catalog.hash",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "Love, Money, Rock'n'Roll_Data/StreamingAssets/aa/settings.json",
+          "sha256": "a609cb9b06f61f8810cd8ea1cbb6e726af88bc47a5c606d2a013f8540d9ec7b3",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "settings.json"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "settings.json",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

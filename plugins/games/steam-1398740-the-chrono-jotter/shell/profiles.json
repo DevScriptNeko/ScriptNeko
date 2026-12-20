@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_chrono_jotter_shell:windows-steam-1398740-mainicon",
+      "version": "1.0.0",
+      "name": "The Chrono Jotter — Windows launcher icon",
+      "engine": "Windows PE32 shell icon",
+      "edition": "Exact stock Windows launcher associated with app 1398740",
+      "source_locales": [
+        "en"
+      ],
+      "description": "One 16×16 RGB icon. The transparency mask stays stock.",
+      "sources": [
+        {
+          "name": "The Chrono Jotter.exe",
+          "sha256": "0e327defc013041e85bcd21bd7f4cf5229dd311dc52b7ac1e6364c39619e17c2",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/1/1041",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_chrono_shell_icon:mainicon-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "chrono-shell-16x16-24bpp-and-mask-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

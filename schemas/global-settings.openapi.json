@@ -1,0 +1,860 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko GlobalSettings",
+    "version": "1.0.0",
+    "description": "Administrator only. No query. No-store. 1 MiB aggregate canonical UTF-8 JSON; 2 MiB request. Preset ids unique and names nonblank. Runtime values project stored settings onto current engine caps; not running-job telemetry. Old malformed presets may be read for explicit repair."
+  },
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ],
+  "paths": {
+    "/api/v1/settings/global": {
+      "get": {
+        "operationId": "readGlobalSettings",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict; explicit reload required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable; retry the same command",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateGlobalSettings",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Administrator/CSRF/origin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict; explicit reload required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable; retry the same command",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/global/ai-chat/providers": {
+      "get": {
+        "operationId": "readAiChatProviders",
+        "description": "Administrator-only active translation providers enforcing output token limits. Metadata lookup performs no inference. No query parameters.",
+        "responses": {
+          "200": {
+            "description": "Available providers without credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiChatProviders"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator required"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Preset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "Values": {
+        "type": "object",
+        "properties": {
+          "BATCH_SIZE": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "BATCH_DELAY": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "MAX_RETRIES": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "TIMEOUT_SECONDS": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "max_parallel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "SERVER_PORT": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "default_project_prompt": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "PROMPT_PRESETS": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/Preset"
+            }
+          },
+          "technical_prompt": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "MCP": {
+            "$ref": "#/components/schemas/McpConfiguration"
+          },
+          "AI_CHAT_ENABLED": {
+            "type": "boolean"
+          },
+          "AI_CHAT_LIMITS": {
+            "$ref": "#/components/schemas/AiChatLimits"
+          },
+          "AI_CHAT_DEFAULTS": {
+            "$ref": "#/components/schemas/AiChatDefaults"
+          }
+        },
+        "required": [
+          "BATCH_SIZE",
+          "BATCH_DELAY",
+          "MAX_RETRIES",
+          "TIMEOUT_SECONDS",
+          "max_parallel",
+          "SERVER_PORT",
+          "default_project_prompt",
+          "PROMPT_PRESETS",
+          "technical_prompt",
+          "MCP",
+          "AI_CHAT_ENABLED",
+          "AI_CHAT_LIMITS",
+          "AI_CHAT_DEFAULTS"
+        ],
+        "additionalProperties": false
+      },
+      "Patch": {
+        "type": "object",
+        "properties": {
+          "BATCH_SIZE": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "BATCH_DELAY": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "MAX_RETRIES": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "TIMEOUT_SECONDS": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "max_parallel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "SERVER_PORT": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "default_project_prompt": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "PROMPT_PRESETS": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/Preset"
+            }
+          },
+          "technical_prompt": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "MCP": {
+            "$ref": "#/components/schemas/McpConfiguration"
+          },
+          "AI_CHAT_ENABLED": {
+            "type": "boolean"
+          },
+          "AI_CHAT_LIMITS": {
+            "$ref": "#/components/schemas/AiChatLimits"
+          },
+          "AI_CHAT_DEFAULTS": {
+            "$ref": "#/components/schemas/AiChatDefaults"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Runtime": {
+        "type": "object",
+        "properties": {
+          "server_port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "restart_required": {
+            "type": "boolean"
+          },
+          "max_parallel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "max_retries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "batch_delay": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 300
+          },
+          "batch_timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "dialogue_timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "mcp_available": {
+            "type": "boolean"
+          },
+          "mcp_endpoint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "server_port",
+          "restart_required",
+          "max_parallel",
+          "max_retries",
+          "batch_delay",
+          "batch_timeout",
+          "dialogue_timeout",
+          "mcp_available",
+          "mcp_endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/StoredValues"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/Runtime"
+          }
+        },
+        "required": [
+          "values",
+          "revision",
+          "runtime"
+        ],
+        "additionalProperties": false
+      },
+      "Command": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "values": {
+            "$ref": "#/components/schemas/Patch"
+          }
+        },
+        "required": [
+          "revision",
+          "operation_id",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "Saved": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/Values"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/Runtime"
+          },
+          "success": {
+            "const": true
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        },
+        "required": [
+          "values",
+          "revision",
+          "runtime",
+          "success",
+          "replayed",
+          "operation_id"
+        ],
+        "additionalProperties": false
+      },
+      "Failure": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "StoredPreset": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "prompt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "description": "Historical preset fields are retained for explicit repair. New writes require Preset."
+      },
+      "StoredValues": {
+        "type": "object",
+        "properties": {
+          "BATCH_SIZE": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "BATCH_DELAY": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "MAX_RETRIES": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "TIMEOUT_SECONDS": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "max_parallel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "SERVER_PORT": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "default_project_prompt": {
+            "type": "string"
+          },
+          "PROMPT_PRESETS": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/StoredPreset"
+            }
+          },
+          "technical_prompt": {
+            "type": "string"
+          },
+          "MCP": {
+            "$ref": "#/components/schemas/McpConfiguration"
+          },
+          "AI_CHAT_ENABLED": {
+            "type": "boolean"
+          },
+          "AI_CHAT_LIMITS": {
+            "$ref": "#/components/schemas/AiChatLimits"
+          },
+          "AI_CHAT_DEFAULTS": {
+            "$ref": "#/components/schemas/AiChatDefaults"
+          }
+        },
+        "required": [
+          "BATCH_SIZE",
+          "BATCH_DELAY",
+          "MAX_RETRIES",
+          "TIMEOUT_SECONDS",
+          "max_parallel",
+          "SERVER_PORT",
+          "default_project_prompt",
+          "PROMPT_PRESETS",
+          "technical_prompt",
+          "MCP",
+          "AI_CHAT_ENABLED",
+          "AI_CHAT_LIMITS",
+          "AI_CHAT_DEFAULTS"
+        ],
+        "additionalProperties": false
+      },
+      "McpConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "enabled",
+          "public_url",
+          "allowed_redirect_uris",
+          "allowed_client_metadata_urls"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "public_url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "allowed_redirect_uris": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          },
+          "allowed_client_metadata_urls": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          }
+        }
+      },
+      "AiChatLimits": {
+        "type": "object",
+        "properties": {
+          "daily_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "daily_calls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "monthly_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000
+          },
+          "max_output_tokens": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 8192
+          },
+          "account_daily_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "account_daily_calls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "account_monthly_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000
+          }
+        },
+        "required": [
+          "daily_tokens",
+          "daily_calls",
+          "monthly_tokens",
+          "max_output_tokens",
+          "account_daily_tokens",
+          "account_daily_calls",
+          "account_monthly_tokens"
+        ],
+        "additionalProperties": false,
+        "description": "UTC calendar budgets. Account limits must not exceed installation limits. Unknown model usage retains its conservative reservation."
+      },
+      "AiChatDefaults": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^(?:[a-z][a-z0-9_-]{0,63})?$"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "provider",
+          "model"
+        ],
+        "additionalProperties": false,
+        "description": "No credentials. Blank provider retains the first available choice; blank model uses the provider setting. A model override requires a provider."
+      },
+      "AiChatProvider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model_default": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "model_suggestions": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 32,
+            "items": { "type": "string", "maxLength": 128 }
+          },
+          "model_editable": {
+            "type": "boolean"
+          },
+          "output_token_limit": {
+            "const": true
+          },
+          "image_input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageInputCapability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "model_default",
+          "model_editable",
+          "output_token_limit",
+          "image_input"
+        ],
+        "additionalProperties": false
+      },
+      "AiChatProviders": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiChatProvider"
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "success",
+          "providers"
+        ],
+        "additionalProperties": false
+      },
+      "ImageInputCapability": {
+        "type": "object",
+        "properties": {
+          "max_images": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 131072
+          },
+          "max_edge": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "input_token_bound": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          },
+          "mime_types": {
+            "const": [
+              "image/png",
+              "image/jpeg"
+            ]
+          }
+        },
+        "required": [
+          "max_images",
+          "max_bytes",
+          "max_edge",
+          "input_token_bound",
+          "mime_types"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

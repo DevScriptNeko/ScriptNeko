@@ -1,0 +1,2256 @@
+{
+  "documentation_status": {
+    "kind": "historical-static-inventory",
+    "reviewed_on": "2026-10-27",
+    "original_execution_date": "not recorded in this inventory",
+    "scope": "Original file names, line numbers, routes and write candidates are retained. They include retired modules and are not a current source inventory. Run tools/inventory.py to a new output path for current static evidence."
+  },
+  "scope": "Active root and bundled plugin Python; static AST, no imports. Decorators include Socket.IO. Write candidates are heuristic, not complete data-flow analysis.",
+  "files": [
+    {
+      "file": "access_policy.py",
+      "lines": 153
+    },
+    {
+      "file": "app.py",
+      "lines": 18
+    },
+    {
+      "file": "appearance.py",
+      "lines": 188
+    },
+    {
+      "file": "auth.py",
+      "lines": 90
+    },
+    {
+      "file": "config.py",
+      "lines": 133
+    },
+    {
+      "file": "db_mysql.py",
+      "lines": 1825
+    },
+    {
+      "file": "editor_bp.py",
+      "lines": 2412
+    },
+    {
+      "file": "http_security.py",
+      "lines": 147
+    },
+    {
+      "file": "legacy_web.py",
+      "lines": 1805
+    },
+    {
+      "file": "local_devices.py",
+      "lines": 75
+    },
+    {
+      "file": "msg_parser.py",
+      "lines": 4
+    },
+    {
+      "file": "native_overlay.py",
+      "lines": 2320
+    },
+    {
+      "file": "native_overlay_theme.py",
+      "lines": 176
+    },
+    {
+      "file": "plugin_api.py",
+      "lines": 120
+    },
+    {
+      "file": "plugin_manager.py",
+      "lines": 290
+    },
+    {
+      "file": "plugin_manifest.py",
+      "lines": 76
+    },
+    {
+      "file": "plugin_web.py",
+      "lines": 220
+    },
+    {
+      "file": "presence.py",
+      "lines": 138
+    },
+    {
+      "file": "project_storage.py",
+      "lines": 77
+    },
+    {
+      "file": "public_tunnel.py",
+      "lines": 10
+    },
+    {
+      "file": "realtime_access.py",
+      "lines": 46
+    },
+    {
+      "file": "template_manager.py",
+      "lines": 170
+    },
+    {
+      "file": "translation_service.py",
+      "lines": 41
+    },
+    {
+      "file": "translator.py",
+      "lines": 362
+    },
+    {
+      "file": "translator_bp.py",
+      "lines": 37
+    },
+    {
+      "file": "src/scriptneko/__init__.py",
+      "lines": 6
+    },
+    {
+      "file": "src/scriptneko/adapters/__init__.py",
+      "lines": 0
+    },
+    {
+      "file": "src/scriptneko/adapters/document_transfers.py",
+      "lines": 347
+    },
+    {
+      "file": "src/scriptneko/adapters/edit_export.py",
+      "lines": 204
+    },
+    {
+      "file": "src/scriptneko/adapters/editing.py",
+      "lines": 104
+    },
+    {
+      "file": "src/scriptneko/adapters/format_files.py",
+      "lines": 103
+    },
+    {
+      "file": "src/scriptneko/adapters/http/__init__.py",
+      "lines": 0
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "lines": 83
+    },
+    {
+      "file": "src/scriptneko/adapters/msg_compat.py",
+      "lines": 77
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/__init__.py",
+      "lines": 0
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "lines": 112
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits_schema.py",
+      "lines": 24
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/formats_schema.py",
+      "lines": 70
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/languages.py",
+      "lines": 11
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/legacy_schema.py",
+      "lines": 320
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/migrations.py",
+      "lines": 185
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "lines": 135
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/sqlite.py",
+      "lines": 48
+    },
+    {
+      "file": "src/scriptneko/adapters/storage.py",
+      "lines": 29
+    },
+    {
+      "file": "src/scriptneko/bootstrap/__init__.py",
+      "lines": 1
+    },
+    {
+      "file": "src/scriptneko/bootstrap/cli.py",
+      "lines": 41
+    },
+    {
+      "file": "src/scriptneko/bootstrap/factory.py",
+      "lines": 143
+    },
+    {
+      "file": "src/scriptneko/bootstrap/lifecycle.py",
+      "lines": 174
+    },
+    {
+      "file": "src/scriptneko/bootstrap/migration.py",
+      "lines": 76
+    },
+    {
+      "file": "src/scriptneko/bootstrap/settings.py",
+      "lines": 86
+    },
+    {
+      "file": "src/scriptneko/desktop/__init__.py",
+      "lines": 0
+    },
+    {
+      "file": "src/scriptneko/desktop/drafts.py",
+      "lines": 66
+    },
+    {
+      "file": "src/scriptneko/formats/__init__.py",
+      "lines": 13
+    },
+    {
+      "file": "src/scriptneko/formats/builtins.py",
+      "lines": 22
+    },
+    {
+      "file": "src/scriptneko/formats/contracts.py",
+      "lines": 78
+    },
+    {
+      "file": "src/scriptneko/formats/csv_format.py",
+      "lines": 100
+    },
+    {
+      "file": "src/scriptneko/formats/json_format.py",
+      "lines": 154
+    },
+    {
+      "file": "src/scriptneko/formats/line_formats.py",
+      "lines": 88
+    },
+    {
+      "file": "src/scriptneko/formats/msg_format.py",
+      "lines": 77
+    },
+    {
+      "file": "src/scriptneko/formats/recipes.py",
+      "lines": 93
+    },
+    {
+      "file": "src/scriptneko/formats/registry.py",
+      "lines": 86
+    },
+    {
+      "file": "src/scriptneko/formats/text.py",
+      "lines": 49
+    },
+    {
+      "file": "src/scriptneko/formats/xml_format.py",
+      "lines": 194
+    },
+    {
+      "file": "src/scriptneko/languages.py",
+      "lines": 62
+    },
+    {
+      "file": "src/scriptneko/legacy_prompt.py",
+      "lines": 85
+    },
+    {
+      "file": "src/scriptneko/paths.py",
+      "lines": 30
+    },
+    {
+      "file": "src/scriptneko/runtime.py",
+      "lines": 28
+    },
+    {
+      "file": "src/scriptneko/services/__init__.py",
+      "lines": 0
+    },
+    {
+      "file": "src/scriptneko/services/edits.py",
+      "lines": 136
+    },
+    {
+      "file": "src/scriptneko/services/imports.py",
+      "lines": 57
+    },
+    {
+      "file": "src/scriptneko/services/projects.py",
+      "lines": 188
+    },
+    {
+      "file": "src/scriptneko/settings.py",
+      "lines": 83
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/plugin.py",
+      "lines": 28
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/tunnel.py",
+      "lines": 183
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/plugin.py",
+      "lines": 36
+    },
+    {
+      "file": "plugins/deepseek/plugin.py",
+      "lines": 62
+    },
+    {
+      "file": "plugins/example_quality/plugin.py",
+      "lines": 25
+    },
+    {
+      "file": "plugins/gemini/plugin.py",
+      "lines": 66
+    },
+    {
+      "file": "plugins/openai/plugin.py",
+      "lines": 74
+    }
+  ],
+  "route_decorators": [
+    {
+      "file": "appearance.py",
+      "line": 145,
+      "function": "install",
+      "decorator": "app.add_url_rule('/static/<path:filename>', endpoint='static', view_func=static_asset)"
+    },
+    {
+      "file": "appearance.py",
+      "line": 163,
+      "function": "settings",
+      "decorator": "appearance_bp.get('/api/settings')"
+    },
+    {
+      "file": "appearance.py",
+      "line": 171,
+      "function": "save",
+      "decorator": "appearance_bp.post('/api/settings')"
+    },
+    {
+      "file": "appearance.py",
+      "line": 184,
+      "function": "asset",
+      "decorator": "appearance_bp.get('/assets/<tid>/<path:name>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 202,
+      "function": "api_get_guest_edit",
+      "decorator": "editor_bp.route('/<folder>/api/guest_edit')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 210,
+      "function": "api_set_guest_edit",
+      "decorator": "editor_bp.route('/<folder>/api/guest_edit', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 222,
+      "function": "api_get_guest_password",
+      "decorator": "editor_bp.route('/<folder>/api/guest_password')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 230,
+      "function": "api_set_guest_password",
+      "decorator": "editor_bp.route('/<folder>/api/guest_password', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 251,
+      "function": "api_get_download_access",
+      "decorator": "editor_bp.route('/<folder>/api/download_access')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 264,
+      "function": "api_set_download_access",
+      "decorator": "editor_bp.route('/<folder>/api/download_access', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 276,
+      "function": "api_download_edited",
+      "decorator": "editor_bp.route('/<folder>/api/download_edited')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 293,
+      "function": "api_get_project_info",
+      "decorator": "editor_bp.route('/<folder>/api/project_info')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 304,
+      "function": "api_set_project_info",
+      "decorator": "editor_bp.route('/<folder>/api/project_info', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 320,
+      "function": "guest_access_page",
+      "decorator": "editor_bp.route('/<folder>/access')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 332,
+      "function": "api_guest_login",
+      "decorator": "editor_bp.route('/<folder>/api/guest_login', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 366,
+      "function": "editor_page",
+      "decorator": "editor_bp.route('/<folder>/')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 404,
+      "function": "api_files",
+      "decorator": "editor_bp.route('/<folder>/api/files')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 449,
+      "function": "api_file_status",
+      "decorator": "editor_bp.route('/<folder>/api/file_status', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 484,
+      "function": "api_pipeline_status",
+      "decorator": "editor_bp.route('/<folder>/api/pipeline_status', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 501,
+      "function": "api_assign_file",
+      "decorator": "editor_bp.route('/<folder>/api/assign', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 519,
+      "function": "api_project_users",
+      "decorator": "editor_bp.route('/<folder>/api/project_users')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 527,
+      "function": "api_user_roles",
+      "decorator": "editor_bp.route('/<folder>/api/user_roles/<int:user_id>', methods=['GET', 'POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 563,
+      "function": "editor_avatar",
+      "decorator": "editor_bp.route('/<folder>/avatar/<path:name>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 579,
+      "function": "api_speakers",
+      "decorator": "editor_bp.route('/<folder>/api/speakers')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 595,
+      "function": "api_upload_avatar",
+      "decorator": "editor_bp.route('/<folder>/api/avatar/<path:speaker>', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 645,
+      "function": "api_list_attachments",
+      "decorator": "editor_bp.route('/<folder>/api/attachments/<int:entry_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 662,
+      "function": "api_get_user_uploads",
+      "decorator": "editor_bp.route('/<folder>/api/user_uploads')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 670,
+      "function": "api_set_user_uploads",
+      "decorator": "editor_bp.route('/<folder>/api/user_uploads', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 682,
+      "function": "api_upload_attachment",
+      "decorator": "editor_bp.route('/<folder>/api/attachments/<int:entry_id>', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 721,
+      "function": "api_delete_attachment",
+      "decorator": "editor_bp.route('/<folder>/api/attachments/file/<int:attachment_id>', methods=['DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 741,
+      "function": "serve_attachment",
+      "decorator": "editor_bp.route('/<folder>/attachment/<int:attachment_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 759,
+      "function": "api_sync",
+      "decorator": "editor_bp.route('/<folder>/api/sync', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 792,
+      "function": "api_import_preview",
+      "decorator": "editor_bp.route('/<folder>/api/import/preview', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 801,
+      "function": "api_import_apply",
+      "decorator": "editor_bp.route('/<folder>/api/import/apply', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 818,
+      "function": "api_dialogues",
+      "decorator": "editor_bp.route('/<folder>/api/dialogues')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 832,
+      "function": "api_hook_index",
+      "decorator": "editor_bp.route('/<folder>/api/hook_index')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1131,
+      "function": "api_hook_translate",
+      "decorator": "editor_bp.route('/<folder>/api/hook_translate')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1230,
+      "function": "api_native_overlay_events",
+      "decorator": "editor_bp.route('/<folder>/api/native_overlay/events')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1269,
+      "function": "api_native_overlay_state",
+      "decorator": "editor_bp.route('/<folder>/api/native_overlay/state')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1314,
+      "function": "api_native_overlay_save",
+      "decorator": "editor_bp.route('/<folder>/api/native_overlay/save', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1357,
+      "function": "api_overlay_window",
+      "decorator": "editor_bp.route('/<folder>/api/overlay_window', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1423,
+      "function": "api_local_credentials",
+      "decorator": "editor_bp.route('/<folder>/api/local_credentials', methods=['POST', 'DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1440,
+      "function": "api_native_overlay_launch",
+      "decorator": "editor_bp.route('/<folder>/api/native_overlay/launch', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1481,
+      "function": "api_search",
+      "decorator": "editor_bp.route('/<folder>/api/search')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1502,
+      "function": "api_save",
+      "decorator": "editor_bp.route('/<folder>/api/save', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1514,
+      "function": "api_bulk_replace",
+      "decorator": "editor_bp.route('/<folder>/api/bulk_replace', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1567,
+      "function": "api_copy_source_to_target",
+      "decorator": "editor_bp.route('/<folder>/api/copy_source_to_target', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1595,
+      "function": "api_lock",
+      "decorator": "editor_bp.route('/<folder>/api/lock', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1603,
+      "function": "api_entry_status",
+      "decorator": "editor_bp.route('/<folder>/api/entry_status', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1615,
+      "function": "api_history",
+      "decorator": "editor_bp.route('/<folder>/api/history/<int:entry_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1623,
+      "function": "api_recent_edits",
+      "decorator": "editor_bp.route('/<folder>/api/recent_edits')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1635,
+      "function": "api_filter_entries",
+      "decorator": "editor_bp.route('/<folder>/api/filter_entries')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1649,
+      "function": "api_filter_files",
+      "decorator": "editor_bp.route('/<folder>/api/filter_files')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1668,
+      "function": "api_get_comments",
+      "decorator": "editor_bp.route('/<folder>/api/comments/<int:entry_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1676,
+      "function": "api_add_comment",
+      "decorator": "editor_bp.route('/<folder>/api/comments/<int:entry_id>', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1727,
+      "function": "api_get_entry_lookup",
+      "decorator": "editor_bp.route('/<folder>/api/entry/<int:entry_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1744,
+      "function": "api_get_tasks",
+      "decorator": "editor_bp.route('/<folder>/api/tasks')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1752,
+      "function": "api_create_task",
+      "decorator": "editor_bp.route('/<folder>/api/tasks', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1794,
+      "function": "api_update_task_status",
+      "decorator": "editor_bp.route('/<folder>/api/tasks/<int:task_id>/status', methods=['PATCH'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1809,
+      "function": "api_update_task_category",
+      "decorator": "editor_bp.route('/<folder>/api/tasks/<int:task_id>/category', methods=['PATCH'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1822,
+      "function": "api_delete_task",
+      "decorator": "editor_bp.route('/<folder>/api/tasks/<int:task_id>', methods=['DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1838,
+      "function": "api_get_task_comments",
+      "decorator": "editor_bp.route('/<folder>/api/tasks/<int:task_id>/comments')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1846,
+      "function": "api_add_task_comment",
+      "decorator": "editor_bp.route('/<folder>/api/tasks/<int:task_id>/comments', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1866,
+      "function": "api_notifications",
+      "decorator": "editor_bp.route('/api/notifications')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1876,
+      "function": "api_mark_notification_read",
+      "decorator": "editor_bp.route('/api/notifications/<int:notif_id>/read', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1885,
+      "function": "api_mark_all_notifications_read",
+      "decorator": "editor_bp.route('/api/notifications/read_all', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1894,
+      "function": "api_chat_unread",
+      "decorator": "editor_bp.route('/api/chat/unread')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1934,
+      "function": "api_get_chat_enabled",
+      "decorator": "editor_bp.route('/<folder>/api/chat_enabled')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1942,
+      "function": "api_set_chat_enabled",
+      "decorator": "editor_bp.route('/<folder>/api/chat_enabled', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1954,
+      "function": "api_chat_users",
+      "decorator": "editor_bp.route('/<folder>/api/chat/users')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1978,
+      "function": "api_list_chat_groups",
+      "decorator": "editor_bp.route('/<folder>/api/chat/groups')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1987,
+      "function": "api_create_chat_group",
+      "decorator": "editor_bp.route('/<folder>/api/chat/groups', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2012,
+      "function": "api_delete_chat_group",
+      "decorator": "editor_bp.route('/<folder>/api/chat/groups/<int:group_id>', methods=['DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2027,
+      "function": "api_update_chat_group_members",
+      "decorator": "editor_bp.route('/<folder>/api/chat/groups/<int:group_id>/members', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2063,
+      "function": "api_chat_group_thread",
+      "decorator": "editor_bp.route('/<folder>/api/chat/group_thread/<int:group_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2078,
+      "function": "api_chat_group_send",
+      "decorator": "editor_bp.route('/<folder>/api/chat/group_send', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2110,
+      "function": "api_chat_thread",
+      "decorator": "editor_bp.route('/<folder>/api/chat/thread/<int:other_id>')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2125,
+      "function": "api_chat_read",
+      "decorator": "editor_bp.route('/<folder>/api/chat/read/<int:other_id>', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2136,
+      "function": "api_chat_send",
+      "decorator": "editor_bp.route('/<folder>/api/chat/send', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2174,
+      "function": "api_stats",
+      "decorator": "editor_bp.route('/<folder>/api/stats')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2186,
+      "function": "api_get_stats_public",
+      "decorator": "editor_bp.route('/<folder>/api/stats_public')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2194,
+      "function": "api_set_stats_public",
+      "decorator": "editor_bp.route('/<folder>/api/stats_public', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2205,
+      "function": "api_page_stats",
+      "decorator": "editor_bp.route('/<folder>/api/page_stats')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2219,
+      "function": "stats_page",
+      "decorator": "editor_bp.route('/<folder>/stats')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2238,
+      "function": "api_list_groups",
+      "decorator": "editor_bp.route('/<folder>/api/groups')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2246,
+      "function": "api_save_group",
+      "decorator": "editor_bp.route('/<folder>/api/groups', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2262,
+      "function": "api_delete_group",
+      "decorator": "editor_bp.route('/<folder>/api/groups/<int:group_id>', methods=['DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2306,
+      "function": "api_glossary",
+      "decorator": "editor_bp.route('/<folder>/api/glossary')"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2315,
+      "function": "api_add_glossary",
+      "decorator": "editor_bp.route('/<folder>/api/glossary', methods=['POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2332,
+      "function": "api_update_glossary",
+      "decorator": "editor_bp.route('/<folder>/api/glossary/<int:term_id>', methods=['PUT'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2351,
+      "function": "api_delete_glossary",
+      "decorator": "editor_bp.route('/<folder>/api/glossary/<int:term_id>', methods=['DELETE'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2366,
+      "function": "api_tm",
+      "decorator": "editor_bp.route('/<folder>/api/tm', methods=['GET', 'POST'])"
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2389,
+      "function": "api_ai_translate",
+      "decorator": "editor_bp.route('/<folder>/api/ai_translate', methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 60,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/projects/list_files', endpoint='list_project_files_endpoint', view_func=self.list_project_files_endpoint, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 61,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/projects/init_upload', endpoint='init_project_upload', view_func=self.init_project_upload, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 62,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/projects/read_file', endpoint='read_project_file', view_func=self.read_project_file, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 63,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/projects/finalize', endpoint='finalize_project', view_func=self.finalize_project, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 64,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/get_data/<folder_name>', endpoint='get_project_data', view_func=self.get_project_data)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 65,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/save_data', endpoint='save_project_data', view_func=self.save_project_data, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 66,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/get_sample_line/<folder_name>', endpoint='get_sample_line', view_func=self.get_sample_line)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 67,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/test_translation', endpoint='test_translation', view_func=self.test_translation, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 68,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/login', endpoint='login_page', view_func=self.login_page, methods=['GET', 'POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 69,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/logout', endpoint='logout', view_func=self.logout, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 70,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/users', endpoint='admin_list_users', view_func=self.admin_list_users, methods=['GET'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 71,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/users/<int:uid>/roles', endpoint='admin_set_user_roles', view_func=self.admin_set_user_roles, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 72,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/users/create', endpoint='admin_create_user', view_func=self.admin_create_user, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 73,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/users/<int:uid>/password', endpoint='admin_change_password', view_func=self.admin_change_password, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 74,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/users/<int:uid>/toggle', endpoint='admin_toggle_user', view_func=self.admin_toggle_user, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 75,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/access/<folder>', endpoint='admin_get_project_access', view_func=self.admin_get_project_access, methods=['GET'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 76,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/access/<folder>/grant', endpoint='admin_grant_access', view_func=self.admin_grant_access, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 77,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/logs/clear', endpoint='clear_logs_endpoint', view_func=self.clear_logs_endpoint, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 78,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/restart', endpoint='admin_restart', view_func=self.admin_restart, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 79,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/admin/access/<folder>/revoke', endpoint='admin_revoke_access', view_func=self.admin_revoke_access, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 80,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/me', endpoint='me', view_func=self.me)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 81,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/me/password', endpoint='change_own_password', view_func=self.change_own_password, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 82,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/', endpoint='index', view_func=self.index)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 83,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/my-projects', endpoint='my_projects', view_func=self.my_projects)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 84,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/status', endpoint='get_status_snapshot', view_func=self.get_status_snapshot)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 85,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/start', endpoint='start_processing', view_func=self.start_processing, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 86,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/file/translate/<path:key>', endpoint='translate_single_file_endpoint', view_func=self.translate_single_file_endpoint, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 87,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/file/stop/<path:key>', endpoint='stop_single_file_endpoint', view_func=self.stop_single_file_endpoint, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 88,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/stop', endpoint='stop_processing', view_func=self.stop_processing, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 89,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/projects/create', endpoint='create_project_manual', view_func=self.create_project_manual, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 90,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/utils/list_project_folders', endpoint='list_project_folders', view_func=self.list_project_folders)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 91,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/templates/delete', endpoint='delete_template', view_func=self.delete_template, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 92,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/templates/get/<name>', endpoint='get_template_details', view_func=self.get_template_details)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 93,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/file/control', endpoint='file_control', view_func=self.file_control, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 94,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/file_logs/<path:key>', endpoint='get_logs', view_func=self.get_logs)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 95,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/get_config', endpoint='get_config', view_func=self.get_config)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 96,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/save_config', endpoint='save_config', view_func=self.save_config, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 97,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/templates/list', endpoint='list_templates', view_func=self.list_templates)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 98,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/templates/save', endpoint='save_template', view_func=self.save_template, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 99,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/set_status/<folder>/<status>', endpoint='set_project_status', view_func=self.set_project_status, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 100,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/download_output/<folder>', endpoint='download_output', view_func=self.download_output)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 101,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/project/delete/<folder>', endpoint='delete_project', view_func=self.delete_project, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 102,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/review/get_data', endpoint='review_get_data', view_func=self.review_get_data, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 103,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/review/save', endpoint='review_save_data', view_func=self.review_save_data, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 104,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/history/<path:key>', endpoint='get_history', view_func=self.get_history, methods=['GET'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 105,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/comments/<path:key>', endpoint='get_comments', view_func=self.get_comments, methods=['GET'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 106,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/comments/<path:key>', endpoint='post_comment', view_func=self.post_comment, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 107,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/comments/delete/<int:comment_id>', endpoint='delete_comment', view_func=self.delete_comment, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 108,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/glossary/<folder>', endpoint='get_glossary', view_func=self.get_glossary, methods=['GET'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 109,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/glossary/<folder>', endpoint='save_glossary_term', view_func=self.save_glossary_term, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 110,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/glossary/<folder>/<int:term_id>', endpoint='delete_glossary_term', view_func=self.delete_glossary_term, methods=['DELETE'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 111,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/tm/<folder>/suggest', endpoint='tm_suggest', view_func=self.tm_suggest, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 112,
+      "function": "__init__",
+      "decorator": "app.add_url_rule('/tm/<folder>/save', endpoint='tm_save', view_func=self.tm_save, methods=['POST'])"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 115,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('connect', self.socket_connect)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 116,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('editor_presence_join', self.on_editor_presence_join)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 117,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('editor_wave', self.on_editor_wave)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 118,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('editor_presence_file', self.on_editor_presence_file)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 119,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('editor_presence_entry', self.on_editor_presence_entry)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 120,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('chat_join', self.on_chat_join)"
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 121,
+      "function": "__init__",
+      "decorator": "self.socketio.on_event('disconnect', self.on_socketio_disconnect)"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 59,
+      "function": "page",
+      "decorator": "plugin_bp.get('/')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 65,
+      "function": "settings",
+      "decorator": "plugin_bp.get('/api/settings')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 82,
+      "function": "update_settings",
+      "decorator": "plugin_bp.post('/api/settings/<pid>')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 128,
+      "function": "set_default",
+      "decorator": "plugin_bp.post('/api/default')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 151,
+      "function": "catalog",
+      "decorator": "plugin_bp.get('/api/catalog')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 157,
+      "function": "action",
+      "decorator": "plugin_bp.post('/api/actions/<pid>/<action>')"
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 203,
+      "function": "asset",
+      "decorator": "plugin_bp.get('/assets/<pid>/<path:name>')"
+    },
+    {
+      "file": "translator_bp.py",
+      "line": 12,
+      "function": "translator_project",
+      "decorator": "translator_bp.route('/<folder>/')"
+    },
+    {
+      "file": "translator_bp.py",
+      "line": 12,
+      "function": "translator_project",
+      "decorator": "translator_bp.route('/<folder>')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 31,
+      "function": "list_projects",
+      "decorator": "projects_bp.get('')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 41,
+      "function": "get_project",
+      "decorator": "projects_bp.get('/<project_id>')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 47,
+      "function": "create_project",
+      "decorator": "projects_bp.post('')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 55,
+      "function": "set_status",
+      "decorator": "projects_bp.patch('/<project_id>/status')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 61,
+      "function": "set_languages",
+      "decorator": "projects_bp.patch('/<project_id>/languages')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 68,
+      "function": "members",
+      "decorator": "projects_bp.get('/<project_id>/members')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 74,
+      "function": "assign",
+      "decorator": "projects_bp.put('/<project_id>/members/<int:user_id>')"
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "line": 81,
+      "function": "revoke",
+      "decorator": "projects_bp.delete('/<project_id>/members/<int:user_id>')"
+    }
+  ],
+  "write_candidates": [
+    {
+      "file": "access_policy.py",
+      "line": 40,
+      "function": "request_project",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "access_policy.py",
+      "line": 57,
+      "function": "guard",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "config.py",
+      "line": 87,
+      "function": "save",
+      "signals": [
+        "dump",
+        "replace",
+        "unlink"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 55,
+      "function": "create_user",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 65,
+      "function": "update_user_password",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 71,
+      "function": "set_user_active",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 76,
+      "function": "set_user_role",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 96,
+      "function": "grant_project_access",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 104,
+      "function": "revoke_project_access",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 139,
+      "function": "save_edit",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 162,
+      "function": "add_comment",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 187,
+      "function": "delete_comment",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 212,
+      "function": "upsert_glossary",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 240,
+      "function": "update_glossary_term",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 251,
+      "function": "sync_glossary_from_csv",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 277,
+      "function": "delete_glossary_term",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 506,
+      "function": "tm_save",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 551,
+      "function": "dlg_upsert_file",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 563,
+      "function": "dlg_set_file_status",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 571,
+      "function": "dlg_delete_file",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 583,
+      "function": "dlg_sync_source",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 611,
+      "function": "dlg_sync_target",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 677,
+      "function": "dlg_save",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 705,
+      "function": "dlg_toggle_lock",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 760,
+      "function": "editor_set_sync_meta",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 983,
+      "function": "editor_add_attachment",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1007,
+      "function": "editor_delete_attachment",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1028,
+      "function": "editor_set_file_status",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1043,
+      "function": "create_notification",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1082,
+      "function": "mark_notification_read",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1090,
+      "function": "mark_all_notifications_read",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1105,
+      "function": "create_task",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1119,
+      "function": "update_task_category",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1153,
+      "function": "update_task_status",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1162,
+      "function": "delete_task",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1179,
+      "function": "add_task_comment",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1193,
+      "function": "chat_send",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1214,
+      "function": "chat_mark_read",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1259,
+      "function": "chat_create_group",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1283,
+      "function": "chat_delete_group",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1288,
+      "function": "chat_rename_group",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1303,
+      "function": "chat_set_group_members",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1363,
+      "function": "chat_group_send",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1386,
+      "function": "chat_group_mark_read",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1423,
+      "function": "editor_save_group",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1433,
+      "function": "editor_delete_group",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1688,
+      "function": "set_file_pipeline_status",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1710,
+      "function": "assign_file",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1722,
+      "function": "unassign_file",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1752,
+      "function": "set_user_roles",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "line": 1782,
+      "function": "set_user_project_roles",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 164,
+      "function": "_project_files",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 595,
+      "function": "api_upload_avatar",
+      "signals": [
+        "remove"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 682,
+      "function": "api_upload_attachment",
+      "signals": [
+        "remove"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 721,
+      "function": "api_delete_attachment",
+      "signals": [
+        "remove"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 987,
+      "function": "_hook_cache_after_save",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2292,
+      "function": "_write_glossary_csv",
+      "signals": [
+        "open(write)",
+        "writerow"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 223,
+      "function": "list_project_files_endpoint",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 254,
+      "function": "emit_status_update",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 318,
+      "function": "init_project_upload",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 490,
+      "function": "save_project_data",
+      "signals": [
+        "open(write)",
+        "write",
+        "writerow"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 552,
+      "function": "get_sample_line",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 723,
+      "function": "processing_task",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 745,
+      "function": "scheduler_loop",
+      "signals": [
+        "remove",
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 879,
+      "function": "scan_project_files",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1314,
+      "function": "delete_template",
+      "signals": [
+        "remove",
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1337,
+      "function": "get_template_details",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1362,
+      "function": "file_control",
+      "signals": [
+        "remove"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1535,
+      "function": "save_template",
+      "signals": [
+        "open(write)",
+        "replace",
+        "write"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1564,
+      "function": "download_output",
+      "signals": [
+        "replace",
+        "write"
+      ]
+    },
+    {
+      "file": "legacy_web.py",
+      "line": 1606,
+      "function": "delete_project",
+      "signals": [
+        "rmtree"
+      ]
+    },
+    {
+      "file": "native_overlay.py",
+      "line": 497,
+      "function": "_config_path",
+      "signals": [
+        "write"
+      ]
+    },
+    {
+      "file": "native_overlay.py",
+      "line": 550,
+      "function": "_save_settings",
+      "signals": [
+        "write_text"
+      ]
+    },
+    {
+      "file": "project_storage.py",
+      "line": 44,
+      "function": "extract_zip",
+      "signals": [
+        "write"
+      ]
+    },
+    {
+      "file": "translation_service.py",
+      "line": 6,
+      "function": "translate_batch",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "translator.py",
+      "line": 170,
+      "function": "save_progress_ids",
+      "signals": [
+        "dump",
+        "open(write)"
+      ]
+    },
+    {
+      "file": "translator.py",
+      "line": 227,
+      "function": "process_single_file",
+      "signals": [
+        "copy2",
+        "open(write)",
+        "remove",
+        "replace"
+      ]
+    },
+    {
+      "file": "translator.py",
+      "line": 283,
+      "function": "export_ready",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/document_transfers.py",
+      "line": 88,
+      "function": "preview",
+      "signals": [
+        "SQL write/schema",
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/document_transfers.py",
+      "line": 213,
+      "function": "apply",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/edit_export.py",
+      "line": 47,
+      "function": "artifact",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/editing.py",
+      "line": 14,
+      "function": "import_units",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/editing.py",
+      "line": 86,
+      "function": "deliver",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/format_files.py",
+      "line": 12,
+      "function": "atomic_write",
+      "signals": [
+        "replace",
+        "unlink",
+        "write"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "line": 54,
+      "function": "save",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "line": 78,
+      "function": "history",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "line": 88,
+      "function": "memory",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "line": 100,
+      "function": "outbox",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "line": 103,
+      "function": "record_operation",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits_schema.py",
+      "line": 4,
+      "function": "edit_revisions",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/formats_schema.py",
+      "line": 7,
+      "function": "formats_and_locales",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/migrations.py",
+      "line": 37,
+      "function": "legacy_baseline",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/migrations.py",
+      "line": 59,
+      "function": "project_catalog",
+      "signals": [
+        "SQL write/schema",
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/migrations.py",
+      "line": 152,
+      "function": "migrate",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 39,
+      "function": "create",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 48,
+      "function": "patch",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 63,
+      "function": "grant",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 66,
+      "function": "revoke",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 69,
+      "function": "set_roles",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 110,
+      "function": "delete",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "line": 126,
+      "function": "ensure",
+      "signals": [
+        "SQL write/schema"
+      ]
+    },
+    {
+      "file": "src/scriptneko/bootstrap/migration.py",
+      "line": 30,
+      "function": "migrate_data",
+      "signals": [
+        "copy2",
+        "rmtree",
+        "write_text"
+      ]
+    },
+    {
+      "file": "src/scriptneko/desktop/drafts.py",
+      "line": 13,
+      "function": "persist",
+      "signals": [
+        "replace",
+        "unlink",
+        "write_text"
+      ]
+    },
+    {
+      "file": "src/scriptneko/formats/csv_format.py",
+      "line": 85,
+      "function": "render",
+      "signals": [
+        "writerows"
+      ]
+    },
+    {
+      "file": "src/scriptneko/formats/json_format.py",
+      "line": 140,
+      "function": "render",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/formats/msg_format.py",
+      "line": 58,
+      "function": "render",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/formats/text.py",
+      "line": 15,
+      "function": "decode",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/formats/xml_format.py",
+      "line": 116,
+      "function": "render",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "src/scriptneko/paths.py",
+      "line": 6,
+      "function": "components",
+      "signals": [
+        "replace"
+      ]
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/tunnel.py",
+      "line": 67,
+      "function": "_ensure_binary",
+      "signals": [
+        "open(write)",
+        "remove",
+        "replace",
+        "write"
+      ]
+    }
+  ]
+}

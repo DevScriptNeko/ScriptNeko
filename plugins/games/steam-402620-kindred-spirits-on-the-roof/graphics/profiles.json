@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_kindred_spirits_graphics:steam-windows-exact-v1",
+      "version": "1.3.0",
+      "name": "Kindred Spirits on the Roof \u2014 English base dialogue and PNGs (partial)",
+      "engine": "Ren'Py 7.1.3; RPA3 protocol2; RPYC/RPYMC and PNG",
+      "edition": "Steam Windows app 402620; exact SHA-256 local source edition",
+      "description": "Exact English source. Imports 28623 editable fields from 224 compiled documents with native speaker identifiers and 3177 images. Runtime and dynamic text remain unverified.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "14a264d1d46e3235d892491ad372a61487184a4588e70a22eeed5fb54c273b60",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.png",
+          "sha256": "b411e8d82dec5bc15ed9332d14009dc347f941e89468f84f1e0f2dee2a672755",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "b96e31e7bca4ef33419afee872b68a59f18e7912bbdda6d6aca629c55bc81560",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.3.1092-unlocked-python-percent-speakers-v3"
+                }
+              }
+            },
+            {
+              "pattern": "*.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.3.1092-unlocked-python-percent-speakers-v3"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_kindred_spirits_graphics:steam-windows-exact-native-speakers-v2",
+      "version": "1.4.0",
+      "name": "Kindred Spirits on the Roof \u2014 English dialogue, character names and PNGs",
+      "engine": "Ren'Py 7.1.3; RPA3 protocol2; RPYC/RPYMC and PNG",
+      "edition": "Steam Windows app 402620; exact SHA-256 local source edition",
+      "description": "Exact English source with 28,623 editable fields, 15,739 native actor links and 3,177 PNG files. Two videos with embedded text remain outside this recipe.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "14a264d1d46e3235d892491ad372a61487184a4588e70a22eeed5fb54c273b60",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.png",
+          "sha256": "b411e8d82dec5bc15ed9332d14009dc347f941e89468f84f1e0f2dee2a672755",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "b96e31e7bca4ef33419afee872b68a59f18e7912bbdda6d6aca629c55bc81560",
+          "archive": {
+            "codec_id": "vn_renpy_container:kindred-native-speaker-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kindred-7.1.3.1092-native-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              },
+              "excludes": [
+                "defines/characters.rpyc"
+              ]
+            },
+            {
+              "pattern": "*.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_kindred_spirits_graphics:steam-windows-native-speakers-and-prepared-movies",
+      "version": "1.5.0",
+      "name": "Kindred Spirits on the Roof \u2014 English dialogue, character names and PNGs",
+      "engine": "Ren'Py 7.1.3; RPA3 protocol2; RPYC/RPYMC and PNG",
+      "edition": "Steam Windows app 402620; exact SHA-256 local source edition",
+      "description": "Exact English source with 28,623 editable fields, 15,739 native actor links and 3,177 PNG files. Two videos with embedded text remain outside this recipe. Adds native installation of the two prepared VP9 clips.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "14a264d1d46e3235d892491ad372a61487184a4588e70a22eeed5fb54c273b60",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.png",
+          "sha256": "b411e8d82dec5bc15ed9332d14009dc347f941e89468f84f1e0f2dee2a672755",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "b96e31e7bca4ef33419afee872b68a59f18e7912bbdda6d6aca629c55bc81560",
+          "archive": {
+            "codec_id": "vn_renpy_container:kindred-native-speaker-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kindred-7.1.3.1092-native-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              },
+              "excludes": [
+                "defines/characters.rpyc"
+              ]
+            },
+            {
+              "pattern": "*.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/mov.rpa",
+          "sha256": "6e1b356475dd82b8a0bc1ddfecc712f0cdd078bf2309300baaa38df2887da679",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "mov/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_kindred_spirits_graphics:steam-windows-native-display-fields-and-prepared-movies",
+      "version": "1.6.0",
+      "name": "Kindred Spirits on the Roof \u2014 English dialogue, character names and PNGs",
+      "engine": "Ren'Py 7.1.3; RPA3 protocol2; RPYC/RPYMC and PNG",
+      "edition": "Steam Windows app 402620; exact SHA-256 local source edition",
+      "description": "Adds the source-pinned window title and optional locked-gallery caption.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "14a264d1d46e3235d892491ad372a61487184a4588e70a22eeed5fb54c273b60",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.png",
+          "sha256": "b411e8d82dec5bc15ed9332d14009dc347f941e89468f84f1e0f2dee2a672755",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "b96e31e7bca4ef33419afee872b68a59f18e7912bbdda6d6aca629c55bc81560",
+          "archive": {
+            "codec_id": "vn_renpy_container:kindred-native-speaker-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kindred-7.1.3.1092-native-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              },
+              "excludes": [
+                "defines/characters.rpyc",
+                "screens/cg_gallery.rpyc",
+                "options.rpyc"
+              ]
+            },
+            {
+              "pattern": "*.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "screens/cg_gallery.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-display-fields",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-display-fields-v1",
+                  "field": "locked-gallery-caption"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "options.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-display-fields",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-display-fields-v1",
+                  "field": "window-title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/mov.rpa",
+          "sha256": "6e1b356475dd82b8a0bc1ddfecc712f0cdd078bf2309300baaa38df2887da679",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "mov/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_kindred_spirits_graphics:steam-windows-native-screens-common-and-prepared-movies",
+      "version": "1.7.0",
+      "name": "Kindred Spirits on the Roof \u2014 English dialogue, character names and PNGs",
+      "engine": "Ren'Py 7.1.3; RPA3 protocol2; RPYC/RPYMC and PNG",
+      "edition": "Steam Windows app 402620; exact SHA-256 local source edition",
+      "description": "Adds the source-pinned window title and optional locked-gallery caption. Adds guarded English native screen captions and formatted common display values.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "sha256": "14a264d1d46e3235d892491ad372a61487184a4588e70a22eeed5fb54c273b60",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/icon.png",
+          "sha256": "b411e8d82dec5bc15ed9332d14009dc347f941e89468f84f1e0f2dee2a672755",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "game/icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "game/icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/scenario.rpa",
+          "sha256": "b96e31e7bca4ef33419afee872b68a59f18e7912bbdda6d6aca629c55bc81560",
+          "archive": {
+            "codec_id": "vn_renpy_container:kindred-native-speaker-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kindred-7.1.3.1092-native-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              },
+              "excludes": [
+                "defines/characters.rpyc",
+                "screens/cg_gallery.rpyc",
+                "options.rpyc",
+                "screens/screens.rpyc",
+                "screens/main_menu.rpyc"
+              ]
+            },
+            {
+              "pattern": "*.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-native-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-native-speakers-v1"
+                }
+              },
+              "excludes": [
+                "tl/None/common.rpymc"
+              ]
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "screens/cg_gallery.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-display-fields",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-display-fields-v1",
+                  "field": "locked-gallery-caption"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "options.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-display-fields",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-display-fields-v1",
+                  "field": "window-title"
+                }
+              }
+            },
+            {
+              "pattern": "screens/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-screen-common-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-exact-screen-common-v1",
+                  "surface": "screens"
+                }
+              }
+            },
+            {
+              "pattern": "screens/main_menu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-screen-common-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-exact-screen-common-v1",
+                  "surface": "main-menu"
+                }
+              }
+            },
+            {
+              "pattern": "tl/None/common.rpymc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:kindred-exact-screen-common-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "kindred-7.1.3.1092-exact-screen-common-v1",
+                  "surface": "common"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/mov.rpa",
+          "sha256": "6e1b356475dd82b8a0bc1ddfecc712f0cdd078bf2309300baaa38df2887da679",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "mov/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

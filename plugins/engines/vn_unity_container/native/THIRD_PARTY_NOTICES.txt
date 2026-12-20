@@ -1,0 +1,147 @@
+Native Unity Crunch third-party notices
+
+Upstream commit8708900eca8ec609d279270e72936258f81ddfb7
+https://github.com/Unity-Technologies/crunch/tree/8708900eca8ec609d279270e72936258f81ddfb7
+
+crunch/crnlib uses the ZLIB license:
+
+http://opensource.org/licenses/Zlib
+
+
+
+Copyright (c) 2010-2016 Richard Geldreich, Jr. and Binomial LLC
+
+
+
+This software is provided 'as-is', without any express or implied
+
+warranty.  In no event will the authors be held liable for any damages
+
+arising from the use of this software.
+
+
+
+Permission is granted to anyone to use this software for any purpose,
+
+including commercial applications, and to alter it and redistribute it
+
+freely, subject to the following restrictions:
+
+
+
+1. The origin of this software must not be misrepresented; you must not
+
+claim that you wrote the original software. If you use this software
+
+in a product, an acknowledgment in the product documentation would be
+
+appreciated but is not required.
+
+
+
+2. Altered source versions must be plainly marked as such, and must not be
+
+misrepresented as being the original software.
+
+
+
+3. This notice may not be removed or altered from any source distribution.
+
+
+
+Embedded rg_etc1 notice
+
+rg_etc1 uses the ZLIB license:
+http://opensource.org/licenses/Zlib
+
+Copyright (c) 2012 Rich Geldreich
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+claim that you wrote the original software. If you use this software
+in a product, an acknowledgment in the product documentation would be
+appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
+
+Embedded miniz Unlicense notice
+
+This is free and unencumbered software released into the public domain.
+
+
+
+  Anyone is free to copy, modify, publish, use, compile, sell, or
+
+  distribute this software, either in source code form or as a compiled
+
+  binary, for any purpose, commercial or non-commercial, and by any
+
+  means.
+
+
+
+  In jurisdictions that recognize copyright laws, the author or authors
+
+  of this software dedicate any and all copyright interest in the
+
+  software to the public domain. We make this dedication for the benefit
+
+  of the public at large and to the detriment of our heirs and
+
+  successors. We intend this dedication to be an overt act of
+
+  relinquishment in perpetuity of all present and future rights to this
+
+  software under copyright law.
+
+
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+  IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+
+  OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+
+  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+
+  OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+  For more information, please refer to <http://unlicense.org/>
+
+Additional upstream public-domain declarations retained in corresponding source:
+- stb_image1.18, Sean Barrett (JPEG/PNG/zlib decoder); CRC helpers from stb.h.
+- jpge and jpgd, Rich Geldreich; Alex Evans allocator contribution.
+- miniz1.14, Rich Geldreich; PNG writer by Alex Evans.
+- RYG DXT compressor, Fabian Giesen; derived parts in dxt_fast, ETC and rg_etc1.
+- LZMA SDK2008, Igor Pavlov.
+- Resampler and filters, Rich Geldreich; Graphics Gems3 derivation.
+- Bit Twiddling Hacks public-domain algorithm reference in crn_math.h.
+
+The ScriptNeko C ABI and exact native-block extension are original GPL-3.0-only code.
+Microsoft build tools/runtime licensing is separate; the notice does not relicense Microsoft code or grant release clearance.
+
+Active Windows helper build: /MD exact-only, SHA-256
+ebbbf4a33fa0e940b9ebc0b6e4ab47871cd3c2fae107fdd5e43d994db4fa20ae.
+The helper reuses vcruntime140.dll and vcruntime140_1.dll from the existing
+bundled CPython runtime, plus Windows 10/11 system UCRT. It adds no runtime
+DLL files and does not import MSVCP140.dll. The corresponding Microsoft
+runtime distribution terms and the full application's release license audit
+remain separate; this statement is not public binary release approval.
+
+ScriptNeko modified the resolution limit in inc/crnlib.h for the exact-only build.

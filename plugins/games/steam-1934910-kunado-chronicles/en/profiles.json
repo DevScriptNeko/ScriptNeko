@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_kunado_en:windows-1934910-en-v1",
+      "version": "0.2.0",
+      "name": "Kunado Chronicles — English slot and PNGs (incomplete)",
+      "engine": "KiriKiri; unprotected chained XP3 and static TJS dictionaries",
+      "edition": "Windows local build; app 1934910 association, exact source hashes; distribution unverified",
+      "description": "Incomplete profile. English source is required even for image-only import; translated text replaces the existing English slot and does not add a language option. The checked local build exposes 30,313 conservative editable values from 30,992 English dictionary entries and selects 15,637 PNG files. Escaped or control-bearing values, other script/text sources, TLG images, font coverage and runtime behavior remain unverified. The executable and scripts are never run.",
+      "source_locales": ["en"],
+      "sources": [
+        {
+          "name": "data.xp3",
+          "package": {
+            "codec_id": "vn_kirikiri:kunado-en-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "kunado-en-unprotected-xp3-v1",
+              "archive_file": "data.xp3",
+              "marker_file": "plugin/addFont.dll"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "lang/lang_en/*.tjs",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_kirikiri:kunado-dictionary",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "static-en-dictionary-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_kirikiri:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "data.xp3",
+              "sha256": "db8ce0984a1e4302a87e5c78af61ad0e51165dc6568dac5a8b432afa974e8ced"
+            },
+            {
+              "name": "plugin/addFont.dll",
+              "sha256": "66dcecbeb7980746a877670f64deb0201f0bf78cc97d70b190e077927d0be0e0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<div class="settings-section" id="settings-appearance" data-ui-slot="theme-settings" role="tabpanel" aria-labelledby="settings-tab-appearance" hidden>
+    <div class="sn-settings-grid sn-settings-wide-left">
+        <section class="sn-settings-card">
+            <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('palette') }}</span><div><h3 data-i18n="appearance.label">Application theme</h3><p data-i18n="appearance.hint">Choose the theme for all users. Light and dark modes are independent.</p></div></header>
+            <form id="appearance-form" class="settings-form sn-settings-form">
+                <label class="form-group sn-settings-field" for="appearance-select"><span class="form-label" data-i18n="appearance.label">Application theme</span><select id="appearance-select" class="form-select" required>{% for item in appearance_templates|default([{'id':'neko','name':'Neko'}]) %}<option value="{{ item.id }}" {% if item.id == (ui_appearance|default({'id':'neko'})).id %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+                <div class="sn-settings-row"><strong id="appearance-preview-name"></strong><span id="appearance-preview-state" class="sn-settings-badge"></span></div>
+                <p id="appearance-description" class="form-help"></p>
+                <div id="appearance-customizer" class="sn-appearance-customizer">
+                    <label class="sn-settings-field" for="appearance-color-preset"><span data-i18n="appearance.palette.title">Color palette</span><select id="appearance-color-preset" class="form-select" disabled><option value="" data-i18n="appearance.palette.custom">Custom colors</option></select></label>
+                    <div class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('palette') }}</span><div><h3 data-i18n="appearance.custom.title">Customize appearance</h3><p data-i18n="appearance.custom.hint">Preview colors and images. Save to apply them for everyone.</p></div></div>
+                    <fieldset class="sn-appearance-colors">
+                        <legend data-i18n="appearance.custom.colors">Colors</legend>
+                        <div class="sn-appearance-palette-mode"><label><input type="radio" name="appearance-palette-mode" value="light" checked><span data-i18n="theme.lightMode">Light mode</span></label><label><input type="radio" name="appearance-palette-mode" value="dark"><span data-i18n="theme.darkMode">Dark mode</span></label></div>
+                        <div class="sn-appearance-color-grid">
+                            {% for token,key,fallback in [('primary','appearance.custom.accent','Accent'),('bg','appearance.custom.background','Page background'),('surface','appearance.custom.surface','Cards'),('sidebar','appearance.custom.sidebarColor','Sidebar'),('text','appearance.custom.text','Text'),('text-soft','appearance.custom.secondaryText','Secondary text'),('border','appearance.custom.border','Borders')] %}
+                            <label class="sn-appearance-color"><input type="color" data-appearance-color="{{ token }}" value="#808080" aria-label="{{ fallback }}" data-i18n-aria-label="{{ key }}"><span data-i18n="{{ key }}">{{ fallback }}</span></label>
+                            {% endfor %}
+                        </div>
+                        <button type="button" class="btn btn-secondary" data-appearance-reset="colors" data-i18n="appearance.custom.resetColors">Restore theme colors</button>
+                    </fieldset>
+                    <fieldset class="sn-appearance-images">
+                        <legend data-i18n="appearance.custom.images">Your images</legend>
+                        <p class="form-help" data-i18n="appearance.custom.imageHint">JPEG, PNG or WEBP · up to 8 MiB. Images are optimized and used as public decoration.</p>
+                        <div class="sn-appearance-image-grid">
+                        {% for slot,key,fallback in [('sidebar','appearance.custom.sidebarImage','Sidebar image'),('topbar','appearance.custom.topbarImage','Topbar image')] %}
+                            <div class="sn-appearance-image-card">
+                                <strong data-i18n="{{ key }}">{{ fallback }}</strong>
+                                <div class="sn-appearance-image-stage"><img data-appearance-image-preview="{{ slot }}" role="img" alt="" aria-label="{{ fallback }}" data-i18n-aria-label="{{ key }}" hidden></div>
+                                <label class="sn-appearance-upload"><span data-i18n="appearance.custom.chooseImage">Choose image</span><input type="file" accept="image/jpeg,image/png,image/webp" data-appearance-image="{{ slot }}" aria-label="{{ fallback }}" data-i18n-aria-label="{{ key }}"><small class="sn-image-selection"></small></label>
+                                <button type="button" class="btn btn-secondary" data-appearance-reset="{{ slot }}" data-i18n="appearance.custom.resetImage">Restore default</button>
+                            </div>
+                        {% endfor %}
+                        </div>
+                        <p data-appearance-upload-status class="sn-settings-status" role="status" aria-live="polite"></p>
+                    </fieldset>
+                </div>
+                <p id="appearance-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+                <div id="appearance-save-actions" class="form-actions sn-settings-actions"><button type="button" id="appearance-reload" class="btn btn-secondary" data-i18n="appearance.reload">Reload available themes</button><button type="submit" class="btn btn-primary" data-i18n="appearance.save">Save theme</button></div>
+            </form>
+        </section>
+        <div class="sn-settings-stack">
+            <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('sun') }}</span><div><h3 data-i18n="v3.settingsDesign.global.displayMode">Display mode</h3><p data-i18n="v3.settingsDesign.global.displayModeHint">Choose the light or dark variant in this browser.</p></div></header><div class="sn-theme-mode-list"><button type="button" class="sn-theme-mode" data-appearance-mode="light" aria-pressed="false">{{ sn_icon('sun') }}<span><strong data-i18n="theme.lightMode">Light mode</strong><small data-i18n="v3.settingsDesign.global.lightHint">Light surfaces and subtle purple accents.</small></span><span class="sn-theme-mode-check" aria-hidden="true">{{ sn_icon('check') }}</span></button><button type="button" class="sn-theme-mode" data-appearance-mode="dark" aria-pressed="false">{{ sn_icon('moon') }}<span><strong data-i18n="theme.darkMode">Dark mode</strong><small data-i18n="v3.settingsDesign.global.darkHint">Dark surfaces and calm purple accents.</small></span><span class="sn-theme-mode-check" aria-hidden="true">{{ sn_icon('check') }}</span></button></div></section>
+            <section class="sn-settings-card sn-appearance-transfer">
+                <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('folder') }}</span><div><h3 data-i18n="appearance.transfer.title">Import and export</h3><p data-i18n="appearance.transfer.hint">A ZIP package stores your theme selection, light and dark colors, and images, including the current changes in this form.</p></div></header>
+                <div class="sn-appearance-transfer-actions">
+                    <button type="button" class="btn btn-secondary" data-appearance-export data-i18n="appearance.transfer.export">Export theme</button>
+                    <label class="btn btn-secondary sn-appearance-transfer-import"><span data-i18n="appearance.transfer.import">Import theme</span><input type="file" accept="application/zip,.zip" data-appearance-import aria-label="Import theme" data-i18n-aria-label="appearance.transfer.import"></label>
+                </div>
+                <p class="form-help" data-i18n="appearance.transfer.importHint">The base theme must already be installed. Import fills this form; save the theme to apply it.</p>
+                <a class="sn-settings-link" href="#appearance-save-actions" data-i18n="appearance.jumpSave">Review and save theme</a><p data-appearance-transfer-status class="sn-settings-status" role="status" aria-live="polite"></p>
+            </section>
+            <p class="sn-settings-notice">{{ sn_icon('info') }}<span data-i18n="v3.settingsDesign.global.themeDiscoveryHint">Themes are discovered from the application's appearance directory.</span></p>
+        </div>
+    </div>
+</div>

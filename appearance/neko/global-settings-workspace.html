@@ -1,0 +1,189 @@
+{% macro sn_icon(name) -%}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sn-global-{{ name }}"></use></svg>{%- endmacro %}
+<div id="settings-modal" class="sn-settings {% if global_settings_docked %}v3-page-panel v3-docked{% else %}modal-overlay{% endif %}" {% if global_settings_docked %}data-v3-panel="settings" hidden role="region" aria-label="Global settings" data-i18n-aria-label="settings.title"{% endif %} data-ui-slot="global-settings">
+    <svg class="sn-settings-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="sn-global-sliders" viewBox="0 0 24 24"><path d="M4 6h7m5 0h4M4 12h2m5 0h9M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></symbol>
+            <symbol id="sn-global-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8zm6 9v4"/></symbol>
+            <symbol id="sn-global-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+            <symbol id="sn-global-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1m0 11h.1M12 6.5h5m-5 11h5"/></symbol>
+            <symbol id="sn-global-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.4 2 2 0 0 1 1.5-3.4h2a3 3 0 0 0 3-3A8.2 8.2 0 0 0 12 3z"/><path d="M7 10h.1m2-4h.1m5 0h.1m4 3h.1"/></symbol>
+            <symbol id="sn-global-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-16a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 4v2"/></symbol>
+            <symbol id="sn-global-folder" viewBox="0 0 24 24"><path d="M3 7h7l2-3h7a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 3h18"/></symbol>
+            <symbol id="sn-global-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 3l-4 18"/></symbol>
+            <symbol id="sn-global-clipboard" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4m-7-1h8v4H8V3zm0 9h8m-8 4h5"/></symbol>
+            <symbol id="sn-global-file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5V3zm10 0v5h4M8 12h8m-8 4h6"/></symbol>
+            <symbol id="sn-global-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+            <symbol id="sn-global-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z"/></symbol>
+            <symbol id="sn-global-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+            <symbol id="sn-global-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+            <symbol id="sn-global-refresh" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-15-6L3 8m0-5v5h5M3 13a9 9 0 0 0 15 6l3-3m0 5v-5h-5"/></symbol>
+            <symbol id="sn-global-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="sn-global-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.1"/></symbol>
+        </defs>
+    </svg>
+    <div class="modal sn-settings-shell">
+        <header class="modal-header sn-settings-heading">
+            {% if global_settings_docked %}<button type="button" class="v3-menu-toggle btn-editor" aria-controls="v3-sidebar" aria-expanded="false" aria-label="Open navigation" data-i18n-aria-label="v3.shell.openNavigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>{% endif %}
+            <span class="sn-settings-icon">{{ sn_icon('sliders') }}</span>
+            <div><p class="sn-settings-eyebrow" data-i18n="v3.settingsDesign.global.globalScope">Application configuration</p><h2 class="modal-title sn-settings-title" data-i18n="settings.title">Global settings</h2></div>
+            {% if global_settings_docked %}<button type="button" class="btn btn-secondary" data-v3-tab="projects" data-i18n="v3.projects.back">Back to projects</button>{% else %}<button type="button" class="modal-close" onclick="closeSettings()" aria-label="Close" data-i18n-aria-label="common.close">×</button>{% endif %}
+        </header>
+        {% set global_tabs=[('general','settings.tab.general','General','sliders'),('translation','settings.tab.translation','Translation','clipboard'),('spellcheck','spellSettings.title','Spellcheck','check'),('mcp','mcp.settings.title','MCP / AI integrations','plug'),('plugins','v3.settings.plugins','Plugins','plug'),('appearance','v3.settings.appearance','Appearance','palette'),('users','settings.tab.users','Users','users'),('templates','settings.tab.formats','File formats','code'),('project-packages','packages.title','Project packages','folder'),('diagnostics','support.title','Diagnostics','sliders')] %}
+        <nav class="settings-tabs sn-settings-tabs" role="tablist" aria-orientation="vertical" aria-label="Global settings sections" data-i18n-aria-label="v3.settingsDesign.global.sections">
+            {% for id,key,label,icon in global_tabs %}{% if id in ['general','spellcheck','mcp'] or user_role == 'admin' %}
+            {% if id == 'plugins' %}<button type="button" id="settings-plugins-tab" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-plugins" tabindex="-1" data-global-settings-tab="plugins" onclick="switchSettingsTab(event, 'plugins')">{{ sn_icon(icon) }}<span data-i18n="{{ key }}">{{ label }}</span></button>
+            {% else %}<button type="button" id="settings-tab-{{ id }}" class="settings-tab{% if id == 'general' %} active{% endif %}" role="tab" aria-selected="{{ 'true' if id == 'general' else 'false' }}" aria-controls="settings-{{ id }}" tabindex="{{ '0' if id == 'general' else '-1' }}" data-global-settings-tab="{{ id }}" onclick="switchSettingsTab(event, '{{ id }}')">{{ sn_icon(icon) }}<span data-i18n="{{ key }}">{{ label }}</span></button>{% endif %}
+            {% endif %}{% endfor %}
+        </nav>
+        <label class="sn-settings-mobile" for="global-settings-section"><span data-i18n="v3.settingsDesign.global.sections">Settings sections</span><select id="global-settings-section" class="form-select" onchange="switchSettingsTab(event, this.value)">{% for id,key,label,icon in global_tabs %}{% if id in ['general','spellcheck','mcp'] or user_role == 'admin' %}<option value="{{ id }}" data-i18n="{{ key }}">{{ label }}</option>{% endif %}{% endfor %}</select></label>
+        <div class="modal-content sn-settings-body">
+            {% if user_role == 'admin' %}<div class="settings-section" id="settings-diagnostics" role="tabpanel" aria-labelledby="settings-tab-diagnostics" hidden>{% include 'support-diagnostics.html' %}</div>{% endif %}
+            <div class="settings-section" id="settings-mcp" role="tabpanel" aria-labelledby="settings-tab-mcp" hidden>
+                {% if user_role == 'admin' %}<form id="mcp-settings-form" class="sn-settings-form">
+                    <section class="sn-settings-card">
+                        <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('plug') }}</span><div><h3 data-i18n="mcp.settings.title">MCP / AI integrations</h3><p data-i18n="mcp.settings.description">Connect ChatGPT to selected projects using OAuth. Allow reading or explicitly approve editing, within your current project permissions.</p></div></header>
+                        <label class="sn-settings-row" for="mcp-enabled"><strong data-i18n="mcp.settings.enabled">Enable remote MCP</strong><input type="checkbox" id="mcp-enabled" disabled></label>
+                        <label class="sn-settings-field" for="mcp-public-url"><span data-i18n="mcp.settings.publicUrl">Public HTTPS origin</span><input id="mcp-public-url" class="form-input" type="url" maxlength="2048" placeholder="https://scriptneko.example.com" disabled><small data-i18n="mcp.settings.publicUrlHint">Use a permanent HTTPS address or your Cloudflare tunnel address, without a path. Changing it invalidates existing connections.</small></label>
+                        <section id="mcp-tunnel" class="sn-mcp-tunnel" aria-labelledby="mcp-tunnel-title" hidden>
+                            <div class="sn-mcp-tunnel-copy"><strong id="mcp-tunnel-title" data-i18n="mcp.tunnel.title">Cloudflare Quick Tunnel</strong><p data-i18n="mcp.tunnel.description">Generate a temporary HTTPS address for this server, then use it for MCP.</p></div>
+                            <small class="sn-mcp-tunnel-hint" data-i18n="mcp.tunnel.temporary">This address is temporary and exposes this server publicly. Restarting the application or tunnel changes it. Save the MCP settings explicitly; changing the address invalidates existing OAuth connections.</small>
+                            <div class="sn-mcp-tunnel-actions"><button type="button" id="mcp-tunnel-generate" class="btn btn-secondary" data-i18n="mcp.tunnel.generate" disabled>Generate HTTPS address</button><button type="button" id="mcp-tunnel-refresh" class="btn btn-secondary" data-i18n="mcp.tunnel.refresh" disabled>Check status</button></div>
+                            <div id="mcp-tunnel-link" class="sn-mcp-tunnel-link" hidden><textarea rows="3" id="mcp-tunnel-origin" class="form-input" readonly aria-label="Cloudflare HTTPS origin" data-i18n-aria-label="mcp.tunnel.origin"></textarea><button type="button" id="mcp-tunnel-use" class="btn btn-primary" data-i18n="mcp.tunnel.use" disabled>Use for MCP</button></div>
+                            <p id="mcp-tunnel-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+                        </section>
+                        <label class="sn-settings-field" for="mcp-endpoint"><span data-i18n="mcp.settings.endpoint">MCP URL for ChatGPT</span><input id="mcp-endpoint" class="form-input" readonly><small data-i18n="mcp.settings.connectHint">Add this URL as an MCP connection in ChatGPT, choose OAuth, then sign in and approve specific projects.</small></label>
+                        <details><summary data-i18n="mcp.settings.clients">Allowed OAuth client URLs</summary><label class="sn-settings-field" for="mcp-redirects"><span data-i18n="mcp.settings.redirects">Exact callback URLs, one per line</span><textarea id="mcp-redirects" class="form-textarea" rows="3" disabled></textarea><small class="sn-uri-count"></small></label><label class="sn-settings-field" for="mcp-client-metadata"><span data-i18n="mcp.settings.clientMetadata">Allowed client metadata URLs, one per line</span><textarea id="mcp-client-metadata" class="form-textarea" rows="3" disabled></textarea><small class="sn-uri-count"></small></label></details>
+                        <p id="mcp-settings-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+                    </section>
+                    <div class="sn-settings-savebar"><button type="button" class="btn btn-secondary" id="mcp-settings-reload" data-i18n="globalSettings.reload">Reload settings</button><button type="submit" class="btn btn-primary" id="mcp-settings-save" data-i18n="settings.save" disabled>Save settings</button></div>
+                </form>{% endif %}
+                <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('users') }}</span><div><h3 data-i18n="mcp.settings.connections">Your AI connections</h3><p data-i18n="mcp.settings.connectionsHint">Revoke a connection to immediately stop access to its projects.</p></div></header><div id="mcp-connections"></div><p id="mcp-connections-status" role="status" aria-live="polite"></p></section>
+            </div>
+            {% if user_role == 'admin' %}{% include 'plugins.html' %}{% include 'appearance_settings.html' %}{% endif %}
+            {% if user_role == 'admin' %}<div class="settings-section" id="settings-project-packages" role="tabpanel" aria-labelledby="settings-tab-project-packages" hidden>{% include 'project-packages.html' %}</div>{% endif %}
+            <div class="settings-section active" id="settings-general" role="tabpanel" aria-labelledby="settings-tab-general">
+                <div class="sn-settings-general-grid">
+                    <section class="sn-settings-card">
+                        <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('monitor') }}</span><div><h3 data-i18n="settings.secInterface">Interface</h3><p data-i18n="v3.settingsDesign.global.interfaceHint">Choose the interface language.</p></div></header>
+                        <label class="sn-settings-row" for="language-select"><span class="sn-settings-row-copy"><strong data-i18n="settings.language">Interface language</strong><small data-i18n="v3.settingsDesign.global.languageHint">Available languages are discovered automatically.</small></span><select class="form-select" id="language-select" data-ui-language-select>{% for locale in localization_bootstrap.languages %}<option value="{{ locale.language }}">{{ locale.native_name }}</option>{% endfor %}</select></label>
+                    </section>
+                {% if user_role == 'admin' %}<form class="settings-form sn-settings-form" onsubmit="saveSettings(event)">
+                            <section class="sn-settings-card">
+                                <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('server') }}</span><div><h3 data-i18n="settings.secServer">Server</h3><p data-i18n="v3.settingsDesign.global.serverHint">Configuration of this application instance.</p></div></header>
+                                <label class="form-group sn-settings-field" for="server-port"><span class="form-label" data-i18n="settings.port">Server port</span><input type="number" class="form-input" id="server-port" min="1" max="65535" required><small class="form-help" data-i18n="settings.portDesc">Changing the port requires a restart.</small></label>
+                                {% if user_role == 'admin' %}<div class="sn-settings-actions"><button class="btn btn-secondary" type="button" id="btn-restart-server" onclick="restartServer()">{{ sn_icon('refresh') }}<span data-i18n="settings.restartBtn">Restart server</span></button></div><span id="restart-status" class="sn-settings-status" role="status" aria-live="polite"></span><p class="form-help" data-i18n="settings.restartDesc">Reloads the server process.</p>{% endif %}
+                            </section>
+                    <div class="form-actions sn-settings-savebar"><span class="form-help" data-i18n="v3.settingsDesign.global.saveHint">Changes are applied after saving.</span><div class="sn-settings-actions"><button type="button" class="btn btn-secondary" onclick="closeSettings()" data-i18n="common.cancel">Cancel</button><button type="submit" class="btn btn-primary">{{ sn_icon('check') }}<span data-i18n="settings.save">Save settings</span></button></div></div>
+                </form>{% endif %}
+                </div>
+                <div id="global-settings-status" class="sn-settings-status" role="status" aria-live="polite" data-account="{{ session.get('user_id', 0) }}"></div>
+            </div>
+            <div class="settings-section" id="settings-spellcheck" role="tabpanel" aria-labelledby="settings-tab-spellcheck" hidden>
+                <form id="spelling-form" class="sn-settings-form">
+                    <div class="sn-settings-grid">
+                        <section class="sn-settings-card">
+                            <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('check') }}</span><div><h3 data-i18n="spellSettings.title">Spellcheck</h3><p data-i18n="spellSettings.scope">Your settings apply to the dialogue editor and native overlay across all projects.</p></div></header>
+                            <label class="sn-settings-row" for="spelling-enabled"><span class="sn-settings-row-copy"><strong data-i18n="native.spellcheck">Check spelling</strong><small data-i18n="spellSettings.enabledHint">Underline spelling errors while you edit translations.</small></span><input type="checkbox" id="spelling-enabled" class="sn-spelling-toggle" disabled></label>
+                            <label class="sn-settings-field" for="spelling-language"><span data-i18n="native.dictionary">Dictionary</span><select id="spelling-language" class="form-select" disabled><option value="" data-i18n="native.dictionaryProject">Project language</option></select><small class="form-help" data-i18n="spellSettings.languageHint">Use the target language of each project, or choose a specific dictionary.</small></label>
+                            <p class="form-help" data-i18n="spellSettings.browserHint">The web editor uses your browser's dictionaries. Install and enable them in your browser's language settings.</p>
+                        </section>
+                        <section class="sn-settings-card">
+                            <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('monitor') }}</span><div><h3 data-i18n="spellSettings.windowsTitle">Native overlay dictionaries</h3><p data-i18n="spellSettings.windowsHint">The native overlay uses spelling dictionaries installed in Windows on this computer.</p></div></header>
+                            <p id="spelling-native-state" class="form-help" role="status" data-i18n="native.dictionaryLoading">Loading installed dictionaries…</p>
+                            <ul id="spelling-dictionaries" class="sn-spelling-dictionaries" hidden></ul>
+                            <div class="sn-settings-actions sn-spelling-dictionary-actions"><button type="button" class="btn btn-secondary" id="spelling-refresh">{{ sn_icon('refresh') }}<span data-i18n="native.dictionaryRefresh">Refresh dictionaries</span></button><button type="button" class="btn btn-secondary" id="spelling-download" disabled>{{ sn_icon('plus') }}<span data-i18n="native.dictionaryDownload">Download in Windows</span></button></div>
+                            <p class="form-help" data-i18n="native.dictionaryDownloadHint">Add a language in Windows and download its Basic typing features. Then refresh the dictionaries here.</p>
+                        </section>
+                    </div>
+                    <p id="spelling-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+                    <div class="sn-settings-savebar"><span class="form-help" data-i18n="spellSettings.personal">These are your personal settings. They do not change other users' settings.</span><div class="sn-settings-actions"><button type="button" class="btn btn-secondary" id="spelling-reload" data-i18n="globalSettings.reload">Reload settings</button><button type="submit" class="btn btn-primary" id="spelling-save" data-i18n="settings.save" disabled>Save settings</button></div></div>
+                </form>
+            </div>
+            {% if user_role == 'admin' %}<div class="settings-section" id="settings-translation" role="tabpanel" aria-labelledby="settings-tab-translation" hidden>
+                <nav class="sn-translation-tabs" role="tablist" aria-label="Translation settings" data-i18n-aria-label="settings.tab.translation">
+                    {% for id,key,label,icon in [('defaults','globalTranslation.defaults','Parameters and instruction','sliders'),('providers','globalTranslation.providers','AI providers','plug'),('presets','settings.tab.presets','Prompt presets','clipboard'),('ai-assistant','aiChat.settings.title','AI chat','users')] %}
+                    <button type="button" id="translation-tab-{{ id }}" class="btn btn-secondary{% if id == 'defaults' %} active{% endif %}" role="tab" aria-selected="{{ 'true' if id == 'defaults' else 'false' }}" aria-controls="{{ 'settings-presets' if id == 'presets' else 'settings-translation-' ~ id }}" tabindex="{{ '0' if id == 'defaults' else '-1' }}" data-global-translation-tab="{{ id }}" onclick="switchTranslationSettingsTab(event, '{{ id }}')">{{ sn_icon(icon) }}<span data-i18n="{{ key }}">{{ label }}</span></button>
+                    {% endfor %}
+                </nav>
+                <div id="settings-translation-defaults" data-global-translation-panel="defaults" role="tabpanel" aria-labelledby="translation-tab-defaults">
+                    <form class="settings-form sn-settings-form" onsubmit="saveTranslationSettings(event)">
+                        <section class="sn-settings-card">
+                            <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('sliders') }}</span><div><h3 data-i18n="settings.secParams">Translation parameters</h3><p data-i18n="v3.settingsDesign.global.defaultsHint">Default settings for translation jobs.</p></div></header>
+                            <div class="sn-settings-fields sn-settings-parameters">
+                                <label class="form-group sn-settings-field" for="max-parallel"><span class="form-label" title="Max Parallel" data-i18n="settings.maxParallel">Parallel jobs</span><input type="number" class="form-input" id="max-parallel" min="1" max="32" required></label>
+                                <label class="form-group sn-settings-field" for="batch-size"><span class="form-label" title="Batch Size" data-i18n="settings.batchSize">Batch size</span><input type="number" class="form-input" id="batch-size" min="1" max="1000" required></label>
+                                <label class="form-group sn-settings-field" for="max-retries"><span class="form-label" title="Retries" data-i18n="settings.maxRetries">Maximum retries</span><input type="number" class="form-input" id="max-retries" min="0" max="20" required></label>
+                                <label class="form-group sn-settings-field" for="timeout-seconds"><span class="form-label" title="Timeout" data-i18n="settings.timeout">Timeout (seconds)</span><input type="number" class="form-input" id="timeout-seconds" min="1" max="3600" required></label>
+                                <label class="form-group sn-settings-field" for="batch-delay"><span class="form-label" data-i18n="settings.batchDelay">Delay between batches (s)</span><input type="number" class="form-input" id="batch-delay" min="0" max="3600" step="any" required><small class="form-help" data-i18n="settings.batchDelayDesc">Pause after each batch; 0 means no delay.</small></label>
+                            </div>
+                            <p class="form-help" data-i18n="settings.scrollPrompt">Scroll within each prompt to read more. Drag the bottom edge to make the field taller.</p>
+                            <label class="form-group sn-settings-field sn-settings-prompt" for="technical-prompt"><span class="form-label" data-i18n="v3.prompts.technical">Technical prompt</span><textarea class="form-textarea sn-settings-code" id="technical-prompt" maxlength="100000" rows="5"></textarea><small class="form-help" data-i18n="v3.prompts.technicalHelp">Input and output format guidance. ScriptNeko also adds its required protocol and rejects malformed responses.</small></label>
+                            <label class="form-group sn-settings-field sn-settings-prompt" for="default-project-prompt"><span class="form-label" data-i18n="v3.prompts.defaultProject">Default project prompt</span><textarea class="form-textarea sn-settings-code" id="default-project-prompt" maxlength="100000" rows="5"></textarea><small class="form-help" data-i18n="v3.prompts.defaultHelp">General game, tone and style instructions inherited by projects without their own prompt.</small></label>
+                        </section>
+                        <div id="translation-settings-status" class="sn-settings-status" role="status" aria-live="polite"></div>
+                    <div class="form-actions sn-settings-savebar"><span class="form-help" data-i18n="v3.settingsDesign.global.saveHint">Changes are applied after saving.</span><div class="sn-settings-actions"><button type="button" class="btn btn-secondary" onclick="closeSettings()" data-i18n="common.cancel">Cancel</button><button type="submit" class="btn btn-primary">{{ sn_icon('check') }}<span data-i18n="settings.save">Save settings</span></button></div></div>
+                    </form>
+                </div>
+                <div id="settings-translation-ai-assistant" data-global-translation-panel="ai-assistant" role="tabpanel" aria-labelledby="translation-tab-ai-assistant" hidden>{% include 'ai-assistant-settings.html' %}</div>
+                <div id="settings-translation-providers" data-global-translation-panel="providers" role="tabpanel" aria-labelledby="translation-tab-providers" hidden>
+    <section class="sn-settings-card plugin-settings-page">
+        <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('plug') }}</span><div><h3 data-i18n="pluginAdmin.defaultProvider">Default provider for new projects</h3><p data-i18n="v3.settingsDesign.global.providerHint">Choose the provider used when a project is created.</p></div></header>
+        <div class="plugin-default-row sn-settings-row">
+            <label class="sn-settings-field" for="plugin-default"><span data-i18n="pluginAdmin.defaultProvider">Default provider for new projects</span><select id="plugin-default" class="form-select"></select></label>
+            <button type="button" class="btn btn-primary" id="plugin-default-save" data-i18n="pluginAdmin.saveProvider">Save default provider</button>
+        </div>
+        <p id="plugin-settings-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+    </section>
+                    <section class="sn-settings-card">
+                        <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('plug') }}</span><div><h3 data-i18n="globalTranslation.providers">AI providers</h3><p data-i18n="globalTranslation.providersHint">Configure translation providers, API keys and models. Each provider has its own settings.</p></div><button type="button" class="btn btn-secondary" id="translation-providers-reload" data-i18n="pluginAdmin.reload">Load current settings</button></header>
+                        <div id="plugin-translation-list" class="sn-settings-plugin-list"></div>
+                        <p id="translation-providers-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+            <div id="settings-presets" data-global-translation-panel="presets" role="tabpanel" aria-labelledby="translation-tab-presets" hidden>
+                <div id="preset-settings-status" class="sn-settings-status" role="status" aria-live="polite"></div>
+                <div id="presets-list-view">
+                    <div class="sn-settings-section-line"><p data-i18n="presets.desc">Saved instructions for new projects and existing project settings.</p><button type="button" class="btn btn-primary" onclick="openPresetForm()">{{ sn_icon('plus') }}<span data-i18n="presets.new">New preset</span></button></div>
+                    <div id="presets-management-list" class="template-assoc-list sn-settings-preset-grid"><p data-i18n="common.loading">Loading…</p></div>
+                    <section class="sn-settings-card sn-settings-global-prompt"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('clipboard') }}</span><div><h3 data-i18n="v3.prompts.defaultProject">Default project prompt</h3><p data-i18n="globalTranslation.defaultPromptHint">The default instruction is configured with the translation parameters.</p></div><button type="button" class="btn btn-secondary" onclick="switchTranslationSettingsTab(event, 'defaults')"><span data-i18n="globalTranslation.openDefaults">Open translation parameters</span>{{ sn_icon('arrow') }}</button></header></section>
+                </div>
+                <div id="presets-form-view" class="sn-settings-card" style="display:none;">
+                    <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('clipboard') }}</span><div><h3 data-i18n="v3.settingsDesign.global.presetEditor">Prompt preset</h3><p data-i18n="presets.desc">Saved instructions for new projects and existing project settings.</p></div></header>
+                    <input type="hidden" id="preset-edit-id">
+                    <label class="form-group sn-settings-field" for="preset-name"><span class="form-label" data-i18n="presets.name">Preset name</span><input type="text" class="form-input" id="preset-name" maxlength="200" required placeholder="For example: Fantasy RPG" data-i18n-placeholder="presets.namePlaceholder"></label>
+                    <label class="form-group sn-settings-field" for="preset-prompt"><span class="form-label" data-i18n="presets.promptLabel">Project prompt</span><textarea class="form-textarea sn-settings-code" id="preset-prompt" maxlength="100000" rows="12"></textarea></label>
+                    <div class="form-actions sn-settings-actions"><button type="button" class="btn btn-secondary" onclick="closePresetForm()" data-i18n="common.cancel">Cancel</button><button type="button" class="btn btn-primary" onclick="savePreset()">{{ sn_icon('check') }}<span data-i18n="common.saveChanges">Save changes</span></button></div>
+                </div>
+            </div>
+            </div>{% endif %}
+            {% if user_role == 'admin' %}<div class="settings-section" id="settings-users" role="tabpanel" aria-labelledby="settings-tab-users" hidden>
+                <a class="sn-settings-link" href="#module-access-settings" data-i18n="moduleAccess.title">Module access</a>
+                <section class="users-create-box sn-settings-card">
+                    <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('users') }}</span><div><h3 data-i18n="users.createTitle">Create account</h3><p data-i18n="users.ranksHint">Project roles are assigned independently for each project.</p></div></header>
+                    <form class="sn-settings-user-create" onsubmit="createUserFromTab(event)">
+                        <label class="sn-settings-field"><span data-i18n="users.phUsername">Username</span><input name="username" class="form-input" required maxlength="200" autocomplete="off" placeholder="Username" data-i18n-placeholder="users.phUsername"></label>
+                        <label class="sn-settings-field"><span data-i18n="users.phPassword">Password</span><input name="password" type="password" class="form-input" required minlength="15" maxlength="1024" autocomplete="new-password" placeholder="Password" data-i18n-placeholder="users.phPassword"><small data-i18n="setup.passwordHint">Use at least 15 characters.</small></label>
+                        <label class="sn-settings-field"><span data-i18n="v3.settingsDesign.global.accountType">Account type</span><select name="rank" class="form-select"><option value="translator" data-i18n="roles.user">User</option><option value="admin" data-i18n="roles.admin">Administrator</option></select></label>
+                        <button type="submit" class="btn btn-primary">{{ sn_icon('plus') }}<span data-i18n="users.createBtn">Create account</span></button>
+                    </form>
+                </section>
+                <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('users') }}</span><div><h3 data-i18n="settings.tab.users">Users</h3><p data-i18n="v3.settingsDesign.global.usersHint">Accounts, activity and project access.</p></div><button type="button" class="btn btn-secondary" onclick="loadUsersTab()">{{ sn_icon('refresh') }}<span data-i18n="globalSettings.reload">Reload settings</span></button></header><div id="users-tab-list" class="sn-settings-user-list"><p data-i18n="common.loading">Loading…</p></div></section>
+                {% include 'module-access-settings.html' %}
+            </div>{% endif %}
+            {% if user_role == 'admin' %}<div class="settings-section" id="settings-templates" role="tabpanel" aria-labelledby="settings-tab-templates" hidden>
+                <div class="sn-settings-grid sn-settings-wide-left">
+                    <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('code') }}</span><div><h3 data-i18n="settings.templateList">File formats</h3><p data-i18n="v3.settingsDesign.global.formatsHint">Saved parsers define how game files are read.</p></div><button type="button" class="btn btn-primary" onclick="openTemplateEditor()">{{ sn_icon('plus') }}<span data-i18n="settings.createNew">New format</span></button></header><div id="templates-management-list" class="template-assoc-list sn-settings-format-list"><p data-i18n="common.loading">Loading…</p></div></section>
+                    <section class="sn-settings-card"><header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('folder') }}</span><div><h3 data-i18n="settings.assignedProjects">Assigned projects</h3><p data-i18n="v3.settingsDesign.global.assignmentsHint">Formats currently used by projects.</p></div></header><div id="association-list" class="template-assoc-list sn-settings-assignment-list"><p data-i18n="common.loading">Loading…</p></div><p class="form-help" data-i18n="v3.settingsDesign.global.assignmentsEditHint">Choose parsers and their order in the project's settings.</p></section>
+                </div>
+                <p class="sn-settings-notice">{{ sn_icon('info') }}<span data-i18n="v3.settingsDesign.global.formatsNotice">Themes control appearance. File formats control how dialogues are read.</span></p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% if user_role == 'admin' %}<div class="modal-overlay sn-settings-user-dialog" id="user-password-dialog">
+    <section class="modal sn-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="user-password-title">
+        <header class="sn-settings-dialog-head"><div><h3 id="user-password-title" data-i18n="users.resetPw">Reset password</h3><p id="user-password-target"></p></div><button type="button" class="modal-close" onclick="closeUserPasswordDialog()" aria-label="Close" data-i18n-aria-label="common.close">×</button></header>
+        <form id="user-password-form" class="sn-settings-modal-body" onsubmit="saveUserPassword(event)"><label class="sn-settings-field" for="user-password-value"><span data-i18n="users.newPassword">New password (at least 15 characters)</span><input type="password" id="user-password-value" class="form-input" required minlength="15" maxlength="1024" autocomplete="new-password"></label><p id="user-password-status" class="sn-settings-status" role="status" aria-live="polite"></p><div class="sn-settings-actions"><button type="button" class="btn btn-secondary" onclick="closeUserPasswordDialog()" data-i18n="common.cancel">Cancel</button><button type="submit" class="btn btn-primary" data-i18n="common.saveChanges">Save changes</button></div></form>
+    </section>
+</div>{% endif %}

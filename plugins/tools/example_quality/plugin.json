@@ -1,0 +1,40 @@
+{
+  "id": "example_quality",
+  "name": "Example: tag validation",
+  "version": "1.0.0",
+  "api_version": 2,
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "capabilities": [
+    "hooks",
+    "actions",
+    "ui"
+  ],
+  "settings": {
+    "enforce_tags": {
+      "type": "boolean",
+      "label": "Prevent saving when tags differ",
+      "default": false
+    }
+  },
+  "actions": [
+    {
+      "id": "inspect",
+      "access": "project",
+      "label": "Check tags"
+    }
+  ],
+  "ui": {
+    "editor": {
+      "js": [
+        "panel.js"
+      ]
+    },
+    "translator": {
+      "js": [
+        "panel.js"
+      ]
+    }
+  },
+  "min_sdk": "2.0.0"
+}

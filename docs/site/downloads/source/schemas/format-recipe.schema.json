@@ -1,0 +1,676 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScriptNeko format recipe v2",
+  "type": "object",
+  "description": "Explicit schema_version=2. Built-in JSON uses one canonical tree mapping; XML uses canonical selectors; CSV requires gender_column. Plugin config remains extensible.",
+  "required": [
+    "schema_version",
+    "name",
+    "file_extension",
+    "template_type",
+    "config"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "file_extension": {
+      "type": "string",
+      "pattern": "^\\.[^/\\\\]*$"
+    },
+    "template_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "encoding": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "id_source": {
+          "type": "string"
+        },
+        "base_unit_xpath": {
+          "type": "string"
+        },
+        "target_path": {
+          "type": "string"
+        },
+        "gender_path": {
+          "type": "string"
+        },
+        "speaker_path": {
+          "type": "string"
+        },
+        "default_namespace_prefix": {
+          "type": "string"
+        },
+        "gender_xpath_queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id_column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "text_column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "gender_column": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 16383,
+          "description": "Zero-based gender column; null disables gender extraction."
+        },
+        "target_column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "write_target": {
+          "type": "boolean"
+        },
+        "has_header": {
+          "type": "boolean"
+        },
+        "skip_existing_targets": {
+          "type": "boolean"
+        },
+        "gender_map": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "namespace_map": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "delimiter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1,
+          "pattern": "^[^\\r\\n]$"
+        },
+        "id_mode": {
+          "type": "string",
+          "enum": [
+            "column",
+            "row"
+          ]
+        },
+        "speaker_column": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 16383,
+          "description": "Zero-based speaker column; missing or null means no speaker."
+        },
+        "sheet_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "header_row": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Physical one-based header row."
+        },
+        "start_row": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Physical one-based first data row."
+        }
+      },
+      "additionalProperties": true
+    },
+    "sample_content": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Literal text for text formats; canonical RFC 4648 base64 of raw bytes for xlsx/xls/ods. No data URL prefix. Null removes a stored sample."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "template_type": {
+            "const": "json"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "required": [
+              "mapping"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "mapping": {
+                "$ref": "#/$defs/jsonMapping"
+              },
+              "encoding": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gender_map": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^\\s*(?:[Mm]|[Ff]|[Mm][Aa][Ll][Ee]|[Ff][Ee][Mm][Aa][Ll][Ee]|[Uu][Nn][Kk][Nn][Oo][Ww][Nn])\\s*$"
+                }
+              },
+              "skip_existing_targets": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template_type": {
+            "const": "xml"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "required": [
+              "base_unit_xpath",
+              "id_source",
+              "source_path"
+            ],
+            "properties": {
+              "id_attribute": false,
+              "source_tag_path": false,
+              "base_unit_xpath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template_type": {
+            "const": "csv"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "required": [
+              "gender_column"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template_type": {
+            "enum": [
+              "xlsx",
+              "xls",
+              "ods"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sheet_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "has_header": {
+                "type": "boolean"
+              },
+              "header_row": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Physical one-based header row.",
+                "maximum": 100000
+              },
+              "start_row": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Physical one-based first data row.",
+                "maximum": 100000
+              },
+              "id_mode": {
+                "type": "string",
+                "enum": [
+                  "column",
+                  "row"
+                ]
+              },
+              "id_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "text_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "speaker_column": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Zero-based speaker column; missing or null means no speaker.",
+                "maximum": 16383
+              },
+              "gender_column": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Missing means legacy column 1; null disables gender extraction.",
+                "maximum": 16383
+              },
+              "target_column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16383
+              },
+              "gender_map": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "skip_existing_targets": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "sheet_name",
+              "text_column",
+              "gender_column"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "id_mode": {
+                      "const": "column"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "id_column"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template_type": {
+            "const": "xls"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "properties": {
+              "id_column": {
+                "maximum": 255
+              },
+              "text_column": {
+                "maximum": 255
+              },
+              "speaker_column": {
+                "maximum": 255
+              },
+              "gender_column": {
+                "maximum": 255
+              },
+              "target_column": {
+                "maximum": 255
+              },
+              "header_row": {
+                "maximum": 65536
+              },
+              "start_row": {
+                "maximum": 65536
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "jsonPointer": {
+      "type": "string",
+      "maxLength": 8192,
+      "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+    },
+    "jsonRecords": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "maxLength": 8192
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999999
+          },
+          {
+            "type": "object",
+            "properties": {
+              "each": {
+                "const": true
+              }
+            },
+            "required": [
+              "each"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "descendants": {
+                "const": true
+              }
+            },
+            "required": [
+              "descendants"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "jsonRef": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "record",
+            "root",
+            "ancestor"
+          ]
+        },
+        "pointer": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "levels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        }
+      },
+      "required": [
+        "pointer"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "levels"
+            ]
+          },
+          "then": {
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "const": "ancestor"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "jsonIdentity": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "path",
+            "key",
+            "field"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/jsonRef"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "field"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "properties": {
+              "value": false
+            }
+          }
+        }
+      ]
+    },
+    "jsonMapping": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "$ref": "#/$defs/jsonRecords"
+        },
+        "id": {
+          "$ref": "#/$defs/jsonIdentity"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonRef"
+          },
+          "maxItems": 32,
+          "minItems": 1
+        },
+        "targets": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/jsonPointer"
+          },
+          "uniqueItems": true
+        },
+        "speaker": {
+          "$ref": "#/$defs/jsonRef"
+        },
+        "gender": {
+          "$ref": "#/$defs/jsonRef"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonRef"
+          },
+          "maxItems": 32
+        },
+        "filters": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/jsonRef"
+              },
+              "equals": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "equals"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "characters": {
+          "type": "object",
+          "properties": {
+            "records": {
+              "$ref": "#/$defs/jsonRecords"
+            },
+            "id": {
+              "$ref": "#/$defs/jsonIdentity"
+            },
+            "link": {
+              "$ref": "#/$defs/jsonRef"
+            },
+            "name": {
+              "$ref": "#/$defs/jsonRef"
+            },
+            "gender": {
+              "$ref": "#/$defs/jsonRef"
+            }
+          },
+          "required": [
+            "records",
+            "id",
+            "link"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "name"
+              ]
+            },
+            {
+              "required": [
+                "gender"
+              ]
+            }
+          ]
+        },
+        "target_mode": {
+          "enum": [
+            "separate",
+            "overwrite"
+          ],
+          "description": "Separate translation fields or write original text in place; absent targets imply overwrite of the selected source."
+        }
+      },
+      "required": [
+        "records",
+        "id",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "target_mode"
+            ],
+            "properties": {
+              "target_mode": {
+                "const": "separate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "targets"
+            ],
+            "properties": {
+              "targets": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$id": "urn:scriptneko:format-recipe:v2"
+}

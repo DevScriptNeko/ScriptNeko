@@ -1,0 +1,28 @@
+{
+  "id": "cloudflare_turnstile",
+  "name": "Cloudflare Turnstile",
+  "version": "1.0.0",
+  "api_version": 2,
+  "entrypoint": "plugin.py",
+  "enabled_by_default": true,
+  "capabilities": [
+    "auth_challenge"
+  ],
+  "settings": {
+    "site_key": {
+      "type": "string",
+      "label": "Site key",
+      "default": ""
+    },
+    "secret_key": {
+      "type": "secret",
+      "label": "Secret key",
+      "default": ""
+    }
+  },
+  "description": "CAPTCHA for sign-in and guest editor access. Configure both keys. Without keys CAPTCHA is inactive; disabling this plugin removes the additional check.",
+  "dependencies": {
+    "requests": "2.34.2"
+  },
+  "min_sdk": "2.0.0"
+}

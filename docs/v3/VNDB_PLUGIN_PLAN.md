@@ -1,0 +1,9 @@
+# VNDB Companion: historical research and plan
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/VNDB_PLUGIN_PLAN.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `f9b6beb6d7871116b75c41b1d9d463e5a9dd32162af18901a3ea64e7396f195a`. This records its dated implementation and evidence, not current release acceptance.
+
+Research/implementation on 8 October aimed at one actions+ui plugin preparing game identity, cover, characters/portraits, mappings, selected descriptions and consistent-name suggestions for manual/AI projects. It was not a translation provider. Generic host enrichment, external references, source provenance, preview/apply conflict handling and safe shared image services prevented duplicate domains/hardcoded VNDB branches.
+
+The original researched official Kana API, data types/limits/licensing and restricted outbound/cache behavior. Import of an existing project required preview approval; lookup alone made no change. Roles, CSRF, CAS, current rights and selected fields constrained writes. Offline fake-cache tests, synthetic migration/transfer/SDK/UI checks were separate from occasional authorized live API smoke. No source game scripts, Textractor integration, private VNDB list sync, dump harvesting or AI-invented plot facts were included.
+
+Later 18 October wizard integration uses SDK 2.18 `wizard.enrichment` after the glossary; Continue applies the same canonical preview/apply, not another project. Historical defaults/exclusions in this research are not current UI policy. [Acceptance](VNDB_PLUGIN_ACCEPTANCE.md), [current README](../../plugins/integrations/vndb/README.md). Original source citations/licensing observations remain archived; no current external API availability or legal guarantee is inferred.

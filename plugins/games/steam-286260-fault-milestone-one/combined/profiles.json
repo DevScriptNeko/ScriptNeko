@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fault_one_combined:windows-exact-combined-v1",
+      "version": "1.0.0",
+      "name": "fault - milestone one — Japanese base, selected dialogue and graphics (legacy subset)",
+      "engine": "Locally observed fault 6.99.13; exact build unverified; RPA3 protocol2; PNG/JPEG",
+      "edition": "Exact local Windows sources; store and runtime unverified",
+      "description": "Exact hashes select 948 admitted PNG/JPEG graphics and 4 scenario members with 3772 editable units. Other scenarios, graphic formats and generated text are excluded. JPEG requires exact representability. Runtime, font and game integrity checks are unverified; backups are essential. No game assets are included. Japanese base; source language is not enforced by this legacy profile.",
+      "sources": [
+        {
+          "name": "game/9i.rpa",
+          "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/archive.rpa",
+          "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/archive2.rpa",
+          "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

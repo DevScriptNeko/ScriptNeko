@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_flowers_printemps_localization:windows-steam-452440-iga-en-v1",
+      "version": "1.0.0",
+      "name": "FLOWERS -Le volume sur printemps- — English dialogue, speakers and graphics",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 452440; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "13,369 editable CP932 text units, 6,852 native speaker associations and 1,894 qualified BMP/PNG graphics. Dialogue, choices and backlog with checked branch relocation. Auxiliary graphics, fonts, video, audio and in-game behavior outside the verified scope.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "3f08b373a79b1c5ea016f72ae0b814b659d22cd14ad53fb1f30e03fc423baca0",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "746046859fbc22e76b997fd04a322f26c19377072aaa7ab2fc1ea624228d8b54",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "ade3485ee052513ceabb4cf64736577327d4b1ef83d90035d3f8c08348232202",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "2b770f90cdfa794ad50ba40a7a669e6a490685172b730718d9616a77e5658c41",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_flowers_printemps_localization:windows-steam-452440-iga-opening-en-v2",
+      "version": "1.1.0",
+      "name": "FLOWERS -Le volume sur printemps- — English dialogue, graphics and prepared opening",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 452440; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "13,369 CP932 text units, 6,852 original speaker associations and 1,894 native rasters. Optional verified prepared video.iga in the patch creator for the exact edition. The two qualified edit intervals preserve the decoded image outside them and stock audio/timing.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "3f08b373a79b1c5ea016f72ae0b814b659d22cd14ad53fb1f30e03fc423baca0",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "746046859fbc22e76b997fd04a322f26c19377072aaa7ab2fc1ea624228d8b54",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "ade3485ee052513ceabb4cf64736577327d4b1ef83d90035d3f8c08348232202",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "2b770f90cdfa794ad50ba40a7a669e6a490685172b730718d9616a77e5658c41",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "video.iga",
+          "sha256": "f36f4a25fce030b2187da04180f8da139defa11e22e912140fe6f979d1e3f4e5",
+          "archive": {
+            "codec_id": "vn_innocent_grey:flowers-spring-opening",
+            "version": "1.0.0",
+            "config": {
+              "variant": "flowers-spring-en-single-iga-opening-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_flowers_printemps_localization:windows-steam-452440-iga-opening-en-v3",
+      "version": "1.2.0",
+      "name": "FLOWERS -Le volume sur printemps- — English dialogue, graphics and four prepared movie intervals",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 452440; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact Steam English recipe with verified dialogue, original speaker links and static BMP/PNG. Optional prepared video.iga admits four separately qualified coded intervals. Further positively observed movie text remains outside the verified scope.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "3f08b373a79b1c5ea016f72ae0b814b659d22cd14ad53fb1f30e03fc423baca0",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "746046859fbc22e76b997fd04a322f26c19377072aaa7ab2fc1ea624228d8b54",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "ade3485ee052513ceabb4cf64736577327d4b1ef83d90035d3f8c08348232202",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "2b770f90cdfa794ad50ba40a7a669e6a490685172b730718d9616a77e5658c41",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "video.iga",
+          "sha256": "f36f4a25fce030b2187da04180f8da139defa11e22e912140fe6f979d1e3f4e5",
+          "archive": {
+            "codec_id": "vn_innocent_grey:flowers-spring-opening-v2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "flowers-spring-en-four-iga-opening-intervals-v2"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_flowers_printemps_localization:windows-steam-452440-iga-opening-en-v4",
+      "version": "1.3.0",
+      "name": "FLOWERS -Le volume sur printemps- — English dialogue, graphics and prepared opening",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 452440; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact Steam English recipe with verified dialogue, source speaker links and static BMP/PNG. Optional prepared video.iga admits five separately qualified coded intervals for opening titles and credits.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "3f08b373a79b1c5ea016f72ae0b814b659d22cd14ad53fb1f30e03fc423baca0",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "746046859fbc22e76b997fd04a322f26c19377072aaa7ab2fc1ea624228d8b54",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "ade3485ee052513ceabb4cf64736577327d4b1ef83d90035d3f8c08348232202",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "2b770f90cdfa794ad50ba40a7a669e6a490685172b730718d9616a77e5658c41",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "video.iga",
+          "sha256": "f36f4a25fce030b2187da04180f8da139defa11e22e912140fe6f979d1e3f4e5",
+          "archive": {
+            "codec_id": "vn_innocent_grey:flowers-spring-opening-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "flowers-spring-en-five-iga-opening-intervals-v3"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_flowers_printemps_localization:windows-steam-452440-iga-opening-en-v5",
+      "version": "1.4.0",
+      "name": "FLOWERS -Le volume sur printemps- — English dialogue, graphics and prepared opening",
+      "engine": "Innocent Grey IGA0 v2, CP932 scenes and native BMP/PNG",
+      "edition": "Windows Steam app 452440; exact local source SHA-256; depot/build unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Exact Steam English recipe and source speaker links with static BMP/PNG. Optional prepared opening uses 12 bounded picture intervals calibrated on stock media.",
+      "sources": [
+        {
+          "name": "script.iga",
+          "sha256": "3f08b373a79b1c5ea016f72ae0b814b659d22cd14ad53fb1f30e03fc423baca0",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.s",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_innocent_grey:flowers-script",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "flowers-cp932-relative-scene-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bgimage.iga",
+          "sha256": "746046859fbc22e76b997fd04a322f26c19377072aaa7ab2fc1ea624228d8b54",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "fgimage.iga",
+          "sha256": "ade3485ee052513ceabb4cf64736577327d4b1ef83d90035d3f8c08348232202",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.iga",
+          "sha256": "2b770f90cdfa794ad50ba40a7a669e6a490685172b730718d9616a77e5658c41",
+          "archive": {
+            "codec_id": "vn_innocent_grey:iga",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iga0-v2-ascii-positional-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_innocent_grey:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "video.iga",
+          "sha256": "f36f4a25fce030b2187da04180f8da139defa11e22e912140fe6f979d1e3f4e5",
+          "archive": {
+            "codec_id": "vn_innocent_grey:flowers-spring-opening-v4",
+            "version": "1.0.0",
+            "config": {
+              "variant": "flowers-spring-en-twelve-iga-opening-intervals-v4"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "op.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

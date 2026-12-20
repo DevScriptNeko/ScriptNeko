@@ -1,0 +1,28 @@
+{% from 'brand-mark.html' import brand_mark %}
+<!DOCTYPE html>
+<html class="neko-base neko-workspace" data-neko-page="editor_stats" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="editor.statistics.pageTitle" data-i18n-values='{{ {"project":project_name} | tojson }}'>Statistics — {{ project_name }}</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+
+    {% include '@host/runtime/editor_stats_1.html' %}
+
+{% include '@host/runtime/localization.html' %}
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+    
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="sn-statistics-standalone">
+
+<header class="sn-standalone-topbar"><a href="{{ url_for('editor.editor_page',folder=folder,project_id=project_id) }}#tab=statistics" class="sn-standalone-brand">{{ brand_mark('statistics-brand') }}<strong>ScriptNeko</strong><span aria-hidden="true">/</span><span>{{ project_name }}</span></a><button type="button" class="btn-editor" onclick="toggleTheme()" title="Change theme" data-i18n-title="v3.shell.changeTheme"><span data-i18n="v3.shell.changeTheme">Change theme</span></button></header>
+
+<main id="sp-body-wrap" class="v3-statistics-page" aria-label="Project statistics" data-i18n-aria-label="editor.statistics.title">
+    <div class="sp-loading" id="sp-loading-msg">…</div>
+</main>
+
+{% include '@host/runtime/editor_stats_2.html' %}
+</body>
+</html>

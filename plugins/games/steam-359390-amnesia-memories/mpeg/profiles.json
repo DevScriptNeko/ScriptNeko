@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_amnesia_memories_mpeg:windows-steam-359390-prepared-two-final-pictures",
+      "version": "1.0.0",
+      "name": "Amnesia: Memories — two prepared final MPEG-1 pictures",
+      "engine": "Loose MPEG-1 program streams",
+      "edition": "Steam for Windows, app 359390",
+      "description": "Manual option for one prepared final-group picture in df.mpeg and if.mpeg. Existing PF8 resources and all other movies are outside this recipe.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "movie/df.mpeg",
+          "sha256": "5245113c3fb16df5debca5a30d57462afc82a64fcb82ea523d7b645998517833",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "df.mpeg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "df.mpeg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "movie/if.mpeg",
+          "sha256": "e98f769073778a53e8a2ee5a58bf5fe47914fbfaaaa48ca0ef5bc806adcfd55d",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "if.mpeg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "if.mpeg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "version": "1.0.0",
+  "enabled_by_default": false,
+  "id": "vn_exoscript",
+  "name": "Exoscript story pairs and data",
+  "description": "Synchronized raw EXO stories and compiled EXOC choices, plus English data tables.",
+  "entrypoint": "plugin.py",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "package_codecs"
+  ],
+  "formats": [
+    "vn_exoscript:story",
+    "vn_exoscript:data"
+  ],
+  "archive_codecs": [
+    "vn_exoscript:tsv"
+  ],
+  "package_codecs": [
+    "vn_exoscript:pair"
+  ],
+  "settings": {}
+}

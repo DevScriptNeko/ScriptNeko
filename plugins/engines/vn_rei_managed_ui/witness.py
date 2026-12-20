@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+WITNESSES={('1941110', 'saikoroshi01.mg'): ('84caa9325fcbadc7a334c18a97b191d95cb048c75ad231fbe0dfbaa44cdbb241',
+                                  {'en': {'line-000049': 'Chie',
+                                          'line-000600': 'Rena',
+                                          'line-000615': 'Rena',
+                                          'line-000908': 'Rika',
+                                          'line-000909': 'Rika',
+                                          'line-000910': 'Rika'},
+                                   'ja': {'line-000049': '知恵',
+                                          'line-000600': 'レナ',
+                                          'line-000615': 'レナ',
+                                          'line-000908': '梨花',
+                                          'line-000909': '梨花',
+                                          'line-000910': '梨花'}}),
+ ('1941110', 'saikoroshi02_2.mg'): ('9020b71749285036a71ae7d1c7b4c07082d25f87b7da3355f03cace935e78701',
+                                    {'en': {'line-000224': 'Chie', 'line-000225': 'Chie'},
+                                     'ja': {'line-000224': '知恵', 'line-000225': '知恵'}}),
+ ('1941110', 'saikoroshi02_3.mg'): ('4bd782568610c0d017ff738444e5cd0f4344666e12aefcb25845526584b3e02f',
+                                    {'en': {'line-000001': 'Satoshi', 'line-000002': 'Satoshi'},
+                                     'ja': {'line-000001': '悟史', 'line-000002': '悟史'}}),
+ ('1941110', 'saikoroshi04.mg'): ('d55044f9f68e9ef1e2f8bbcc2ceeae139cf6609c36e0744e3fa3933e4fef2c60',
+                                  {'en': {'line-000072': 'Hanyuu'}, 'ja': {'line-000072': '羽入'}})}

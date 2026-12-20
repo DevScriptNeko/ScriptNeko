@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_spirit_hunter_ng_fonts:windows-1100430-en-verified-alpha-masks",
+      "version": "1.0.1",
+      "name": "Spirit Hunter: NG — English U+0041 glyph masks",
+      "engine": "Experience PDA2 BRA / EXF1",
+      "edition": "Windows Steam app 1100430",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Manual alpha-only edits to the verified English masks.",
+      "sources": [
+        {
+          "name": "System.bra",
+          "sha256": "3856bbbc08c37c4adf5208b1d417b334ad5c4c1301fdfe78a7d84e373fa4f08f",
+          "archive": {
+            "codec_id": "vn_spirit_hunter_ng_fonts:system-exf1-alpha",
+            "version": "1.0.0",
+            "config": {
+              "variant": "spirit-hunter-ng-system-exf1-verified-alpha-v1",
+              "carrier": "System.bra"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.exfalpha",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_death_mark_exgr:exf1-mask",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "death-mark-exf1-mask-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_spirit_hunter_ng_fonts:windows-1100430-ja-verified-alpha-masks",
+      "version": "1.0.1",
+      "name": "Spirit Hunter: NG — Japanese U+0041 glyph masks",
+      "engine": "Experience PDA2 BRA / EXF1",
+      "edition": "Windows Steam app 1100430",
+      "source_locales": [
+        "ja"
+      ],
+      "description": "Manual alpha-only edits to the verified Japanese masks.",
+      "sources": [
+        {
+          "name": "SystemJP.bra",
+          "sha256": "dd9aea461cfa2d63ee4a74fbb1ed785880688def2eb4f46f2692a4fad44574ca",
+          "archive": {
+            "codec_id": "vn_spirit_hunter_ng_fonts:system-exf1-alpha",
+            "version": "1.0.0",
+            "config": {
+              "variant": "spirit-hunter-ng-system-exf1-verified-alpha-v1",
+              "carrier": "SystemJP.bra"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.exfalpha",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_death_mark_exgr:exf1-mask",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "death-mark-exf1-mask-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

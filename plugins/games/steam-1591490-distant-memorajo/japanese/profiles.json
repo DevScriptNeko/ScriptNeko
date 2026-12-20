@@ -1,0 +1,2001 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_distant_memorajo_japanese:steam-windows-japanese-exact-v1",
+      "version": "1.0.0",
+      "name": "Distant Memoraĵo — Japanese dialogue and WebP graphics (partial)",
+      "engine": "Ren'Py 7.3.5.606; RPA3; WebP",
+      "edition": "Local Windows Steam app 1591490; exact SHA-256 fingerprints; Japanese tl/jp slot",
+      "description": "Exact tl/jp branch: 30 documents, 16121 editable RPYC fields, 3556 with native speaker identifiers, and pinned lossless WebP edits. English and Chinese slots, generated text, fonts and runtime are outside verification.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "6130dc8d735b08892edaa88811dc0ec29ec0e35ed05a1d17e139fbea685e25f1",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/data.rpa",
+          "sha256": "c7a16d3e151897f05837d49ce4663513cba953deb29548b90cc5ca75a81c75eb",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/script.rpa",
+          "sha256": "6925c51689e6cb642840504dc755e7ceeb49d905b238b8c8adade089ae8d38ee",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/jp/cookinggame.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb303.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa205.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01dictionary.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa210.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/before_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb306.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb304.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa204.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa203.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106_define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa208.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb307.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/after_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb305.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa225.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb301.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb308.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa209.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb302.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa207.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa202.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/splash.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa201.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa206.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ja"
+      ]
+    },
+    {
+      "profile_id": "profile_distant_memorajo_japanese:steam-windows-japanese-exact-names-v2",
+      "version": "1.1.0",
+      "name": "Distant Memoraĵo — Japanese dialogue, original names and WebP",
+      "engine": "Ren'Py 7.3.5.606; RPA3; WebP",
+      "edition": "Local Windows Steam app 1591490; exact SHA-256 fingerprints; Japanese tl/jp slot",
+      "description": "Exact Japanese branch with 16,121 text fields, 3,556 source-localized actor names and all 2,106 WebP images.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "6130dc8d735b08892edaa88811dc0ec29ec0e35ed05a1d17e139fbea685e25f1",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/data.rpa",
+          "sha256": "c7a16d3e151897f05837d49ce4663513cba953deb29548b90cc5ca75a81c75eb",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/script.rpa",
+          "sha256": "6925c51689e6cb642840504dc755e7ceeb49d905b238b8c8adade089ae8d38ee",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/jp/cookinggame.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb303.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa205.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01dictionary.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa210.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/before_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb306.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb304.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa204.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa203.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106_define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa208.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb307.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/after_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb305.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa225.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb301.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb308.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa209.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb302.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa207.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa202.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/splash.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa201.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa206.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ja"
+      ]
+    },
+    {
+      "profile_id": "profile_distant_memorajo_japanese:steam-windows-ja-native-save-ui-v3",
+      "version": "1.2.0",
+      "name": "Distant Memoraĵo — Japanese dialogue, original names and WebP and save-screen formats",
+      "engine": "Ren'Py 7.3.5.606; RPA3; WebP",
+      "edition": "Local Windows Steam app 1591490; exact SHA-256 fingerprints; Japanese tl/jp slot",
+      "description": "Exact Japanese branch with 16,121 text fields, 3,556 source-localized actor names and all 2,106 WebP images. Preserves stock slot behavior while exposing a save caption and four date formats with locked variables and directives.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "6130dc8d735b08892edaa88811dc0ec29ec0e35ed05a1d17e139fbea685e25f1",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/data.rpa",
+          "sha256": "c7a16d3e151897f05837d49ce4663513cba953deb29548b90cc5ca75a81c75eb",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "webp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/script.rpa",
+          "sha256": "6925c51689e6cb642840504dc755e7ceeb49d905b238b8c8adade089ae8d38ee",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/jp/cookinggame.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb303.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa205.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01dictionary.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/01define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:distant-localized-save-screens",
+                "version": "1.0.0",
+                "config": {
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                    "names": {
+                      "rin": "凜",
+                      "ruka": "ルカ",
+                      "rei": "レイ",
+                      "yuuzu": "柚実",
+                      "old_woman": "老女",
+                      "station_staff": "駅員",
+                      "kanako": "カナーコ",
+                      "kanako_mom": "カナーコ母"
+                    },
+                    "definitions": {
+                      "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                    }
+                  },
+                  "branch": "jp",
+                  "shape_sha256": "5fcf64e69f31e858f6c87df7e4669fb1387acf1ba4c2a4b343c5b66c0ced7223"
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa210.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/before_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb306.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb304.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa204.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa203.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/am106_define.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa208.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb307.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/after_cooking.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb305.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa225.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb301.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb308.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa209.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sb302.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa207.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa202.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/splash.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa201.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/jp/memo_sa206.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-selfref-v2",
+                  "names": {
+                    "rin": "凜",
+                    "ruka": "ルカ",
+                    "rei": "レイ",
+                    "yuuzu": "柚実",
+                    "old_woman": "老女",
+                    "station_staff": "駅員",
+                    "kanako": "カナーコ",
+                    "kanako_mom": "カナーコ母"
+                  },
+                  "definitions": {
+                    "tl/jp/01define.rpyc": "5ad824709742cb118372c8487ce7c139e8cde6566086f3961048f20d2d29ab47"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ja"
+      ]
+    }
+  ]
+}

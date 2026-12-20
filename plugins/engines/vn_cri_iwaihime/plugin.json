@@ -1,0 +1,40 @@
+{
+  "id": "vn_cri_iwaihime",
+  "name": "CRI Iwaihime — plain native dialogue and XTX images",
+  "version": "1.6.0",
+  "api_version": 2,
+  "min_sdk": "2.24.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Independent keyless compression, ITOC CPK images and localized Iwaihime message files.",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "package_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_cri_iwaihime:message-table",
+    "vn_cri_iwaihime:message-table-with-history",
+    "vn_cri_iwaihime:message-table-with-window-speakers",
+    "vn_cri_iwaihime:launcher-windows-text"
+  ],
+  "archive_codecs": [
+    "vn_cri_iwaihime:plain-itoc",
+    "vn_cri_iwaihime:system-itoc",
+    "vn_cri_iwaihime:system-itoc-type-one",
+    "vn_cri_iwaihime:single-file",
+    "vn_cri_iwaihime:launcher-resources"
+  ],
+  "package_codecs": [
+    "vn_cri_iwaihime:scenario-package",
+    "vn_cri_iwaihime:scenario-with-history",
+    "vn_cri_iwaihime:scenario-with-window-speakers",
+    "vn_cri_iwaihime:scenario-indexed-actor-links"
+  ],
+  "image_codecs": [
+    "vn_cri_iwaihime:xtx-image",
+    "vn_cri_iwaihime:xtx-type-one",
+    "vn_cri_iwaihime:launcher-windows-icon"
+  ]
+}

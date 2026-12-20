@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fatal_twelve_chinese:steam-windows-authored-speakers-v1",
+      "version": "1.0.0",
+      "name": "Fatal Twelve — zh-Hant dialogue and graphics",
+      "engine": "RenPy 7.3.5.606; RPA3 protocol2; PNG/JPEG with exact vendor loader closure",
+      "edition": "Steam Windows app 620210; exact SHA-256 local source edition",
+      "description": "Exact installed Chinese script branch. Authored base speaker labels and editable native localized character display table. Same exact static image sources as English.",
+      "sources": [
+        {
+          "name": "game/images.rpa",
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:jpeg-png-lossless",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "renpy-7.3.5-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:rpa3-qualified-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "variant": "renpy-7.3.5-pygame-sdl2-2.1.0-sdl-image-2.0.1-jpeg-png-v1",
+              "archive_file": "game/images.rpa"
+            }
+          },
+          "files": [
+            {
+              "name": "game/images.rpa",
+              "sha256": "7d156f5f932b25812791438965f005902c2bcd3b760374af11ebf59831e9a9aa"
+            },
+            {
+              "name": "lib/windows-i686/SDL2_image.dll",
+              "sha256": "4e955fd27361d3f8a8b8ecdbf5bed7158967aa22ebfeb2e58449696f25fb2217"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/image.pyd",
+              "sha256": "d664fb9aa7440a34d7155d96eb76a757feb7a09981470733544c87d931d75d58"
+            },
+            {
+              "name": "lib/windows-i686/Lib/pygame_sdl2/version.pyo",
+              "sha256": "e065ec47b4212d4edbd1344eebc99dd58bca63513a0f31485b28678e7fac1a02"
+            },
+            {
+              "name": "renpy/display/pgrender.py",
+              "sha256": "d3b40fa23b17661e85d25ad7c9af421f38c8d7c042f256f09266616994cf2382"
+            }
+          ]
+        },
+        {
+          "name": "game/tl.rpa",
+          "files": [
+            {
+              "name": "game/system.rpa",
+              "sha256": "7b9e8d8164105dc597d6fd7b4c2d9ea0edcaf6b2f5f89e8f8ce36e033f04c7c7"
+            },
+            {
+              "name": "game/tl.rpa",
+              "sha256": "124e950280bbeb38fb38922c9af7b75b53ee0df23d327f9f13d32fd1f91aad16"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fatal-twelve-chinese-authored-speakers-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fatal-twelve-chinese-authored-speakers-rpa-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/characters.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/gamedata.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/001.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/002.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/003.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/004.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/005_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/005_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/006.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/007_1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/007_2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/008.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/009.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/010.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_01.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_01F.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_01G.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_01H.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/011_02GH.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/012_01F.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/012_01GH.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/012_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/BAD_END_01.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/BAD_END_02.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/BAD_END_03.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/BAD_END_04.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/MIHARU_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/NG_plus.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/TRUE_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/scenario/UNHAPPY_END.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:fatal-twelve-authored-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "codec": "vn_renpy_container:rpyc-editable",
+                  "native": {
+                    "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                }
+              }
+            },
+            {
+              "pattern": "tl/chinese/script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.3.5.606-unlocked-literals-menu-start-say-percent-s-v5"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "zh-Hant"
+      ]
+    }
+  ]
+}

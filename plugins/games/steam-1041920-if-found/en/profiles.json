@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_if_found_en:windows-1041920-en-v1",
+      "version": "0.4.0",
+      "name": "If Found — EN source / EN game slot (incomplete)",
+      "engine": "Unity 2019.3; restricted LocaData text",
+      "edition": "Windows local build; exact source hashes; distribution unverified",
+      "description": "Incomplete profile. English source is required even for image-only import; export replaces the existing EN game slot, and other language slots remain untouched. It exposes 1569 text units from 1522 of 1925 English rows and 13 RGB/RGBA textures. Edited streamed textures retain StreamingInfo and append pixels to resS. Remaining 403 rows and 1613 textures, including Alpha8, plus other text, graphics, fonts and runtime remain unverified.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "iffound_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:iffound-en-stream-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "if-found-en-2019-3-stream-pair-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "iffound_Data/resources.assets",
+              "sha256": "034937c0b4a552445dfaa0c29062fe73e2845af75d53058e17f430557948a750"
+            },
+            {
+              "name": "iffound_Data/resources.assets.resS",
+              "sha256": "b106365388278a6b24b0880bf3c0f6021cbac8e295d716064fb120531c7c0ee9"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "dialogue/*.loca",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:iffound-loca-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "unity-2019-3-locadata-en-v1"
+                }
+              }
+            },
+            {
+              "pattern": "class-28/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2019.3.13f1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

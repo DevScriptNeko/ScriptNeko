@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_aquaplus_steam_graphics:patternfade-build-6086398",
+      "version": "1.0.0",
+      "name": "AQUAPLUS resource build 6086398 — 90 PatternFade images",
+      "engine": "AQUAPLUS Steam Filename/Pack and Texture RGBA fixed-token subset",
+      "edition": "Windows local resources 1149551 / build 6086398; game title and distribution unverified",
+      "description": "Only 90 qualified TEX images in the exact fingerprinted Data/PatternFade.sdat. Every image passed public decoding, byte-exact empty/equal no-op and an owned constant-RGBA fixed-token change with full native reread. Dimensions, compression tokens, lengths, positions and the exact qualified Parts/Anime tail remain fixed. Targets must satisfy every original back-reference equality; arbitrary image edits can be refused. This recipe excludes loose TEX, Exi archives, nested models, dialogue and fonts. The small real host proof covered one image and 89 passthrough members, not a complete host import or game runtime. No game assets are bundled; fingerprints and the recipe license grant no resource redistribution rights.",
+      "sources": [
+        {
+          "name": "Data/PatternFade.sdat",
+          "sha256": "caafb4826047b6ad3daea53e5421ec886a1ecbcdadcbe814c94a8a873fcd4021",
+          "archive": {"codec_id": "vn_aquaplus_container:sdat", "version": "1.0.0", "config": {"variant": "steam-filename-pack-v1"}},
+          "rules": [
+            {"pattern": "*.tex", "kind": "image", "codec": {"codec_id": "vn_aquaplus_container:tex", "version": "1.0.0", "config": {"variant": "steam-texture-rgba-fixed-tokens-v1"}}}
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_aquaplus_steam_graphics:patternfade-build-6150670",
+      "version": "1.0.0",
+      "name": "AQUAPLUS resource build 6150670 — 102 PatternFade images",
+      "engine": "AQUAPLUS Steam Filename/Pack and Texture RGBA fixed-token subset",
+      "edition": "Windows local resources 1151451 / build 6150670; game title and distribution unverified",
+      "description": "Only 102 qualified TEX images in the exact fingerprinted Data/PatternFade.sdat. Every image passed public decoding, byte-exact empty/equal no-op and an owned constant-RGBA fixed-token change with full native reread. Dimensions, compression tokens, lengths, positions and the exact qualified Parts/Anime tail remain fixed. Targets must satisfy every original back-reference equality; arbitrary image edits can be refused. This recipe excludes loose TEX, Exi archives, nested models, dialogue and fonts. A separate small real host proof used the other qualified build; no complete host import or game runtime is certified for this build. No game assets are bundled; fingerprints and the recipe license grant no resource redistribution rights.",
+      "sources": [
+        {
+          "name": "Data/PatternFade.sdat",
+          "sha256": "3d5d3eebbe27edaeb1db1479a1609269359f2719f79fed55b9f6c567b78c705e",
+          "archive": {"codec_id": "vn_aquaplus_container:sdat", "version": "1.0.0", "config": {"variant": "steam-filename-pack-v1"}},
+          "rules": [
+            {"pattern": "*.tex", "kind": "image", "codec": {"codec_id": "vn_aquaplus_container:tex", "version": "1.0.0", "config": {"variant": "steam-texture-rgba-fixed-tokens-v1"}}}
+          ]
+        }
+      ]
+    }
+  ]
+}

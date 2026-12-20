@@ -1,0 +1,1240 @@
+{
+  "profiles": [
+    {
+      "description": "Exact local Steam English scenario, background and sprite textures, system images and two stock font coverage atlases.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English scenario and qualified static art",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-scenario-and-static-art",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista:root-double-sn",
+            "config": {
+              "variant": "root-double-steam-1035581-english-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista:root-double-sn-scene",
+                "config": {
+                  "variant": "root-double-steam-1035581-english-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.1.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "Exact Steam English 1035581 scenario archive with 64,121 supported fields. Use stock ASCII and preserve inline tags.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista SN",
+      "name": "Root Double — English scenario and sourced speakers",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-sn-only",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista:root-double-sn",
+            "config": {
+              "variant": "root-double-steam-1035581-english-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista:root-double-sn-scene",
+                "config": {
+                  "variant": "root-double-steam-1035581-english-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        }
+      ],
+      "version": "1.0.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "Exact Steam English 1035581 scenario and all qualified static raster sources.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English dialogue, supplemental text and static art",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-full-scenario-and-static-art",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_complete_text:root-double-combined-sn",
+            "config": {
+              "variant": "root-double-1035581-combined-text-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_complete_text:root-double-combined-scene",
+                "config": {
+                  "variant": "root-double-1035581-combined-text-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.2.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "Exact original English scenario, qualified rare/inline text, static art and stock native coverage atlases.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English scenario, inline text and static art",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-full-scenario-static-art-and-inline",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_inline_text:root-double-inline-sn",
+            "config": {
+              "variant": "root-double-1035581-inline-and-rare-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_inline_text:root-double-inline-scene",
+                "config": {
+                  "variant": "root-double-1035581-inline-and-rare-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.3.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "English scenario and static art with two additional source-backed actor links.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English static art and exact rare source speakers",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-full-static-art-and-exact-rare-actors",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_inline_text:root-double-inline-sn",
+            "config": {
+              "variant": "root-double-1035581-inline-and-rare-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_rare_actors:root-double-rare-actors",
+                "config": {
+                  "variant": "root-double-1035581-inline-source-actors-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.4.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "English scenario with additional text, exact local labels and static graphics.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English static art, additional dialogue and source labels",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-full-static-art-and-source-labels",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_voice86:root-double-source-sn",
+            "config": {
+              "variant": "root-double-1035581-voice86-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_voice86:root-double-source-text",
+                "config": {
+                  "variant": "root-double-1035581-voice86-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.5.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "English scenario with linked display channels, local source labels and qualified static art.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English display channels and static art",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-display-channels-and-static-art",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_voice86:root-double-display-sn",
+            "config": {
+              "variant": "root-double-1035581-display-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_voice86:root-double-display-text",
+                "config": {
+                  "variant": "root-double-1035581-display-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.6.0",
+      "vndb_id": "v5000"
+    },
+    {
+      "description": "English text, source name links for paired log and display blocks, and static graphics. Anonymous cues stay unnamed.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista CPK and SN",
+      "name": "Root Double — English paired display channels and static art",
+      "profile_id": "profile_root_double_native:windows-steam-438130-en-paired-display-and-static-art",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_voice86:root-double-display-sn",
+            "config": {
+              "variant": "root-double-1035581-display-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_voice86:root-double-paired-text",
+                "config": {
+                  "variant": "root-double-1035581-display-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "scenario/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "background",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bg.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "fce28f9efd465d9f64beea96c1c055952fc88fb2c22a681b8618fc44809fef0b"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:background-itoc-1035581",
+            "config": {
+              "kind": "sprite",
+              "variant": "root-double-1035581-background-itoc-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/bgs.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:background-xtx-1035581",
+                "config": {
+                  "variant": "root-double-1035581-background-texture-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/*.xtx"
+            }
+          ],
+          "sha256": "f53cc74b07be7756f1aa8bf33b538695a7cf21ea91baf6f4b50d0c8664b523bd"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:system-itoc-1035581",
+            "config": {
+              "variant": "root-double-1035581-system-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sys.cpk",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-bgr565",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode1/*.xtx"
+            },
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:system-xtx-rgba",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "images/mode2/*.xtx"
+            }
+          ],
+          "sha256": "abdb7e67796e00972bf261f2764354d9285f85a77a65a38f527838b2a3ca379e"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48.xtx"
+            }
+          ],
+          "sha256": "8d3f00701f9494efa361eecd299ea57f494ceec9dda608fea944c6c16e74891a"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_cri_root_double:loose-native-font",
+            "config": {
+              "member_name": "font48_eng.xtx"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/font48_eng.xtx",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_cri_root_double:loose-font-gray4",
+                "config": {
+                  "variant": "root-double-1035581-font48-eng-gray4"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "font48_eng.xtx"
+            }
+          ],
+          "sha256": "280ac6fe2df7ff2d6cd4eb965cb088c7933712a632a7347020fe32c76c34880c"
+        }
+      ],
+      "version": "1.7.0",
+      "vndb_id": "v5000"
+    }
+  ],
+  "schema_version": 1
+}

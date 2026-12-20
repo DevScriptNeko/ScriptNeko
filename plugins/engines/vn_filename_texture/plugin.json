@@ -1,0 +1,17 @@
+{
+  "id": "vn_filename_texture",
+  "name": "Filename/Pack and Texture — strict BGRA resources",
+  "version": "1.1.0",
+  "api_version": 2,
+  "min_sdk": "2.20.0",
+  "entrypoint": "plugin.py",
+  "description": "Independent plain LE20 Filename/Pack transport and strict BGRA Texture sheets with ordinary LZ77/zlib admission. Preserves native names/body, geometry and Parts/Anime bytes. Optional exact STSC versions 4 and 7 message and choice editing. No game runtime. Profiles are separate.",
+  "enabled_by_default": false,
+  "capabilities": ["archive_codecs", "image_codecs", "formats"],
+  "archive_codecs": ["vn_filename_texture:loose", "vn_filename_texture:pck"],
+  "image_codecs": ["vn_filename_texture:bgra"],
+  "formats": ["vn_filename_texture:stsc4", "vn_filename_texture:stsc7"],
+  "settings": {}
+}
+
+

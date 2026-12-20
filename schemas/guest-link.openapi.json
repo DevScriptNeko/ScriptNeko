@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko project guest links",
+    "version": "1.0.0",
+    "description": "Administrator-managed capability links for one project's dialogue editor. Token plaintext is returned once on POST, never stored or recoverable through GET. Optimistic revisions cover current guest authority and retain a generation after revocation. Requires same-origin CSRF for mutations. Token issuance and exchange require TLS or direct loopback HTTP."
+  },
+  "security": [{"browserSession": []}],
+  "paths": {
+    "/api/v1/projects/{project_id}/guest-link": {
+      "parameters": [{"in": "path", "name": "project_id", "required": true, "schema": {"type": "string", "minLength": 1}}],
+      "get": {
+        "operationId": "readProjectGuestLink",
+        "description": "Current status only; no query parameters, token or hash. Expired links have enabled=false while retaining expires_at until revoked. Draft projects permit status reads.",
+        "responses": {
+          "200": {"description": "Current metadata, no secrets", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Status"}}}},
+          "400": {"description": "Query rejected"}, "401": {"description": "Administrator session required"},
+          "403": {"description": "Current active administrator required"}, "404": {"description": "Missing or retired project"},
+          "503": {"description": "Database unavailable"}
+        }
+      },
+      "post": {
+        "operationId": "rotateProjectGuestLink",
+        "parameters": [{"in": "header", "name": "X-CSRF-Token", "required": true, "schema": {"type": "string"}}],
+        "description": "Create or rotate after project finalization. Body is bounded to 4096 bytes before JSON parsing. Returns secrets.token_urlsafe(32), a 256-bit token of exactly 43 URL-safe characters, once; persists only SHA-256 and generation/deadline. Rotation immediately invalidates old link grants in HTML/HTTP/live delivery. Disables preexisting passwordless open guest access. Keeps a separate configured guest password. Assemble current origin + entry_path + '#token=' + token; never place token in a query or persist it. A lost ACK requires GET and an explicit new rotation, never an automatic retry or secret recovery.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Create"}}}},
+        "responses": {
+          "200": {"description": "One-time secret and canonical entry path", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Created"}}}},
+          "400": {"description": "Invalid body, TTL, revision or query"}, "401": {"description": "Administrator session required"},
+          "403": {"description": "Administrator, CSRF, same origin and secure transport required"},
+          "404": {"description": "Missing or retired project"}, "409": {"description": "Stale revision or draft project"},
+          "413": {"description": "Body too large"}, "503": {"description": "Database unavailable; token may be lost after ambiguous commit"}
+        }
+      },
+      "delete": {
+        "operationId": "revokeProjectGuestLink",
+        "parameters": [{"in": "header", "name": "X-CSRF-Token", "required": true, "schema": {"type": "string"}}],
+        "description": "Remove token hash/deadline and retain a new generation, invalidating open guest cookies and socket delivery. No plaintext token is required or returned. No query parameters. Body bounded to 4096 bytes.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Revoke"}}}},
+        "responses": {
+          "200": {"description": "Disabled current status", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Status"}}}},
+          "400": {"description": "Invalid revision/body/query"}, "401": {"description": "Administrator session required"},
+          "403": {"description": "Current administrator, CSRF and same origin required"}, "404": {"description": "Missing or retired project"},
+          "409": {"description": "Stale revision"}, "413": {"description": "Body too large"}, "503": {"description": "Database unavailable"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"browserSession": {"type": "apiKey", "in": "cookie", "name": "session"}},
+    "schemas": {
+      "Status": {
+        "type": "object", "additionalProperties": false,
+        "required": ["success", "project_id", "enabled", "expires_at", "revision"],
+        "properties": {
+          "success": {"const": true}, "project_id": {"type": "string", "minLength": 1},
+          "enabled": {"type": "boolean"},
+          "expires_at": {"type": ["string", "null"], "format": "date-time", "description": "UTC ISO8601 with Z; null for no stored link deadline"},
+          "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      },
+      "Created": {
+        "type": "object", "additionalProperties": false,
+        "required": ["success", "project_id", "enabled", "expires_at", "revision", "token", "entry_path"],
+        "properties": {
+          "success": {"const": true}, "project_id": {"type": "string", "minLength": 1}, "enabled": {"const": true},
+          "expires_at": {"type": "string", "format": "date-time"}, "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "token": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$", "writeOnly": false, "description": "One-time acknowledgement only; never cache, persist or log"},
+          "entry_path": {"type": "string", "pattern": "^/editor/[^/]+/access\\?project_id=[a-f0-9]{32}$", "description": "Canonical safely encoded current folder with project ID; never a token"}
+        }
+      },
+      "Create": {"type": "object", "additionalProperties": false, "required": ["revision", "expires_in_days"], "properties": {
+        "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "expires_in_days": {"type": "integer", "enum": [7,30,90]}
+      }},
+      "Revoke": {"type": "object", "additionalProperties": false, "required": ["revision"], "properties": {
+        "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }}
+    }
+  }
+}

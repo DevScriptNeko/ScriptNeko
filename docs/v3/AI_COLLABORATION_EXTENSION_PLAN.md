@@ -1,0 +1,7 @@
+# Project assistant budgets and AI presence: historical plan
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/AI_COLLABORATION_EXTENSION_PLAN.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `c909f40403be8c0b795a741fc0d3a32c9d4bcea6937d39fc67c641738a7ea1e5`. This records the dated implementation, not new release acceptance.
+
+The 12 October extension expanded bounded current-project reads to dialogue/comments/history/tasks/replies/attachments metadata, excluding private human messages. Default chat access was administrator-only; explicit member permission remained separate from editing authority. Durable installation/account/project-member budgets reserved conservative usage before dispatch and never released uncertain cost after restart/history deletion. Providers enforced total output caps; no automatic paid retry.
+
+Writes used reviewed proposals through canonical EditService with current role/lock/source/revision and receipt checks. AI role avatars/presence reflected actual run/lease/batch scope, never fake accounts/sessions/edit locks; completion/cancel/restart/expiry cleared them. A separate clearly synthetic demo avoided changing ISLAND or calling paid APIs. Tests covered concurrency/revocation/recovery/privacy/UI before backup/migration. Items 1–7 were recorded implemented at V54; [results](AI_COLLABORATION_EXTENSION_RESULTS_2026-10-12.md).

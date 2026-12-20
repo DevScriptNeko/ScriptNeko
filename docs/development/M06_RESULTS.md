@@ -1,0 +1,24 @@
+# M06 — post-migration cleanup acceptance
+
+> **Historical checkpoint — reviewed 27 October 2026.** Dates, versions, counts and acceptance results below describe the original recorded scope. They are preserved as history and do not certify the current package, provider availability or every platform. Where an execution date was not recorded, this review date does not supply one. Use current implementation files and release-specific evidence for present behavior.
+
+
+2026-09-30: M06.1–M06.6 complete. Historical code/synthetic-installation gate, not private deployment or all E10/E11.1 environments. Windows x64, CPython 3.14.3, Node 24.19, Playwright 1.63/Chromium; temporary data/fake providers. UI 20135/20136, one worker, retries 0; 20133/private config/DB/projects/historical translator directory untouched. No paid API, tunnel/game. Exact original retained in the maintainer's 2026-10-26 documentation archive.
+
+## Recorded results
+
+Full Python 1472 unique cases: **1470 PASS+2 SKIP**, 984.787 s, 100 modules/four isolated processes. Full Node 95/95. Chromium: **301 distinct PASS**; initial 298 PASS+3 timeouts, focused 4/4 PASS 43.469 s after synchronization fix, not 301 first-run passes. 17 Node/43 UI suites configured; 109 nonvendor JS/CJS syntax PASS. Ruff/src/tools/tests and architecture 279 modules 0 violations. 7 bundled+2 example plugins passed setup/cleanup without model calls; Neko+2 web examples and native themes valid. API 132 rules, 19 outside v1. Final two 801-file ZIPs byte-identical; source restore byte-checked. Packaged server/desktop+Gemini and launcher health/login/occupied-port refusal/data lease PASS.
+
+Two skips require Windows symlink privileges; actual junction/Tk/GDI tests executed. Four later port-conflict tests passed, bringing current collection to 1476 unique cases: **1474 PASS+2 SKIP**, without duplicate reruns. Coverage delta retained. CI changed from 4 Node suites to package.json node --run test; remote CI not run.
+
+## Real package failure and fix
+
+Second Start.ps1 instance could share Windows address/port because of Waitress SO_REUSEADDR. Reproduced with two actual servers. Windows now prebinds SO_EXCLUSIVEADDRUSE sockets through supported Waitress sockets argument, retaining IPv6 V6ONLY/deduplication; POSIX unchanged. No global patch or racy probe; bind fails before worker pool, untransferred sockets close on failure. Active connections must end before rebinding, no SO_LINGER takeover. Primary references: [Winsock](https://learn.microsoft.com/en-us/windows/win32/winsock/using-so-reuseaddr-and-so-exclusiveaddruse), [Waitress sockets](https://docs.pylonsproject.org/projects/waitress/en/latest/socket-activation.html). Focused 11/11 Operations; extended HTTP/localhost+Bootstrap 14/14. Full backend preceded fix; final package passed 12 Operations+14 Recovery in each profile rather than rerunning unrelated backend. Initial launcher brand-HTML assertion was a fixture error; next trial exposed real port defect, not hidden with timeout.
+
+Fresh external/spaced-path installs used their own managed 3.14.3/-I/import-origin checks. Server lacks google-genai; desktop Tk 8.6.14/google-genai 1.75.0. Corrected package manifest 8c6dd5727fa080cf3cc799dc3bb477376800dd4f80da540f24afff118f8ea4e1. Server smoke 47.000 s/Operations 35.087 s/Recovery 21.479 s; desktop 39.137/35.890/21.858 s, all exit 0. Paired recovery includes restored-code execution. Final launcher rejects occupied port/releases data lock. Final release 801 files matched installed application/dependencies/launchers; only docs/two UI tests differed.
+
+UI timeouts came from waiting for presentation before actual recipe POST/overlay initialization. CP1250/UTF-32 tests now await successful POST/name/form close/persisted encoding; overlay waits editorReady. Deliberate 5.5 s delay verifies ordering without global timeout/retry/product changes. Full UI 2889.745 s; aggregate receipt preserves 3 initial failures.320 px settings screenshots reviewed, not phone-keyboard acceptance.
+
+## Historical closure boundaries
+
+C01–C13 accounted in [COMPATIBILITY](COMPATIBILITY.md)/[M06_REMAINDERS](M06_REMAINDERS.md); removed modules/routes have no aliases. Remaining non-v1 routes are pages/login/access/health/assets/current plugin/theme contracts. C06/C10/C12 remain explicit [data-adoption boundaries](DATA_ADOPTION.md), not automatic deletion. Versions then: app 0.1.0.dev0, SQLite V18, plugin API 1/SDK 1.1, Format API 1, web API 3/DOM 1, native CSS API 1. R01/R02/R03/R04 still needed clean Windows/Linux, physical devices/game/DPI/proxy, license/publication and separate deployment. At this date WSL had no working distribution and Docker/Podman unavailable; Tk-free import was not Linux acceptance. Private logs/checkpoints and both initial failures retained.

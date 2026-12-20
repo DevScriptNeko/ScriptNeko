@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_clockwork_ley_line_shell:windows-steam-exact-unsigned-shell-v1",
+      "version": "1.0.0",
+      "name": "A Clockwork Ley-Line — Windows launcher appearance",
+      "engine": "Windows PE32 resources",
+      "edition": "Exact Windows Steam launcher for App 620080",
+      "description": "Nine icon components and the three static labels of the active launcher input dialog.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "leylinelauncher.exe",
+          "sha256": "acbe93a1ace5dec31b271159cb8ccae3ce10ca48c42602b3fe71a1a97937a453",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:clockwork-shell-pe",
+            "version": "1.0.0",
+            "config": {
+              "variant": "clockwork-steam-unsigned-launcher-resources-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/1/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:clockwork-legacy-shell-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-icon-4bit-fixed-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/2/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:clockwork-legacy-shell-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-icon-4bit-fixed-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/3/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/4/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/5/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/6/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:clockwork-legacy-shell-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-icon-rgba256-fixed-slot-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/7/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/8/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/9/1024",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-rt-icon-cursor-32bpp-dib-v1"
+                }
+              }
+            },
+            {
+              "pattern": "DIALOG/EDIT/1024",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:clockwork-shell-edit-dialog",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-edit-dialog-static-ui-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

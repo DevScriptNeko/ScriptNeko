@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_clockwork_ley_line_logo:windows-steam-620080-prepared-mpeg1-logo",
+      "version": "1.0.0",
+      "name": "A Clockwork Ley-Line — prepared MPEG-1 logo pictures",
+      "engine": "Loose MPEG-1 program stream",
+      "edition": "Windows Steam app 620080; exact local logo files",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Manual standalone installer for two original logo MPEG pictures. Requires the exact MPEG and its unchanged WMV playback companion.",
+      "sources": [
+        {
+          "name": "movie/logo.mpg",
+          "sha256": "092b6c1198b654badd98eeb9c1ec7f71878b6967db622d0bcdb6468e4f0c5064",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "logo.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "logo.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "movie/logo.wmv",
+          "sha256": "14464b5cf1011287adf4e7cbaeae148cd035a051517cb7441c102c5d3d6ae834",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "logo.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "logo.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

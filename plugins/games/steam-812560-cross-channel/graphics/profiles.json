@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_cross_channel_graphics:steam-812560-art",
+      "name": "CROSS CHANNEL - Steam Edition artwork",
+      "version": "1.0.0",
+      "engine": "AdvHD WillV2 / PNAP",
+      "edition": "Windows Steam App 812560, exact archive hashes",
+      "description": "Partial profile. PNG images and 553 PNAP containers. Two irregular PNAP records, WS2 scenarios and opaque Lua resources remain unchanged. No translation or runtime certification.",
+      "vndb_id": "v66",
+      "sources": [
+        {
+          "name": "Graphic.arc",
+          "sha256": "d799df7585ccb09c3aa31499867a699adc569d92359d45abc3a6dda8346650fe",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "*.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SysGraphic.arc",
+          "sha256": "ec92123f439e2fb52f9640676a171f7233b69a9ab6cd25ea35520654cedc4e97",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_AUTO.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_GalleryBGM.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_GalleryBase.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_GalleryCg.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_GalleryReplay.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_MSW_N.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_SKIP.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "SYS_Select.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_Arrow.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_BackLog.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_ClickWait.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_ClickWait_N.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_Dialog.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_Preview.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_Title.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "Sys_config_Arrow.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P1.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P2.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P3.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P4.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P4TH.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P6.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_P7.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "sys_config_base.pna",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip1.arc",
+          "sha256": "7282f58ad55e125cef736bda4bb1fe4e0ae84cb924e9b62d6f29befbeffa052f",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip2.arc",
+          "sha256": "89aa7cdaf4cd3adb407751e4ec982e3c34828b610cbd50440f154935e377bd6d",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "*.png",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "config": {
+                  "format": "png"
+                },
+                "version": "1.0.0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

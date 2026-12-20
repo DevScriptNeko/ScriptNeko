@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_analogue_localization_ko:steam-windows-exact-ko-v1",
+      "version": "1.0.0",
+      "name": "Analogue: A Hate Story — Korean dialogue, archive messages and graphics",
+      "engine": "RenPy 6.13.11.1715; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 209370; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Optional exact Korean branch. 3,008 Korean RPT display values, 354 Korean message fields, 2,241 source dialogue aliases and 256 page authors. Includes 412 pinned PNG/JPEG graphics. Game runtime and font coverage remain untested.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "886e131c5412b34e5628de33a4d0e185d4de47fdbfe8a9c9860e760c28535bdd",
+          "archive": {
+            "codec_id": "vn_renpy_container:analogue-korean-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "analogue-korean-rpa-context-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "block10_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block11_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block12_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block1_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block2_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block3_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block4_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block5_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block6_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block7_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block8_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block9_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "korean.rpt",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-korean-rpt",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-korean-rpt-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/nd.rpa",
+          "sha256": "80ee6eda918e8ed771e9309f145b0405e5a45889103f27daea5289b351fe170f",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ko"
+      ]
+    },
+    {
+      "profile_id": "profile_analogue_localization_ko:steam-windows-exact-ko-v2",
+      "version": "1.1.0",
+      "name": "Analogue: A Hate Story — Korean dialogue, archive messages and graphics (expanded RPT)",
+      "engine": "RenPy 6.13.11.1715; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 209370; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Exact Korean branch with 3,013 qualified RPT text fields, 354 Korean message fields and 412 pinned graphics. The remaining RPT row contains only hidden layout controls.",
+      "sources": [
+        {
+          "name": "game/data.rpa",
+          "sha256": "886e131c5412b34e5628de33a4d0e185d4de47fdbfe8a9c9860e760c28535bdd",
+          "archive": {
+            "codec_id": "vn_renpy_container:analogue-korean-rpa-extra-targets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "analogue-korean-rpa-extra-targets-v2"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "block10_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block11_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block12_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block1_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block2_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block3_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block4_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block5_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block6_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block7_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block8_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "pattern": "block9_kr.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-message-pages",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-translation-ko-v1"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "korean.rpt",
+              "codec": {
+                "codec_id": "vn_renpy_container:analogue-korean-rpt-extra-targets",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "analogue-korean-rpt-extra-targets-v2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/nd.rpa",
+          "sha256": "80ee6eda918e8ed771e9309f145b0405e5a45889103f27daea5289b351fe170f",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "ko"
+      ]
+    }
+  ]
+}

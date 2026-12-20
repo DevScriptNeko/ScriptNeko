@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scriptneko.dev/schemas/game-profile-v1.schema.json",
+  "title": "ScriptNeko Game Profile API 1",
+  "description": "Declarative, version-pinned native game profile. Host validation also enforces portable path components, UTF-8 byte budgets, case/Unicode collisions, unique rule patterns, at most 256 exclusion patterns per native container, unreachable literal passthrough diagnostics and bounded JSON configuration depth/aggregate size. Codec code is never embedded in a profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_id",
+    "version",
+    "name",
+    "engine",
+    "edition",
+    "sources"
+  ],
+  "properties": {
+    "profile_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "name": {
+      "$ref": "#/$defs/label"
+    },
+    "engine": {
+      "$ref": "#/$defs/label"
+    },
+    "edition": {
+      "$ref": "#/$defs/label"
+    },
+    "vndb_id": {
+      "type": "string",
+      "pattern": "^v[1-9][0-9]*$(?![\\s\\S])",
+      "description": "Optional canonical VNDB game ID, such as v123. Included in the immutable profile snapshot when present; omit when unknown. Metadata is fetched only through an explicit VNDB Companion action."
+    },
+    "source_locales": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$(?![\\s\\S])"
+      },
+      "description": "Optional allowed canonical source language tags for selected dialogue. Host validation requires canonical spelling; omit for legacy unrestricted profiles."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000,
+      "pattern": "^[^\\u0000]*$(?![\\s\\S])",
+      "default": ""
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8192,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/source"
+          },
+          {
+            "$ref": "#/$defs/package"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}:[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$(?![\\s\\S])"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "allOf": [
+        {
+          "pattern": "[^\\s]"
+        },
+        {
+          "pattern": "^[^\\u0000]*$(?![\\s\\S])"
+        }
+      ]
+    },
+    "relativePattern": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*[\\\\:\\u0000-\\u001f\\u007f])(?!.*[ .](?:/|$))(?:[^/]+/)*[^/]+$(?![\\s\\S])"
+    },
+    "sourceName": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/relativePattern"
+        },
+        {
+          "pattern": "^[^*?<>|\"]*$(?![\\s\\S])"
+        }
+      ]
+    },
+    "jsonValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 64000,
+          "pattern": "^[^\\u0000]*$(?![\\s\\S])"
+        },
+        {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "$ref": "#/$defs/config"
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "maxProperties": 10000,
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 200,
+        "pattern": "^[^\\u0000]*$(?![\\s\\S])"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/jsonValue"
+      },
+      "default": {}
+    },
+    "codecRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codec_id",
+        "version"
+      ],
+      "properties": {
+        "codec_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "config": {
+          "$ref": "#/$defs/config"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "kind"
+      ],
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/relativePattern"
+        },
+        "excludes": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/relativePattern"
+          },
+          "description": "SDK 2.14: portable case-sensitive fnmatch patterns removed from this rule's matches. The host additionally enforces at most 256 exclusions across all rules of one source/package. Empty exclusions are omitted in canonical snapshots; passthrough remains the fallback rather than an ordered override.",
+          "default": []
+        },
+        "kind": {
+          "enum": [
+            "dialogue",
+            "image",
+            "passthrough"
+          ]
+        },
+        "codec": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/codecRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "passthrough"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "codec": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "codec"
+            ],
+            "properties": {
+              "codec": {
+                "$ref": "#/$defs/codecRef"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "archive",
+        "rules"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/sourceName"
+        },
+        "archive": {
+          "$ref": "#/$defs/codecRef"
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+            }
+          ],
+          "description": "Optional exact-edition source fingerprint. Canonical snapshots emit null when absent.",
+          "default": null
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    },
+    "nativeFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/sourceName"
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+            }
+          ],
+          "description": "Optional exact-edition source fingerprint. Canonical snapshots emit null when absent.",
+          "default": null
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "package",
+        "files",
+        "rules"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/sourceName"
+        },
+        "package": {
+          "$ref": "#/$defs/codecRef"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8192,
+          "items": {
+            "$ref": "#/$defs/nativeFile"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    }
+  }
+}

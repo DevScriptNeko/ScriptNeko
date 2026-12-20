@@ -1,0 +1,3 @@
+<script type="application/json" id="page-bootstrap">{"projectId": {{ project_id | tojson }}, "folder": {{ folder | tojson }}, "editorUrl": {{ editor_url | tojson }}, "loginUrl": {{ login_url | tojson }}, "destination": {{ destination | tojson }}, "passwordAvailable": {{ password_available | tojson }}, "linkAvailable": {{ link_available | tojson }}, "isLoggedIn": {{ (is_logged_in | default(false)) | tojson }}}</script>
+{% include '@host/runtime/localization.html' %}
+<script src="{{ url_for('static', filename='i18n.js') }}"></script>

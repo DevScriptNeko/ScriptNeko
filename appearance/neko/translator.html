@@ -1,0 +1,214 @@
+{% from 'brand-mark.html' import brand_mark %}
+<!DOCTYPE html>
+<html class="neko-base neko-workspace neko-tools" data-neko-page="translator" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="v3.translator.pageTitle" data-i18n-values='{{ {"project":project_name} | tojson }}'>Translator — {{ project_name }}</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+
+    {% include '@host/runtime/translator_1.html' %}
+
+    <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='papaparse.min.js') }}"></script>
+{% include '@host/runtime/localization.html' %}
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='workspace-i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='script2.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='advanced_features.js') }}" defer></script>
+
+    {% include '@host/runtime/translator_2.html' %}
+
+    
+    <script src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+{% include '@host/plugin_assets.html' %}
+{% if user_role == 'admin' %}<script src="{{ url_for('static', filename='plugin-settings.js') }}" defer></script>{% endif %}
+{% if user_role == 'admin' %}<script src="{{ url_for('static', filename='appearance-settings.js') }}" defer></script>{% endif %}
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="sn-translator-standalone">
+<div class="container">
+<div class="app-shell">
+<main class="app-main">
+
+    <!-- ============ TOPBAR ============ -->
+    <div class="topbar">
+        <h1 class="app-logo sn-standalone-brand">
+            {{ brand_mark('translator-brand','app-logo-mark') }}
+            <span class="app-logo-col">
+                <span class="app-logo-text">Script<span class="sn-neko-name">Neko</span></span>
+                <span class="role-badge-sub">{{ user_role }}</span>
+            </span>
+        </h1>
+
+        <div class="topbar-breadcrumb">
+            <a href="/" data-i18n="v3.projects.back">← Projects</a>
+            <span class="sep">/</span>
+            <span class="cur">{{ project_name }}</span>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="btn-theme-toggle" onclick="toggleTheme()" title="Change theme" data-i18n-title="v3.shell.changeTheme">🌙</button>
+            <button class="btn-global-toggle start" id="global-start-stop-btn" onclick="toggleGlobalProcessing()" data-i18n="app.run">
+                Run
+            </button>
+            <button class="settings-btn" onclick="openSettings()" data-i18n="app.settings">
+                ⚙️ Settings
+            </button>
+        </div>
+
+        <div class="topbar-user">
+            <button type="button" class="btn-logout" data-account-open data-i18n="account.title">Change password</button>
+            <form method="POST" action="/api/v1/session/logout" data-session-command="logout" style="margin:0">
+                <button type="submit" class="btn-logout" data-i18n="app.signOut">Sign out</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ PROJECTS + STATS SIDEBAR ============ -->
+    <div class="translator-main-layout">
+        <div class="files-grid translator-content" id="projects-container"></div>
+        {% from 'project-card.html' import project_card with context %}
+        <template id="v3-project-card-template">{{ project_card() }}</template>
+
+        <!-- Stats sidebar -->
+        <aside class="translator-stats-sidebar" id="translator-stats-sidebar">
+            <div class="ts-header">
+                <div class="ts-logo">VN</div>
+                <div>
+                    <div class="ts-brand">{{ project_name }}</div>
+                    <div class="ts-subtitle" data-i18n="v3.shell.translator">Translator</div>
+                </div>
+            </div>
+
+            <div class="ts-section-label" data-i18n="rail.overall">POSTĘP OGÓLNY</div>
+
+            <div class="ts-circle-wrap">
+                <svg class="ts-ring" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="ts-ring-bg" cx="60" cy="60" r="50"/>
+                    <circle class="ts-ring-fill" id="ts-ring-fill" cx="60" cy="60" r="50"/>
+                </svg>
+                <div class="ts-circle-inner">
+                    <div class="ts-pct" id="ts-pct">0%</div>
+                    <div class="ts-pct-label" data-i18n="stats.completed">Ukończone</div>
+                </div>
+            </div>
+
+            <div class="ts-progress-label" data-i18n="editor.aiTranslation">AI translation</div>
+
+            <hr class="ts-divider">
+
+            <div class="ts-stats">
+                <div class="ts-stat-row">
+                    <span class="ts-dot ts-dot-blue"></span>
+                    <span class="ts-stat-name" data-i18n="status.processing">W trakcie</span>
+                    <span class="ts-stat-val" id="ts-processing">0</span>
+                </div>
+                <div class="ts-stat-row">
+                    <span class="ts-dot ts-dot-green"></span>
+                    <span class="ts-stat-name" data-i18n="status.completed">Ukończone</span>
+                    <span class="ts-stat-val" id="ts-completed">0</span>
+                </div>
+                <div class="ts-stat-row">
+                    <span class="ts-dot ts-dot-red"></span>
+                    <span class="ts-stat-name" data-i18n="status.error">Błędy</span>
+                    <span class="ts-stat-val" id="ts-errors">0</span>
+                </div>
+                <div class="ts-stat-row">
+                    <span class="ts-dot ts-dot-gray"></span>
+                    <span class="ts-stat-name" data-i18n="stats.allFiles">Wszystkie pliki</span>
+                    <span class="ts-stat-val" id="ts-total">0</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+</main>
+</div><!-- /app-shell -->
+</div>
+
+<!-- ===== LOGS MODAL ===== -->
+<div class="modal-overlay" id="logs-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title" id="modal-filename" data-i18n="logs.filename">Nazwa pliku</div>
+            <button class="modal-close" onclick="closeLogsModal()">&times;</button>
+        </div>
+        <div class="modal-tabs">
+            <button class="modal-tab active" data-log-tab="translation" onclick="switchLogsTab(event, 'translation')" data-i18n="logs.translation">📝 Historia prób</button>
+            <button class="modal-tab" data-log-tab="errors" onclick="switchLogsTab(event, 'errors')" data-i18n="logs.errors">Diagnostyka</button>
+        </div>
+        <div class="modal-content">
+            <div class="log-section active" id="translation-logs">
+                <div class="modal-loading"><div class="spinner"></div></div>
+            </div>
+            <div class="log-section" id="error-logs">
+                <div class="modal-loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% with global_settings_docked=false %}{% include 'global-settings-workspace.html' %}{% endwith %}
+
+<!-- ===== PROJECT SETTINGS MODAL ===== -->
+
+
+<!-- Shared project creation flow. -->
+{% include 'project-wizard.html' %}
+
+<!-- ===== TEMPLATE EDITOR MODAL ===== -->
+{% include 'recipe-editor.html' %}
+
+    {% include 'review-modal.html' %}
+
+    <!-- ===== USER MANAGEMENT MODAL ===== -->
+<div class="modal-overlay" id="user-mgmt-modal">
+    <div class="modal" style="width:680px; max-width:95vw;">
+        <div class="modal-header">
+            <div class="modal-title" data-i18n="users.title">👥 User Management</div>
+            <button class="modal-close" onclick="closeUserManagement()">&times;</button>
+        </div>
+        <div class="modal-content" style="padding:24px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:20px;">
+                <h4 style="margin:0 0 12px; font-size:14px; color:#475569;" data-i18n="users.createTitle">Create new account</h4>
+                <form onsubmit="createUser(event)" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input name="username" class="form-input" placeholder="Username" data-i18n-placeholder="users.phUsername" style="flex:1; min-width:120px;" autocomplete="off">
+                    <input name="password" type="text" class="form-input masked-input" placeholder="Password" data-i18n-placeholder="users.phPassword" style="flex:1; min-width:120px;" autocomplete="off">
+                    <select name="role" class="form-select" style="flex:0 0 120px;"><option value="translator" data-i18n="roles.translator">translator</option><option value="admin" data-i18n="roles.admin">admin</option></select>
+                    <button type="submit" class="btn btn-primary btn-sm" style="white-space:nowrap;" data-i18n="users.createBtn">➕ Create</button>
+                </form>
+            </div>
+            <div style="max-height:340px; overflow:auto;">
+                <table class="modal-user-table">
+                    <thead><tr><th data-i18n="users.usernameColumn">Username</th><th data-i18n="users.roleColumn">Role</th><th data-i18n="users.statusColumn">Status</th><th data-i18n="users.actionsColumn">Actions</th></tr></thead>
+                    <tbody id="user-table-body"><tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:20px;" data-i18n="common.loading">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PROJECT ACCESS MODAL ===== -->
+<div class="modal-overlay" id="project-access-modal">
+    <div class="modal" style="width:560px; max-width:95vw;">
+        <div class="modal-header">
+            <div class="modal-title"><span data-i18n="users.accessTitle">Project access</span> — <span id="access-project-name"></span></div>
+            <button class="modal-close" onclick="closeProjectAccess()">&times;</button>
+        </div>
+        <div class="modal-content" style="padding:24px;">
+            <p style="font-size:13px; color:#64748b; margin:0 0 16px;"><span data-i18n="users.accessHint">Accounts listed below can be granted access to this project. Administrators always have access.</span></p>
+            <div id="access-user-list" style="max-height:360px; overflow:auto;"><div style="text-align:center; color:#94a3b8; padding:20px;" data-i18n="common.loading">Loading…</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PER-PROJECT OVERRIDE ===== -->
+{% include '@host/runtime/translator_3.html' %}
+
+<!-- Stats counters update loop (mirrors index.html dashboard glue) -->
+{% include '@host/runtime/translator_4.html' %}
+</body>
+</html>

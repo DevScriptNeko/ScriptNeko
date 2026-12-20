@@ -1,0 +1,775 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko manual video subtitles",
+    "version": "1.0.0",
+    "description": "Requires a signed-in project member with movies access. Editing requires a project role or administrator. No query parameters. JSON up to 4 MiB, 1000 tracks and 64 MiB total per project."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/video-subtitles": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listVideoSubtitles",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Index"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        }
+      },
+      "put": {
+        "operationId": "saveVideoSubtitles",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Save"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/video-subtitles/{identity}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "identity",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readVideoSubtitles",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteVideoSubtitles",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Delete"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/video-subtitles/media/{identity}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "identity",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "streamProjectVideo",
+        "description": "Administrators only. A published standalone passthrough source pinned to its original digest.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Range",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Complete video."
+          },
+          "206": {
+            "description": "Single range."
+          },
+          "416": {
+            "description": "Unsatisfiable range."
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        }
+      },
+      "head": {
+        "operationId": "inspectProjectVideo",
+        "responses": {
+          "200": {
+            "description": "Media headers."
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Sign in required."
+          },
+          "403": {
+            "description": "Access denied or invalid CSRF token."
+          },
+          "404": {
+            "description": "Project, track or video unavailable."
+          },
+          "409": {
+            "description": "Revision conflict. Reload the track."
+          },
+          "413": {
+            "description": "Request or storage limit exceeded."
+          },
+          "503": {
+            "description": "Storage unavailable."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Keyframe": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "t",
+          "x",
+          "y",
+          "scale",
+          "rotation",
+          "opacity"
+        ],
+        "properties": {
+          "t": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Time within the cue. 0 is its start and 10000 is its end."
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Horizontal position in ten-thousandths of the frame width."
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Vertical position in ten-thousandths of the frame height."
+          },
+          "scale": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 500,
+            "description": "Percent of the styled size."
+          },
+          "rotation": {
+            "type": "integer",
+            "minimum": -360,
+            "maximum": 360,
+            "description": "Clockwise degrees."
+          },
+          "opacity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percent opaque."
+          }
+        }
+      },
+      "Motion": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer",
+          "easing",
+          "keys"
+        ],
+        "properties": {
+          "layer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "easing": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "smooth"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/components/schemas/Keyframe"
+            },
+            "description": "Keyframes must have strictly increasing time values."
+          }
+        }
+      },
+      "Cue": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_ms",
+          "end_ms",
+          "text"
+        ],
+        "properties": {
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 359999998
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 359999999
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "source_text": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "motion": {
+            "$ref": "#/components/schemas/Motion"
+          }
+        },
+        "description": "Chronological starts, overlaps allowed. start_ms < end_ms <= duration_ms. At least one of text or source_text must be nonblank."
+      },
+      "Style": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fontSize",
+          "color",
+          "outlineColor",
+          "outline",
+          "alignment",
+          "bold"
+        ],
+        "properties": {
+          "fontSize": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 96
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "outlineColor": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "outline": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "alignment": {
+            "enum": [
+              2,
+              5,
+              8
+            ]
+          },
+          "bold": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Video": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "size",
+          "fingerprint",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Relative slash-separated name, never a local path."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "size",
+          "fingerprint",
+          "duration_ms",
+          "id",
+          "revision",
+          "cue_count",
+          "updated_at"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Relative slash-separated name, never a local path."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 359999999
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "cue_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "updated_at": {
+            "type": "number",
+            "description": "Unix seconds."
+          }
+        }
+      },
+      "Track": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "size",
+          "fingerprint",
+          "duration_ms",
+          "id",
+          "revision",
+          "cue_count",
+          "updated_at",
+          "cues",
+          "style"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Relative slash-separated name, never a local path."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 359999999
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "cue_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "updated_at": {
+            "type": "number",
+            "description": "Unix seconds."
+          },
+          "cues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cue"
+            },
+            "maxItems": 10000
+          },
+          "style": {
+            "$ref": "#/components/schemas/Style"
+          }
+        }
+      },
+      "Save": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "size",
+          "fingerprint",
+          "duration_ms",
+          "expected_revision",
+          "cues",
+          "style"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Relative slash-separated name, never a local path."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 359999999
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "cues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cue"
+            },
+            "maxItems": 10000
+          },
+          "style": {
+            "$ref": "#/components/schemas/Style"
+          }
+        },
+        "description": "One track per (project, name, size, full SHA256). Send expected_revision=0 to create, otherwise send the last revision. No media upload."
+      },
+      "Delete": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_revision"
+        ],
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "Deleted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          }
+        }
+      },
+      "Detail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "can_edit",
+          "track"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "can_edit": {
+            "type": "boolean"
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          }
+        }
+      },
+      "Index": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "can_edit",
+          "tracks",
+          "videos"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "can_edit": {
+            "type": "boolean"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "maxItems": 1000
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Video"
+            }
+          }
+        }
+      }
+    }
+  }
+}

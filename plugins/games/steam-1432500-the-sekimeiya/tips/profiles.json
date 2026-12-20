@@ -1,0 +1,2992 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-exact-v1",
+      "version": "1.5.0",
+      "name": "The Sekimeiya: Spun Glass — English story, tips, UI and graphics (partial)",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-rpa-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-compiled-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-native-prepared-films",
+      "version": "1.6.0",
+      "name": "The Sekimeiya: Spun Glass — English story, graphics and prepared movies",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-rpa-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-compiled-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-native-prepared-films-and-story-notes",
+      "version": "1.7.0",
+      "name": "The Sekimeiya: Spun Glass — English story, notes, interface and graphics",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-rpa-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-compiled-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-en-notes-and-question-prompts",
+      "version": "1.8.0",
+      "name": "The Sekimeiya: Spun Glass — English story, notes, interface and graphics",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved. Adds 22 displayed c5 prompts and two input hints while preserving answers and choice history.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-rpa-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-compiled-speakers-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/player_questions.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-question-prompts-and-hints",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-c5-bounded-question-text-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-en-localized-choice-captions",
+      "version": "1.9.0",
+      "name": "The Sekimeiya: Spun Glass — English story, notes, interface and graphics",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved. Adds 22 displayed c5 prompts and two input hints while preserving answers and choice history. Includes 196 display-only question choice captions.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-choice-projection-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-bounded-question-caption-projection-v1",
+              "ui": {
+                "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                "projection": "ui-only",
+                "exclude_keys": [
+                  "ui-005642-0",
+                  "ui-010399-0",
+                  "ui-010503-0",
+                  "ui-010607-0",
+                  "ui-010817-0",
+                  "ui-010951-0",
+                  "ui-011055-0",
+                  "ui-011159-0",
+                  "ui-011263-0",
+                  "ui-011499-0",
+                  "ui-011603-0",
+                  "ui-011717-0",
+                  "ui-011821-0",
+                  "ui-011925-0",
+                  "ui-012029-0",
+                  "ui-012133-0",
+                  "ui-012237-0",
+                  "ui-012341-0",
+                  "ui-012445-0",
+                  "ui-019571-0",
+                  "ui-019625-0",
+                  "ui-019679-0",
+                  "ui-019733-0",
+                  "ui-020267-0",
+                  "ui-020321-0",
+                  "ui-020375-0",
+                  "ui-029761-0"
+                ]
+              }
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/player_questions.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-question-prompts-and-hints",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-c5-bounded-question-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scriptneko-sekimeiya-choice-captions.json",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-choice-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-bounded-question-caption-projection-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-en-optional-printable-devbook",
+      "version": "1.10.0",
+      "name": "The Sekimeiya: Spun Glass — English localization and optional printable devbook",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved. Adds 22 displayed c5 prompts and two input hints while preserving answers and choice history. Includes 196 display-only question choice captions. Explicit optional DLC source adds prepared visual PDF layers. The original document text and tagged structure are retained.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-choice-projection-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-bounded-question-caption-projection-v1",
+              "ui": {
+                "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                "projection": "ui-only",
+                "exclude_keys": [
+                  "ui-005642-0",
+                  "ui-010399-0",
+                  "ui-010503-0",
+                  "ui-010607-0",
+                  "ui-010817-0",
+                  "ui-010951-0",
+                  "ui-011055-0",
+                  "ui-011159-0",
+                  "ui-011263-0",
+                  "ui-011499-0",
+                  "ui-011603-0",
+                  "ui-011717-0",
+                  "ui-011821-0",
+                  "ui-011925-0",
+                  "ui-012029-0",
+                  "ui-012133-0",
+                  "ui-012237-0",
+                  "ui-012341-0",
+                  "ui-012445-0",
+                  "ui-019571-0",
+                  "ui-019625-0",
+                  "ui-019679-0",
+                  "ui-019733-0",
+                  "ui-020267-0",
+                  "ui-020321-0",
+                  "ui-020375-0",
+                  "ui-029761-0"
+                ]
+              }
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/player_questions.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-question-prompts-and-hints",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-c5-bounded-question-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scriptneko-sekimeiya-choice-captions.json",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-choice-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-bounded-question-caption-projection-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "DevelopmentBook.pdf",
+          "sha256": "6f71892deb90122e0df0e45eb73fd1b814e26324c663f168fc7bbfeb48f9afb1",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "DevelopmentBook.pdf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DevelopmentBook.pdf",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-en-display-labels-and-printable-devbook",
+      "version": "1.11.0",
+      "name": "The Sekimeiya: Spun Glass — English localization, music and printable devbook",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved. Adds 22 displayed c5 prompts and two input hints while preserving answers and choice history. Includes 196 display-only question choice captions. Explicit optional DLC source adds prepared visual PDF layers. The original document text and tagged structure are retained. Includes authored music labels and the remaining Tips and window labels.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-localized-display-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-bounded-question-caption-projection-v1",
+              "ui": {
+                "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                "projection": "ui-only",
+                "exclude_keys": [
+                  "ui-005642-0",
+                  "ui-010399-0",
+                  "ui-010503-0",
+                  "ui-010607-0",
+                  "ui-010817-0",
+                  "ui-010951-0",
+                  "ui-011055-0",
+                  "ui-011159-0",
+                  "ui-011263-0",
+                  "ui-011499-0",
+                  "ui-011603-0",
+                  "ui-011717-0",
+                  "ui-011821-0",
+                  "ui-011925-0",
+                  "ui-012029-0",
+                  "ui-012133-0",
+                  "ui-012237-0",
+                  "ui-012341-0",
+                  "ui-012445-0",
+                  "ui-019571-0",
+                  "ui-019625-0",
+                  "ui-019679-0",
+                  "ui-019733-0",
+                  "ui-020267-0",
+                  "ui-020321-0",
+                  "ui-020375-0",
+                  "ui-029761-0"
+                ]
+              }
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/player_questions.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-question-prompts-and-hints",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-c5-bounded-question-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scriptneko-sekimeiya-choice-captions.json",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-choice-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-bounded-question-caption-projection-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/setup_music.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-music-display-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-ordinal-music-display-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/screens_tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-residual-tips-window-ui",
+                "version": "1.0.0",
+                "config": {
+                  "document": "tips-overview"
+                }
+              }
+            },
+            {
+              "pattern": "options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-residual-tips-window-ui",
+                "version": "1.0.0",
+                "config": {
+                  "document": "window-title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "DevelopmentBook.pdf",
+          "sha256": "6f71892deb90122e0df0e45eb73fd1b814e26324c663f168fc7bbfeb48f9afb1",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "DevelopmentBook.pdf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DevelopmentBook.pdf",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_sekimeiya_tips:windows-steam-1432500-en-lossless-jpeg-displays-and-devbook",
+      "version": "1.12.0",
+      "name": "The Sekimeiya: Spun Glass — English lossless graphics, music and devbook",
+      "engine": "Ren'Py: locally inferred 7.4.4.1439; explicit RPYC literal subset",
+      "edition": "Steam Windows local source, exact archive SHA-256; depot/build unverified; qualified Windows x64 graphics decoder",
+      "description": "Exact English story, tips, interface and graphics. Actor labels are projected from the installed archive. Dynamic or optional media text and runtime rendering remain outside verification. Adds the two prepared captioned movies with native archive validation. Adds 141 note titles and 141 summaries with native layout and picture links preserved. Adds 22 displayed c5 prompts and two input hints while preserving answers and choice history. Includes 196 display-only question choice captions. Explicit optional DLC source adds prepared visual PDF layers. The original document text and tagged structure are retained. Includes authored music labels and the remaining Tips and window labels.",
+      "sources": [
+        {
+          "name": "game/scripts.rpa",
+          "sha256": "58ae7641d3c1ffbf7c038a81e5cd508c76bf468995c1efb109d1865c0f07508b",
+          "archive": {
+            "codec_id": "vn_renpy_container:sekimeiya-localized-display-rpa",
+            "version": "1.0.0",
+            "config": {
+              "variant": "sekimeiya-bounded-question-caption-projection-v1",
+              "ui": {
+                "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                "projection": "ui-only",
+                "exclude_keys": [
+                  "ui-005642-0",
+                  "ui-010399-0",
+                  "ui-010503-0",
+                  "ui-010607-0",
+                  "ui-010817-0",
+                  "ui-010951-0",
+                  "ui-011055-0",
+                  "ui-011159-0",
+                  "ui-011263-0",
+                  "ui-011499-0",
+                  "ui-011603-0",
+                  "ui-011717-0",
+                  "ui-011821-0",
+                  "ui-011925-0",
+                  "ui-012029-0",
+                  "ui-012133-0",
+                  "ui-012237-0",
+                  "ui-012341-0",
+                  "ui-012445-0",
+                  "ui-019571-0",
+                  "ui-019625-0",
+                  "ui-019679-0",
+                  "ui-019733-0",
+                  "ui-020267-0",
+                  "ui-020321-0",
+                  "ui-020375-0",
+                  "ui-029761-0"
+                ]
+              }
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-tips-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-story-speaker-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-large-isolated-menu-selfref-v2"
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_devbook.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_map.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_notes.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_stats.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-000368-0",
+                    "ui-000414-0",
+                    "ui-000458-0",
+                    "ui-000502-0",
+                    "ui-000546-0",
+                    "ui-000590-0",
+                    "ui-000634-0",
+                    "ui-000678-0",
+                    "ui-000722-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_musicroom.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_chart.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": []
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-005642-0",
+                    "ui-010399-0",
+                    "ui-010503-0",
+                    "ui-010607-0",
+                    "ui-010817-0",
+                    "ui-010951-0",
+                    "ui-011055-0",
+                    "ui-011159-0",
+                    "ui-011263-0",
+                    "ui-011499-0",
+                    "ui-011603-0",
+                    "ui-011717-0",
+                    "ui-011821-0",
+                    "ui-011925-0",
+                    "ui-012029-0",
+                    "ui-012133-0",
+                    "ui-012237-0",
+                    "ui-012341-0",
+                    "ui-012445-0",
+                    "ui-019571-0",
+                    "ui-019625-0",
+                    "ui-019679-0",
+                    "ui-019733-0",
+                    "ui-020267-0",
+                    "ui-020321-0",
+                    "ui-020375-0",
+                    "ui-029761-0"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "dialogue",
+              "pattern": "scripts/screens_search.rpyc",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.4.4.1439-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "exclude_keys": [
+                    "ui-001641-0",
+                    "ui-001707-0",
+                    "ui-001773-0",
+                    "ui-001839-0",
+                    "ui-001905-0"
+                  ]
+                }
+              }
+            },
+            {
+              "pattern": "notes.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-note-titles-and-summaries",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-guarded-note-fields-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/player_questions.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-question-prompts-and-hints",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-english-c5-bounded-question-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scriptneko-sekimeiya-choice-captions.json",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-choice-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-bounded-question-caption-projection-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/setup_music.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-music-display-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sekimeiya-ordinal-music-display-v1"
+                }
+              }
+            },
+            {
+              "pattern": "scripts/screens_tips.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-residual-tips-window-ui",
+                "version": "1.0.0",
+                "config": {
+                  "document": "tips-overview"
+                }
+              }
+            },
+            {
+              "pattern": "options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-residual-tips-window-ui",
+                "version": "1.0.0",
+                "config": {
+                  "document": "window-title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/devbook.rpa",
+          "sha256": "b6b3cf3b17f9fb337d672e1d6f36a3aa8a9b9b9ecdc2b16380b5c5aefb06bd18",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/gui.rpa",
+          "sha256": "6242c3322bd16a932741c4424ac59e58ccac3de16fc018eeb9d1cfd26f729378",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/images.rpa",
+          "files": [
+            {
+              "name": "game/images.rpa",
+              "sha256": "90bd6e73751410c7d97620b5ed3299b354fc3c66d70bf9322af5c4e75135e1a6"
+            },
+            {
+              "name": "lib/windows-x86_64/librenpython.dll",
+              "sha256": "5460aa3e3e298ea9f7f47f3545c0faedb74d6463df36286426e4c1f7122997ff"
+            },
+            {
+              "name": "lib/windows-x86_64/libpython2.7.dll",
+              "sha256": "069f6cf64e8651db47d4a75953e2d7e49a59559ba207d1597fe591255baf1dc8"
+            },
+            {
+              "name": "renpy/display/pgrender.pyo",
+              "sha256": "cae8fc8c4a065fe9f093204bce9fa10b8a664d1edef95ba0c4d21f3e6dd5a7cd"
+            },
+            {
+              "name": "renpy/display/im.pyo",
+              "sha256": "84f6e2029ac80241b39097ae4e3d680f0237da8a139a7639ecc6d8e6c32703b6"
+            },
+            {
+              "name": "renpy/loader.pyo",
+              "sha256": "932b3f00dddecf63a32ece3d1a0158524e3f914cdff7f89ced93e37b7143d03e"
+            },
+            {
+              "name": "renpy/vc_version.pyo",
+              "sha256": "2ad3112e9bea0c4c83c9e0b0abcb2c471bfde358f50e3155300da54f35ba46fb"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:rpa3-qualified-image-loader",
+            "version": "1.0.0",
+            "config": {
+              "archive_file": "game/images.rpa",
+              "variant": "steam-1432500-renpy-744-x64-lossless-jpeg-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:sekimeiya-still-jpeg",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-windows-1432500-still-jpeg-content-loader-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/sprites.rpa",
+          "sha256": "47d4229bcdcf3b8db17a45578c6dbd5f3e4fe39b425fdbf57617d0894374508a",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/videos.rpa",
+          "sha256": "0295360644d73ebb45090ce02fe9072d29d69994abdc838579db8fa70009f500",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movies/*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "DevelopmentBook.pdf",
+          "sha256": "6f71892deb90122e0df0e45eb73fd1b814e26324c663f168fc7bbfeb48f9afb1",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "DevelopmentBook.pdf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "DevelopmentBook.pdf",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

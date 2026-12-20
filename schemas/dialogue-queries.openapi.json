@@ -1,0 +1,1038 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko dialogue queries",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/documents/{document_id}/entries": {
+      "get": {
+        "operationId": "getDialogueEntries",
+        "description": "Current session actor and project authority are checked in the same transaction as the clock, total and rows. Unknown/duplicate parameters are rejected. Filters combine on one entry. No retained server snapshot. Search is literal SQLite LIKE; fewer than 3 trimmed characters returns no results.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path_project_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_limit"
+          },
+          {
+            "$ref": "#/components/parameters/query_offset"
+          },
+          {
+            "$ref": "#/components/parameters/query_snapshot"
+          },
+          {
+            "$ref": "#/components/parameters/path_document_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One consistent page. No database mutation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entries"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/dialogue-search": {
+      "get": {
+        "operationId": "getDialogueSearch",
+        "description": "Current session actor and project authority are checked in the same transaction as the clock, total and rows. Unknown/duplicate parameters are rejected. Filters combine on one entry. No retained server snapshot. Search is literal SQLite LIKE; fewer than 3 trimmed characters returns no results.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path_project_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_limit_search"
+          },
+          {
+            "$ref": "#/components/parameters/query_offset"
+          },
+          {
+            "$ref": "#/components/parameters/query_snapshot"
+          },
+          {
+            "$ref": "#/components/parameters/query_q"
+          },
+          {
+            "$ref": "#/components/parameters/query_scope"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One consistent page. No database mutation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/dialogue-matches": {
+      "get": {
+        "operationId": "getDialogueMatches",
+        "description": "Current session actor and project authority are checked in the same transaction as the clock, total and rows. Unknown/duplicate parameters are rejected. Filters combine on one entry. No retained server snapshot. Search is literal SQLite LIKE; fewer than 3 trimmed characters returns no results.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path_project_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_limit"
+          },
+          {
+            "$ref": "#/components/parameters/query_offset"
+          },
+          {
+            "$ref": "#/components/parameters/query_snapshot"
+          },
+          {
+            "$ref": "#/components/parameters/query_document_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_edited_by"
+          },
+          {
+            "$ref": "#/components/parameters/query_with_comments"
+          },
+          {
+            "$ref": "#/components/parameters/query_with_attachments"
+          },
+          {
+            "$ref": "#/components/parameters/query_unapproved"
+          },
+          {
+            "$ref": "#/components/parameters/query_char_limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One consistent page. No database mutation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matches"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/dialogue-matching-files": {
+      "get": {
+        "operationId": "getDialogueFiles",
+        "description": "Current session actor and project authority are checked in the same transaction as the clock, total and rows. Unknown/duplicate parameters are rejected. Filters combine on one entry. No retained server snapshot. Search is literal SQLite LIKE; fewer than 3 trimmed characters returns no results.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path_project_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_limit"
+          },
+          {
+            "$ref": "#/components/parameters/query_offset"
+          },
+          {
+            "$ref": "#/components/parameters/query_snapshot"
+          },
+          {
+            "$ref": "#/components/parameters/query_document_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_edited_by"
+          },
+          {
+            "$ref": "#/components/parameters/query_with_comments"
+          },
+          {
+            "$ref": "#/components/parameters/query_with_attachments"
+          },
+          {
+            "$ref": "#/components/parameters/query_unapproved"
+          },
+          {
+            "$ref": "#/components/parameters/query_char_limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One consistent page. No database mutation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Files"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/hook-index": {
+      "get": {
+        "operationId": "getBrowserHookIndex",
+        "description": "All project dialogue entries, including empty and untranslated text. Current browser session/guest ACL on every page; canonical document IDs. Ordered file_key, unit_order, id. Snapshot conflict requires a complete reload. Not the translated-only local-device hook lookup.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path_project_id"
+          },
+          {
+            "$ref": "#/components/parameters/query_limit"
+          },
+          {
+            "$ref": "#/components/parameters/query_offset"
+          },
+          {
+            "$ref": "#/components/parameters/query_snapshot"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One consistent page. No database mutation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookIndex"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "required": [
+          "id",
+          "unit_id",
+          "source_text",
+          "target_text",
+          "speaker",
+          "unit_order",
+          "last_edited_by",
+          "last_modified",
+          "is_locked",
+          "last_edited_ip",
+          "lock_note",
+          "entry_status",
+          "revision",
+          "project_id",
+          "document_id",
+          "file_key",
+          "editor_name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "speaker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "speaker_contexts": {
+            "type": "array",
+            "description": "Verified native call sites for one shared editable dialogue.",
+            "readOnly": true,
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["speaker", "event_sheet", "consumer", "action"],
+              "additionalProperties": false,
+              "properties": {
+                "speaker": {"type": "string", "minLength": 1, "maxLength": 200},
+                "event_sheet": {"type": "string", "minLength": 1},
+                "consumer": {"type": "string", "minLength": 1},
+                "action": {"type": "string", "pattern": "^[0-9]+$"}
+              }
+            }
+          },
+          "unit_order": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_edited_by": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_modified": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_locked": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "last_edited_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lock_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entry_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_key": {
+            "type": "string"
+          },
+          "editor_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Match": {
+        "type": "object",
+        "required": [
+          "id",
+          "document_id",
+          "file_key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_key": {
+            "type": "string"
+          }
+        }
+      },
+      "File": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "file_key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_key": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "success",
+          "code",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Entries": {
+        "type": "object",
+        "required": [
+          "success",
+          "project_id",
+          "dialogues",
+          "total",
+          "limit",
+          "offset",
+          "snapshot",
+          "next_offset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dialogues": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "Search": {
+        "type": "object",
+        "required": [
+          "success",
+          "project_id",
+          "results",
+          "total",
+          "limit",
+          "offset",
+          "snapshot",
+          "next_offset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "results": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "Matches": {
+        "type": "object",
+        "required": [
+          "success",
+          "project_id",
+          "matches",
+          "total",
+          "limit",
+          "offset",
+          "snapshot",
+          "next_offset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "matches": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/Match"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "Files": {
+        "type": "object",
+        "required": [
+          "success",
+          "project_id",
+          "files",
+          "total",
+          "limit",
+          "offset",
+          "snapshot",
+          "next_offset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "HookIndex": {
+        "type": "object",
+        "required": [
+          "success",
+          "project_id",
+          "entries",
+          "total",
+          "limit",
+          "offset",
+          "snapshot",
+          "next_offset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "entries": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "document_id",
+                "file_key",
+                "unit_order",
+                "speaker",
+                "source_text",
+                "target_text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "document_id": {
+                  "type": "string"
+                },
+                "file_key": {
+                  "type": "string"
+                },
+                "unit_order": {
+                  "type": "integer"
+                },
+                "speaker": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "target_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "parameters": {
+      "path_project_id": {
+        "name": "project_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "query_limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 500
+        }
+      },
+      "query_offset": {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647,
+          "default": 0
+        }
+      },
+      "query_snapshot": {
+        "name": "snapshot",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Required when offset > 0. Bound to query, scope and current data; conflict requires starting again at offset 0."
+        }
+      },
+      "path_document_id": {
+        "name": "document_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "query_limit_search": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 20
+        }
+      },
+      "query_q": {
+        "name": "q",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "query_scope": {
+        "name": "scope",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "source,target",
+          "description": "Comma separated source,target; empty selects both. Unit ID and speaker are always searched."
+        }
+      },
+      "query_document_id": {
+        "name": "document_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        }
+      },
+      "query_edited_by": {
+        "name": "edited_by",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "query_with_comments": {
+        "name": "with_comments",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0"
+        }
+      },
+      "query_with_attachments": {
+        "name": "with_attachments",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0"
+        }
+      },
+      "query_unapproved": {
+        "name": "unapproved",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0"
+        }
+      },
+      "query_char_limit": {
+        "name": "char_limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Invalid, duplicate or unsupported parameter",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Guest grant missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Current account/project authority denied",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Unknown or retired project, document outside project",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Query snapshot changed; restart from first page",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Database unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "Session": []
+    },
+    {}
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_narcissu_10th_png:windows-426690-majiro-png-v1",
+      "version": "1.0.0",
+      "name": "Narcissu 10th Anniversary Anthology Project — PNG graphics",
+      "engine": "Majiro V3",
+      "edition": "Exact local Windows files associated with Steam app 426690",
+      "description": "Contains ordinary PNG graphics in the four identified archives. Compiled scenarios and other graphics require separate qualification.",
+      "sources": [
+        {
+          "name": "narci_himeko/data.arc",
+          "sha256": "988cbf51fc6f89ff9b2e5bad752a956b044fed226640297f424e82917814779f",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_himeko/fastdata.arc",
+          "sha256": "5683077ecdd757be960c328c3081bcc4bffa98195972a6d4879d566084bd0f47",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_onetwo/data1.arc",
+          "sha256": "d84f171723653fa9a5634939b4748d0c633b90875138e9e5b4104a68132fd930",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_onetwo/fastdata.arc",
+          "sha256": "1a0d28d93324f5b400bd7d7801a00190d7b78c4dc054025fcb4248534e170142",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_narcissu_10th_png:windows-426690-majiro-clear-images-v2",
+      "version": "1.1.0",
+      "name": "Narcissu 10th Anniversary Anthology Project — clear archive graphics",
+      "engine": "Majiro V3",
+      "edition": "Exact local Windows files associated with Steam app 426690",
+      "description": "Edits 738 PNGs, 23 indexed RC8 images and 11 clear RCT color planes. RC8 retains the original palette. Compiled scenario data is preserved.",
+      "sources": [
+        {
+          "name": "narci_himeko/data.arc",
+          "sha256": "988cbf51fc6f89ff9b2e5bad752a956b044fed226640297f424e82917814779f",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_himeko/fastdata.arc",
+          "sha256": "5683077ecdd757be960c328c3081bcc4bffa98195972a6d4879d566084bd0f47",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-clear-images-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.rc8",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_majiro_plain:clear-image",
+                "version": "1.0.0",
+                "config": {
+                  "format": "rc8"
+                }
+              }
+            },
+            {
+              "pattern": "*.rct",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_majiro_plain:clear-image",
+                "version": "1.0.0",
+                "config": {
+                  "format": "rct"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_onetwo/data1.arc",
+          "sha256": "d84f171723653fa9a5634939b4748d0c633b90875138e9e5b4104a68132fd930",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-png-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "narci_onetwo/fastdata.arc",
+          "sha256": "1a0d28d93324f5b400bd7d7801a00190d7b78c4dc054025fcb4248534e170142",
+          "archive": {
+            "codec_id": "vn_majiro_plain:arc-v3",
+            "version": "1.0.0",
+            "config": {
+              "variant": "contiguous-clear-images-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_loose_raster:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.rc8",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_majiro_plain:clear-image",
+                "version": "1.0.0",
+                "config": {
+                  "format": "rc8"
+                }
+              }
+            },
+            {
+              "pattern": "*.rct",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_majiro_plain:clear-image",
+                "version": "1.0.0",
+                "config": {
+                  "format": "rct"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

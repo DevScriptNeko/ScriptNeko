@@ -1,0 +1,30 @@
+{
+  "id": "vn_mages_container",
+  "name": "MAGES — MPK2.0, PNG and DXT5",
+  "version": "1.6.0",
+  "api_version": 2,
+  "min_sdk": "2.22.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Independent raw/zlib MPK2.0 and standard PNG, plus separate explicit legacy 2D single-level DXT5 codecs for exact palette edits and edited-block recompression. No game profile, character table, font semantics, protection transforms, DRM, keys or runtime certification; SC3 is a separate provider.",
+  "capabilities": [
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "archive_codecs": [
+    "vn_mages_container:mpk",
+    "vn_mages_container:mpk-zlib",
+    "vn_mages_container:cc-sprite-atlas-pairs",
+    "vn_mages_container:sg-steam-sprite-atlas-pairs",
+    "vn_mages_container:sg0-steam-sprite-atlas-pairs"
+  ],
+  "image_codecs": [
+    "vn_mages_container:png",
+    "vn_mages_container:dds-bc3-palette",
+    "vn_mages_container:dds-bc3-recompress",
+    "vn_mages_container:cc-sprite-png-with-opacity",
+    "vn_mages_container:sg-steam-sprite-png-with-opacity",
+    "vn_mages_container:sg0-steam-sprite-png-with-opacity",
+    "vn_mages_container:sg0-dds-chain"
+  ]
+}

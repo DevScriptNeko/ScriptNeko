@@ -1,0 +1,71 @@
+<script type="application/json" id="scriptneko-editor-bootstrap">
+{
+  "FOLDER": {{ folder | tojson }},
+  "PROJECT_NAME": {{ project_name | tojson }},
+  "PROJECT_ID": {{ (project_id | default('')) | tojson }},
+  "TARGET_LOCALE": {{ (target_locale | default('pl')) | tojson }},
+  "SOURCE_LOCALE": {{ (source_locale | default('en')) | tojson }},
+  "GRAPHICS_ENABLED": {{ 'true' if graphics_enabled|default(false) else 'false' }},
+  "MODULE_ACCESS": {{ module_access | default({}) | tojson }},
+  "SERVER_PYTHON": {{ server_python | tojson }},
+  "SERVER_APPDIR": {{ server_appdir | tojson }},
+  "SERVER_DATADIR": {{ (server_datadir | default(server_appdir)) | tojson }},
+  "LOCAL_OVERLAY_ALLOWED": {{ 'true' if local_overlay_allowed else 'false' }},
+  "AI_CHAT_ALLOWED": {{ 'true' if ai_chat_allowed|default(false) else 'false' }},
+  "IS_ADMIN": {{ 'true' if is_admin else 'false' }},
+  "USER_ID": {{ user_id | tojson }},
+  "USER_ROLES": {{ (user_roles or []) | tojson }},
+  "username": {{ username | tojson }},
+  "isLoggedIn": {{ 'true' if is_logged_in else 'false' }},
+  "guestLinkOnly": {{ 'true' if guest_link_only | default(false) else 'false' }},
+  "overlayStylesheet": {{ appearance_url('overlay-editor.css') | tojson }}
+}
+</script>
+<script src="{{ url_for('static', filename='editor-lifetime.js') }}"></script>
+<script src="{{ url_for('static', filename='edit-drafts.js') }}"></script>
+<script src="{{ url_for('static', filename='entry-edit-client.js') }}"></script>
+<script src="{{ url_for('static', filename='batch-edit-client.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-batch-edits.js') }}"></script>
+<script src="{{ url_for('static', filename='chat-command-client.js') }}"></script>
+<script src="{{ url_for('static', filename='dialogue-controller.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-entry-view.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-editing.js') }}"></script>
+<script src="{{ url_for('static', filename='dialogue-query-client.js') }}"></script>
+<script src="{{ url_for('static', filename='dialogue-suggestions.js') }}"></script>
+<script src="{{ url_for('static', filename='image-viewport.js') }}"></script>
+<script src="{{ url_for('static', filename='text-references.js') }}"></script>
+<script src="{{ url_for('static', filename='task-post-media.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-tasks.js') }}"></script>
+<script src="{{ url_for('static', filename='comment-read-store.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-comments.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-glossary.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-notifications.js') }}"></script>
+<script src="{{ url_for('static', filename='personal-note-store.js') }}"></script>
+<script src="{{ url_for('static', filename='personal-notes.js') }}"></script>
+<script src="{{ url_for('static', filename='overlay-window-client.js') }}"></script>
+<script src="{{ url_for('static', filename='presence-client.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-files.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-chat.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-realtime.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-presence-view.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-search.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-workflow.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-file-groups.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-imports.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-statistics.js') }}"></script>
+<script src="{{ url_for('static', filename='project-link-settings.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-project-settings.js') }}"></script>
+<script src="{{ url_for('static', filename='graphic-image-edit-workspace.js') }}"></script>
+<script src="{{ url_for('static', filename='graphic-local-editor.js') }}"></script>
+<script src="{{ url_for('static', filename='project-graphics.js') }}"></script>
+<script src="{{ url_for('static', filename='graphics-ai-workspace.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-activity.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-media.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-download.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-hook.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-overlay.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-devices.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-preferences.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-mobile.js') }}"></script>
+<script src="{{ url_for('static', filename='dialogue-tags.js') }}"></script>
+<script src="{{ url_for('static', filename='dialogue-editor.js') }}"></script>

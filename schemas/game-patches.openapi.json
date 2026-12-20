@@ -1,0 +1,1064 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko game patch releases",
+    "version": "1.1.0",
+    "description": "Admin and project authority plus operation ownership. No installed game directory access. Session and CSRF required for mutations. At most one preparing release per installation. Bodies bounded to4MiB and banners to2MiB decoded. Terminal receipts are durable; different intent with the same operation ID conflicts. Runtime 1.4 bounds combined native and additional destinations to 8192 files and its manifest to 32 MiB. Additional files use private durable uploads: portable relative destinations, at most 4096 files and 16 GiB; binary chunks at most 4 MiB. Sealing hashes asynchronously. One active upload, 32 GiB retained staging quota. Sealed receipts bind exact bytes to a release; uploaded EXEs are copied, never executed by the host."
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/game-patches": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Prepare a portable Windows game patch from a ready native export",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Prepare"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Private patch release status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Private patch release status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patches/{operation_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read or resume the same release",
+        "responses": {
+          "200": {
+            "description": "Private patch release status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patches/{operation_id}/cancel": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Cancel preparation",
+        "responses": {
+          "200": {
+            "description": "Private patch release status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patches/{operation_id}/events": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Stream authorized progress",
+        "responses": {
+          "200": {
+            "description": "SSE progress, heartbeat, or revoked event",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patches/{operation_id}/download": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Download verified ZIP",
+        "responses": {
+          "200": {
+            "description": "Private attachment; verified SHA256 before response",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patch-files/{upload_id}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "upload_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Declare or replay the same additional-file upload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtraUploadBegin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Inspect committed offsets or resume sealing after restart",
+        "responses": {
+          "200": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel and remove owned staged bytes unless a preparing release uses them",
+        "responses": {
+          "200": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patch-files/{upload_id}/files/{index}": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "upload_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "index",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4095
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          }
+        }
+      ],
+      "put": {
+        "summary": "Append a bounded binary chunk at the exact committed offset; exact-byte retries are idempotent",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "minLength": 1,
+                "maxLength": 4194304
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patch-files/{upload_id}/seal": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "upload_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Seal complete additional-file bytes and calculate immutable hashes asynchronously",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Private durable additional-file upload receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtraUpload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/game-patches/{operation_id}/diagnostics": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read bounded redacted failure details without resuming the owned operation",
+        "responses": {
+          "200": {
+            "description": "Private no-store operation diagnostics; diagnostic is null unless state is failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailureDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Branding": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "colors": {
+            "type": "object",
+            "description": "Optional installer palette overrides; omitted entries use the bundled defaults.",
+            "additionalProperties": false,
+            "properties": {
+              "background": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "surface": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "muted": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "border": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "accent_text": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "progress": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              }
+            }
+          },
+          "welcome": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "changelog": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "credits": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "completion": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "readme_text": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Optional plain-text replacement for generated README instructions. Blank uses localized automatic instructions. Mandatory third-party license notices are always appended and cannot be removed."
+          },
+          "banner": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mime": {
+                    "enum": [
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "maxLength": 2796204
+                  }
+                },
+                "required": [
+                  "mime",
+                  "data"
+                ]
+              }
+            ]
+          },
+          "icon": {
+            "description": "Optional normalized transparent256x256PNG for the generated EXE and installer window. The browser acceptsPNG/JPG/ICO and submitsPNG. Server decoding is bounded to512KiB; no arbitraryEXE icon resource is accepted. Requirescurrent runtime1.6.",
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mime",
+                  "data"
+                ],
+                "properties": {
+                  "mime": {
+                    "type": "string",
+                    "enum": [
+                      "image/png"
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 699052
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "version"
+        ]
+      },
+      "Prepare": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "export_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "branding": {
+            "$ref": "#/components/schemas/Branding"
+          },
+          "extra_upload_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "description": "Optional owned sealed additional-file upload. Its immutable receipt digest is frozen with the release."
+          }
+        },
+        "required": [
+          "operation_id",
+          "export_id",
+          "branding"
+        ]
+      },
+      "Package": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "payload_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "runtime_version": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "size",
+          "sha256",
+          "changed_files",
+          "payload_size",
+          "runtime_version",
+          "filename"
+        ]
+      },
+      "Operation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "export_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "enum": [
+              "preparing",
+              "cancelling",
+              "cancelled",
+              "ready",
+              "failed"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "progress": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "phase": {
+                "type": "string",
+                "pattern": "^[a-z_]{1,40}$"
+              },
+              "done": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "phase",
+              "done",
+              "total"
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "updated_at": {
+            "type": "number"
+          },
+          "can_cancel": {
+            "type": "boolean"
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "details": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "code",
+                      "exception",
+                      "message"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "exception": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "message": {
+                        "type": "string",
+                        "maxLength": 2000
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "code",
+                  "message"
+                ]
+              }
+            ]
+          },
+          "package": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "changed_files": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "payload_size": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "runtime_version": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "size",
+                  "sha256",
+                  "changed_files",
+                  "payload_size",
+                  "runtime_version",
+                  "filename"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "project_id",
+          "export_id",
+          "state",
+          "revision",
+          "progress",
+          "created_at",
+          "updated_at",
+          "can_cancel",
+          "error",
+          "package"
+        ]
+      },
+      "ExtraFileDeclaration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "size"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Canonical portable POSIX destination relative to the game directory. NFC; no absolute paths, traversal, reserved device names, .scriptneko metadata, case collisions or native archive collisions."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          }
+        }
+      },
+      "ExtraUploadBegin": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4096,
+            "items": {
+              "$ref": "#/components/schemas/ExtraFileDeclaration"
+            }
+          }
+        }
+      },
+      "ExtraUploadFile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "size",
+          "received"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Canonical portable POSIX destination relative to the game directory. NFC; no absolute paths, traversal, reserved device names, .scriptneko metadata, case collisions or native archive collisions."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          },
+          "received": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "ExtraUpload": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "upload_id",
+          "state",
+          "files",
+          "error",
+          "total_size",
+          "received_size",
+          "part_size",
+          "receipt_digest"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "enum": [
+              "uploading",
+              "sealing",
+              "sealed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4096,
+            "items": {
+              "$ref": "#/components/schemas/ExtraUploadFile"
+            }
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{1,50}$"
+                  }
+                }
+              }
+            ]
+          },
+          "total_size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          },
+          "received_size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17179869184
+          },
+          "part_size": {
+            "const": 4194304
+          },
+          "receipt_digest": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            ]
+          }
+        }
+      },
+      "FailureDetails": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "project_id",
+          "state",
+          "diagnostic"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "state": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code",
+                  "phase",
+                  "exception",
+                  "message",
+                  "legacy"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "phase": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "exception": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "legacy": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    }
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ]
+}

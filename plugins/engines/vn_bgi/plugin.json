@@ -1,0 +1,66 @@
+{
+  "id": "vn_bgi",
+  "name": "BGI — native ARC20, reviewed CBG graphics and V1 literal messages",
+  "version": "1.13.0",
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "entrypoint": "plugin.py",
+  "description": "Local ARC20 native transport, explicit CBG1 grayscale/BGR/BGRA images and strict CP932 V1 literal0140 messages inside DSC1. Separate explicit variants admit a plain message prefix while preserving its entire original trailing space/less-than suffix byte-for-byte; A separate literal-run codec retains native numeric-percent operands, spaced ampersands and two exact CP932 private-use glyphs while exposing only their surrounding plain prose. Cc, undecodable operands and unknown inline tag bodies remain opaque. Legacy strict and opaque-source variants are unchanged. A separate loader-pinned Making Lovers package admits unit-quantized CBG2 and promotes edited images losslessly to native CBG1. It requires the exact reviewed loader as an unchanged input. No BSE decoding, font/codepage workaround or protection bypass. A separate format can expose plain CP932 lines only at reviewed ShowMessage offsets, retaining LF and original surrounding bytes. Making*Lovers 1.9 preserves three extra paired glyphs in the reviewed English build.",
+  "enabled_by_default": false,
+  "capabilities": [
+    "archive_codecs",
+    "image_codecs",
+    "formats",
+    "package_codecs"
+  ],
+  "archive_codecs": [
+    "vn_bgi:arc20",
+    "vn_bgi:arc20-cbg1",
+    "vn_bgi:arc20-dsc1",
+    "vn_bgi:wonderful-cbg2-arc",
+    "vn_bgi:wonderful-padded-alpha-arc",
+    "vn_bgi:wonderful-exact-sprite-arc",
+    "vn_bgi:wonderful-bgr24-edit-collision-arc",
+    "vn_bgi:wonderful-gray8-edit-collision-arc",
+    "vn_bgi:wonderful-gray8-mirrored-collision-arc"
+  ],
+  "image_codecs": [
+    "vn_bgi:cbg1",
+    "vn_bgi:cbg2-exact-promote-cbg1",
+    "vn_bgi:cbg2-stock-color-alpha",
+    "vn_bgi:wonderful-cbg2-alpha",
+    "vn_bgi:wonderful-padded-alpha",
+    "vn_bgi:wonderful-exact-sprite-alpha",
+    "vn_bgi:wonderful-cbg2-bgr24-edit",
+    "vn_bgi:wonderful-cbg2-gray8-edit"
+  ],
+  "formats": [
+    "vn_bgi:scenario1",
+    "vn_bgi:scenario1-literal-runs",
+    "vn_bgi:scenario1-strict-line-feed",
+    "vn_bgi:wonderful-steam-base-v1",
+    "vn_bgi:scenario1-fureraba-bold-header",
+    "vn_bgi:scenario1-making-selectex",
+    "vn_bgi:scenario1-making-glyph-selectex",
+    "vn_bgi:scenario1-fureraba-terminal-d606-private",
+    "vn_bgi:scenario1-fureraba-interior-d606-private",
+    "vn_bgi:scenario1-fureraba-terminal-d015-private",
+    "vn_bgi:scenario1-fureraba-edge-d015",
+    "vn_bgi:scenario1-fureraba-extra-prologue-d015",
+    "vn_bgi:scenario1-fureraba-extra-route-d015",
+    "vn_bgi:scenario1-fureraba-fixed-punctuation",
+    "vn_bgi:scenario1-fureraba-route-choices",
+    "vn_bgi:scenario1-fureraba-story-choices",
+    "vn_bgi:scenario1-fureraba-combined-text-scopes",
+    "vn_bgi:scenario1-fureraba-locked-route-choice",
+    "vn_bgi:scenario1-fureraba-window-caption",
+    "vn_bgi:making-lovers-confirmation-text",
+    "vn_bgi:scenario1-making-pairs",
+    "vn_bgi:scenario1-making-selecth"
+  ],
+  "settings": {},
+  "package_codecs": [
+    "vn_bgi:making-cbg-reviewed-loader-package",
+    "vn_bgi:making-cbg-stock-color-alpha-package"
+  ]
+}

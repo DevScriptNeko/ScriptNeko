@@ -1,0 +1,39 @@
+{
+  "id": "vn_ponscripter",
+  "name": "Ponscripter — independent native codecs",
+  "version": "1.9.7",
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "entrypoint": "plugin.py",
+  "description": "Independent explicit Ponscripter formats and stored NSA transport; additive ordinal byte-name, fixed Ciconia XOR0x84 text, advisory BI_RGB and wide indexed PNG variants. Adds the exact Narcissu native voice-cue variant. Strict existing variants retained. No keys, filters, activation, game execution or runtime certification. Includes stored SAR and explicit method 1 SPB or method 2 LZSS bitmap records in plain NSA.",
+  "enabled_by_default": false,
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_ponscripter:umineko-wh-en",
+    "vn_ponscripter:plain-caret-literals",
+    "vn_ponscripter:ciconia-wh-en-xor84",
+    "vn_ponscripter:ciconia-wh-en-authored-speaker",
+    "vn_ponscripter:umineko-wh-en-control-prefix",
+    "vn_ponscripter:ciconia-story-and-reviewed-ui",
+    "vn_ponscripter:umineko-wh-en-dialogue-and-exact-menus"
+  ],
+  "archive_codecs": [
+    "vn_ponscripter:nsa",
+    "vn_ponscripter:nsa-nbz",
+    "vn_ponscripter:loose",
+    "vn_ponscripter:nsa-stored-ordinal",
+    "vn_ponscripter:sar",
+    "vn_ponscripter:nsa-spb-lzss"
+  ],
+  "settings": {},
+  "image_codecs": [
+    "vn_ponscripter:raster",
+    "vn_ponscripter:bmp-counted-tail2",
+    "vn_ponscripter:bmp-advisory-size",
+    "vn_ponscripter:wide-indexed-png"
+  ]
+}

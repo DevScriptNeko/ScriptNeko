@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ephemeral_exact_shell:windows-886730-stock-icon-group",
+      "version": "1.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- — Windows launcher icons",
+      "edition": "Exact Windows Steam app 886730 launcher",
+      "vndb_id": "v19037",
+      "engine": "Windows PE32 RT_ICON",
+      "source_locales": [
+        "en",
+        "ja",
+        "es",
+        "zh-Hant"
+      ],
+      "description": "Edit the three Windows shell icon frames. Preserve dimensions, masks, and stock palette on 16 and 48 px frames.",
+      "sources": [
+        {
+          "name": "ephemeral.exe",
+          "sha256": "0907fdff52c44950ea2a2ffeb993cb12a3a0f172e35aa39109974e333ee9c38d",
+          "archive": {
+            "codec_id": "vn_ephemeral_exact_shell:stock-pe-icons",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pe32-icon-cursor-components-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/1/1041",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/2/1041",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/3/1041",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ephemeral_exact_shell:fixed-clear-gld3-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-fixed-gld3-clear-rgba8-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scriptneko.dev/schemas/game-profile-bundle.schema.json",
+  "title": "ScriptNeko data-only game profiles, SDK 2.20",
+  "description": "At most 16 MiB of strict UTF-8 JSON. Each profile uses the existing canonical GameProfile contract. Host validation also requires unique profile IDs matching the package manifest and owning plugin namespace exactly. Codec references can belong to a separately installed engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profiles"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {"$ref": "game-profile-v1.schema.json"}
+    }
+  }
+}

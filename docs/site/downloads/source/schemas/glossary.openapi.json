@@ -1,0 +1,335 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Project glossary",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/glossary": {
+      "get": {
+        "operationId": "getEditorGlossary",
+        "description": "Current session/ACL. Editor admits unlocked guests; review requires membership. Reads never write. PUT atomically replaces the complete glossary, scoped to current locale, using content revision; an identical retry is convergent, not a historical receipt. Maximum 4 MiB UTF-8 text and 10000 unique terms. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current glossary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glossary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid, 401/403 access or CSRF, 404 missing project, 409 stale revision, 413 size, 503 unavailable. Conflict may include current.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putEditorGlossary",
+        "description": "Current session/ACL. Editor admits unlocked guests; review requires membership. Reads never write. PUT atomically replaces the complete glossary, scoped to current locale, using content revision; an identical retry is convergent, not a historical receipt. Maximum 4 MiB UTF-8 text and 10000 unique terms. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current glossary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glossary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid, 401/403 access or CSRF, 404 missing project, 409 stale revision, 413 size, 503 unavailable. Conflict may include current.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Replace"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/review/glossary": {
+      "get": {
+        "operationId": "getReviewGlossary",
+        "description": "Current session/ACL. Editor admits unlocked guests; review requires membership. Reads never write. PUT atomically replaces the complete glossary, scoped to current locale, using content revision; an identical retry is convergent, not a historical receipt. Maximum 4 MiB UTF-8 text and 10000 unique terms. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current glossary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glossary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid, 401/403 access or CSRF, 404 missing project, 409 stale revision, 413 size, 503 unavailable. Conflict may include current.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putReviewGlossary",
+        "description": "Current session/ACL. Editor admits unlocked guests; review requires membership. Reads never write. PUT atomically replaces the complete glossary, scoped to current locale, using content revision; an identical retry is convergent, not a historical receipt. Maximum 4 MiB UTF-8 text and 10000 unique terms. No query parameters.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current glossary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glossary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid, 401/403 access or CSRF, 404 missing project, 409 stale revision, 413 size, 503 unavailable. Conflict may include current.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Replace"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Term": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "term",
+          "translation",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 100000,
+            "minLength": 1
+          },
+          "translation": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        }
+      },
+      "Replace": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "terms"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "terms": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            }
+          }
+        }
+      },
+      "Glossary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "source_locale",
+          "target_locale",
+          "terms",
+          "revision",
+          "conflicts"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "source_locale": {
+            "type": "string"
+          },
+          "target_locale": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            }
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "term",
+                "previous",
+                "selected"
+              ],
+              "properties": {
+                "term": {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                "previous": {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                "selected": {
+                  "type": "string",
+                  "maxLength": 100000
+                }
+              }
+            }
+          }
+        }
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "success",
+          "error",
+          "code"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "current": {
+            "$ref": "#/components/schemas/Glossary"
+          }
+        }
+      }
+    }
+  }
+}

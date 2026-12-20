@@ -1,0 +1,4 @@
+<script type="application/json" id="page-bootstrap">{"projectId": {{ project_id | tojson }}, "folder": {{ folder | tojson }}, "isLoggedIn": {{ (is_logged_in | default(false)) | tojson }}}</script>
+<script src="{{ url_for('static', filename='editor-lifetime.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-statistics.js') }}"></script>
+<script src="{{ url_for('static', filename='editor-stats.js') }}"></script>

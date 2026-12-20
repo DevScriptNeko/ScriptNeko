@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_danganronpa2_en:windows-1312489-en-verified-lin-graphics",
+      "version": "1.5.0",
+      "name": "Danganronpa 2: Goodbye Despair — English Steam",
+      "engine": "AGAR/WAD, LIN, TGA, PNG and ICO",
+      "edition": "Windows Steam app 413420, exact archive set from build 1312489",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Native English dialogue with source-backed speakers, exact direct and PAK graphics, synchronized verified LIN copies and qualified Common English interface fields. Synchronized LIN copies use the verified native episode route table.",
+      "sources": [
+        {
+          "name": "dr2_data_us.wad",
+          "sha256": "6a224ef927d843eb03f1b40d92e121451204d9a6b5d12e4fec05d1a6d3453062",
+          "archive": {
+            "codec_id": "vn_agar:dr2-us-direct-lin-mirror-wad",
+            "version": "1.1.0",
+            "config": {
+              "variant": "dr2-us-agar-stock-direct-lin-mirror-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/script/*.lin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar:dr2-fixed-lin",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-lin-fixed-table-and-adjacent-speaker-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/cg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/cg/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/cg/novel/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/cg/novel/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/font/font.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/save_icon/icon.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/us/save_icon/icon.PNG"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/save_icon/icon_empty.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/us/save_icon/icon_empty.PNG"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data.wad",
+          "sha256": "da6bdae1e43db2f10b9a7e29b6cff21f0220ba1327078736e4ef1e3580ef0f6d",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/tex_giron_gauge.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/tex_tansaku.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/cg/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/report/pb_report_texture.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/title/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/cg/title/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/model/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/model/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/modelbg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/modelbg/*/*.pak",
+                "Dr2/data/all/modelbg/bg_054.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2.ico"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_1024.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_1024.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_128.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_128.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_16.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_16.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_256.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_256.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_32.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_32.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_512.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_512.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_64.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_64.png"
+                }
+              }
+            },
+            {
+              "pattern": "dr_localization.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar:dr2-localization-common-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-common-global-languages-exact-v1",
+                  "editable_english_slots": [
+                    0,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    41,
+                    45,
+                    46,
+                    49,
+                    50,
+                    51,
+                    52,
+                    53,
+                    54,
+                    55,
+                    56,
+                    57,
+                    58,
+                    59,
+                    60,
+                    61,
+                    62,
+                    63,
+                    64,
+                    65,
+                    66,
+                    67,
+                    68,
+                    69,
+                    70,
+                    71,
+                    72,
+                    73,
+                    74,
+                    75,
+                    77,
+                    78,
+                    79,
+                    80,
+                    81,
+                    82,
+                    83,
+                    86,
+                    87,
+                    88,
+                    89,
+                    90,
+                    91,
+                    92,
+                    99,
+                    100,
+                    101,
+                    103,
+                    104,
+                    105,
+                    106,
+                    107,
+                    108,
+                    109,
+                    110,
+                    111,
+                    112,
+                    113,
+                    114,
+                    115,
+                    116,
+                    117,
+                    118,
+                    119,
+                    120,
+                    121,
+                    122,
+                    123,
+                    124,
+                    125,
+                    126,
+                    127,
+                    128,
+                    129,
+                    130,
+                    131,
+                    132,
+                    133,
+                    134,
+                    135,
+                    136,
+                    137,
+                    138,
+                    139,
+                    140,
+                    141,
+                    142,
+                    143,
+                    144,
+                    145,
+                    146,
+                    147,
+                    148,
+                    149,
+                    152,
+                    153,
+                    154,
+                    155,
+                    156
+                  ],
+                  "guarded_sha256": "66947e83e8511125b804289bdf6d6360ff8be1df60a77fad50801ba55d6a7ec9"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2.icns",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icns",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2.icns",
+                  "representation": "ic10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data_keyboard_us.wad",
+          "sha256": "062f1eb798eb90ead186371c11ca868b6b37e8c823834997e41d9d8f64277cef",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data_keyboard.wad",
+          "sha256": "e1b62791a377a97320708397dfee19c2b698800765694f2776ce24cc4fdc47cd",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Dr2/data/all/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v7679"
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_taisho_alice_ep2_all_ui:windows-steam-1336060-graphics-captions-v1",
+      "version": "1.0.0",
+      "name": "TAISHO x ALICE episode 2 | Graphics (common, EN, JA, ZH) and window titles",
+      "engine": "PJADV plain PAC2, EPA and BMP",
+      "edition": "Windows Steam 1336060, seven exact archive fingerprints",
+      "description": "1848 native EPA slots (including 28 fixed-palette) and 1 BMP, plus 3 GAME.ini window captions. No story text or speaker names. Indexed images need opaque original palette colors. Duplicate image slots must receive matching edits.",
+      "sources": [
+        {
+          "name": "graphic.dat",
+          "sha256": "805ecf173cfefc4084da6c592beb3f1ad3297ca9a8b7f08d6029d0947b7ac76c",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-ordinal-collisions-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "WP_BRUSH01x.EPA",
+                "sys_00_base_pos.EPA",
+                "EF_FIRE01.EPA",
+                "EF_FIRE01a.EPA",
+                "EF_FIRE02.EPA",
+                "EF_FIRE02a.EPA",
+                "EF_FIRE02_01.EPA",
+                "EF_FIRE02_01a.EPA",
+                "EF_FIRE02_02.EPA",
+                "EF_FIRE02_02a.EPA",
+                "EF_FIRE02_07.EPA",
+                "EF_FIRE02_07a.EPA",
+                "EF_FIRE03.EPA",
+                "EF_FIRE04.EPA",
+                "EF_FIRE05.EPA",
+                "EF_FIRE06.EPA",
+                "EF_FIRE07.EPA",
+                "EF_FIRE07a.EPA",
+                "EF_FIRE08.EPA",
+                "EF_FIRE09.EPA",
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "cg_sweethome.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "WP_BRUSH01x.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_00_base_pos.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE01.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE01a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_01.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_01a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_02.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_02a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_07.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE02_07a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE03.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE04.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE05.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE06.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE07.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE07a.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE08.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "EF_FIRE09.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_black.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_white.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivesyse.dat",
+          "sha256": "16dfab1ee3277da8b1594177b09d9aaf5cb9fff6ba4463f23ddf92a936819a7d",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "sys_black.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_white.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivesysj.dat",
+          "sha256": "5e574e90684f244f70cf232a4c93923023675719ac08e8cd3efacfb2c90974ef",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "sys_black.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_white.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivesysc.dat",
+          "sha256": "91b1d4ccc15078dc28beab53428d11c230a108d954f4051485e3b541fafbebb6",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_pjadv:epa",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-planar-bgr-bgra-literals-v1"
+                }
+              },
+              "excludes": [
+                "sys_black.EPA",
+                "sys_white.EPA"
+              ]
+            },
+            {
+              "pattern": "sys_black.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "sys_white.EPA",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_alice_assets:epa8",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "epa-mode1-indexed8-fixed-bgr-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivee.dat",
+          "sha256": "191d4f8a8649d2905936bd5d2f2822e9b106560bbe42557cfffe9e02917768db",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GAME.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alice_assets:caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "gametitle-cp932-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivej.dat",
+          "sha256": "868076c079cae974a7e1d0608786f3496090bccb92c786207894f3c8138e536a",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GAME.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alice_assets:caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "gametitle-cp932-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "archivec.dat",
+          "sha256": "ff8f0cab28a8a0508f5defbcd56b079d51373e47afa6e8a5801e22917cc17874",
+          "archive": {
+            "codec_id": "vn_pjadv:pac2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "pac2-plain-flat-cp932-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "GAME.ini",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_alice_assets:caption",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "gametitle-cp932-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

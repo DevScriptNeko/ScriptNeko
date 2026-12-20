@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_umineko_answer_arcs_shell:windows-steam-639490-four-launcher-icons",
+      "version": "1.0.0",
+      "name": "Umineko Answer Arcs — Windows launcher icons",
+      "engine": "Unsigned Windows PE32 fixed icon resources",
+      "edition": "Exact Windows launcher for Steam app 639490",
+      "description": "Edit RGB while keeping the dimensions and alpha fixed. The 256 × 256 PNG must fit its original 89,323-byte slot.",
+      "vndb_id": "v2153",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "Umineko5to8.exe",
+          "sha256": "bd9176c92404c45a79e9c2a05aeb57c7e62a4f9091673cfa0895bb4a9751dad7",
+          "archive": {
+            "codec_id": "vn_umineko_answer_arcs_windows_shell:fixed-rt-icon-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "umineko-answer-arcs-windows-pe32-fixed-icons-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_umineko_answer_arcs_windows_shell:fixed-icon-rgb",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "umineko-answer-arcs-windows-pe32-fixed-icons-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

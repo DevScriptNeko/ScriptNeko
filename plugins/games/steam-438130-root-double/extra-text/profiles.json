@@ -1,0 +1,43 @@
+{
+  "profiles": [
+    {
+      "description": "Optional, exact Steam build supplemental display text. Preserve existing punctuation and inline controls.",
+      "edition": "Windows Steam App 438130; local build 1035581",
+      "engine": "Yeti / Regista SN",
+      "name": "Root Double — Supplemental English Text",
+      "profile_id": "profile_root_double_extra_text:windows-steam-438130-en-extra-text",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_yeti_regista_extra_text:root-double-extra-sn",
+            "config": {
+              "variant": "root-double-1035581-extra-text-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "data/sn.bin",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_yeti_regista_extra_text:root-double-extra-scene",
+                "config": {
+                  "variant": "root-double-1035581-extra-text-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "extra/*.rds"
+            }
+          ],
+          "sha256": "47a798669abfd6c524fc67c2fa637c0bdadbda393ca6669bc6f2c3a18de6937d"
+        }
+      ],
+      "version": "1.0.0",
+      "vndb_id": "v5000"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,479 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko project statistics",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/statistics/summary": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readStatisticsSummary",
+        "description": "Public when stats_public is enabled; otherwise current administrator or project member. No query parameters. No caller-supplied user identity. Access checked again after aggregate.",
+        "responses": {
+          "200": {
+            "description": "Consistent statistics snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identity or unsupported query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Private statistics require sign-in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current account or membership denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project absent or retired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/statistics/page": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readStatisticsPage",
+        "description": "Public when stats_public is enabled; otherwise current administrator or project member. No query parameters. No caller-supplied user identity. Access checked again after aggregate.",
+        "responses": {
+          "200": {
+            "description": "Consistent statistics snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identity or unsupported query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Private statistics require sign-in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current account or membership denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project absent or retired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Stages": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "untranslated",
+          "translated",
+          "edited",
+          "approved"
+        ],
+        "properties": {
+          "untranslated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "translated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edited": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approved": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "overview",
+          "files",
+          "speakers"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "overview": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "translated",
+              "file_count",
+              "speaker_count",
+              "source_chars",
+              "target_chars",
+              "last_modified"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "translated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "file_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "speaker_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "source_chars": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "target_chars": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_modified": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file_key",
+                "total",
+                "translated",
+                "last_modified"
+              ],
+              "properties": {
+                "file_key": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "translated": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "last_modified": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "speakers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "speaker",
+                "total",
+                "translated"
+              ],
+              "properties": {
+                "speaker": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "translated": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "project",
+          "leaderboard",
+          "user",
+          "username",
+          "activity",
+          "activity_today"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "project": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total_files",
+              "completed_files",
+              "total_dialogues",
+              "total_edits",
+              "total_chars",
+              "total_words",
+              "pipeline_dialogues",
+              "pipeline_files"
+            ],
+            "properties": {
+              "total_files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completed_files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total_dialogues": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total_edits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total_chars": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total_words": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pipeline_dialogues": {
+                "$ref": "#/components/schemas/Stages"
+              },
+              "pipeline_files": {
+                "$ref": "#/components/schemas/Stages"
+              }
+            }
+          },
+          "leaderboard": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "username",
+                "edits"
+              ],
+              "properties": {
+                "username": {
+                  "type": "string"
+                },
+                "edits": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "user": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "edits",
+                  "comments"
+                ],
+                "properties": {
+                  "edits": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "comments": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "day",
+                "cnt"
+              ],
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "cnt": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "activity_today": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

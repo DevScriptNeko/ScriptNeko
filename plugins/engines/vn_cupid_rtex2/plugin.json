@@ -1,0 +1,25 @@
+{
+  "id": "vn_cupid_rtex2",
+  "name": "Cupid Parasite additional RTEX banks",
+  "version": "1.1.0",
+  "api_version": 2,
+  "min_sdk": "2.24.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "capabilities": [
+    "package_codecs",
+    "image_codecs"
+  ],
+  "settings": {},
+  "description": "Bounded RZ and raw byte channels in exact RTEX pairs. Keeps padding and native channel order.",
+  "package_codecs": [
+    "vn_cupid_rtex2:mem",
+    "vn_cupid_rtex2:indexed"
+  ],
+  "image_codecs": [
+    "vn_cupid_rtex2:rtex2",
+    "vn_cupid_rtex2:rtex2-4096",
+    "vn_cupid_rtex2:channels",
+    "vn_cupid_rtex2:cursor"
+  ]
+}

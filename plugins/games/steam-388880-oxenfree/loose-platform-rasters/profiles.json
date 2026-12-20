@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_oxenfree_loose_platform_rasters:windows-steam-388880-platform-images",
+      "version": "1.0.0",
+      "name": "OXENFREE — loose platform images",
+      "edition": "Exact Windows Steam app 388880",
+      "engine": "Loose RGB platform images",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Manual edit of two PNGs and a native JPEG. PNG edits are lossless. The JPEG uses bounded lossy encoding.",
+      "sources": [
+        {
+          "name": "OXENFREE_Data/StreamingAssets/SaveIcon.png",
+          "sha256": "3491113bd8f6dfbf9f90d713fa3d5dae326a616ada5d4adb3e45253627db5cb0",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "SaveIcon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "SaveIcon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_oxenfree_platform_rasters:exact-rgb-raster",
+                "version": "1.0.0",
+                "config": {
+                  "name": "SaveIcon.png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "OXENFREE_Data/StreamingAssets/SaveIconVita.png",
+          "sha256": "30f2f5ecd6e9aa3ade08cd93720b63530eed62ee3be136bd736f2ebd57363fc1",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "SaveIconVita.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "SaveIconVita.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_oxenfree_platform_rasters:exact-rgb-raster",
+                "version": "1.0.0",
+                "config": {
+                  "name": "SaveIconVita.png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "OXENFREE_Data/StreamingAssets/PSP2SessionImage.jpg",
+          "sha256": "5b17f78872a739fa0a2274aded3c453bce09bd1115fc9deaceb81dcedda9c8ed",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "PSP2SessionImage.jpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "PSP2SessionImage.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "resource_oxenfree_platform_rasters:exact-rgb-raster",
+                "version": "1.0.0",
+                "config": {
+                  "name": "PSP2SessionImage.jpg"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

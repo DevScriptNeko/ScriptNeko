@@ -1,0 +1,4732 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fault_one_english_percent:steam-windows-en-exact-v1",
+      "version": "1.7.0",
+      "name": "fault - milestone one — English dialogue, UI, graphics and literal percentages",
+      "engine": "RenPy runtime; RPA3 protocol2; PNG/JPEG",
+      "edition": "Steam Windows app 286260; exact SHA-256 local source edition",
+      "description": "Exact Windows Steam installation. Uses only the shipped English scenario and interface tables, exact paired actor identities and the already tested shared graphics. Other installed locales remain separate.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "files": [
+            {
+              "name": "game/9i.rpa",
+              "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070"
+            },
+            {
+              "name": "game/archive.rpa",
+              "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88"
+            },
+            {
+              "name": "game/archive2.rpa",
+              "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fault-one-local-character-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fault-one-local-character-package-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "images/eventcg/1-2 b.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/save_report.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/ritorin.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/democard.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter4"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/title.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/quickmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/savecompat.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/settings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/actors.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/mainmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/aerowheel.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/saveload.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/musicroom.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/encyclopedia.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero2.rpa",
+          "sha256": "e8c8c1f75ca62798a59d20312bd5d1d69fcde0d828de28d36d1c75d255d825b6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/english/chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter6"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter8.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_fault_one_english_percent:steam-windows-en-monologue-v2",
+      "version": "1.8.0",
+      "name": "fault - milestone one — English dialogue, UI, graphics and literal percentages",
+      "engine": "RenPy runtime; RPA3 protocol2; PNG/JPEG",
+      "edition": "Steam Windows app 286260; exact SHA-256 local source edition",
+      "description": "Exact Windows Steam installation. Uses only the shipped English scenario and interface tables, exact paired actor identities and the already tested shared graphics. Other installed locales remain separate. Includes the English monologues and shared translation credits.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "files": [
+            {
+              "name": "game/9i.rpa",
+              "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070"
+            },
+            {
+              "name": "game/archive.rpa",
+              "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88"
+            },
+            {
+              "name": "game/archive2.rpa",
+              "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fault-one-local-character-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fault-one-local-character-package-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "images/eventcg/1-2 b.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/save_report.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/ritorin.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/democard.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter4"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/title.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/quickmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/savecompat.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/settings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/actors.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/mainmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/aerowheel.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/saveload.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/musicroom.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/encyclopedia.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prelude"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prologue.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prologue"
+                }
+              }
+            },
+            {
+              "pattern": "tl/credits.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "translation-credits"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero2.rpa",
+          "sha256": "e8c8c1f75ca62798a59d20312bd5d1d69fcde0d828de28d36d1c75d255d825b6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/english/chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter6"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter8.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_fault_one_english_percent:steam-windows-en-monologue-title-v3",
+      "version": "1.9.0",
+      "name": "fault - milestone one — English dialogue, UI, graphics and literal percentages",
+      "engine": "RenPy runtime; RPA3 protocol2; PNG/JPEG",
+      "edition": "Steam Windows app 286260; exact SHA-256 local source edition",
+      "description": "Exact Windows Steam installation. Uses only the shipped English scenario and interface tables, exact paired actor identities and the already tested shared graphics. Other installed locales remain separate. Includes the English monologues and shared translation credits. Includes the shared standard window title.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "files": [
+            {
+              "name": "game/9i.rpa",
+              "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070"
+            },
+            {
+              "name": "game/archive.rpa",
+              "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88"
+            },
+            {
+              "name": "game/archive2.rpa",
+              "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fault-one-local-character-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fault-one-local-character-package-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "images/eventcg/1-2 b.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "9i/9i.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:window-title",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/save_report.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/ritorin.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/democard.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter4"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/title.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/quickmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/savecompat.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/settings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/actors.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/mainmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/aerowheel.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/saveload.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/musicroom.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/encyclopedia.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prelude"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prologue.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prologue"
+                }
+              }
+            },
+            {
+              "pattern": "tl/credits.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "translation-credits"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero2.rpa",
+          "sha256": "e8c8c1f75ca62798a59d20312bd5d1d69fcde0d828de28d36d1c75d255d825b6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/english/chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter6"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter8.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_fault_one_english_percent:steam-windows-en-native-lossless-jpeg-slots",
+      "version": "1.10.0",
+      "name": "fault - milestone one — English and lossless JPEG graphics",
+      "engine": "RenPy runtime; RPA3 protocol2; PNG/JPEG",
+      "edition": "Steam Windows app 286260; exact SHA-256 local source edition",
+      "description": "The existing English story, window title, UI, cast, images and prepared videos plus lossless edits of 131 JPEG-name slots and the exact JPEG with a PNG filename.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "files": [
+            {
+              "name": "game/9i.rpa",
+              "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070"
+            },
+            {
+              "name": "game/archive.rpa",
+              "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88"
+            },
+            {
+              "name": "game/archive2.rpa",
+              "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fault-one-local-character-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fault-one-local-character-package-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "images/eventcg/1-2 b.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "9i/9i.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:window-title",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/save_report.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/ritorin.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/democard.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter4"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/title.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/quickmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/savecompat.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/settings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/actors.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter2"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/mainmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/aerowheel.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/saveload.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/musicroom.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/encyclopedia.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prelude"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prologue.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prologue"
+                }
+              }
+            },
+            {
+              "pattern": "tl/credits.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "translation-credits"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero2.rpa",
+          "sha256": "e8c8c1f75ca62798a59d20312bd5d1d69fcde0d828de28d36d1c75d255d825b6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/english/chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter6"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter8.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_fault_one_english_percent:steam-windows-en-lossless-jpeg-and-credits-thanks",
+      "version": "1.11.0",
+      "name": "fault - milestone one — English and lossless JPEG graphics and thanks-screen text",
+      "engine": "RenPy runtime; RPA3 protocol2; PNG/JPEG",
+      "edition": "Steam Windows app 286260; exact SHA-256 local source edition",
+      "description": "The existing English story, window title, UI, cast, images and prepared videos plus lossless edits of 131 JPEG-name slots and the exact JPEG with a PNG filename. Includes one directly displayed thanks-screen label. Retains three direct native speaker display names alongside the existing authored aliases.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "files": [
+            {
+              "name": "game/9i.rpa",
+              "sha256": "34cf8d06f3e1c67d186b2e19d58990291fd92b6eb273042f51e1ec99754a8070"
+            },
+            {
+              "name": "game/archive.rpa",
+              "sha256": "e7ba8b055cb125fea71eab9472e9870fcc8eb00e8e09d19faeb172b8d3cbfa88"
+            },
+            {
+              "name": "game/archive2.rpa",
+              "sha256": "85e86be635b0516a91a351d01be910fc395a35627b5d556a7fd3863df315f92f"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_renpy_container:fault-one-local-character-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "fault-one-local-character-package-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/eventcg/1-2 b.png"
+              ]
+            },
+            {
+              "pattern": "images/eventcg/1-2 b.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "9i/9i.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:window-title",
+                "version": "1.0.0",
+                "config": {}
+              }
+            },
+            {
+              "pattern": "creditroll.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "8fb5dfa1cd7dc163326eaf7aa48a4f31ffee7f645dc06b49b98b8571350262d2",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:fault-one-jpeg-slot",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "fault-one-69913-rgb-jpeg-slots-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/save_report.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/ritorin.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/democard.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter4"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/title.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/quickmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/savecompat.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/settings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/actors.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/gallery.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:english-quoted-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "chapter": "chapter2",
+                  "parent": {
+                    "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                    "names": {
+                      "ritona": "Ritona",
+                      "selphine": "Selphine",
+                      "stranger": "??",
+                      "hertzwann": "Hertzwann",
+                      "gendude": "Man",
+                      "sararune": "Sara? Rune?",
+                      "boda": "Board Member A",
+                      "bodb": "Board Member B",
+                      "bodc": "Board Member C",
+                      "sara": "Sara",
+                      "albas": "Albas",
+                      "gkrouwlies": "Gkrouwlies",
+                      "rudo": "Rudo",
+                      "storeguy": "Clerk",
+                      "chef": "Chef",
+                      "rune": "Rune",
+                      "eline": "Eline",
+                      "kidboy": "Boy",
+                      "cid": "Cid",
+                      "yajia": "Patron A",
+                      "yajib": "Patron B",
+                      "yajic": "Patron C",
+                      "yajiall": "Patrons",
+                      "pawnclerk": "Pawn Shop Owner",
+                      "storemanager": "Store Manager",
+                      "tout": "Solicitor",
+                      "instigator": "Instigator",
+                      "anotherdude": "Other Man",
+                      "spazzydude": "Spazzy Guy",
+                      "gengal": "Girl",
+                      "waiter": "Waiter",
+                      "bigdude": "Giant",
+                      "passerbydude": "Passerby",
+                      "girl": "Girl",
+                      "girl2": "Girl 2",
+                      "mharie": "Mharie",
+                      "koko": "Koko",
+                      "sian": "Sian",
+                      "melano": "Melano",
+                      "genyoungdude": "Young Lad",
+                      "woman": "Shopkeeper",
+                      "customer": "Customer",
+                      "priest": "Priest",
+                      "voltal": "Vothal",
+                      "nidzche": "Nidzche",
+                      "kirki": "Kirki",
+                      "clerk": "Reception",
+                      "marla": "Marla",
+                      "bodf": "Board Member F",
+                      "bodd": "Board Member D",
+                      "sistera": "Sister A",
+                      "sisterb": "Sister B",
+                      "sisterc": "Sister C",
+                      "barkeep": "Barkeeper"
+                    },
+                    "definitions": {
+                      "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                      "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                    },
+                    "percent_scope": "chapter2"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/mainmenu.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/common.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/aerowheel.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/saveload.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/musicroom.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/encyclopedia.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prelude.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prelude"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/prologue.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "prologue"
+                }
+              }
+            },
+            {
+              "pattern": "tl/credits.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:monologue-en",
+                "version": "1.0.0",
+                "config": {
+                  "document": "translation-credits"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero2.rpa",
+          "sha256": "e8c8c1f75ca62798a59d20312bd5d1d69fcde0d828de28d36d1c75d255d825b6",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "tl/english/chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter6.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:en-literal-percent",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  },
+                  "percent_scope": "chapter6"
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter7.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-character-names",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                  "names": {
+                    "ritona": "Ritona",
+                    "selphine": "Selphine",
+                    "stranger": "??",
+                    "hertzwann": "Hertzwann",
+                    "gendude": "Man",
+                    "sararune": "Sara? Rune?",
+                    "boda": "Board Member A",
+                    "bodb": "Board Member B",
+                    "bodc": "Board Member C",
+                    "sara": "Sara",
+                    "albas": "Albas",
+                    "gkrouwlies": "Gkrouwlies",
+                    "rudo": "Rudo",
+                    "storeguy": "Clerk",
+                    "chef": "Chef",
+                    "rune": "Rune",
+                    "eline": "Eline",
+                    "kidboy": "Boy",
+                    "cid": "Cid",
+                    "yajia": "Patron A",
+                    "yajib": "Patron B",
+                    "yajic": "Patron C",
+                    "yajiall": "Patrons",
+                    "pawnclerk": "Pawn Shop Owner",
+                    "storemanager": "Store Manager",
+                    "tout": "Solicitor",
+                    "instigator": "Instigator",
+                    "anotherdude": "Other Man",
+                    "spazzydude": "Spazzy Guy",
+                    "gengal": "Girl",
+                    "waiter": "Waiter",
+                    "bigdude": "Giant",
+                    "passerbydude": "Passerby",
+                    "girl": "Girl",
+                    "girl2": "Girl 2",
+                    "mharie": "Mharie",
+                    "koko": "Koko",
+                    "sian": "Sian",
+                    "melano": "Melano",
+                    "genyoungdude": "Young Lad",
+                    "woman": "Shopkeeper",
+                    "customer": "Customer",
+                    "priest": "Priest",
+                    "voltal": "Vothal",
+                    "nidzche": "Nidzche",
+                    "kirki": "Kirki",
+                    "clerk": "Reception",
+                    "marla": "Marla",
+                    "bodf": "Board Member F",
+                    "bodd": "Board Member D",
+                    "sistera": "Sister A",
+                    "sisterb": "Sister B",
+                    "sisterc": "Sister C",
+                    "barkeep": "Barkeeper"
+                  },
+                  "definitions": {
+                    "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                    "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                  }
+                }
+              }
+            },
+            {
+              "pattern": "tl/english/chapter8.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_fault_one_percent:english-quoted-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "chapter": "chapter8",
+                  "parent": {
+                    "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1",
+                    "names": {
+                      "ritona": "Ritona",
+                      "selphine": "Selphine",
+                      "stranger": "??",
+                      "hertzwann": "Hertzwann",
+                      "gendude": "Man",
+                      "sararune": "Sara? Rune?",
+                      "boda": "Board Member A",
+                      "bodb": "Board Member B",
+                      "bodc": "Board Member C",
+                      "sara": "Sara",
+                      "albas": "Albas",
+                      "gkrouwlies": "Gkrouwlies",
+                      "rudo": "Rudo",
+                      "storeguy": "Clerk",
+                      "chef": "Chef",
+                      "rune": "Rune",
+                      "eline": "Eline",
+                      "kidboy": "Boy",
+                      "cid": "Cid",
+                      "yajia": "Patron A",
+                      "yajib": "Patron B",
+                      "yajic": "Patron C",
+                      "yajiall": "Patrons",
+                      "pawnclerk": "Pawn Shop Owner",
+                      "storemanager": "Store Manager",
+                      "tout": "Solicitor",
+                      "instigator": "Instigator",
+                      "anotherdude": "Other Man",
+                      "spazzydude": "Spazzy Guy",
+                      "gengal": "Girl",
+                      "waiter": "Waiter",
+                      "bigdude": "Giant",
+                      "passerbydude": "Passerby",
+                      "girl": "Girl",
+                      "girl2": "Girl 2",
+                      "mharie": "Mharie",
+                      "koko": "Koko",
+                      "sian": "Sian",
+                      "melano": "Melano",
+                      "genyoungdude": "Young Lad",
+                      "woman": "Shopkeeper",
+                      "customer": "Customer",
+                      "priest": "Priest",
+                      "voltal": "Vothal",
+                      "nidzche": "Nidzche",
+                      "kirki": "Kirki",
+                      "clerk": "Reception",
+                      "marla": "Marla",
+                      "bodf": "Board Member F",
+                      "bodd": "Board Member D",
+                      "sistera": "Sister A",
+                      "sisterb": "Sister B",
+                      "sisterc": "Sister C",
+                      "barkeep": "Barkeeper"
+                    },
+                    "definitions": {
+                      "actors.rpyc": "a27910f0c28999c4885773316f1cc03b97e2a3b645c47301c53d7e8ba5e77c06",
+                      "tl/english/actors.rpyc": "be06729a8a21ef236d12bc8d34f1f3440ae926cd70679a4a05eb3eeb7de003e4"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

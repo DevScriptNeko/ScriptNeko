@@ -1,0 +1,889 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko local device pairing and native launch",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/projects/{project_id}/local-devices/credentials": {
+      "post": {
+        "operationId": "pairLocalDevice",
+        "description": "Browser session plus CSRF, current active account and project membership/admin. No guest or bearer-only authorization. Direct local profile loopback, no forwarding. No query or actor/host/path overrides. Pair does not revoke existing tokens. DELETE revokes all scopes for this actor/project. Lost response requires explicit user retry; launch is not automatically retried.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed; credentials only appear in pairing responses, never launch receipts.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/NativeCredential"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HookCredential"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body/query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required or session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current project access, CSRF and direct loopback/local profile required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or credential storage/process/database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "revokeLocalDevices",
+        "description": "Browser session plus CSRF, current active account and project membership/admin. No guest or bearer-only authorization. Direct local profile loopback, no forwarding. No query or actor/host/path overrides. Pair does not revoke existing tokens. DELETE revokes all scopes for this actor/project. Lost response requires explicit user retry; launch is not automatically retried.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed; credentials only appear in pairing responses, never launch receipts.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body/query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required or session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current project access, CSRF and direct loopback/local profile required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or credential storage/process/database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/local-devices/native-launch": {
+      "post": {
+        "operationId": "launchNativeOverlay",
+        "description": "Show the native overlay or launch it if needed. Requires a direct local browser session, current project access and CSRF. Pass only the installed interface language. No query parameters or automatic retries.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "language"
+                ],
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "description": "Installed UI language (locale catalog code), independent of project translation languages."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed; credentials only appear in pairing responses, never launch receipts.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body/query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required or session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current project access, CSRF and direct loopback/local profile required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or credential storage/process/database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/local-devices/luna-installation": {
+      "get": {
+        "operationId": "readLunaInstallation",
+        "description": "Direct loopback/local profile and active browser session with current project membership or admin. POST additionally requires CSRF and opens the native folder picker. No browser paths or query parameters. Existing valid actor/project installation is reused; unrelated selfbuild.py is never replaced. Receipts contain no credentials. Machine-local SQLite receipts are not part of project export.",
+        "security": [
+          {
+            "browserSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current installation or completed/cancelled native folder selection.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LunaInstallation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body or query"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Local connection and current project authorization required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Foreign/changed selfbuild.py or another picker active"
+          },
+          "503": {
+            "description": "Local Luna folder, storage, or server unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "chooseLunaFolder",
+        "description": "Direct loopback/local profile and active browser session with current project membership or admin. POST additionally requires CSRF and opens the native folder picker. No browser paths or query parameters. Existing valid actor/project installation is reused; unrelated selfbuild.py is never replaced. Receipts contain no credentials. Machine-local SQLite receipts are not part of project export.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current installation or completed/cancelled native folder selection.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LunaSelection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body or query"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Local connection and current project authorization required"
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Foreign/changed selfbuild.py or another picker active"
+          },
+          "503": {
+            "description": "Local Luna folder, storage, or server unavailable"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "maxProperties": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/local-devices/luna-launch-intent": {
+      "post": {
+        "operationId": "validateLunaLauncherIntent",
+        "description": "Validate a reusable generated BAT launcher capability for this browser page. Requires session plus CSRF, direct local profile loopback without forwarding, active membership/admin, and a current luna-launch capability belonging to this actor/project. The browser removes the fragment before POST. Exact purpose checks reject hook/native credentials here and reject the launcher capability at hook/native APIs. No query flag enables the hook. This receipt starts no process and returns no credential or path.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 8192,
+                    "description": "Reusable signed revocable luna-launch capability from the generated launcher fragment; cannot authorize hook/native APIs."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current local launcher intent validated; browser may connect this page session once.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body/query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required or session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current project access, CSRF and direct loopback/local profile required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or credential storage/process/database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/local-devices/native-prepare": {
+      "post": {
+        "operationId": "prepareNativeOverlay",
+        "description": "Prepare the native overlay in the background without showing a window. Requires a direct local browser session, current project access and CSRF. Pass only the installed interface language. No query parameters. Use native-launch to show the prepared overlay.",
+        "security": [
+          {
+            "browserSession": [],
+            "csrfToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "language"
+                ],
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "description": "Installed UI language (locale catalog code), independent of project translation languages."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Preparation accepted. The response contains no device credential.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body/query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required or session expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current project access, CSRF and direct loopback/local profile required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stopping or credential storage/process/database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Request": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "native",
+              "luna-launch"
+            ]
+          }
+        }
+      },
+      "NativeCredential": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "token",
+          "expires_in"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "token": {
+            "type": "string"
+          },
+          "expires_in": {
+            "const": 2592000
+          }
+        },
+        "description": "Credential receipt for native or luna-launch purpose; the signed scope is exact and the purposes cannot authorize each other."
+      },
+      "HookCredential": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "token",
+          "expires_in",
+          "hook_client"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "token": {
+            "type": "string"
+          },
+          "expires_in": {
+            "const": 2592000
+          },
+          "hook_client": {
+            "type": "string"
+          }
+        }
+      },
+      "Success": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "LunaInstallation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "supported",
+          "installed",
+          "state",
+          "folder_name",
+          "executable_path"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "supported": {
+            "type": "boolean"
+          },
+          "installed": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "not_installed",
+              "installed",
+              "expired",
+              "revoked",
+              "missing",
+              "changed",
+              "unavailable"
+            ]
+          },
+          "folder_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "executable_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "LunaSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "supported",
+          "installed",
+          "state",
+          "folder_name",
+          "executable_path",
+          "cancelled",
+          "installed_now"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "supported": {
+            "type": "boolean"
+          },
+          "installed": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "not_installed",
+              "installed",
+              "expired",
+              "revoked",
+              "missing",
+              "changed",
+              "unavailable"
+            ]
+          },
+          "folder_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "executable_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cancelled": {
+            "type": "boolean"
+          },
+          "installed_now": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      },
+      "csrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    }
+  }
+}

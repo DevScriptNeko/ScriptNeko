@@ -1,0 +1,25 @@
+{
+  "id": "vndb",
+  "name": "VNDB Companion",
+  "version": "1.0.0",
+  "api_version": 2,
+  "min_sdk": "2.18.0",
+  "entrypoint": "plugin.py",
+  "description": "Prepare visual novel project context from VNDB with a reviewed import.",
+  "enabled_by_default": false,
+  "capabilities": ["actions", "ui"],
+  "services": ["project.read", "enrichment.prepare", "enrichment.apply"],
+  "actions": [
+    {"id": "state", "access": "admin", "scope": "project", "label": "Read project context"},
+    {"id": "lookup", "access": "admin", "scope": "global", "label": "Find visual novel"},
+    {"id": "image", "access": "admin", "scope": "global", "label": "Preview image"},
+    {"id": "prepare", "access": "admin", "scope": "project", "label": "Prepare project import"},
+    {"id": "preview", "access": "admin", "scope": "project", "label": "Review import"},
+    {"id": "apply", "access": "admin", "scope": "project", "label": "Apply reviewed import"}
+  ],
+  "ui": {
+    "dashboard": {"js": ["panel.js"], "css": ["panel.css"], "slots": ["wizard.enrichment"], "access": "admin"},
+    "editor": {"js": ["panel.js"], "css": ["panel.css"], "slots": ["characters.import"], "access": "admin"},
+    "translator": {"js": ["panel.js"], "css": ["panel.css"], "slots": ["characters.import"], "access": "admin"}
+  }
+}

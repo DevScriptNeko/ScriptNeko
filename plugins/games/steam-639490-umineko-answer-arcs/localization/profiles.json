@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_umineko_answers_localization:windows-en-dialogue-graphics-v1",
+      "version": "1.0.1",
+      "name": "Umineko When They Cry - Answer Arcs — English dialogue and qualified graphics",
+      "engine": "Ponscripter WH; explicit English literal-hash grammar and plain NSA/NBZ",
+      "edition": "Windows; local steam_appid 639490; exact source fingerprints; depot/build unverified",
+      "description": "60,640 English prose spans; 8,404 fully decoded native PNG/JPEG/BMP images (8,579 spatial views) from four exact NSA sources. Two exact counted-tail BMP members use a separate explicit image variant. Controls, Japanese/unselected lines, opaque files and original payload bodies retained. JPEG/palette/mask changes may be nonrepresentable. No arbitrary menu/UI, speaker inference, fonts, audio/video or game-runtime certification. No game assets bundled.",
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "907444772a185a5084a109c2f130d06861087039373fcb73aaf08647080e0e1c",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:umineko-wh-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "umineko-wh-en-literal-hash-v1",
+                  "encoding": "utf-8",
+                  "source_language": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "5b05ebe2ec198af857652061a1bfaa69e324d69f80c8f7cea9a0d794a8b4dbe4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/ber_sys/hinto_mode/back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bmp/ber_sys/input_mode/cha_btn_back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              },
+              "excludes": [
+                "bmp/ber_sys/hinto_mode/back.bmp",
+                "bmp/ber_sys/input_mode/cha_btn_back.bmp"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "5bcf22b0a2752174205cbd68c1117b1889942e9fe354bd06474984030a1e7a16",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc2.nsa",
+          "sha256": "e6c3cf9d8b91c0203cf668ad6f164ef653d4ce8c30d8d30b7601855f3d3cdcd9",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc3.nsa",
+          "sha256": "615db5ff7308456dbb7fddda5e371f789626b6e05487433632fcb74e11c87c6e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_umineko_answers_localization:windows-en-dialogue-graphics-mpeg-v2",
+      "version": "1.2.0",
+      "name": "Umineko When They Cry - Answer Arcs — English dialogue and qualified graphics",
+      "engine": "Ponscripter WH; explicit English literal-hash grammar and plain NSA/NBZ",
+      "edition": "Windows; local steam_appid 639490; exact source fingerprints; depot/build unverified",
+      "description": "63,752 English prose spans, 8,404 PNG/JPEG/BMP images and a verified prepared edit for one non-reference picture in each of two stock opening movies. Other decoded frames, original audio and system clocks are preserved. Native speaker roles, font work, Japanese source and arbitrary movie edits are outside this scope.",
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "907444772a185a5084a109c2f130d06861087039373fcb73aaf08647080e0e1c",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:umineko-wh-en-control-prefix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "umineko-wh-en-marked-prefix-v1",
+                  "encoding": "utf-8",
+                  "source_language": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "5b05ebe2ec198af857652061a1bfaa69e324d69f80c8f7cea9a0d794a8b4dbe4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/ber_sys/hinto_mode/back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bmp/ber_sys/input_mode/cha_btn_back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              },
+              "excludes": [
+                "bmp/ber_sys/hinto_mode/back.bmp",
+                "bmp/ber_sys/input_mode/cha_btn_back.bmp"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "5bcf22b0a2752174205cbd68c1117b1889942e9fe354bd06474984030a1e7a16",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc2.nsa",
+          "sha256": "e6c3cf9d8b91c0203cf668ad6f164ef653d4ce8c30d8d30b7601855f3d3cdcd9",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc3.nsa",
+          "sha256": "615db5ff7308456dbb7fddda5e371f789626b6e05487433632fcb74e11c87c6e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "movie/umineko_op5.mpg",
+          "sha256": "e8187952fa16373eceff329f1e4ed643c82b40f9386e53f4eb0f959a35fc5f14",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/umineko_op5.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/umineko_op5.mpg",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "movie/umineko_op7.mpg",
+          "sha256": "bb9cc5d1f847b4a76f29b83d1ed0ee2ab59f4d630709c50db810e4eb485615c1",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/umineko_op7.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/umineko_op7.mpg",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v2153"
+    },
+    {
+      "profile_id": "profile_umineko_answers_localization:windows-en-dialogue-graphics-and-exact-menus",
+      "version": "1.3.0",
+      "name": "Umineko Answer Arcs — English dialogue, graphics and exact menus",
+      "engine": "Ponscripter WH; explicit English literal-hash grammar and plain NSA/NBZ",
+      "edition": "Windows; local steam_appid 639490; exact source fingerprints; depot/build unverified",
+      "description": "Existing native dialogue and graphics with 13 reviewed save and choice captions. Prior prepared carrier rules, destinations and noneditable script bytes are preserved.",
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "907444772a185a5084a109c2f130d06861087039373fcb73aaf08647080e0e1c",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:umineko-wh-en-dialogue-and-exact-menus",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "umineko-wh-en-marked-and-menus-v1",
+                  "encoding": "utf-8",
+                  "source_language": "en"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.nsa",
+          "sha256": "5b05ebe2ec198af857652061a1bfaa69e324d69f80c8f7cea9a0d794a8b4dbe4",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/ber_sys/hinto_mode/back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "bmp/ber_sys/input_mode/cha_btn_back.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-counted-tail2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb24-counted-tail2-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              },
+              "excludes": [
+                "bmp/ber_sys/hinto_mode/back.bmp",
+                "bmp/ber_sys/input_mode/cha_btn_back.bmp"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc1.nsa",
+          "sha256": "5bcf22b0a2752174205cbd68c1117b1889942e9fe354bd06474984030a1e7a16",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc2.nsa",
+          "sha256": "e6c3cf9d8b91c0203cf668ad6f164ef653d4ce8c30d8d30b7601855f3d3cdcd9",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "arc3.nsa",
+          "sha256": "615db5ff7308456dbb7fddda5e371f789626b6e05487433632fcb74e11c87c6e",
+          "archive": {
+            "codec_id": "vn_ponscripter:nsa-nbz",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-nsa-nbz-bzip2-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "movie/umineko_op5.mpg",
+          "sha256": "e8187952fa16373eceff329f1e4ed643c82b40f9386e53f4eb0f959a35fc5f14",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/umineko_op5.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/umineko_op5.mpg",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "movie/umineko_op7.mpg",
+          "sha256": "bb9cc5d1f847b4a76f29b83d1ed0ee2ab59f4d630709c50db810e4eb485615c1",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/umineko_op7.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/umineko_op7.mpg",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v2153"
+    }
+  ]
+}

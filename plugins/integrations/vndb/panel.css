@@ -1,0 +1,70 @@
+/* Scoped VNDB Companion presentation follows the active host theme. */
+.plugin-extension-panel[data-plugin-id="vndb"] { background:var(--surface,var(--panel)); border:1px solid var(--border); border-radius:18px; padding:20px; margin-block:0 20px; min-width:0; }
+.plugin-extension-panel[data-plugin-id="vndb"] > h3 { margin:0 0 8px; font-size:18px; }
+.vndb-panel { color:var(--text); font-size:13px; min-width:0; }
+.vndb-panel [hidden] { display:none!important; }
+.vndb-muted,.vndb-attribution { color:var(--muted); line-height:1.6; }
+.vndb-attribution { margin:18px 0 0; font-size:11px; }
+.vndb-search { display:flex; align-items:flex-end; gap:10px; }
+.vndb-search > .vndb-field { flex:1; }
+.vndb-panel input:not([type="checkbox"]),.vndb-panel select,.vndb-panel textarea { width:100%; min-width:0; box-sizing:border-box; background:var(--input-bg,var(--surface,var(--panel))); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:10px 12px; font:inherit; }
+.vndb-panel input:focus-visible,.vndb-panel select:focus-visible,.vndb-panel textarea:focus-visible,.vndb-panel summary:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.vndb-field { display:flex; flex-direction:column; gap:7px; font-size:12px; font-weight:600; min-width:0; }
+.vndb-field > :last-child { font-weight:400; }
+.vndb-check { display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.5; }
+.vndb-check input { accent-color:var(--primary); margin:2px 0 0; width:16px; height:16px; flex:none; }
+.vndb-policy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin-block:14px; }
+.vndb-policies { border:1px solid var(--border); border-radius:10px; padding:12px; }
+.vndb-policies > summary { cursor:pointer; color:var(--muted); line-height:1.5; }
+.vndb-status { min-height:1.5em; line-height:1.6; overflow-wrap:anywhere; }
+.vndb-gender-hint { padding:10px 12px; border-left:3px solid var(--primary); background:color-mix(in srgb,var(--primary) 5%,transparent); border-radius:4px 9px 9px 4px; }
+.vndb-game { display:flex; gap:14px; align-items:center; margin-block:16px; }
+.vndb-game h4 { font-size:18px; margin:0 0 6px; }
+.vndb-game a,.vndb-source-link { color:var(--primary); text-decoration:none; }
+.vndb-game-image,.vndb-portrait { display:flex; align-items:center; justify-content:center; flex:none; color:var(--primary); background:color-mix(in srgb,var(--primary) 12%,transparent); border-radius:10px; overflow:hidden; }
+.vndb-game-image { width:60px; height:76px; font-size:24px; }
+.vndb-portrait { width:38px; height:44px; font-size:20px; }
+.vndb-game-image img,.vndb-portrait img { width:100%; height:100%; object-fit:cover; }
+.vndb-characters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:16px; align-items:start; }
+.vndb-character { border:1px solid var(--border); border-radius:12px; overflow:hidden; min-width:0; }
+.vndb-character > summary { display:flex; align-items:center; gap:10px; padding:12px; cursor:pointer; list-style:none; }
+.vndb-character > summary::after { content:"+"; margin-left:auto; color:var(--muted); }
+.vndb-character[open] > summary::after { content:"−"; }
+.vndb-character-caption { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; }
+.vndb-character-fields { display:flex; flex-direction:column; gap:12px; padding:12px; border-top:1px solid var(--border); }
+.vndb-speaker-list { display:flex; flex-direction:column; gap:8px; max-height:180px; overflow:auto; padding:8px; border:1px solid var(--border); border-radius:9px; }
+.vndb-panel textarea { resize:vertical; min-height:70px; }
+.vndb-preview { background:color-mix(in srgb,var(--primary) 4%,transparent); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:16px; }
+.vndb-preview h4 { margin:0 0 12px; }
+.vndb-changes { display:flex; flex-direction:column; gap:10px; padding-left:20px; }
+.vndb-change-values { display:block; font-size:12px; color:var(--muted); overflow-wrap:anywhere; white-space:pre-wrap; }
+.vndb-conflicts { color:var(--text); overflow-wrap:anywhere; }
+.vndb-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.vndb-panel button { white-space:normal; min-height:38px; }
+@media (max-width:700px) { .vndb-search { display:grid; grid-template-columns:1fr 1fr; }.vndb-search > .vndb-field { grid-column:1/-1; }.vndb-characters { grid-template-columns:1fr; }.vndb-policy-grid { grid-template-columns:1fr; }.plugin-extension-panel[data-plugin-id="vndb"] { padding:14px; border-radius:13px; }.vndb-actions > button { flex:1; }.vndb-game h4 { font-size:16px; } }
+
+.vndb-conflicts .vndb-check { display:grid; grid-template-columns:16px 1fr; margin-bottom:12px; }
+.vndb-conflicts .vndb-check > strong,.vndb-conflicts .vndb-change-values { grid-column:2; }
+
+/* The optional enrichment step keeps the lookup compact; details stay available. */
+.vndb-wizard > .vndb-muted { margin-block:6px 10px; }
+.vndb-wizard .vndb-search { align-items:stretch; }
+.vndb-wizard .vndb-search > input { flex:1; min-height:42px; }
+.vndb-wizard .vndb-search > button { flex:none; min-height:42px; }
+.vndb-wizard .vndb-status { min-height:0; margin-block:8px; }
+.vndb-wizard .vndb-status:empty { display:none; }
+.vndb-wizard .vndb-game { gap:12px; margin-block:10px; }
+.vndb-wizard .vndb-game h4 { font-size:16px; margin-block:0 3px; }
+.vndb-wizard .vndb-game .vndb-muted { margin-block:0 3px; }
+.vndb-wizard .vndb-game-image { width:44px; height:58px; }
+.vndb-wizard .vndb-actions { margin-top:10px; }
+.vndb-customization { border-top:1px solid var(--border); margin-top:12px; padding-top:12px; }
+.vndb-customization > summary { cursor:pointer; font-weight:600; padding-block:3px; }
+.vndb-advanced { border-top:1px solid var(--border); margin-top:14px; padding-top:14px; }
+.vndb-advanced > .vndb-field { margin-bottom:14px; }
+.vndb-wizard .vndb-reset-actions + .vndb-muted { font-size:11px; margin-block:8px 0; }
+.vndb-wizard .vndb-check:has(input:disabled) { opacity:.6; }
+@media (max-width:700px) {
+  .vndb-wizard .vndb-search { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .vndb-wizard .vndb-search > button { max-width:136px; }
+}

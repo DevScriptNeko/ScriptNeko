@@ -1,0 +1,28 @@
+{
+  "id": "vn_mgscript",
+  "name": "MGScript — source, native dialogue and loose graphics",
+  "version": "1.4.0",
+  "api_version": 2,
+  "min_sdk": "2.20.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Local plain source editing, exact MGSC1 dialogue editing with relocated native offsets, and loose PNG graphics. Game code is never loaded or executed.",
+  "capabilities": [
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "formats": [
+    "vn_mgscript:source",
+    "vn_mgscript:compiled",
+    "vn_mgscript:interface",
+    "vn_mgscript:rei-self-identified-turns"
+  ],
+  "archive_codecs": [
+    "vn_mgscript:loose"
+  ],
+  "image_codecs": [
+    "vn_mgscript:raster"
+  ],
+  "settings": {}
+}

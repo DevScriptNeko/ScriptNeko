@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_scarlet_hollow_graphics:steam-windows-exact-v1",
+      "version": "1.0.0",
+      "name": "Scarlet Hollow — verified RPA PNG/JPEG graphics",
+      "engine": "RenPy 8.0.3; standard RPA3 protocol5; PNG/JPEG graphics only",
+      "edition": "Steam Windows app 1609230; local depot 1609232/build 25889443; exact source SHA-256",
+      "description": "7,488 qualified native PNG/JPEG images in the exact fingerprinted game/archive.rpa. Every selected image passed full registered public decoding and byte-exact empty/equal-view native encoding. Six native image shapes passed representative changed native rebuild/reparse with all unselected archive records and the complete original RPA body preserved. One actual small PNG passed the normal host import/no-op/edit and shared native-delta path. The 64M-pixel oversized atlas is explicitly excluded. RPYC8 is opaque, and archived RPY is ineffective under the pinned runtime archive loader, so neither is exposed as localization. Loose images, dialogue, fonts, audio/video, runtime acceptance and complete localization are excluded. JPEG changes require exact representability. No game resources or executable code are included; source fingerprints grant no redistribution rights.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "1dd82e3806b3be15cd209ad5ba955ea03a996519b69f8966d379b2a86205531c",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3",
+            "version": "1.0.1",
+            "config": {
+              "variant": "rpa-3.0-single-segment-data-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/_episode 3/teens/alexis/rosalina room/alexis wh neutral talk.png"
+              ]
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

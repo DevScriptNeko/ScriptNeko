@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ephemeral_config_exact:windows-886730-standalone-settings",
+      "version": "1.0.0",
+      "name": "EPHEMERAL -FANTASY ON DARK- — Windows configuration utility",
+      "engine": "Windows PE32 extended dialog and fixed-size image resources",
+      "edition": "Exact Windows Steam app 886730 configuration utility",
+      "vndb_id": "v19037",
+      "source_locales": [
+        "en",
+        "es",
+        "zh-Hant"
+      ],
+      "description": "Edit 102 settings labels and four fixed-size graphics in the exact local config.exe.",
+      "sources": [
+        {
+          "name": "config.exe",
+          "sha256": "e16dd8d1e7881ca4564f24f6ed1ed4bffb34fd245bd61f334c64698a164152e0",
+          "archive": {
+            "codec_id": "vn_ephemeral_config_exact:config-pe-fixed-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "ephemeral-exact-config-resources-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bitmap/VISUAL.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:fixed-rgb-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-fixed-rgb-resource-v1",
+                  "format": "bitmap"
+                }
+              }
+            },
+            {
+              "pattern": "icon/16.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "icon/48.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-indexed-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pe-icon-indexed-8bit-stock-palette-v1"
+                }
+              }
+            },
+            {
+              "pattern": "icon/256.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:fixed-rgb-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-fixed-rgb-resource-v1",
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "dialog/100/10.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 100,
+                  "language": 10
+                }
+              }
+            },
+            {
+              "pattern": "dialog/100/1028.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 100,
+                  "language": 1028
+                }
+              }
+            },
+            {
+              "pattern": "dialog/100/1033.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 100,
+                  "language": 1033
+                }
+              }
+            },
+            {
+              "pattern": "dialog/101/10.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 101,
+                  "language": 10
+                }
+              }
+            },
+            {
+              "pattern": "dialog/101/1028.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 101,
+                  "language": 1028
+                }
+              }
+            },
+            {
+              "pattern": "dialog/101/1033.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 101,
+                  "language": 1033
+                }
+              }
+            },
+            {
+              "pattern": "dialog/102/10.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 102,
+                  "language": 10
+                }
+              }
+            },
+            {
+              "pattern": "dialog/102/1028.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 102,
+                  "language": 1028
+                }
+              }
+            },
+            {
+              "pattern": "dialog/102/1033.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 102,
+                  "language": 1033
+                }
+              }
+            },
+            {
+              "pattern": "dialog/103/10.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 103,
+                  "language": 10
+                }
+              }
+            },
+            {
+              "pattern": "dialog/103/1028.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 103,
+                  "language": 1028
+                }
+              }
+            },
+            {
+              "pattern": "dialog/103/1033.dlg",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ephemeral_config_exact:extended-dialog-labels",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ephemeral-win32-settings-dialog-v1",
+                  "dialog": 103,
+                  "language": 1033
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

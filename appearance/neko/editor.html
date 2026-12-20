@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="neko-base neko-workspace neko-tools" data-neko-page="editor" lang="en" data-appearance-reference-width="1440" data-appearance-reference-height="941" data-appearance-compact-breakpoint="1024">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>{{ project_name }} — ScriptNeko V3</title>
+    <link rel="preload" href="{{ appearance_url('InterVariable.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+    <link rel="stylesheet" href="{{ appearance_url('project-share.css') }}">
+    <link rel="stylesheet" href="{{ appearance_url('editor-actions.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='module-access-settings.css') }}">
+    {% if module_access is defined and module_access.get('movies') and is_logged_in and not guest_link_only|default(false) %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='project-movies.css') }}">
+    {% endif %}
+
+{% include '@host/runtime/editor_1.html' %}
+
+
+<script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+
+{% include '@host/runtime/editor_2.html' %}
+
+{% include '@host/runtime/localization.html' %}
+<script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='workspace-i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='theme-toggle.js') }}"></script>
+{% include '@host/plugin_assets.html' %}
+{% include '@host/appearance_assets.html' %}
+</head>
+<body class="editor-page v3-app sn-sakura-project" data-v3-scope="project">
+{% include "workspace-sidebar.html" %}
+<div class="container">
+<div class="app-shell">
+<main class="app-main v3-main">
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar v3-topbar sn-project-topbar">
+    <button type="button" class="v3-menu-toggle btn-editor" aria-controls="v3-sidebar" aria-expanded="false" aria-label="Open navigation" data-i18n-aria-label="v3.shell.openNavigation"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <div class="editor-breadcrumb sn-project-breadcrumb">
+        <a href="/" class="sn-breadcrumb-home-link" aria-label="Back to projects" data-i18n-aria-label="v3.backProjects"><svg class="sn-breadcrumb-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a>
+        <svg class="sn-breadcrumb-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <a href="/" class="sn-breadcrumb-return" data-i18n="v3.backProjects">Back to projects</a>
+        <span class="sn-breadcrumb-divider" aria-hidden="true">/</span>
+        <strong class="sn-breadcrumb-current">{{ project_name }}</strong>
+    </div>
+    <button type="button" class="v3-mobile-theme-toggle mobile-only rail-icon-btn btn-theme-toggle" onclick="toggleTheme()" aria-label="Change theme" data-i18n-aria-label="v3.shell.changeTheme" title="Change theme" data-i18n-title="v3.shell.changeTheme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+
+    <div class="topbar-user" id="editor-project-tools" data-ui-slot="project-tools">
+        <div class="mobile-sheet-heading mobile-only"><strong data-mobile-text="tools" data-i18n="mobile.tools">Project tools</strong><button type="button" class="btn-editor" data-mobile-close aria-label="Close" data-i18n-aria-label="common.close"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+        <div class="presence-avatars sn-toolbar-presence" id="presence-avatars"></div>
+        {% if is_admin %}
+        <button type="button" class="btn-editor sn-toolbar-activity" id="project-activity-btn" onclick="ScriptNekoWorkspace.init().select('editor');ScriptNekoEditor.actions.openHistoryPanel()" aria-label="Activity" data-i18n-aria-label="editor.activity" title="Activity" data-i18n-title="editor.activity"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7M12 7v5l3 2"/></svg></button>
+        {% endif %}
+        <button type="button" class="rail-icon-btn btn-theme-toggle sn-toolbar-theme" onclick="toggleTheme()" aria-label="Change theme" data-i18n-aria-label="v3.shell.changeTheme" title="Change theme" data-i18n-title="v3.shell.changeTheme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        {% if is_admin %}<button type="button" class="btn-editor sn-toolbar-share" id="project-share-toggle" aria-controls="project-share-dialog" aria-haspopup="dialog" data-i18n-title="projectShare.title"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span data-i18n="projectShare.title">Share</span></button>{% endif %}
+        {% if can_download and is_admin %}
+        <div class="sn-game-apply" id="game-apply">
+            <button type="button" class="btn-editor sn-toolbar-apply" id="game-apply-toggle" data-i18n-title="gameApply.title" aria-controls="game-apply-menu" aria-expanded="false"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 5"/></svg><span data-i18n="gameApply.title">Apply translation</span></button>
+            <section id="game-apply-menu" class="sn-game-apply-menu" aria-label="Apply translation" data-i18n-aria-label="gameApply.title" hidden>
+                <strong data-i18n="gameApply.title">Apply translation</strong>
+                <div class="sn-game-apply-folder"><span id="game-apply-folder-name" data-i18n="gameApply.noFolder">Choose the game folder</span><button type="button" class="btn-editor" id="game-apply-folder" data-i18n="gameApply.chooseFolder">Choose folder</button></div>
+                <label class="sn-game-apply-backup"><input type="checkbox" id="game-apply-backup" checked><span data-i18n="gameApply.backup">Create a backup</span></label>
+                <label class="sn-game-apply-backup"><input type="checkbox" id="game-apply-images" checked aria-describedby="game-apply-images-help"><span data-i18n="gameApply.includeImages">Include translated graphics</span></label>
+                <small class="sn-game-apply-help" id="game-apply-images-help" hidden data-i18n="gameApply.originalImages">When disabled, the original game graphics will be used.</small>
+                <label class="sn-game-apply-backup" id="game-apply-launch-option" title="Choose an executable in Game executable below." data-i18n-title="gameApply.launchChooseExe"><input type="checkbox" id="game-apply-launch" disabled><span data-i18n="gameApply.launchGame">Run game</span></label>
+                <div class="sn-game-launch sn-game-launch-inline" id="game-launch">
+                    <button type="button" class="btn-editor" id="game-launch-toggle" aria-controls="game-launch-menu" aria-expanded="false"><span data-i18n="gameLaunch.settings">Game executable</span><span aria-hidden="true">⌄</span></button>
+                    <section id="game-launch-menu" class="sn-game-launch-options" aria-label="Game executable" data-i18n-aria-label="gameLaunch.settings" hidden>
+                        <div class="sn-game-launch-file"><span id="game-launch-name" data-i18n="gameLaunch.noExecutable">No executable selected</span><button type="button" class="btn-editor" id="game-launch-choose" disabled data-i18n="gameLaunch.choose">Choose EXE</button></div>
+                        <p class="sn-game-launch-help" data-i18n="gameLaunch.help">Choose the game's executable once. It is remembered on this installation. Selecting a file does not start the game.</p>
+                        <button type="button" class="btn btn-secondary" id="game-launch-confirm" disabled data-i18n="gameLaunch.run">Run</button>
+                        <button type="button" class="btn btn-secondary" id="game-launch-forget" disabled data-i18n="gameLaunch.forget">Forget executable</button>
+                        <button type="button" class="btn btn-secondary" id="game-launch-reconcile" hidden data-i18n="gameLaunch.reconcile">Check result</button>
+                        <p id="game-launch-status" class="sn-game-launch-status" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+                <p class="sn-game-apply-help" data-i18n="gameApply.help">Rebuilds the original game files using current translations and approved graphics. Close the game before applying.</p>
+                <button type="button" class="btn btn-primary" id="game-apply-confirm" disabled data-i18n="gameApply.apply">Apply</button>
+                <button type="button" class="btn btn-secondary" id="game-apply-recover" hidden data-i18n="gameApply.recover">Restore interrupted application</button>
+                <p id="game-apply-status" class="sn-game-apply-status" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+        <button type="button" class="btn-editor sn-game-patch-toggle" id="game-patch-toggle" aria-controls="game-patch-dialog" aria-haspopup="dialog" aria-label="Create patch" data-i18n-aria-label="gamePatch.title" data-i18n-title="gamePatch.title"><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span data-i18n="gamePatch.title">Create patch</span></button>
+        {% endif %}
+        {% if is_logged_in and not guest_link_only | default(false) %}
+        {% if is_admin or chat_enabled %}
+        <button type="button" class="btn-notif sn-toolbar-chat" id="chat-bell" onclick="ScriptNekoEditor.actions.openChat()" aria-label="Chat" data-i18n-aria-label="chat.title" data-i18n-title="chat.title" title="Chat">
+            <svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span class="notif-badge" id="chat-badge" style="display:none">0</span>
+        </button>
+        {% endif %}
+        <button type="button" class="btn-notif" id="ai-assistant-toggle" aria-controls="ai-assistant-panel" aria-expanded="false" aria-label="AI chat" data-i18n-aria-label="aiAssistant.heading" data-i18n-title="aiAssistant.heading" title="AI chat"{% if not ai_chat_enabled|default(false) or not ai_chat_allowed|default(false) %} hidden{% endif %}><svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10v8H7l-4 3V6h10M18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></button>
+        <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="btn-notif sn-toolbar-notifications" id="notif-bell" onclick="ScriptNekoEditor.actions.toggleNotifDropdown()" aria-label="Notifications" data-i18n-aria-label="editor.notifications" title="Notifications" data-i18n-title="editor.notifications">
+                <svg class="sn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="none"><path d="M12 2a2 2 0 0 1 2 2v.3A6 6 0 0 1 18 10v4l2 3v1H4v-1l2-3v-4a6 6 0 0 1 4-5.7V4a2 2 0 0 1 2-2Zm-2 18h4a2 2 0 0 1-4 0Z"/></svg><span class="notif-badge" id="notif-badge" style="display:none">0</span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown" style="display:none">
+                <div class="notif-hd">
+                    <strong data-i18n="editor.notifications">Notifications</strong>
+                    <div class="sn-notification-actions"><button class="notif-mark-all" onclick="ScriptNekoEditor.actions.markAllNotifsRead()" data-i18n="editor.markAllRead">Mark all read</button><button type="button" class="btn-editor" onclick="ScriptNekoEditor.actions.toggleNotifDropdown()" aria-label="Close" data-i18n-aria-label="common.close"><span aria-hidden="true">×</span></button></div>
+                </div>
+                <div id="notif-list"><p class="notif-empty" data-i18n="editor.noNotifications">No notifications</p></div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="user-avatar-wrap" id="user-avatar-wrap">
+            <button class="rail-icon-btn v3-avatar" id="user-avatar-btn" onclick="ScriptNekoEditor.actions.toggleUserMenu()" data-i18n-title="v3.shell.account" data-i18n-aria-label="v3.shell.account" title="Konto"><span aria-hidden="true">{{ (username or 'G')[:2] | upper }}</span></button>
+            <div class="user-dropdown" id="user-dropdown" style="display:none">
+                <button class="sn-account-close mobile-only" type="button" aria-label="Close" data-i18n-aria-label="common.close" onclick="ScriptNekoEditor.actions.toggleUserMenu()">×</button>
+                {% if is_logged_in %}
+                <div class="user-dropdown-name">{{ username }} <small data-i18n="roles.{{ user_role }}">{{ user_role }}</small></div>
+                <label class="sn-account-language">
+                    <span data-i18n="settings.language">Interface language</span>
+                    <select data-ui-language-select aria-label="Interface language" data-i18n-aria-label="settings.language">
+                    {% for locale in localization_bootstrap.languages %}<option value="{{ locale.language }}">{{ locale.native_name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <button type="button" data-account-open data-account-return-focus="#mobile-tools-toggle, #user-avatar-btn" data-i18n="account.title">Change password</button>
+                {% endif %}
+                <hr>
+                {% if is_logged_in %}
+                <form method="POST" action="/api/v1/session/logout" data-session-command="logout">
+                    <button type="submit" class="ud-logout" data-i18n="editor.signOut">Sign out</button>
+                </form>
+                {% else %}
+                <a href="/login" onclick="ScriptNekoEditor.actions.closeUserMenu()" data-i18n="editor.signIn">Sign in</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if can_download and is_admin %}
+<div id="game-apply-meter" class="sn-game-apply-meter" hidden><button type="button" class="btn-editor sn-meter-dismiss" aria-label="Close" data-i18n-aria-label="common.close">×</button><progress id="game-apply-progress" aria-label="Applying translation" data-i18n-aria-label="gameApply.progress"></progress><small id="game-apply-progress-text" aria-live="polite"></small><button type="button" id="game-apply-cancel" class="btn-editor" hidden data-i18n="gameApply.cancel">Cancel</button></div>
+{% endif %}
+{% include 'editor-workspace.html' %}
+
+<div class="v3-page-panel v3-docked" id="tasks-modal" data-v3-panel="tasks" role="region" aria-label="Zadania" data-i18n-aria-label="v3.tasks.heading" hidden data-ui-slot="tasks" style="display:none">
+{% include 'tasks-workspace.html' %}
+</div>
+{% include 'glossary-workspace.html' %}
+<div class="v3-page-panel v3-docked" id="stats-modal" data-v3-panel="statistics" role="region" aria-label="Statystyki" data-i18n-aria-label="v3.shell.statistics" hidden style="display:none">
+    <div class="v3-statistics-page" id="stats-modal-body">
+        <p role="status" data-i18n="common.loading">Loading…</p>
+    </div>
+</div>
+{% if is_logged_in and not guest_link_only | default(false) %}{% include "translation-workspace.html" %}{% endif %}
+{% include "project-settings-workspace.html" %}
+{% include "characters-workspace.html" %}
+{% if is_logged_in and not guest_link_only | default(false) %}
+<section class="v3-page-panel" data-v3-panel="graphics" role="region" aria-label="Graphics" data-i18n-aria-label="graphics.title" hidden>
+{% include 'graphics-workspace.html' %}
+</section>
+{% if module_access is defined and module_access.get('movies') %}{% include 'movies-workspace.html' %}{% endif %}
+{% endif %}
+</main>
+</div>
+</div>
+
+
+
+
+
+
+<button type="button" id="mobile-backdrop" aria-label="Close" data-i18n-aria-label="common.close" hidden></button>
+{% if can_download %}
+<div class="modal-overlay" id="editor-download-choice" data-return-focus-id="download-files-btn" role="dialog" aria-modal="true" aria-labelledby="editor-download-choice-title" aria-hidden="true" style="display:none">
+    <div class="modal sn-download-dialog">
+        <div class="modal-header">
+            <div class="modal-title" id="editor-download-choice-title" data-i18n="download.title">Download</div>
+            <button type="button" class="modal-close" data-editor-export-close aria-label="Close" data-i18n-aria-label="common.close">&times;</button>
+        </div>
+        <div class="modal-content">
+            <p id="editor-download-status" role="status" aria-live="polite"></p>
+            <div class="download-choice-list">
+                {% if can_download_output %}
+                <button type="button" class="btn btn-secondary download-choice-option" data-editor-export-kind="output">
+                    <span class="download-choice-title" data-i18n="download.aiTitle">🤖 AI-translated</span>
+                    <span class="download-choice-desc" data-i18n="download.aiDesc">What the AI translation pipeline last produced.</span>
+                </button>
+                {% endif %}
+                <button type="button" class="btn btn-secondary download-choice-option" data-editor-export-kind="edited">
+                    <span class="download-choice-title" data-i18n="download.editedTitle">✏️ Corrected in the editor</span>
+                    <span class="download-choice-desc" data-i18n="download.editedDesc">Current state from the Dialogue Editor, including manual corrections.</span>
+                </button>
+                {% if is_admin %}
+                <button type="button" id="native-game-export-button" class="btn btn-secondary download-choice-option" hidden>
+                    <span class="download-choice-title" data-i18n="gameAssets.exportTitle">Game files (original format)</span>
+                    <span class="download-choice-desc" data-i18n="gameAssets.exportDescription">Rebuild native game archives using current dialogue translations and approved graphics.</span>
+                </button>
+                {% endif %}
+            </div>
+            {% if is_admin %}
+            <p id="native-game-export-status" role="status" aria-live="polite" hidden></p>
+            <progress id="native-game-export-progress" hidden></progress>
+            <button type="button" class="btn btn-secondary" id="native-game-export-cancel" data-i18n="gameApply.cancel" hidden>Cancel</button>
+            <div id="native-game-export-files" class="download-choice-list" hidden></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% if is_logged_in %}
+<!-- Presence avatar mini-menu (wave / start chat) -->
+<div id="presence-menu" class="presence-menu" style="display:none"><div class="presence-menu-summary"><strong id="presence-menu-name"></strong><span id="presence-menu-location"></span></div>
+    <button type="button" onclick="ScriptNekoEditor.actions.presenceMenuWave()"><span>👋</span> <span data-i18n="presence.wave">Wave</span></button>
+    <button type="button" id="presence-menu-chat" {% if guest_link_only | default(false) %}hidden{% endif %} onclick="ScriptNekoEditor.actions.presenceMenuChat()"><span>💬</span> <span data-i18n="presence.startChat">Start chat</span></button>
+</div>
+{% endif %}
+
+<!-- Wave animation layer -->
+<div id="wave-fx-layer"></div>
+
+{% include 'editor-media.html' %}
+
+<!-- Tasks modal (mini-forum: threads with status, assignee, comment thread) -->
+
+
+{% include 'editor-collaboration.html' %}
+
+<!-- Glossary modal -->
+
+
+{% if is_admin %}
+<!-- Project settings modal (admin only) -->
+
+{% endif %}
+
+{% include 'editor-hook.html' %}
+{% if is_admin and can_download %}{% include 'game-patch.html' %}{% endif %}
+{% if is_admin %}{% include 'project-share.html' %}{% endif %}
+
+<!-- Stats modal -->
+
+
+<div id="ed-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="tag-warn-overlay"><div id="tag-warn-box"></div></div>
+<div id="lock-note-modal">
+    <div class="lock-note-box sn-lock-dialog">
+        <h3 data-i18n="editor.lockReason">🔒 Powód blokady</h3>
+        <textarea class="lock-note-input" id="lock-note-input" placeholder="np. ważna postać — nie zmieniać" data-i18n-placeholder="editor.lockReasonExample" rows="3"></textarea>
+        <div class="lock-note-actions">
+            <button class="btn-lock-cancel" onclick="ScriptNekoEditor.actions.closeLockModal()" data-i18n="common.cancel">Cancel</button>
+            <button class="btn-lock-confirm" onclick="ScriptNekoEditor.actions.confirmLock()" data-i18n="editor.lockConfirm">Lock</button>
+        </div>
+    </div>
+</div>
+<div id="gls-tooltip" class="gls-tooltip"></div>
+<button id="focus-exit-btn" onclick="ScriptNekoEditor.actions.toggleFocusMode()">⊟ <span data-i18n="editor.exitFocus">Exit Focus</span></button>
+
+{% include 'editor-notes.html' %}
+{% if is_logged_in and not guest_link_only|default(false) %}{% include 'ai-assistant.html' %}{% endif %}
+
+{% include '@host/runtime/editor_4.html' %}
+{% include '@host/runtime/workspace.html' %}
+</body>
+</html>

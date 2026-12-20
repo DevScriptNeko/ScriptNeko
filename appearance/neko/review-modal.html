@@ -1,0 +1,26 @@
+<div class="modal-overlay" id="review-modal">
+    <div class="modal review-modal-xl sn-review-dialog">
+        <div class="modal-header review-header">
+            <div class="review-heading">
+                <div class="modal-title" data-i18n="review.title">👁️ Szybki podgląd</div>
+                <div id="review-filename" tabindex="0">---</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-save-review" onclick="saveReviewChanges()" data-i18n="common.saveChanges">💾 Zapisz zmiany</button>
+            <button type="button" class="modal-close" onclick="closeReviewModal()" title="Close" data-i18n-title="account.close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="review-table-wrapper">
+            <table class="review-table" role="table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th id="review-id-column" scope="col" data-i18n="review.id">ID</th>
+                        <th id="review-source-column" scope="col" data-i18n="review.original">Oryginał</th>
+                        <th id="review-target-column" scope="col" data-i18n="review.translation">Tłumaczenie (Edycja)</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody id="review-content-body" role="rowgroup"></tbody>
+            </table>
+        </div>
+        {% include 'review-discussion.html' %}
+    </div>
+</div>

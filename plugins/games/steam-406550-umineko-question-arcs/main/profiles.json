@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_umineko_questions:steam-en-2540606",
+      "version": "1.0.0",
+      "name": "Umineko When They Cry - Question Arcs — EN 0.utf",
+      "engine": "Ponscripter WH",
+      "edition": "Windows Steam; lokalny depot 406551 / build 2540606; jawny 0.utf UTF-8",
+      "description": "Wyłącznie angielskie fragmenty jawnych linii langen^ w sprawdzonym wariancie z jednym wiązaniem textgosub. Polecenia, język japoński i tokeny sterujące pozostają w źródle. Ścisły SHA-256 pliku wejściowego. No-op i odbudowa tekstu sprawdzone lokalnie; bez certyfikacji runtime/fontów i bez edycji grafiki NSA. Nie deklaruje praw do publikacji treści gry lub tłumaczenia.",
+      "sources": [
+        {
+          "name": "0.utf",
+          "sha256": "9ef6a9f08b03eac8ef24ceb839f0083c2739dbb403d2fde33f838b994298f937",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.utf"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.utf",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ponscripter:umineko-wh-en",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "umineko-wh-en-v1",
+                  "encoding": "utf-8",
+                  "source_language": "en"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v24"
+    }
+  ]
+}

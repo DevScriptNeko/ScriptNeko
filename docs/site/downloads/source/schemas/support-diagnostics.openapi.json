@@ -1,0 +1,1609 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScriptNeko support diagnostics",
+    "version": "1.0.0",
+    "description": "Canonical installation support diagnostics. Current administrator session before body parsing, CSRF for POST, actor-owned reports, no automatic sending. Passive checks by default. Optional one synthetic translation call requires cost confirmation. Stable operation IDs committed before dispatch never reissue paid calls after restart. One admitted runtime worker, 20 live reports and 200 creations per 24 hours. Report contents expire in 1 hour; paid-operation tombstones persist. 16 KiB bodies, fixed loopback own-port test; no arbitrary hosts, raw log/database export or private game content. See docs/development/SUPPORT_DIAGNOSTICS.md."
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/operations/support": {
+      "get": {
+        "operationId": "getSupportDiagnosticOptions",
+        "summary": "Discover translation providers and report limits; no check runs",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Options"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/support/reports": {
+      "post": {
+        "operationId": "createSupportDiagnosticReport",
+        "summary": "Reserve an explicitly requested private report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/support/reports/{report_id}": {
+      "get": {
+        "operationId": "getSupportDiagnosticReport",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "summary": "Read the requesting administrator's redacted report",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/support/reports/{report_id}/download": {
+      "get": {
+        "operationId": "downloadSupportDiagnosticReport",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "summary": "Download reviewed ZIP containing report.json and README.txt only",
+        "responses": {
+          "200": {
+            "description": "Allowlisted support bundle",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Controlled error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "providers": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "report_ttl_seconds": {
+            "const": 3600
+          },
+          "max_parallel": {
+            "const": 1
+          },
+          "automatic_upload": {
+            "const": false
+          },
+          "translation_default": {
+            "const": false
+          }
+        },
+        "required": [
+          "success",
+          "providers",
+          "report_ttl_seconds",
+          "max_parallel",
+          "automatic_upload",
+          "translation_default"
+        ]
+      },
+      "Command": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "local_port": {
+                "type": "boolean"
+              },
+              "translation": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "local_port",
+              "translation"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "confirm_cost": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operation_id",
+          "checks",
+          "provider",
+          "confirm_cost"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "checks": {
+                  "properties": {
+                    "translation": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "provider": {
+                  "minLength": 1
+                },
+                "confirm_cost": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "provider": {
+                  "const": ""
+                },
+                "confirm_cost": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "report_version": {
+            "const": 1
+          },
+          "created_at": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "application": {
+            "const": "ScriptNeko V3"
+          },
+          "environment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "python": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "platform": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "architecture": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "packages": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scriptneko": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "flask": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "flask-socketio": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "waitress": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "requests": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "google-genai": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "scriptneko",
+                  "flask",
+                  "flask-socketio",
+                  "waitress",
+                  "requests",
+                  "google-genai"
+                ]
+              },
+              "optional_packages": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mcp": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "a2wsgi": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "Pillow": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "olefile": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "google-genai": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "mcp",
+                  "a2wsgi",
+                  "Pillow",
+                  "olefile",
+                  "google-genai"
+                ]
+              }
+            },
+            "required": [
+              "python",
+              "platform",
+              "architecture",
+              "packages",
+              "optional_packages"
+            ]
+          },
+          "runtime": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "runner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "stopping",
+                      "not_started",
+                      "healthy",
+                      "stalled"
+                    ]
+                  },
+                  "failures": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "status",
+                  "failures"
+                ]
+              },
+              "jobs": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "queued": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "running": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "paused": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "uncertain": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "export_pending": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cancelled": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "queued",
+                  "running",
+                  "paused",
+                  "uncertain",
+                  "failed",
+                  "export_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "chat": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "pending_events": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "delivery_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "pending_events",
+                  "delivery_errors"
+                ]
+              },
+              "attachments": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "unfinished_uploads": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "pending_events": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "pending_cleanup": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cleanup_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "unfinished_uploads",
+                  "pending_events",
+                  "pending_cleanup",
+                  "cleanup_errors"
+                ]
+              }
+            },
+            "required": [
+              "runner"
+            ]
+          },
+          "installation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "binding": {
+                "enum": [
+                  "loopback",
+                  "configured_interface"
+                ]
+              },
+              "secure_cookie": {
+                "type": "boolean"
+              },
+              "mcp_enabled": {
+                "type": "boolean"
+              },
+              "mcp_public_origin_configured": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "port",
+              "binding",
+              "secure_cookie",
+              "mcp_enabled",
+              "mcp_public_origin_configured"
+            ]
+          },
+          "plugins": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "enum": [
+                    "unavailable",
+                    "available"
+                  ]
+                },
+                "credentials": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "declared": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "present": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "declared",
+                    "present"
+                  ]
+                },
+                "capabilities": {
+                  "type": "array",
+                  "maxItems": 30,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "enabled",
+                "status",
+                "credentials",
+                "capabilities"
+              ]
+            }
+          },
+          "recent_error_codes": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "enum": [
+                    "supervisor_error",
+                    "global_settings_unavailable",
+                    "chat_delivery_failed",
+                    "attachment_cleanup_failed",
+                    "project_export_failed",
+                    "plugin_action_failed",
+                    "translation_diagnostics_unavailable",
+                    "ai_team_worker_error",
+                    "ai_assistant_worker_error"
+                  ]
+                },
+                "at": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "code",
+                "at"
+              ]
+            }
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "database": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              },
+              "writable": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              },
+              "local_port": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              },
+              "translation": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              },
+              "external_access": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              },
+              "collection": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "schema_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "migration_ledger": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "quick_check": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "foreign_keys": {
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "latency_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "provider": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "reported_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "usage_known": {
+                    "type": "boolean"
+                  },
+                  "retry_automatic": {
+                    "const": false
+                  },
+                  "outcome": {
+                    "enum": [
+                      "uncertain",
+                      "not_confirmed"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "code"
+                ]
+              }
+            },
+            "required": []
+          },
+          "privacy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "raw_logs": {
+                "const": false
+              },
+              "credentials": {
+                "const": false
+              },
+              "game_text": {
+                "const": false
+              },
+              "prompts": {
+                "const": false
+              },
+              "account_data": {
+                "const": false
+              },
+              "network_addresses": {
+                "const": false
+              },
+              "filesystem_paths": {
+                "const": false
+              },
+              "automatic_upload": {
+                "const": false
+              }
+            },
+            "required": [
+              "raw_logs",
+              "credentials",
+              "game_text",
+              "prompts",
+              "account_data",
+              "network_addresses",
+              "filesystem_paths",
+              "automatic_upload"
+            ]
+          },
+          "deployment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ai_chat_enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ai_chat_enabled"
+            ]
+          },
+          "modules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ai_team_worker_available": {
+                "type": "boolean"
+              },
+              "ai_assistant_worker_available": {
+                "type": "boolean"
+              },
+              "graphics": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "assets",
+                  "versions",
+                  "retained_bytes",
+                  "enabled_projects"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "assets": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "versions": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "retained_bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "enabled_projects": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "image_edit_worker_available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ai_team_worker_available",
+              "ai_assistant_worker_available",
+              "graphics",
+              "image_edit_worker_available"
+            ]
+          }
+        },
+        "required": [
+          "report_version",
+          "checks"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "state": {
+            "enum": [
+              "running",
+              "completed",
+              "failed",
+              "interrupted"
+            ]
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": "number"
+          },
+          "report": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Report"
+              }
+            ]
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        },
+        "required": [
+          "success",
+          "id",
+          "state",
+          "created_at",
+          "expires_at",
+          "report",
+          "operation_id"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ]
+      }
+    }
+  }
+}

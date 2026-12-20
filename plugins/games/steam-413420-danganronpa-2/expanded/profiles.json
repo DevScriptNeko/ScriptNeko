@@ -1,0 +1,2228 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_danganronpa2_expanded:steam-413420-en",
+      "version": "1.0.0",
+      "name": "Danganronpa 2 (Steam English, extended dialogue and graphics)",
+      "engine": "AGAR/WAD, LIN, TGA, PNG and ICO",
+      "edition": "Windows Steam app 413420, exact archive set from build 1312489",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Version 1312489. Fixed UTF-16 LIN including marked lines, mixed-language PAK text and the English menu. Enable vn_agar and vn_agar_dr2.",
+      "sources": [
+        {
+          "name": "dr2_data_us.wad",
+          "sha256": "6a224ef927d843eb03f1b40d92e121451204d9a6b5d12e4fec05d1a6d3453062",
+          "archive": {
+            "codec_id": "vn_agar_dr2:lined-wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dr2-us-agar-stock-direct-lin-mirror-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/script/*.lin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:lines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-lin-lines"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/cg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/cg/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/cg/novel/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/cg/novel/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/font/font.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/save_icon/icon.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/us/save_icon/icon.PNG"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/save_icon/icon_empty.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/us/save_icon/icon_empty.PNG"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/script/*.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:pak-lines",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-pak-lines"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_help_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "help"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "pb"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_progress_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "progress"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_special_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "special"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_font_l.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "sv"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/twilight-strings.pak",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:extra-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-steam-1312489-bin-text",
+                  "table": "twilight"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_adv_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_adv_l2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_anagram2_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_anagram_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_artwork_gallery_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_break.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_break2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_break_hanron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_1_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_2_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_3_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_4_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_5_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_briefing_6_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_complete.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_complete2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_complete_hanron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_escape.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_event_gallery_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron6_6_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron6_7_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron6_8_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron6_9_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_hannin_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_hanron_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_help_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_help_monomi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_in_hanron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_ldive_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_main_menu_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_monomono.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_movie_gallery_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_mtb2_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_mtb2_tate1_us.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_mtb2_tate6_us.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_mtb_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_novel.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_novel_chara_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_novel_menu_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_novel_title_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_option_pb_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_option_seq_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_kotodama_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_map_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_butami_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_chibimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_egg_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_gorimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_hebimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_kusomi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_monokuma_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_sanagi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_usami_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_present_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_regulations_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_report_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_report_skill_ex_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_resident_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_system_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_result_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_seq_resident_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sound_gallery_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_spot_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_survival_title_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_action_setting_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_collect_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_item_create_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_item_list_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_item_use_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_resident_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_tansaku_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_tansaku_l2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_title_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_trial_h_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_trial_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_usami_flower_chk_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_vending_machine_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/climax_alldata.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/flash043all.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/sv_dataline.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/twilight_all.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set1.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set3.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set4.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data.wad",
+          "sha256": "da6bdae1e43db2f10b9a7e29b6cff21f0220ba1327078736e4ef1e3580ef0f6d",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/tex_giron_gauge.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/tex_tansaku.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/cg/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/report/pb_report_texture.pak",
+              "kind": "image",
+              "excludes": [],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/cg/title/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/cg/title/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/model/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/model/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/modelbg/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/modelbg/*/*.pak",
+                "Dr2/data/all/modelbg/bg_054.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2.ico",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2.ico"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_1024.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_1024.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_128.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_128.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_16.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_16.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_256.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_256.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_32.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_32.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_512.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_512.png"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2_64.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-direct-icons",
+                "version": "1.0.0",
+                "config": {
+                  "member": "Dr2/data/all/icon/DR2_64.png"
+                }
+              }
+            },
+            {
+              "pattern": "dr_localization.bin",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_agar_dr2:menu",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-dr2-1312489-english-table"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/icon/DR2.icns",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:icns",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "steam-dr2-1312489-icon-family"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_anagram.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_anagram2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron3.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron6.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron6_6.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron6_7.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron6_8.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_giron6_9.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_hannin.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_hanron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_ldive.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_loading.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate1.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate3.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate4.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate5.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate6.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2_tate7.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_spot.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_tansaku.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_tansaku2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial3.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial6.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial6_7.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial6_8.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_trial_h.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data_keyboard_us.wad",
+          "sha256": "062f1eb798eb90ead186371c11ca868b6b37e8c823834997e41d9d8f64277cef",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar:dr2-tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-tga-uncompressed-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/us/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_anagram2_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_anagram_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_artwork_gallery_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_giron6_9_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_help_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_help_monomi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_monomono.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_mtb_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_kotodama_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_map_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_butami_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_chibimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_egg_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_gorimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_hebimi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_kusomi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_monokuma_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_sanagi_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_pet_usami_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_present_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_report_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_pb_report_skill_ex_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_result_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_action_setting_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_collect_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_item_create_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_sv_ui_item_list_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_tansaku_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_tansaku_l2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/bin_vending_machine_l.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/flash043all.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set1.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set3.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/us/bin/window_set4.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dr2_data_keyboard.wad",
+          "sha256": "e1b62791a377a97320708397dfee19c2b698800765694f2776ce24cc4fdc47cd",
+          "archive": {
+            "codec_id": "vn_agar:wad",
+            "version": "1.0.0",
+            "config": {
+              "variant": "agar-1.1-relative-v1",
+              "name_encoding": "utf-8"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "Dr2/data/all/flash/*.pak",
+              "kind": "image",
+              "excludes": [
+                "Dr2/data/all/flash/*/*.pak"
+              ],
+              "codec": {
+                "codec_id": "vn_agar:dr2-pak-tga",
+                "version": "1.1.0",
+                "config": {
+                  "variant": "dr2-pak-tga-scanned-fixed-layout-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_hanron.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            },
+            {
+              "pattern": "Dr2/data/all/bin/bin_mtb2.pak",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_agar_dr2:nested",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "dr2-nested-tga-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v7679"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "profiles": [
+    {
+      "description": "Edit one English website prompt shared by the title screen, preserving native source and compiled copies.",
+      "edition": "Exact Windows Steam 4514210",
+      "engine": "NScript paired loose and compiled title scripts",
+      "name": "Rose Guns Days 2 — paired website prompt",
+      "profile_id": "profile_rose_guns_days_s2_paired_website:windows-steam-4514210-shared-website-prompt",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "files": [
+            {
+              "name": "RGD/script/compiled/title.nsp",
+              "sha256": "dd30612757f059e2c79b3a1fb59bb74bbfd2b669842b8888a50c7085a6741901"
+            },
+            {
+              "name": "RGD/script/title.txt",
+              "sha256": "4c26b994454eadcfc107ef99bedd4abd35950b9d25284c97b13d55fa1600cc31"
+            }
+          ],
+          "name": "RGD/script/compiled/title.nsp",
+          "package": {
+            "codec_id": "vn_nscript_nsp:rose2-paired-website-prompt",
+            "config": {
+              "variant": "rose2-paired-website-en-v1"
+            },
+            "version": "1.0.0"
+          },
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_nscript_nsp:rose2-website-prompt",
+                "config": {
+                  "variant": "rose2-paired-website-en-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "RGD/script/compiled/title.nsp"
+            }
+          ]
+        }
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "schema_version": 1
+}

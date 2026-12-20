@@ -1,0 +1,1479 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_planetarian_hd_es_graphics:g00-build-9521431",
+      "version": "1.0.0",
+      "name": "planetarian HD ES — verified G00 graphics subset",
+      "engine": "Siglus image storage: explicit G00 type0/type1/type2 subsets",
+      "edition": "Local Windows build folder 623081/9521431; distribution unverified",
+      "description": "Exact-source graphics-only recipe: 61 physical sources, 61 qualified G00 images, 300 SDK frame views and 0 explicitly opaque byte-preserving sources. The independent vn_reallive package supplies the pinned generic G00 image codecs; its name does not identify this game as RealLive. Type1 targets require existing palette colors; linked views must agree and region targets cannot paint outside stored pixel coverage. No flattening, scenario transforms, dialogue, fonts, arbitrary growth or game runtime acceptance. Every selected image passed read and exact empty/equal no-op; changed targets were tested on owned synthetic fixtures and representative native samples, not every native image. No original resources or keys are included.",
+      "sources": [
+        {
+          "name": "g00/BEG00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/BEG00_es.g00"
+            }
+          },
+          "sha256": "3673bf11ad0b11e22a9592ace55f061dc7082b4d5bc9018cd17c53ce2c279da3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/ED_lylics_ES.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/ED_lylics_ES.g00"
+            }
+          },
+          "sha256": "6c457751437a0d14f62c4e1a642b3bfd1cda77515885d9389945a065e400474c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/OP00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/OP00_es.g00"
+            }
+          },
+          "sha256": "3c4df6c73f7c48a636ccbde952c42142b66ab2a77536beb60f334cdddf57500e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/OP10_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/OP10_es.g00"
+            }
+          },
+          "sha256": "7ab8a0c3b6e41c8170a2d49dee3c381ca6725ead4fd9512e4f5787671371c5bb",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/OP11_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/OP11_es.g00"
+            }
+          },
+          "sha256": "57a7e6e520fca7e03d3db3fa17434dfbb4a990a1a7fa60934b9930fba766238d",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/OP12_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/OP12_es.g00"
+            }
+          },
+          "sha256": "d55a16ea5aa4ccc6035ee1659ec4cb2ab1f47b4c041e60e404c8f52b03d864f1",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/STAFF_ES.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/STAFF_ES.g00"
+            }
+          },
+          "sha256": "dd683a188ecb24fa6810385d3365f064cb2b38dec64811013f94d2f2719c1f5b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_CGM_BG01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_CGM_BG01_es.g00"
+            }
+          },
+          "sha256": "ca4e9ec5c33d2cc8e18a0d7cd5bb6e6d992b6c51ec0a5ddcb4ebb87a606dd54d",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_CGM_BTN00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_CGM_BTN00_es.g00"
+            }
+          },
+          "sha256": "d92c1a407f16d4c296f083cd6a14d90250cfba9e2557022a72ff0d31b44a7fe1",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_CGM_BTN01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_CGM_BTN01_es.g00"
+            }
+          },
+          "sha256": "8827bbb50111e2d19309433625a8eb17f1c1ec76dd4caac0fc19edef848b1d0e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_BG00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_BG00_es.g00"
+            }
+          },
+          "sha256": "6f38a84f7ce884683cad326b65435bc1820cd7eac85be7e7d8467eb98d92bc10",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_BG01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_BG01_es.g00"
+            }
+          },
+          "sha256": "d781ed72394e3b5cc6a64b903d4282e90c71a6e692da3423efb8fd8384e2bb29",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CHECK00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CHECK00_es.g00"
+            }
+          },
+          "sha256": "3ab3d34345359992d32a3e12728741ba336ad159ea8749ebdd12f9d54e4c93f6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CLOSE00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CLOSE00_es.g00"
+            }
+          },
+          "sha256": "5eb6977b5767bc9ac73d68c34ba44038d422a16a86ee458f9a15e62782bf1257",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP00_es.g00"
+            }
+          },
+          "sha256": "df100e976791701731bf0ba928908a953d83ccc81a9e5bdfeac3e47aab096231",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP01_es.g00"
+            }
+          },
+          "sha256": "ae2555f51fc6d819b47a66cacd6032d7c6792695d1bb94e36b218a3881a6f350",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP02_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP02_es.g00"
+            }
+          },
+          "sha256": "92e25515817d0d3a4a8a24938d5f909865135bd14e82695c13b74dd8a1ba30d3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP03_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP03_es.g00"
+            }
+          },
+          "sha256": "79b6f1e8c14b9224e13efa02c8923c4ae2249b6ae268e2e9a646f9336376c34b",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP04_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP04_es.g00"
+            }
+          },
+          "sha256": "537b6a17233fbaa7eaf3d5a948f319b0d7d9a7ac5b1c845aa8fe4366a51269f8",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP05_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP05_es.g00"
+            }
+          },
+          "sha256": "1fa58a72ef0848ab129aeed47311bf16c6c3b6ff6606e6d52b6c9a3917ffc6ad",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP06_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP06_es.g00"
+            }
+          },
+          "sha256": "6ecee417f8da36bbd2f0965521d552b07b3b0f457a323258f6d3b85a9b335e00",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP07_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP07_es.g00"
+            }
+          },
+          "sha256": "e8a267765a6800d3c0ff0ad189b66990cfbe09b3356c5662f916151e0cf09f6c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP08_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP08_es.g00"
+            }
+          },
+          "sha256": "9d90f2333c8a6e7c304a683e783b678c3dc2f7445272446e60e608485d42f0fb",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP09_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP09_es.g00"
+            }
+          },
+          "sha256": "96ce6eccf0c9a9ab0623709aadd85bce93dd88f4ddb8e2cacc9fce6d6920a0a8",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP10_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP10_es.g00"
+            }
+          },
+          "sha256": "47474a2aa6ec06fdfef61fb507ae42bed0e6a71b39e938ee240d0faaa36d8611",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP11_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP11_es.g00"
+            }
+          },
+          "sha256": "d543ff34e582b1b2bb3614202ea75ef449a5c9400e684a9570373bd37e7918f6",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP12_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP12_es.g00"
+            }
+          },
+          "sha256": "5e48a60ee2b7ace9bf467254ce6de634af464a3f9a2fbd0f3fe8c0f076b2f58d",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP13_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP13_es.g00"
+            }
+          },
+          "sha256": "99037a8929257050b078b5e01516134a0b1beeb5154b53f4a87a08eae22264c9",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP14_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP14_es.g00"
+            }
+          },
+          "sha256": "75d363d7c15f7b5de65dbe42a53a8c806e792b2fcaaa3e90f0573b5d1b5bec1e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP15_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP15_es.g00"
+            }
+          },
+          "sha256": "bffc5ed7fc00d4aa79320ee9f56868f172cea18c8749782bb77700c4ad819931",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP16_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP16_es.g00"
+            }
+          },
+          "sha256": "8121c6bea7fd9cf13876360e6d7a641e97a633e581d197a33565d6fe01dc1fad",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_CP17_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_CP17_es.g00"
+            }
+          },
+          "sha256": "a4f4fc6ed7df5b63228ce035b3061d83f0a6dae2f49316b806b5a7bdfab76086",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_NEW00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_NEW00_es.g00"
+            }
+          },
+          "sha256": "d498452bb122248eeaa41a9f84b34fa48d61811468d384b6501feff7201aa2c3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MK_UBAR00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MK_UBAR00_es.g00"
+            }
+          },
+          "sha256": "b7b0325f16ecf8f25e95470c78c3864b430ece665c5c9fe1804c0abc11068a23",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type2-single-region-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_BG01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_BG01_es.g00"
+            }
+          },
+          "sha256": "72630ed87781e2f56be0213832bd848c3e3ff8b8c783f1801ccd3f2e49c6407c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_BTN00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_BTN00_es.g00"
+            }
+          },
+          "sha256": "7867e95868a23ea9f8fedeccf16cabfe0ad6b7cdaba7860654ab64a9dfe83650",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_BTN01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_BTN01_es.g00"
+            }
+          },
+          "sha256": "8827bbb50111e2d19309433625a8eb17f1c1ec76dd4caac0fc19edef848b1d0e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_INFO01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_INFO01_es.g00"
+            }
+          },
+          "sha256": "cc6bb21d96b16f2ed9d60f76fadcb24096b9eec774ea585f70142fc5c509dd80",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_INFO02_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_INFO02_es.g00"
+            }
+          },
+          "sha256": "01cc5c559be3da2fffe7e684f028586660d25059a6693f20767e72f59cf19602",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT00_es.g00"
+            }
+          },
+          "sha256": "21b97926a0cd54e0f3c32eecda1ba64cac63c95acfa848f09343f358f44b4b86",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT01_es.g00"
+            }
+          },
+          "sha256": "e5313cb133249a4ccf1207af93c70ad4ff61fe3154749310416eb343ea00141c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT02_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT02_es.g00"
+            }
+          },
+          "sha256": "429e23c8013069937619437564c9d7618eb1bfd36442c7c31eca7fc036c89282",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT03_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT03_es.g00"
+            }
+          },
+          "sha256": "118f6e801047da70b54084ec7226c236c95ce66b237740067f715edf15a1ed5f",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT04_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT04_es.g00"
+            }
+          },
+          "sha256": "56dfc092ec0e46542b0741632e9c9fba582f1a9138737711adf12f3e570800e8",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT05_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT05_es.g00"
+            }
+          },
+          "sha256": "d4bdad075fdce81a8b0d0e1c6e91d07e84e7dd993517a04bef537b1d67113e36",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT06_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT06_es.g00"
+            }
+          },
+          "sha256": "d77550bf29995e8300253fc074e7bdf757e37ad1b98031e24d18672a3442c292",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT07_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT07_es.g00"
+            }
+          },
+          "sha256": "34b8c092511efba6172379c63dc85ac34fce87fa0195d903610f95914f00d988",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_MUM_TT08_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_MUM_TT08_es.g00"
+            }
+          },
+          "sha256": "3fd48a5ba59d51a246a5629cdfd7e209c916e49639a220b2696777599479d240",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU00_es.g00"
+            }
+          },
+          "sha256": "bafae3fd016a993c61407a65f28a5b2b5dc7a2e39ae6dbdc654f259f648d347a",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU01_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU01_es.g00"
+            }
+          },
+          "sha256": "d0214c8f28d9a7827d62790a12defa16290408c6cd0a93d33fd253f0d1fb9137",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU02_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU02_es.g00"
+            }
+          },
+          "sha256": "d5eafe6d642fd863ebb9fb55c6109409492e610670f0bef8fd8a222409d2c6d3",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU03_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU03_es.g00"
+            }
+          },
+          "sha256": "95b75844205fa27102c4f9f83db45229403e334fa2c49cb94c9ed95ab11fb7c0",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU04_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU04_es.g00"
+            }
+          },
+          "sha256": "d113f5f819b1d6340bb1a5ecba08270acaf299cd2887505d4e60135dba4644f4",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_MENU05_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_MENU05_es.g00"
+            }
+          },
+          "sha256": "6ae757cfab758bdd04f134f52b9d24f89c6014bedbbd75b46ef5afd12262312e",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/S_TT_WAR00_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/S_TT_WAR00_es.g00"
+            }
+          },
+          "sha256": "5707d4bb3dc8e670a2407f384b986ec43b176384d9330e0ce425104e95a69c0c",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00",
+                "version": "1.0.1",
+                "config": {
+                  "variant": "g00-type0-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_auto_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_auto_es.g00"
+            }
+          },
+          "sha256": "70c1a4111e8ad9b6fb09a3203f9d129ccfb0dfbe45d4a061b782aa82caabce61",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_back_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_back_es.g00"
+            }
+          },
+          "sha256": "111440cbf9115ecf03fd516146c1529f84700f123005ae9aa2337d1e73e90f3a",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_close_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_close_es.g00"
+            }
+          },
+          "sha256": "a51bb9c471963a933eb0b5e1ce43f2115743c3750c88625b95f02d68da5629e2",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_load_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_load_es.g00"
+            }
+          },
+          "sha256": "d4af18c93f43f91db87bf7de292404f40047c9b81d475b7e8b6ddb8dbee51828",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_save_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_save_es.g00"
+            }
+          },
+          "sha256": "0ecdabff1e0c0909c078a3cf106b5b2cb6819cee1c641cd2c1651d8b07cf11d1",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g00/mw_tweet_es.g00",
+          "archive": {
+            "codec_id": "vn_reallive:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "g00/mw_tweet_es.g00"
+            }
+          },
+          "sha256": "65c637336b45adb6dd828759be64d0d8ccd8e8e9f446a3b9b51fbb5351eedb8a",
+          "rules": [
+            {
+              "pattern": "*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_reallive:g00-extended",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "g00-type2-regions-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_noexist:windows-en",
+      "name": "The NOexistenceN of you AND me English",
+      "version": "1.0.0",
+      "engine": "Unity 2022.3.62f2c1 Naninovel",
+      "edition": "Windows Steam 2873080",
+      "description": "Naninovel English scripts, managed text, author references and native textures. Exact native palettes.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "TheNOexistenceNofyouANDme_Data/data.unity3d",
+          "archive": {
+            "codec_id": "vn_noexist:native",
+            "version": "1.0.0",
+            "config": {
+              "variant": "noexist-2022-62-native-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "english/*.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_noexist:english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "noexist-2022-62-native-v1"
+                }
+              }
+            },
+            {
+              "pattern": "raw/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_noexist:raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "noexist-raw-v1",
+                  "unity_version": "2022.3.62f2c1"
+                }
+              }
+            },
+            {
+              "pattern": "bc1/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_noexist:bc1",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "noexist-bc1-v1",
+                  "unity_version": "2022.3.62f2c1"
+                }
+              }
+            },
+            {
+              "pattern": "bc3/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_noexist:bc3",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "noexist-bc3-v1",
+                  "unity_version": "2022.3.62f2c1"
+                }
+              }
+            },
+            {
+              "pattern": "bc7/*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_noexist:bc7",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "noexist-bc7-v1",
+                  "unity_version": "2022.3.62f2c1"
+                }
+              }
+            }
+          ],
+          "sha256": "6b9d3934f1f5a2e63ab3869ce61ea953ccc517afe5fa88365b6f6b2f2721e9ea"
+        }
+      ]
+    }
+  ]
+}

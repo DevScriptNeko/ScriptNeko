@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_will_graphics:windows-steam-588040-native-v1",
+      "version": "1.0.0",
+      "name": "WILL: A Wonderful World — qualified native graphics",
+      "engine": "Unity Windows player; explicit plain native raw Texture2D subset",
+      "edition": "Steam Windows app 588040; exact local SHA-256 source edition; depot/build unverified",
+      "description": "91 qualified images; graphics only, no dialogue. Every image passed full native decode and empty/equal no-op. Source bytes are pinned; representative native edits/rebuilds retain complete original opaque bodies and resource sidecars. Native raw textures and supplied loose PNGs only. Unknown bundle transform and malformed/inactive POT-template semantics remain opaque. Fixed geometry only; fonts, animation, complete localization and game runtime acceptance are unverified. No game code, keys, protected transform, payload or database is included.",
+      "sources": [
+        {
+          "name": "WILL_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2017.4.5f1",
+              "asset_file": "WILL_Data/resources.assets",
+              "resource_files": [
+                "WILL_Data/resources.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2017.4.5f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "WILL_Data/resources.assets",
+              "sha256": "728917ee8b0f7b49b95bde3c43a05e07d48fac53ac12a5d9eccdf4ec1f32531e"
+            },
+            {
+              "name": "WILL_Data/resources.assets.resS",
+              "sha256": "a335db9373ee45bfea8bd4b920c0d612d7713d8d081e4a99106136938978437b"
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/sharedassets0.assets",
+          "package": {
+            "codec_id": "vn_unity_container:serialized-textures",
+            "version": "1.0.0",
+            "config": {
+              "variant": "serialized-raw-textures-ress-inline-v1",
+              "unity_version": "2017.4.5f1",
+              "asset_file": "WILL_Data/sharedassets0.assets",
+              "resource_files": [
+                "WILL_Data/sharedassets0.assets.resS"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:texture2d-raw",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "texture2d-raw-player-inline-v1",
+                  "unity_version": "2017.4.5f1"
+                }
+              }
+            }
+          ],
+          "files": [
+            {
+              "name": "WILL_Data/sharedassets0.assets",
+              "sha256": "a535043f9ba7fa63db2029a7693aac7840e7e12ee361f9f36085c47f4284555c"
+            },
+            {
+              "name": "WILL_Data/sharedassets0.assets.resS",
+              "sha256": "788514035e6788ed59a9402852b7090ff4d0996ee63ca3889df9676a08203f9b"
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Data/saveicon.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "saveicon.png"
+            }
+          },
+          "sha256": "45b588a004cda42c70c3632453a9de3483c0c1602e640eb55ab151a95267d5b2",
+          "rules": [
+            {
+              "pattern": "saveicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Data/saveicon_common_ending.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "saveicon_common_ending.png"
+            }
+          },
+          "sha256": "243f877e22127c5f759ccd0becd98d4fd1089a9c108e565d016c4a3ce52f6c2d",
+          "rules": [
+            {
+              "pattern": "saveicon_common_ending.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Data/saveicon_empty.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "saveicon_empty.png"
+            }
+          },
+          "sha256": "e27730a30f2c1666869b20fbcc4486cbe2c9fdaafea24e60549be45627b6676b",
+          "rules": [
+            {
+              "pattern": "saveicon_empty.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Data/saveicon_true_ending.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "saveicon_true_ending.png"
+            }
+          },
+          "sha256": "e62190015354f731f9aa71c8eaadafb7657b693ed182ad8d66d2be68207b46f3",
+          "rules": [
+            {
+              "pattern": "saveicon_true_ending.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/general.console_buttons.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "general.console_buttons.png"
+            }
+          },
+          "sha256": "de1e72a255f866b295e941dfa774841aba3e1f4f13bc391323bf4c1bfe8ff8ad",
+          "rules": [
+            {
+              "pattern": "general.console_buttons.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/general.general_buttons.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "general.general_buttons.png"
+            }
+          },
+          "sha256": "6fb4711413890eab8aa8b1250c50cc722ca5bf5d24b7b01eaa95e10da547c4f0",
+          "rules": [
+            {
+              "pattern": "general.general_buttons.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/help.help1.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "help.help1.png"
+            }
+          },
+          "sha256": "af4a45346191292862d24dad0d1d8bca4831b50f37dc215d8a71f9427c37d5da",
+          "rules": [
+            {
+              "pattern": "help.help1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/help.help1_ps4o.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "help.help1_ps4o.png"
+            }
+          },
+          "sha256": "076106e2fe17bfe4c114a29069fdfe0006bf579086cd2dbde8f847a971787305",
+          "rules": [
+            {
+              "pattern": "help.help1_ps4o.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/help.help2.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "help.help2.png"
+            }
+          },
+          "sha256": "0d8b2f87b64134e33af2a2f842d083b93eb9a7573d001f71953f45dbe536e997",
+          "rules": [
+            {
+              "pattern": "help.help2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/help.help3.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "help.help3.png"
+            }
+          },
+          "sha256": "86515b4a05eb94766c286f5ca2061ddea280a029d610f8f2ac9cc1c222c34895",
+          "rules": [
+            {
+              "pattern": "help.help3.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/opening.page1.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "opening.page1.png"
+            }
+          },
+          "sha256": "708f35ac07d3d38ca783c97f6f958166d797b56ca31b74426057ae625df3e081",
+          "rules": [
+            {
+              "pattern": "opening.page1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/opening.page2.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "opening.page2.png"
+            }
+          },
+          "sha256": "2223ace4e22fa6fffa7c4bb98bc9165ebeaae123d7363283376a714ca0ed8442",
+          "rules": [
+            {
+              "pattern": "opening.page2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/opening.page3.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "opening.page3.png"
+            }
+          },
+          "sha256": "a219f4d9650d755e579fad6ffa9b607eb1d55337283b39516d762b1483b431f6",
+          "rules": [
+            {
+              "pattern": "opening.page3.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.back.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.back.png"
+            }
+          },
+          "sha256": "bc32fa24b3418af0600a26d71cd423e93c98025ca63ff0a056742082b4c9ac5f",
+          "rules": [
+            {
+              "pattern": "sidemenu.back.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.extras.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.extras.png"
+            }
+          },
+          "sha256": "a00feece4dc6e63edb0371bf3fd0247a5f2b43733762b8e948b8611a7249a088",
+          "rules": [
+            {
+              "pattern": "sidemenu.extras.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.help.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.help.png"
+            }
+          },
+          "sha256": "0e97ab929a1c86bfb63c1307fbfdfba6adee0f406ec855662b5d02db4f19c124",
+          "rules": [
+            {
+              "pattern": "sidemenu.help.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.load.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.load.png"
+            }
+          },
+          "sha256": "b2fe1b2e93d6eca48642effed3267aea2fa5da5ce871f22b2094df17f4ff738a",
+          "rules": [
+            {
+              "pattern": "sidemenu.load.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.options.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.options.png"
+            }
+          },
+          "sha256": "fca749022e34cd522e73f71248d3cf7fc888433a35e17e2b76fda6da526a3afe",
+          "rules": [
+            {
+              "pattern": "sidemenu.options.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.profiles.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.profiles.png"
+            }
+          },
+          "sha256": "ab73961e52f9b6c2a024ccd38c1c49b2e02c7993f634eb4ec449ae4810287ee5",
+          "rules": [
+            {
+              "pattern": "sidemenu.profiles.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.save.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.save.png"
+            }
+          },
+          "sha256": "1ae99de8f2bab0b70df5dfb2efd622cb3da923038a77501f9919347c233e1c64",
+          "rules": [
+            {
+              "pattern": "sidemenu.save.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.side_buttons.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.side_buttons.png"
+            }
+          },
+          "sha256": "e7a410354209313b90346032742d16dca1c27eb154b3a137670f0347942c0ecc",
+          "rules": [
+            {
+              "pattern": "sidemenu.side_buttons.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/sidemenu.title..png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "sidemenu.title..png"
+            }
+          },
+          "sha256": "a515fb6335cb63011038a4801e9e52f40ef1c088283e43eda91dba65aff7edb9",
+          "rules": [
+            {
+              "pattern": "sidemenu.title..png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/ui-difficulty.normal.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ui-difficulty.normal.png"
+            }
+          },
+          "sha256": "701248839837e41b36d32d83d4705ec046b005393f7d49fe40b874140f9223ef",
+          "rules": [
+            {
+              "pattern": "ui-difficulty.normal.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WILL_Data/StreamingAssets/Mods/language_template/ui-difficulty.very_hard.png",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ui-difficulty.very_hard.png"
+            }
+          },
+          "sha256": "63537d05a891dbdc31029a4c5a3e7607f7edcfa5f911a4dad9ad610f7da545b5",
+          "rules": [
+            {
+              "pattern": "ui-difficulty.very_hard.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

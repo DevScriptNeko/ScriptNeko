@@ -1,0 +1,575 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Canonical character portraits",
+    "version": "3.0.0"
+  },
+  "security": [
+    {
+      "browserSession": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects/{project_id}/characters": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listCharacters",
+        "responses": {
+          "200": {
+            "description": "Canonical characters and portraits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "success",
+                    "project_id",
+                    "revision",
+                    "characters"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "characters": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "name",
+                          "gender",
+                          "desc",
+                          "aliases",
+                          "speakers",
+                          "external_refs",
+                          "portrait"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{32}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100000
+                          },
+                          "gender": {
+                            "enum": [
+                              "M",
+                              "F",
+                              "N"
+                            ]
+                          },
+                          "desc": {
+                            "type": "string",
+                            "maxLength": 100000
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "maxItems": 1000,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 512
+                            }
+                          },
+                          "speakers": {
+                            "type": "array",
+                            "maxItems": 1000,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "maxLength": 512
+                            }
+                          },
+                          "external_refs": {
+                            "type": "array",
+                            "maxItems": 100,
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "namespace",
+                                "id"
+                              ],
+                              "properties": {
+                                "namespace": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                }
+                              }
+                            }
+                          },
+                          "portrait": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "additionalProperties": false,
+                            "required": [
+                              "revision",
+                              "mime",
+                              "size",
+                              "sha256"
+                            ],
+                            "properties": {
+                              "revision": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "mime": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg",
+                                  "image/webp",
+                                  "image/gif"
+                                ]
+                              },
+                              "size": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 5242880
+                              },
+                              "sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/{character_id}/portrait": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "character_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readCharacterPortrait",
+        "responses": {
+          "200": {
+            "description": "Canonical portrait metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortraitState"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        }
+      },
+      "put": {
+        "operationId": "uploadCharacterPortrait",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "revision",
+                  "operation_id",
+                  "file"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Canonical portrait metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortraitState"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeCharacterPortrait",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "revision",
+                  "operation_id"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{16,128}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Canonical portrait metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortraitState"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/{character_id}/portrait/content": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "character_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "revision",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readCharacterPortraitContent",
+        "responses": {
+          "200": {
+            "description": "Authorized original bytes, no-store, nosniff and revision ETag",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/gif": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/characters/{character_id}/portrait/thumbnail": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "character_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "revision",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readCharacterPortraitThumbnail",
+        "responses": {
+          "200": {
+            "description": "Authorized static WebP thumbnail, at most 256 pixels per side, no upscaling, EXIF orientation applied. Original content is unchanged. Private no-store, nosniff, derivative SHA-256 ETag; revision validates the original resource.",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 invalid command, 401/403 access or CSRF, 404 missing resource, 409 stale revision or operation conflict, 413 image limits, 503 unavailable"
+          }
+        },
+        "description": "Authorized static WebP thumbnail, at most 256 pixels per side, no upscaling, EXIF orientation applied. Original content is unchanged. Private no-store, nosniff, derivative SHA-256 ETag; revision validates the original resource."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "browserSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "PortraitState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "project_id",
+          "character_id",
+          "revision",
+          "portrait"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "portrait": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "mime",
+              "size",
+              "sha256"
+            ],
+            "properties": {
+              "revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "mime": {
+                "enum": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/webp",
+                  "image/gif"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5242880
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$"
+          }
+        }
+      },
+      "Character": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "gender",
+          "desc",
+          "aliases",
+          "speakers",
+          "external_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "gender": {
+            "enum": [
+              "M",
+              "F",
+              "N"
+            ]
+          },
+          "desc": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "aliases": {
+            "type": "array",
+            "maxItems": 1000,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "speakers": {
+            "type": "array",
+            "maxItems": 1000,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          "external_refs": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "namespace",
+                "id"
+              ],
+              "properties": {
+                "namespace": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

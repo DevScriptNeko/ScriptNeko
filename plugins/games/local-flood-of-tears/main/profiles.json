@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_ons_flood_of_tears:windows-en",
+      "version": "1.0.0",
+      "name": "FLOOD OF TEARS — English",
+      "engine": "ONScripter",
+      "edition": "Windows · insani FOTSetup · English",
+      "source_locales": [
+        "en"
+      ],
+      "description": "English story with source-backed speaker labels. Use original 0.txt and arc.sar. Include icon.png.",
+      "sources": [
+        {
+          "name": "0.txt",
+          "sha256": "132b516d5207d000714624c2de5995c65782266fc1eab1c709a704032d3a426d",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "0.txt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "0.txt",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_ons_english:plain-story",
+                "version": "1.0.0",
+                "config": {
+                  "edition": "flood-of-tears"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arc.sar",
+          "sha256": "71a0cebba688a0d47da669b0a74fe1c9ceb1f4600ba8ab000a99f6941c10e079",
+          "archive": {
+            "codec_id": "vn_ponscripter:sar",
+            "version": "1.0.0",
+            "config": {
+              "variant": "plain-sar-raw-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.bmp",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "bmp"
+                }
+              }
+            },
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "icon.png",
+          "sha256": "1184c4ad820c4433320c302b20ecaefbde5d54bcdfb3c252c9eaddb58eabd42d",
+          "archive": {
+            "codec_id": "vn_ponscripter:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "icon.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "icon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

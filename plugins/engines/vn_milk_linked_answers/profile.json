@@ -1,0 +1,445 @@
+{
+  "profile_id": "vn_milk_linked_answers:steam-windows-en-linked-input",
+  "version": "2.3.0",
+  "name": "Milk inside a bag of milk inside a bag of milk — English native dialogue, UI and images — optional linked input aliases",
+  "engine": "RenPy 7.4.5.1648; inert RPC2 literals and native RPA3",
+  "edition": "Steam Windows app 1392820; exact SHA-256 local source edition",
+  "description": "Verified native import, edit, export and fresh read for the selected English story and shared UI. Includes inventoried game images. Original character identifiers are preserved, including unnamed speakers. Adds four localized aliases to the third playable question. Optional target-authored aliases for all three active questions. Writes four first-to-second-question links as inseparable pairs.",
+  "sources": [
+    {
+      "name": "game/archive.rpa",
+      "sha256": "7178381cf0098350148c7897c2dd773a0efc1df9b0e9f76030834887a2057246",
+      "archive": {
+        "codec_id": "vn_renpy_container:rpa3-py2",
+        "version": "1.0.0",
+        "config": {
+          "variant": "rpa-3.0-python2-single-segment-v1"
+        }
+      },
+      "rules": [
+        {
+          "pattern": "*.png",
+          "kind": "image",
+          "codec": {
+            "codec_id": "vn_renpy_container:raster",
+            "version": "1.0.0",
+            "config": {
+              "format": "png"
+            }
+          }
+        },
+        {
+          "pattern": "icon.ico",
+          "kind": "image",
+          "codec": {
+            "codec_id": "vn_renpy_container:ico-dib32",
+            "version": "1.0.0",
+            "config": {
+              "variant": "ico-dib32-alpha-zero-mask-xor-size-v2"
+            }
+          }
+        },
+        {
+          "pattern": "screens.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "ui-only"
+            }
+          }
+        },
+        {
+          "pattern": "tl/english/bad.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "all"
+            }
+          }
+        },
+        {
+          "pattern": "tl/None/common.rpymc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "ui-only",
+              "exclude_keys": [
+                "ui-string-000000",
+                "ui-string-000001",
+                "ui-string-000002",
+                "ui-string-000003",
+                "ui-string-000004",
+                "ui-string-000005",
+                "ui-string-000006",
+                "ui-string-000007",
+                "ui-string-000008",
+                "ui-string-000009",
+                "ui-string-000010",
+                "ui-string-000011",
+                "ui-string-000012",
+                "ui-string-000013",
+                "ui-string-000014",
+                "ui-string-000015",
+                "ui-string-000016",
+                "ui-string-000017",
+                "ui-string-000018",
+                "ui-string-000019",
+                "ui-string-000020",
+                "ui-string-000021",
+                "ui-string-000022",
+                "ui-string-000023",
+                "ui-string-000024",
+                "ui-string-000025",
+                "ui-string-000026",
+                "ui-string-000027",
+                "ui-string-000028",
+                "ui-string-000029",
+                "ui-string-000030",
+                "ui-string-000031",
+                "ui-string-000032",
+                "ui-string-000033",
+                "ui-string-000034",
+                "ui-string-000035",
+                "ui-string-000036",
+                "ui-string-000037",
+                "ui-string-000038",
+                "ui-string-000039",
+                "ui-string-000040",
+                "ui-string-000041",
+                "ui-string-000042",
+                "ui-string-000043",
+                "ui-string-000044",
+                "ui-string-000045",
+                "ui-string-000046",
+                "ui-string-000047",
+                "ui-string-000048",
+                "ui-string-000049",
+                "ui-string-000050",
+                "ui-string-000051",
+                "ui-string-000052",
+                "ui-string-000053",
+                "ui-string-000054",
+                "ui-string-000055",
+                "ui-string-000056",
+                "ui-string-000057",
+                "ui-string-000058",
+                "ui-string-000059",
+                "ui-string-000060",
+                "ui-string-000061",
+                "ui-string-000062",
+                "ui-string-000063",
+                "ui-string-000064",
+                "ui-string-000065",
+                "ui-string-000066",
+                "ui-string-000067",
+                "ui-string-000068",
+                "ui-string-000069",
+                "ui-string-000070",
+                "ui-string-000071",
+                "ui-string-000072",
+                "ui-string-000073",
+                "ui-string-000074",
+                "ui-string-000075",
+                "ui-string-000076",
+                "ui-string-000077",
+                "ui-string-000078",
+                "ui-string-000079",
+                "ui-string-000080",
+                "ui-string-000081",
+                "ui-string-000082",
+                "ui-string-000083",
+                "ui-string-000084",
+                "ui-string-000085",
+                "ui-string-000086",
+                "ui-string-000087",
+                "ui-string-000088",
+                "ui-string-000089",
+                "ui-string-000090",
+                "ui-string-000091",
+                "ui-string-000092",
+                "ui-string-000093",
+                "ui-string-000094",
+                "ui-string-000095",
+                "ui-string-000096",
+                "ui-string-000097",
+                "ui-string-000098",
+                "ui-string-000099",
+                "ui-string-000100",
+                "ui-string-000101",
+                "ui-string-000102",
+                "ui-string-000103",
+                "ui-string-000104",
+                "ui-string-000105",
+                "ui-string-000106",
+                "ui-string-000107",
+                "ui-string-000108",
+                "ui-string-000109",
+                "ui-string-000110",
+                "ui-string-000111",
+                "ui-string-000112",
+                "ui-string-000113",
+                "ui-string-000114",
+                "ui-string-000115",
+                "ui-string-000116",
+                "ui-string-000117",
+                "ui-string-000118",
+                "ui-string-000119",
+                "ui-string-000120",
+                "ui-string-000121",
+                "ui-string-000122",
+                "ui-string-000123",
+                "ui-string-000124",
+                "ui-string-000125",
+                "ui-string-000126",
+                "ui-string-000127",
+                "ui-string-000128",
+                "ui-string-000129",
+                "ui-string-000130",
+                "ui-string-000131",
+                "ui-string-000132",
+                "ui-string-000133",
+                "ui-string-000134",
+                "ui-string-000135",
+                "ui-string-000136",
+                "ui-string-000137",
+                "ui-string-000138",
+                "ui-string-000139",
+                "ui-string-000140",
+                "ui-string-000141",
+                "ui-string-000142",
+                "ui-string-000143",
+                "ui-string-000144",
+                "ui-string-000145",
+                "ui-string-000146",
+                "ui-string-000147",
+                "ui-string-000148",
+                "ui-string-000149",
+                "ui-string-000150",
+                "ui-string-000151",
+                "ui-string-000152",
+                "ui-string-000153",
+                "ui-string-000154",
+                "ui-string-000155",
+                "ui-string-000156",
+                "ui-string-000157",
+                "ui-string-000159",
+                "ui-string-000160",
+                "ui-string-000161",
+                "ui-string-000162",
+                "ui-string-000163",
+                "ui-string-000164",
+                "ui-string-000165",
+                "ui-string-000166",
+                "ui-string-000167",
+                "ui-string-000169",
+                "ui-string-000170",
+                "ui-string-000171",
+                "ui-string-000172",
+                "ui-string-000173",
+                "ui-string-000174",
+                "ui-string-000175",
+                "ui-string-000176",
+                "ui-string-000177",
+                "ui-string-000178",
+                "ui-string-000179",
+                "ui-string-000180",
+                "ui-string-000181",
+                "ui-string-000182",
+                "ui-string-000183",
+                "ui-string-000184",
+                "ui-string-000185",
+                "ui-string-000186",
+                "ui-string-000187",
+                "ui-string-000188",
+                "ui-string-000189",
+                "ui-string-000190",
+                "ui-string-000191",
+                "ui-string-000192",
+                "ui-string-000193",
+                "ui-string-000194",
+                "ui-string-000195",
+                "ui-string-000196",
+                "ui-string-000197",
+                "ui-string-000198",
+                "ui-string-000199",
+                "ui-string-000200",
+                "ui-string-000201",
+                "ui-string-000202",
+                "ui-string-000203",
+                "ui-string-000204",
+                "ui-string-000205",
+                "ui-string-000206",
+                "ui-string-000207",
+                "ui-string-000208",
+                "ui-string-000209",
+                "ui-string-000210",
+                "ui-string-000211",
+                "ui-string-000212",
+                "ui-string-000213",
+                "ui-string-000214",
+                "ui-string-000215",
+                "ui-string-000216",
+                "ui-string-000217",
+                "ui-string-000218",
+                "ui-string-000219",
+                "ui-string-000220",
+                "ui-string-000221",
+                "ui-string-000222",
+                "ui-string-000223",
+                "ui-string-000224",
+                "ui-string-000225",
+                "ui-string-000226",
+                "ui-string-000227",
+                "ui-string-000228",
+                "ui-string-000229",
+                "ui-string-000230",
+                "ui-string-000231",
+                "ui-string-000232",
+                "ui-string-000233",
+                "ui-string-000234",
+                "ui-string-000235",
+                "ui-string-000236",
+                "ui-string-000237",
+                "ui-string-000238",
+                "ui-string-000239",
+                "ui-string-000240",
+                "ui-string-000241",
+                "ui-string-000242",
+                "ui-string-000243",
+                "ui-string-000244",
+                "ui-string-000245",
+                "ui-string-000246",
+                "ui-string-000247",
+                "ui-string-000248",
+                "ui-string-000249",
+                "ui-string-000250",
+                "ui-string-000251",
+                "ui-string-000252",
+                "ui-string-000255",
+                "ui-string-000256",
+                "ui-string-000257",
+                "ui-string-000258",
+                "ui-string-000259",
+                "ui-string-000260",
+                "ui-string-000261",
+                "ui-string-000262",
+                "ui-string-000263",
+                "ui-string-000264",
+                "ui-string-000265",
+                "ui-string-000266",
+                "ui-string-000267"
+              ]
+            }
+          }
+        },
+        {
+          "pattern": "check.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "all"
+            }
+          }
+        },
+        {
+          "pattern": "tl/english/common.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "all"
+            }
+          }
+        },
+        {
+          "pattern": "tl/english/options.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_renpy_container:rpyc-display-text",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpyc-7.4.5.1648-unlocked-literals-menu-selfref-v2",
+              "projection": "all"
+            }
+          }
+        },
+        {
+          "pattern": "bad.rpyc",
+          "kind": "dialogue",
+          "codec": {
+            "codec_id": "vn_milk_linked_answers:linked-input",
+            "version": "1.0.0",
+            "config": {
+              "variant": "steam-1392820-active-linked-input-v1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "game/images/kaf.png",
+      "sha256": "3577ffe31b3c4f4d5ffe7b4ccc10516a505983fc0659a541fa95f432fb960f10",
+      "archive": {
+        "codec_id": "vn_renpy_container:loose",
+        "version": "1.0.0",
+        "config": {
+          "member_name": "game/images/kaf.png"
+        }
+      },
+      "rules": [
+        {
+          "pattern": "game/images/kaf.png",
+          "kind": "image",
+          "codec": {
+            "codec_id": "vn_renpy_container:raster",
+            "version": "1.0.0",
+            "config": {
+              "format": "png"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "icon.png",
+      "sha256": "55e7a08fbaa601dc9fb114eb7c20273de78b6253148ae888ddec26f69888cbf3",
+      "archive": {
+        "codec_id": "vn_renpy_container:loose",
+        "version": "1.0.0",
+        "config": {
+          "member_name": "icon.png"
+        }
+      },
+      "rules": [
+        {
+          "pattern": "icon.png",
+          "kind": "image",
+          "codec": {
+            "codec_id": "vn_renpy_container:raster",
+            "version": "1.0.0",
+            "config": {
+              "format": "png"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "source_locales": [
+    "en"
+  ]
+}

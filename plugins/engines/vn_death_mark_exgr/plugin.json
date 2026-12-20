@@ -1,0 +1,36 @@
+{
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "enabled_by_default": false,
+  "version": "1.4.0",
+  "id": "vn_death_mark_exgr",
+  "name": "Death Mark EXGr graphics",
+  "description": "Local EXP engine EXGr indexed and true-color image transport for one exact Windows native format.",
+  "entrypoint": "plugin.py",
+  "capabilities": [
+    "archive_codecs",
+    "image_codecs",
+    "package_codecs"
+  ],
+  "archive_codecs": [
+    "vn_death_mark_exgr:source-zip",
+    "vn_death_mark_exgr:pixel-source-zip",
+    "vn_death_mark_exgr:loose-exgr",
+    "vn_death_mark_exgr:exf1-selected-alpha",
+    "vn_death_mark_exgr:palette-rgb-zip"
+  ],
+  "image_codecs": [
+    "vn_death_mark_exgr:indexed8-topdown-bmp",
+    "vn_death_mark_exgr:bgra32",
+    "vn_death_mark_exgr:ui-dds",
+    "vn_death_mark_exgr:exf1-mask",
+    "vn_death_mark_exgr:palette-rgb"
+  ],
+  "settings": {},
+  "package_codecs": [
+    "vn_death_mark_exgr:ypac-animation-zip",
+    "vn_death_mark_exgr:ypac-ui",
+    "vn_death_mark_exgr:ypac-portraits",
+    "vn_death_mark_exgr:palette-rgb-ypac"
+  ]
+}

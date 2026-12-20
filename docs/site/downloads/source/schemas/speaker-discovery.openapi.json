@@ -1,0 +1,77 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Read-only project source speaker discovery", "version": "1.0.0"},
+  "paths": {
+    "/api/v1/projects/{project_id}/speaker-discovery": {
+      "parameters": [{"name": "project_id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+      "post": {
+        "operationId": "discoverSourceSpeakers",
+        "description": "Current administrator session, CSRF and same-origin required. Reads uploaded source bytes with the selected saved format recipes, without assigning recipes, registering documents, indexing dialogue or calling metadata providers. Configuration and source/recipe snapshots are rechecked. No query parameters. Empty speaker is explicit narration; null source speakers are counted as unknown and never merged with narration. Multiple matching recipes are reported per file instead of silently selected.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DiscoveryRequest"}}}},
+        "responses": {
+          "200": {"description": "Bounded read-only inventory with explicit per-file parsing failures", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DiscoveryResponse"}}}},
+          "default": {"description": "400 malformed request/unknown recipe; 401/403 current administrator/CSRF/origin denied; 404 project missing; 409 configuration/source/recipe changed; 413 request exceeds 256 KiB, source exceeds 5000 files / 64 MiB each / 512 MiB total, inventory exceeds 10000 speakers / 1000000 dialogues / 2 MiB response; 503 storage/database unavailable or both discovery slots busy.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Failure"}}}}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "RecipeNames": {"type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+      "DiscoveryRequest": {
+        "type": "object", "additionalProperties": false, "required": ["recipe_names", "expected_revision"],
+        "properties": {
+          "recipe_names": {"$ref": "#/components/schemas/RecipeNames"},
+          "expected_revision": {"$ref": "#/components/schemas/Revision"},
+          "expected_source_revision": {"$ref": "#/components/schemas/Revision"}
+        }
+      },
+      "Sample": {
+        "type": "object", "additionalProperties": false, "required": ["file_key", "source"],
+        "properties": {"file_key": {"type": "string", "minLength": 1}, "source": {"type": "string", "maxLength": 180}}
+      },
+      "DiscoveredSpeaker": {
+        "type": "object", "additionalProperties": false, "required": ["id", "speaker", "count", "file_count", "samples"],
+        "properties": {
+          "id": {"$ref": "#/components/schemas/Revision"}, "speaker": {"type": "string", "maxLength": 512},
+          "count": {"type": "integer", "minimum": 1, "maximum": 1000000},
+          "file_count": {"type": "integer", "minimum": 1, "maximum": 5000},
+          "samples": {"type": "array", "maxItems": 3, "items": {"$ref": "#/components/schemas/Sample"}}
+        }
+      },
+      "DiscoveredFile": {
+        "type": "object", "additionalProperties": false, "required": ["file_key", "status", "recipe_name", "count"],
+        "properties": {
+          "file_key": {"type": "string", "minLength": 1}, "status": {"enum": ["parsed", "error"]},
+          "recipe_name": {"type": ["string", "null"]}, "count": {"type": "integer", "minimum": 0, "maximum": 100000},
+          "code": {"type": "string"}, "recipes": {"$ref": "#/components/schemas/RecipeNames"}
+        }
+      },
+      "Summary": {
+        "type": "object", "additionalProperties": false,
+        "required": ["files_total", "files_parsed", "files_failed", "dialogues_total", "unknown_speaker_dialogues"],
+        "properties": {
+          "files_total": {"type": "integer", "minimum": 0, "maximum": 5000},
+          "files_parsed": {"type": "integer", "minimum": 0, "maximum": 5000},
+          "files_failed": {"type": "integer", "minimum": 0, "maximum": 5000},
+          "dialogues_total": {"type": "integer", "minimum": 0, "maximum": 1000000},
+          "unknown_speaker_dialogues": {"type": "integer", "minimum": 0, "maximum": 1000000}
+        }
+      },
+      "DiscoveryResponse": {
+        "type": "object", "additionalProperties": false,
+        "required": ["success", "project_id", "configuration_revision", "source_revision", "recipe_names", "speakers", "files", "summary"],
+        "properties": {
+          "success": {"const": true}, "project_id": {"type": "string", "minLength": 1},
+          "configuration_revision": {"$ref": "#/components/schemas/Revision"}, "source_revision": {"$ref": "#/components/schemas/Revision"},
+          "recipe_names": {"$ref": "#/components/schemas/RecipeNames"},
+          "speakers": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/components/schemas/DiscoveredSpeaker"}},
+          "files": {"type": "array", "maxItems": 5000, "items": {"$ref": "#/components/schemas/DiscoveredFile"}},
+          "summary": {"$ref": "#/components/schemas/Summary"}
+        }
+      },
+      "Failure": {"type": "object", "required": ["success", "code", "error"], "properties": {"success": {"const": false}, "code": {"type": "string"}, "error": {"type": "string"}}}
+    }
+  }
+}

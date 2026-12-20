@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_fault_two_combined:windows-exact-combined-v1",
+      "version": "1.0.0",
+      "name": "fault - milestone two side:above — Japanese base, selected dialogue and graphics (legacy subset)",
+      "engine": "Locally observed fault 6.99.13; exact build unverified; RPA3 protocol2; PNG/JPEG",
+      "edition": "Exact local Windows sources; store and runtime unverified",
+      "description": "Exact hashes select 2381 admitted PNG/JPEG graphics and 2 scenario members with 3960 editable units. Other scenarios, graphic formats and generated text are excluded. JPEG requires exact representability. Runtime, font and game integrity checks are unverified; backups are essential. No game assets are included. Japanese base; source language is not enforced by this legacy profile.",
+      "sources": [
+        {
+          "name": "game/9i.rpa",
+          "sha256": "5bffb3ca2621a2b4965f00e2232c28e3a33707244fa7e0e8340879a878c95efc",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/aero.rpa",
+          "sha256": "06a6cb2387e3d2629cac6913f641ce2948916dbb2586aa6fdb842f6e3901de44",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/archive.rpa",
+          "sha256": "e63f5b352b39b816b8cae6318ec7a4e5c9a7f6ca0706dcaa126689ed908b9c2b",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              },
+              "excludes": [
+                "images/bg/bg_000.png"
+              ]
+            },
+            {
+              "pattern": "chap1_theregalninth.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chap2_firstworldorder.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-fault-6.99.13-observed-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

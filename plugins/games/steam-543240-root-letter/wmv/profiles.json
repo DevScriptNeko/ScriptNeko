@@ -1,0 +1,3113 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_root_letter_wmv:steam-windows-en-prepared-v1",
+      "version": "1.0.0",
+      "vndb_id": "v18644",
+      "name": "Root Letter — English with prepared movie slots",
+      "engine": "Unity 5.3.6p4 native resources and BINL text tables",
+      "edition": "Exact local Windows Steam 543240 English sources",
+      "description": "Exact Root Letter 1.8 dialogue and graphics with three optional prepared WMV carriers.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "RootLetter_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-serialized-ui-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "resources"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/resources.assets",
+              "sha256": "a0c70aa19ee9b26e76e878d79c85b6c074313b5fbba0ab3a829fdcc1489b6030"
+            },
+            {
+              "name": "RootLetter_Data/resources.assets.resS",
+              "sha256": "ab412d30f163ec2e3bcf54c279593acdb6469fdccfbe954b15c7176b04ac1c30"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "dialogue/*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-binline",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-binl-utf8-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.staffroll",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-staffroll",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-staffroll-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.subtitle",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-movie-subtitle",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.strl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ui-strl",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-ui-strl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerycaption",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.scriptdb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-script-db",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-script-display-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.coldb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-column-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-inventory-maxmode-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerybinl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-scenarios",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-scenario-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.areadb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-area-chara",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-area-and-topic-columns-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerytitles",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-titles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-guide-bgm-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.uiplaceholder",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ime-placeholder",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-unity53-pc-ime-placeholder-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets1.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets1"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets1.assets",
+              "sha256": "48c0a6743f48f0c0bbd45b58664869f457bf1e210733c4951a6f4deff92ea5d0"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets1.assets.resS",
+              "sha256": "34ba52865c57290f5c159082cc5bf3d971514cf56d3ec8e275c62f72dc956f19"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets2.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets2"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets2.assets",
+              "sha256": "1a8ecc8b6faf4295b3c5498ec7904352d6ae9157e0d4a04a7d39d1c18f97b01f"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets2.assets.resS",
+              "sha256": "97ab3a76c78346ea1e97b6199948f6c1b40933ae228d65976ad535bc5516b20e"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets3.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets3"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets3.assets",
+              "sha256": "60404374e6ac0b8047b3d887152610293298cb21a7e9418db55e0b0812864a21"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets3.assets.resS",
+              "sha256": "a379d3b5d3ae29f58ac90b202e3c2276cbeb2e6e7e4a848d897ffed41272f323"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets4.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets4"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets4.assets",
+              "sha256": "25f81f3b784d2c4f6634f9d07fb77f727d96ec661b59d46f21b373309d2e6b27"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets4.assets.resS",
+              "sha256": "c5a463cb22ed288f2db9c25a9bc9de5383abfdd3de2fd9f7b5b3977c07deef33"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets5.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets5"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets5.assets",
+              "sha256": "6615c6d730f3da4049b82f173acb48a4f93d5e16b9f1975ce26641d9f87b6f38"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets5.assets.resS",
+              "sha256": "543d9a2730261ea05438582e039b65e3c8ae0bb50f21e69f37dfaa350bf2e814"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/001_chapter.wmv",
+          "sha256": "a1b2e0deafa3b7fe04d3c2e764b416b9158a1549b708c9df2d3047efd5ca29ff",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "001_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "001_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/OP_MOVIE_1.wmv",
+          "sha256": "bce7f4f4be563f4178e26e0a51ccaf577ffa12c2387f45de32edef6cea8118c6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OP_MOVIE_1.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OP_MOVIE_1.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_true.wmv",
+          "sha256": "1c31db22f6598cc5c337e6f2e43be9e4d114ba211fb208e04fa0eda6841c65b2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_true.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_true.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_root_letter_wmv:steam-windows-en-prepared-v2",
+      "version": "1.1.0",
+      "vndb_id": "v18644",
+      "name": "Root Letter — English with 26 prepared movie slots",
+      "engine": "Unity 5.3.6p4 native resources and BINL text tables",
+      "edition": "Exact local Windows Steam 543240 English sources",
+      "description": "Exact Root Letter English Steam sources with individually proven WMV2 editing ranges.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "RootLetter_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-serialized-ui-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "resources"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/resources.assets",
+              "sha256": "a0c70aa19ee9b26e76e878d79c85b6c074313b5fbba0ab3a829fdcc1489b6030"
+            },
+            {
+              "name": "RootLetter_Data/resources.assets.resS",
+              "sha256": "ab412d30f163ec2e3bcf54c279593acdb6469fdccfbe954b15c7176b04ac1c30"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "dialogue/*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-binline",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-binl-utf8-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.staffroll",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-staffroll",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-staffroll-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.subtitle",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-movie-subtitle",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.strl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ui-strl",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-ui-strl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerycaption",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.scriptdb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-script-db",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-script-display-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.coldb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-column-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-inventory-maxmode-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerybinl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-scenarios",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-scenario-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.areadb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-area-chara",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-area-and-topic-columns-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerytitles",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-titles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-guide-bgm-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.uiplaceholder",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ime-placeholder",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-unity53-pc-ime-placeholder-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets1.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets1"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets1.assets",
+              "sha256": "48c0a6743f48f0c0bbd45b58664869f457bf1e210733c4951a6f4deff92ea5d0"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets1.assets.resS",
+              "sha256": "34ba52865c57290f5c159082cc5bf3d971514cf56d3ec8e275c62f72dc956f19"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets2.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets2"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets2.assets",
+              "sha256": "1a8ecc8b6faf4295b3c5498ec7904352d6ae9157e0d4a04a7d39d1c18f97b01f"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets2.assets.resS",
+              "sha256": "97ab3a76c78346ea1e97b6199948f6c1b40933ae228d65976ad535bc5516b20e"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets3.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets3"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets3.assets",
+              "sha256": "60404374e6ac0b8047b3d887152610293298cb21a7e9418db55e0b0812864a21"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets3.assets.resS",
+              "sha256": "a379d3b5d3ae29f58ac90b202e3c2276cbeb2e6e7e4a848d897ffed41272f323"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets4.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets4"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets4.assets",
+              "sha256": "25f81f3b784d2c4f6634f9d07fb77f727d96ec661b59d46f21b373309d2e6b27"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets4.assets.resS",
+              "sha256": "c5a463cb22ed288f2db9c25a9bc9de5383abfdd3de2fd9f7b5b3977c07deef33"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets5.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets5"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets5.assets",
+              "sha256": "6615c6d730f3da4049b82f173acb48a4f93d5e16b9f1975ce26641d9f87b6f38"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets5.assets.resS",
+              "sha256": "543d9a2730261ea05438582e039b65e3c8ae0bb50f21e69f37dfaa350bf2e814"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/001_chapter.wmv",
+          "sha256": "a1b2e0deafa3b7fe04d3c2e764b416b9158a1549b708c9df2d3047efd5ca29ff",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "001_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "001_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/002_chapter.wmv",
+          "sha256": "07b1d5ad354147a933c0e171b87e0b665940e5394b4f5166d72e3905344d9245",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "002_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "002_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/003_chapter.wmv",
+          "sha256": "89b57a40c2c932e07201490c84beebcb2c2033004ec128dc72c2758f570d1b2f",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "003_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "003_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/004_chapter.wmv",
+          "sha256": "d10a57f9dec24781372839e05507bf9424a455e543e70aa89b73747ea998ad28",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "004_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "004_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/005_chapter.wmv",
+          "sha256": "626e195c27c8e3dcb4f27e3880a9a41128a4aa1e9f4715afa1e2a654859210f7",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "005_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "005_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/006_chapter.wmv",
+          "sha256": "6e2daf682bfbb5035a0d49cd65088494553741e603033066217f94e2c59ccbc3",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "006_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "006_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/007_chapter.wmv",
+          "sha256": "7e2347f0342fed0ed5795a520f0911832359c2358bd2ec7f812d988f72dd7927",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "007_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "007_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/008_chapter.wmv",
+          "sha256": "dc409ab13ae090c41d1204947340692dc3b33998db4017e91ea9911bd1f5d4a0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "008_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "008_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/009_chapter.wmv",
+          "sha256": "b38a937d41abb1ab6e799eaa8f4d149f34354271f08c4d0fcbf6399b60cfb1f8",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "009_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "009_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/010_chapter.wmv",
+          "sha256": "a83210b2cb07464bd92e3c83a4b3d43a72345847945a7872155e946f615927b6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "010_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "010_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/011_chapter.wmv",
+          "sha256": "7b7709a94804542247a876ec8c15e43528701738810ccd465798b59145682c42",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "011_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "011_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/012_chapter.wmv",
+          "sha256": "02d5f791424458cb88c4de3a29dccaa37f0ad233bdee5124aa615eafe1b6918b",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "012_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "012_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/013_chapter.wmv",
+          "sha256": "8af1a11a9d699a3ceeb81f49b385c48624801f20c88c58581897d48df98fca38",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "013_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "013_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/014_chapter.wmv",
+          "sha256": "a90bb9f1ae0bafb0c6f1147538b22b6baa2beabb81c8df41e36e617d52fc4679",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "014_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "014_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/015_chapter.wmv",
+          "sha256": "dcca40df5bff7b8fa5308363b267afced41f0d84f35f4ba539607655472486d0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "015_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "015_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/016_chapter.wmv",
+          "sha256": "84b7910984099da7cb119869d1f0e38798157e14aa3fa14f9dbc481d96c0242c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "016_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "016_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/017_chapter.wmv",
+          "sha256": "1ca094891c71ef09bcca0657fc6e6872173828168f38d435ea3a9d5f2f6b04f2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "017_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "017_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/018_chapter.wmv",
+          "sha256": "dd7eb1611a8c3c02ad6f1bcd3f8bd53dfbff4c9c21ea54e79d76a2def642d270",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "018_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "018_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/019_chapter.wmv",
+          "sha256": "aa6e6af02fefb742c641a63286b9d8cd55c68bbe1a75f5de2a45479adefd1fac",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "019_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "019_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/020_chapter.wmv",
+          "sha256": "12ac89dabee9f288ffcefe56a39c152f0aa5c0002f644d551a0b5666a9086485",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "020_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "020_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/021_chapter.wmv",
+          "sha256": "fd57c5bb837c9b976b51b13237ae82341c145a5ede6a1b3d617f92e7a0e3e975",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "021_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "021_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_normal.wmv",
+          "sha256": "fe869eebec117e1e1c51f63fa636726109d75199357bf4433adc39ae2a9e9672",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_normal.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_normal.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_true.wmv",
+          "sha256": "1c31db22f6598cc5c337e6f2e43be9e4d114ba211fb208e04fa0eda6841c65b2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_true.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_true.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/OP_MOVIE_1.wmv",
+          "sha256": "bce7f4f4be563f4178e26e0a51ccaf577ffa12c2387f45de32edef6cea8118c6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OP_MOVIE_1.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OP_MOVIE_1.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_003.wmv",
+          "sha256": "0b653e7972772247c0446264dadd0d64575f05b14dd4e4694d45219364111d6c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_003.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_003.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_001.wmv",
+          "sha256": "61ab26c49eed74fd2d8604c5a521726fe3f7e80fce9ad985d6d6aedf8c8837eb",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_001.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_001.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_root_letter_wmv:steam-windows-en-prepared-v3",
+      "version": "1.2.0",
+      "vndb_id": "v18644",
+      "name": "Root Letter — English with 37 prepared movie slots",
+      "engine": "Unity 5.3.6p4 native resources and BINL text tables",
+      "edition": "Exact local Windows Steam 543240 English sources",
+      "description": "Exact English Steam dialogue, graphics and all 37 proven ASF carriers.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "RootLetter_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-serialized-ui-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "resources"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/resources.assets",
+              "sha256": "a0c70aa19ee9b26e76e878d79c85b6c074313b5fbba0ab3a829fdcc1489b6030"
+            },
+            {
+              "name": "RootLetter_Data/resources.assets.resS",
+              "sha256": "ab412d30f163ec2e3bcf54c279593acdb6469fdccfbe954b15c7176b04ac1c30"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "dialogue/*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-binline",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-binl-utf8-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.staffroll",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-staffroll",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-staffroll-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.subtitle",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-movie-subtitle",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.strl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ui-strl",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-ui-strl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerycaption",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.scriptdb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-script-db",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-script-display-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.coldb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-column-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-inventory-maxmode-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerybinl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-scenarios",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-scenario-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.areadb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-area-chara",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-area-and-topic-columns-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerytitles",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-titles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-guide-bgm-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.uiplaceholder",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ime-placeholder",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-unity53-pc-ime-placeholder-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets1.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets1"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets1.assets",
+              "sha256": "48c0a6743f48f0c0bbd45b58664869f457bf1e210733c4951a6f4deff92ea5d0"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets1.assets.resS",
+              "sha256": "34ba52865c57290f5c159082cc5bf3d971514cf56d3ec8e275c62f72dc956f19"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets2.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets2"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets2.assets",
+              "sha256": "1a8ecc8b6faf4295b3c5498ec7904352d6ae9157e0d4a04a7d39d1c18f97b01f"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets2.assets.resS",
+              "sha256": "97ab3a76c78346ea1e97b6199948f6c1b40933ae228d65976ad535bc5516b20e"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets3.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets3"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets3.assets",
+              "sha256": "60404374e6ac0b8047b3d887152610293298cb21a7e9418db55e0b0812864a21"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets3.assets.resS",
+              "sha256": "a379d3b5d3ae29f58ac90b202e3c2276cbeb2e6e7e4a848d897ffed41272f323"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets4.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets4"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets4.assets",
+              "sha256": "25f81f3b784d2c4f6634f9d07fb77f727d96ec661b59d46f21b373309d2e6b27"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets4.assets.resS",
+              "sha256": "c5a463cb22ed288f2db9c25a9bc9de5383abfdd3de2fd9f7b5b3977c07deef33"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets5.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets5"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets5.assets",
+              "sha256": "6615c6d730f3da4049b82f173acb48a4f93d5e16b9f1975ce26641d9f87b6f38"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets5.assets.resS",
+              "sha256": "543d9a2730261ea05438582e039b65e3c8ae0bb50f21e69f37dfaa350bf2e814"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/001_chapter.wmv",
+          "sha256": "a1b2e0deafa3b7fe04d3c2e764b416b9158a1549b708c9df2d3047efd5ca29ff",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "001_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "001_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/002_chapter.wmv",
+          "sha256": "07b1d5ad354147a933c0e171b87e0b665940e5394b4f5166d72e3905344d9245",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "002_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "002_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/003_chapter.wmv",
+          "sha256": "89b57a40c2c932e07201490c84beebcb2c2033004ec128dc72c2758f570d1b2f",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "003_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "003_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/004_chapter.wmv",
+          "sha256": "d10a57f9dec24781372839e05507bf9424a455e543e70aa89b73747ea998ad28",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "004_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "004_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/005_chapter.wmv",
+          "sha256": "626e195c27c8e3dcb4f27e3880a9a41128a4aa1e9f4715afa1e2a654859210f7",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "005_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "005_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/006_chapter.wmv",
+          "sha256": "6e2daf682bfbb5035a0d49cd65088494553741e603033066217f94e2c59ccbc3",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "006_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "006_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/007_chapter.wmv",
+          "sha256": "7e2347f0342fed0ed5795a520f0911832359c2358bd2ec7f812d988f72dd7927",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "007_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "007_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/008_chapter.wmv",
+          "sha256": "dc409ab13ae090c41d1204947340692dc3b33998db4017e91ea9911bd1f5d4a0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "008_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "008_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/009_chapter.wmv",
+          "sha256": "b38a937d41abb1ab6e799eaa8f4d149f34354271f08c4d0fcbf6399b60cfb1f8",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "009_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "009_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/010_chapter.wmv",
+          "sha256": "a83210b2cb07464bd92e3c83a4b3d43a72345847945a7872155e946f615927b6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "010_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "010_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/011_chapter.wmv",
+          "sha256": "7b7709a94804542247a876ec8c15e43528701738810ccd465798b59145682c42",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "011_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "011_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/012_chapter.wmv",
+          "sha256": "02d5f791424458cb88c4de3a29dccaa37f0ad233bdee5124aa615eafe1b6918b",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "012_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "012_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/013_chapter.wmv",
+          "sha256": "8af1a11a9d699a3ceeb81f49b385c48624801f20c88c58581897d48df98fca38",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "013_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "013_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/014_chapter.wmv",
+          "sha256": "a90bb9f1ae0bafb0c6f1147538b22b6baa2beabb81c8df41e36e617d52fc4679",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "014_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "014_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/015_chapter.wmv",
+          "sha256": "dcca40df5bff7b8fa5308363b267afced41f0d84f35f4ba539607655472486d0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "015_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "015_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/016_chapter.wmv",
+          "sha256": "84b7910984099da7cb119869d1f0e38798157e14aa3fa14f9dbc481d96c0242c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "016_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "016_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/017_chapter.wmv",
+          "sha256": "1ca094891c71ef09bcca0657fc6e6872173828168f38d435ea3a9d5f2f6b04f2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "017_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "017_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/018_chapter.wmv",
+          "sha256": "dd7eb1611a8c3c02ad6f1bcd3f8bd53dfbff4c9c21ea54e79d76a2def642d270",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "018_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "018_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/019_chapter.wmv",
+          "sha256": "aa6e6af02fefb742c641a63286b9d8cd55c68bbe1a75f5de2a45479adefd1fac",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "019_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "019_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/020_chapter.wmv",
+          "sha256": "12ac89dabee9f288ffcefe56a39c152f0aa5c0002f644d551a0b5666a9086485",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "020_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "020_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/021_chapter.wmv",
+          "sha256": "fd57c5bb837c9b976b51b13237ae82341c145a5ede6a1b3d617f92e7a0e3e975",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "021_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "021_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/OP_MOVIE_1.wmv",
+          "sha256": "bce7f4f4be563f4178e26e0a51ccaf577ffa12c2387f45de32edef6cea8118c6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OP_MOVIE_1.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OP_MOVIE_1.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_001.wmv",
+          "sha256": "61ab26c49eed74fd2d8604c5a521726fe3f7e80fce9ad985d6d6aedf8c8837eb",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_001.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_001.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_002.wmv",
+          "sha256": "404329761b54c058c427809c7bae5ef9c47282fe31ec14fb94e9b51bbe8976dd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_002.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_002.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_003.wmv",
+          "sha256": "009148c332c0dc1e5ccf85881a6d4c5f018131758f09e47925b626b6a18eb060",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_003.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_003.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_004.wmv",
+          "sha256": "f8d3a3881e98b0ce6c937fb206e28ea5c3d518ae45141390905518fa01f60c57",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_004.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_004.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_005.wmv",
+          "sha256": "abd07017c2306287c1724ccd0e54f33112aafa682173e7b28603c9e0e44299cd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_005.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_005.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_006.wmv",
+          "sha256": "f68cdd3cbf78ca65b8839ba26eefbcacd68fcf8381a19e0a19a076501558f13e",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_006.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_006.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_007.wmv",
+          "sha256": "a922bb34905b9877d0a5b21fabc4be38d68b3972cabe79ed8f61c2c297485df5",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_007.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_007.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_normal.wmv",
+          "sha256": "fe869eebec117e1e1c51f63fa636726109d75199357bf4433adc39ae2a9e9672",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_normal.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_normal.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_true.wmv",
+          "sha256": "1c31db22f6598cc5c337e6f2e43be9e4d114ba211fb208e04fa0eda6841c65b2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_true.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_true.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_003.wmv",
+          "sha256": "0b653e7972772247c0446264dadd0d64575f05b14dd4e4694d45219364111d6c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_003.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_003.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_004.wmv",
+          "sha256": "c71aff43e9d20136cac60df9fc5ccceeeea16d72d8320a98e7cac3199b268de3",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_004.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_004.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_005.wmv",
+          "sha256": "c7414a666ee6aec52ff7b04503702012eac8904c4864ee7aaf803935281890bc",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_005.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_005.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_006.wmv",
+          "sha256": "07104212d9a0bc3704dd3f9a10c4455a55e55149b797e8c1e9067d0df98fbfcd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_006.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_006.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_007.wmv",
+          "sha256": "a37c47f6076e24b2001a9ec983f05adb6c3dd4581bf82b885c9bef467f1a6fcd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_007.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_007.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_008.wmv",
+          "sha256": "617c5094c89bc5a18d9bfa95f7957f3e0e5e818e567e461bb594f4797e676c8d",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_008.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_008.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_root_letter_wmv:steam-windows-en-prepared-v4",
+      "version": "1.3.0",
+      "vndb_id": "v18644",
+      "name": "Root Letter — English with 37 prepared movie slots",
+      "engine": "Unity 5.3.6p4 native resources and BINL text tables",
+      "edition": "Exact local Windows Steam 543240 English sources",
+      "description": "Exact English Steam dialogue, graphics and 37 prepared ASF carriers. Only confirmed story sources are exposed in dialogue.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "RootLetter_Data/resources.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-serialized-ui-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "resources",
+              "dialogue_scope": "confirmed-story-dialogue-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/resources.assets",
+              "sha256": "a0c70aa19ee9b26e76e878d79c85b6c074313b5fbba0ab3a829fdcc1489b6030"
+            },
+            {
+              "name": "RootLetter_Data/resources.assets.resS",
+              "sha256": "ab412d30f163ec2e3bcf54c279593acdb6469fdccfbe954b15c7176b04ac1c30"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "dialogue/*",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-binline",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-binl-utf8-v1"
+                }
+              }
+            },
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.staffroll",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-staffroll",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-staffroll-crlf-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.subtitle",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-movie-subtitle",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.strl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ui-strl",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-ui-strl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerycaption",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-captions",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-movie-subtitle-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.scriptdb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-script-db",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-script-display-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.coldb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-column-display",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-inventory-maxmode-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerybinl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-scenarios",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-scenario-binl-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.areadb",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-area-chara",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-area-and-topic-columns-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.gallerytitles",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-gallery-titles",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-en-gallery-guide-bgm-v1"
+                }
+              }
+            },
+            {
+              "pattern": "display/*.uiplaceholder",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-ime-placeholder",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-unity53-pc-ime-placeholder-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets1.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets1"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets1.assets",
+              "sha256": "48c0a6743f48f0c0bbd45b58664869f457bf1e210733c4951a6f4deff92ea5d0"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets1.assets.resS",
+              "sha256": "34ba52865c57290f5c159082cc5bf3d971514cf56d3ec8e275c62f72dc956f19"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets2.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets2"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets2.assets",
+              "sha256": "1a8ecc8b6faf4295b3c5498ec7904352d6ae9157e0d4a04a7d39d1c18f97b01f"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets2.assets.resS",
+              "sha256": "97ab3a76c78346ea1e97b6199948f6c1b40933ae228d65976ad535bc5516b20e"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets3.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets3"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets3.assets",
+              "sha256": "60404374e6ac0b8047b3d887152610293298cb21a7e9418db55e0b0812864a21"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets3.assets.resS",
+              "sha256": "a379d3b5d3ae29f58ac90b202e3c2276cbeb2e6e7e4a848d897ffed41272f323"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets4.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets4"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets4.assets",
+              "sha256": "25f81f3b784d2c4f6634f9d07fb77f727d96ec661b59d46f21b373309d2e6b27"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets4.assets.resS",
+              "sha256": "c5a463cb22ed288f2db9c25a9bc9de5383abfdd3de2fd9f7b5b3977c07deef33"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/sharedassets5.assets",
+          "package": {
+            "codec_id": "vn_unity_container:root-letter-assets",
+            "version": "1.0.0",
+            "config": {
+              "variant": "root-letter-resources-stream-v1",
+              "resource": "sharedassets5"
+            }
+          },
+          "files": [
+            {
+              "name": "RootLetter_Data/sharedassets5.assets",
+              "sha256": "6615c6d730f3da4049b82f173acb48a4f93d5e16b9f1975ce26641d9f87b6f38"
+            },
+            {
+              "name": "RootLetter_Data/sharedassets5.assets.resS",
+              "sha256": "543d9a2730261ea05438582e039b65e3c8ae0bb50f21e69f37dfaa350bf2e814"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "images/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:root-letter-texture",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "root-letter-texture2d-stream-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/001_chapter.wmv",
+          "sha256": "a1b2e0deafa3b7fe04d3c2e764b416b9158a1549b708c9df2d3047efd5ca29ff",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "001_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "001_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/002_chapter.wmv",
+          "sha256": "07b1d5ad354147a933c0e171b87e0b665940e5394b4f5166d72e3905344d9245",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "002_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "002_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/003_chapter.wmv",
+          "sha256": "89b57a40c2c932e07201490c84beebcb2c2033004ec128dc72c2758f570d1b2f",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "003_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "003_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/004_chapter.wmv",
+          "sha256": "d10a57f9dec24781372839e05507bf9424a455e543e70aa89b73747ea998ad28",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "004_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "004_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/005_chapter.wmv",
+          "sha256": "626e195c27c8e3dcb4f27e3880a9a41128a4aa1e9f4715afa1e2a654859210f7",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "005_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "005_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/006_chapter.wmv",
+          "sha256": "6e2daf682bfbb5035a0d49cd65088494553741e603033066217f94e2c59ccbc3",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "006_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "006_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/007_chapter.wmv",
+          "sha256": "7e2347f0342fed0ed5795a520f0911832359c2358bd2ec7f812d988f72dd7927",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "007_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "007_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/008_chapter.wmv",
+          "sha256": "dc409ab13ae090c41d1204947340692dc3b33998db4017e91ea9911bd1f5d4a0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "008_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "008_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/009_chapter.wmv",
+          "sha256": "b38a937d41abb1ab6e799eaa8f4d149f34354271f08c4d0fcbf6399b60cfb1f8",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "009_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "009_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/010_chapter.wmv",
+          "sha256": "a83210b2cb07464bd92e3c83a4b3d43a72345847945a7872155e946f615927b6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "010_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "010_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/011_chapter.wmv",
+          "sha256": "7b7709a94804542247a876ec8c15e43528701738810ccd465798b59145682c42",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "011_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "011_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/012_chapter.wmv",
+          "sha256": "02d5f791424458cb88c4de3a29dccaa37f0ad233bdee5124aa615eafe1b6918b",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "012_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "012_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/013_chapter.wmv",
+          "sha256": "8af1a11a9d699a3ceeb81f49b385c48624801f20c88c58581897d48df98fca38",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "013_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "013_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/014_chapter.wmv",
+          "sha256": "a90bb9f1ae0bafb0c6f1147538b22b6baa2beabb81c8df41e36e617d52fc4679",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "014_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "014_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/015_chapter.wmv",
+          "sha256": "dcca40df5bff7b8fa5308363b267afced41f0d84f35f4ba539607655472486d0",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "015_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "015_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/016_chapter.wmv",
+          "sha256": "84b7910984099da7cb119869d1f0e38798157e14aa3fa14f9dbc481d96c0242c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "016_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "016_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/017_chapter.wmv",
+          "sha256": "1ca094891c71ef09bcca0657fc6e6872173828168f38d435ea3a9d5f2f6b04f2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "017_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "017_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/018_chapter.wmv",
+          "sha256": "dd7eb1611a8c3c02ad6f1bcd3f8bd53dfbff4c9c21ea54e79d76a2def642d270",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "018_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "018_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/019_chapter.wmv",
+          "sha256": "aa6e6af02fefb742c641a63286b9d8cd55c68bbe1a75f5de2a45479adefd1fac",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "019_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "019_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/020_chapter.wmv",
+          "sha256": "12ac89dabee9f288ffcefe56a39c152f0aa5c0002f644d551a0b5666a9086485",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "020_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "020_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/021_chapter.wmv",
+          "sha256": "fd57c5bb837c9b976b51b13237ae82341c145a5ede6a1b3d617f92e7a0e3e975",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "021_chapter.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "021_chapter.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/OP_MOVIE_1.wmv",
+          "sha256": "bce7f4f4be563f4178e26e0a51ccaf577ffa12c2387f45de32edef6cea8118c6",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "OP_MOVIE_1.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "OP_MOVIE_1.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_001.wmv",
+          "sha256": "61ab26c49eed74fd2d8604c5a521726fe3f7e80fce9ad985d6d6aedf8c8837eb",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_001.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_001.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_002.wmv",
+          "sha256": "404329761b54c058c427809c7bae5ef9c47282fe31ec14fb94e9b51bbe8976dd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_002.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_002.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_003.wmv",
+          "sha256": "009148c332c0dc1e5ccf85881a6d4c5f018131758f09e47925b626b6a18eb060",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_003.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_003.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_004.wmv",
+          "sha256": "f8d3a3881e98b0ce6c937fb206e28ea5c3d518ae45141390905518fa01f60c57",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_004.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_004.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_005.wmv",
+          "sha256": "abd07017c2306287c1724ccd0e54f33112aafa682173e7b28603c9e0e44299cd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_005.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_005.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_006.wmv",
+          "sha256": "f68cdd3cbf78ca65b8839ba26eefbcacd68fcf8381a19e0a19a076501558f13e",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_006.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_006.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/RT_MV_scene_007.wmv",
+          "sha256": "a922bb34905b9877d0a5b21fabc4be38d68b3972cabe79ed8f61c2c297485df5",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "RT_MV_scene_007.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "RT_MV_scene_007.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_normal.wmv",
+          "sha256": "fe869eebec117e1e1c51f63fa636726109d75199357bf4433adc39ae2a9e9672",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_normal.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_normal.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/ed_true.wmv",
+          "sha256": "1c31db22f6598cc5c337e6f2e43be9e4d114ba211fb208e04fa0eda6841c65b2",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "ed_true.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ed_true.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_003.wmv",
+          "sha256": "0b653e7972772247c0446264dadd0d64575f05b14dd4e4694d45219364111d6c",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_003.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_003.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_004.wmv",
+          "sha256": "c71aff43e9d20136cac60df9fc5ccceeeea16d72d8320a98e7cac3199b268de3",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_004.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_004.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_005.wmv",
+          "sha256": "c7414a666ee6aec52ff7b04503702012eac8904c4864ee7aaf803935281890bc",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_005.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_005.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_006.wmv",
+          "sha256": "07104212d9a0bc3704dd3f9a10c4455a55e55149b797e8c1e9067d0df98fbfcd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_006.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_006.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_007.wmv",
+          "sha256": "a37c47f6076e24b2001a9ec983f05adb6c3dd4581bf82b885c9bef467f1a6fcd",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_007.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_007.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "RootLetter_Data/StreamingAssets/MOVIE/Windows/en/result_008.wmv",
+          "sha256": "617c5094c89bc5a18d9bfa95f7957f3e0e5e818e567e461bb594f4797e676c8d",
+          "archive": {
+            "codec_id": "vn_unity_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "result_008.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "result_008.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

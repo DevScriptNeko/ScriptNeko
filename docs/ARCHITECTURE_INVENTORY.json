@@ -1,0 +1,2662 @@
+{
+  "record_kind": "historical-evidence",
+  "recorded_date": "2026-09-10",
+  "status": "Historical observations; not a current acceptance report.",
+  "current_reference": "docs/en/development/architecture.md",
+  "scope": "Source files only; excludes production data, logs, backup/vendor and stale translator copy. No credentials or configuration values.",
+  "files": [
+    {
+      "file": "app.py",
+      "lines": 1882,
+      "bytes": 84018,
+      "functions": 77,
+      "classes": 0,
+      "imports": [
+        "appearance",
+        "atexit",
+        "auth",
+        "concurrent.futures",
+        "config",
+        "csv",
+        "datetime",
+        "db_mysql",
+        "editor_bp",
+        "flask",
+        "flask_socketio",
+        "io",
+        "json",
+        "logging",
+        "logging.handlers",
+        "os",
+        "plugin_manager",
+        "plugin_web",
+        "presence",
+        "random",
+        "re",
+        "requests",
+        "shutil",
+        "subprocess",
+        "sys",
+        "template_manager",
+        "threading",
+        "time",
+        "translator",
+        "translator_bp",
+        "werkzeug.security",
+        "werkzeug.utils",
+        "zipfile"
+      ]
+    },
+    {
+      "file": "appearance/neko/appearance_settings.html",
+      "lines": 17,
+      "bytes": 1052
+    },
+    {
+      "file": "appearance/neko/editor.html",
+      "lines": 909,
+      "bytes": 67258
+    },
+    {
+      "file": "appearance/neko/editor_access.html",
+      "lines": 34,
+      "bytes": 1168
+    },
+    {
+      "file": "appearance/neko/editor_stats.html",
+      "lines": 27,
+      "bytes": 1056
+    },
+    {
+      "file": "appearance/neko/index.html",
+      "lines": 706,
+      "bytes": 56100
+    },
+    {
+      "file": "appearance/neko/login.html",
+      "lines": 67,
+      "bytes": 2311
+    },
+    {
+      "file": "appearance/neko/my_projects.html",
+      "lines": 39,
+      "bytes": 1652
+    },
+    {
+      "file": "appearance/neko/native-overlay.css",
+      "lines": 28,
+      "bytes": 964
+    },
+    {
+      "file": "appearance/neko/native-overlay.json",
+      "lines": 6,
+      "bytes": 88
+    },
+    {
+      "file": "appearance/neko/overlay-editor.css",
+      "lines": 133,
+      "bytes": 5083
+    },
+    {
+      "file": "appearance/neko/plugins.html",
+      "lines": 14,
+      "bytes": 765
+    },
+    {
+      "file": "appearance/neko/README.md",
+      "lines": 40,
+      "bytes": 2410
+    },
+    {
+      "file": "appearance/neko/template.json",
+      "lines": 24,
+      "bytes": 518
+    },
+    {
+      "file": "appearance/neko/theme.css",
+      "lines": 5036,
+      "bytes": 292796
+    },
+    {
+      "file": "appearance/neko/translator.html",
+      "lines": 585,
+      "bytes": 43646
+    },
+    {
+      "file": "appearance/neko-light/native-overlay.css",
+      "lines": 21,
+      "bytes": 681
+    },
+    {
+      "file": "appearance/neko-light/native-overlay.json",
+      "lines": 6,
+      "bytes": 100
+    },
+    {
+      "file": "appearance.py",
+      "lines": 187,
+      "bytes": 9331,
+      "functions": 15,
+      "classes": 3,
+      "imports": [
+        "auth",
+        "flask",
+        "flask.templating",
+        "jinja2",
+        "json",
+        "pathlib",
+        "re"
+      ]
+    },
+    {
+      "file": "auth.py",
+      "lines": 112,
+      "bytes": 3946,
+      "functions": 14,
+      "classes": 0,
+      "imports": [
+        "config",
+        "db_mysql",
+        "flask",
+        "functools",
+        "ipaddress",
+        "plugin_manager"
+      ]
+    },
+    {
+      "file": "config.py",
+      "lines": 188,
+      "bytes": 8835,
+      "functions": 6,
+      "classes": 1,
+      "imports": [
+        "copy",
+        "json",
+        "os",
+        "tempfile",
+        "threading"
+      ]
+    },
+    {
+      "file": "db_mysql.py",
+      "lines": 2204,
+      "bytes": 95252,
+      "functions": 135,
+      "classes": 0,
+      "imports": [
+        "collections",
+        "contextlib",
+        "difflib",
+        "json",
+        "os",
+        "re",
+        "sqlite3",
+        "threading",
+        "unicodedata",
+        "werkzeug.security"
+      ]
+    },
+    {
+      "file": "docs/APPEARANCE.md",
+      "lines": 131,
+      "bytes": 8338
+    },
+    {
+      "file": "docs/NATIVE_OVERLAY_THEMES.md",
+      "lines": 118,
+      "bytes": 5573
+    },
+    {
+      "file": "docs/PLUGIN_AUDIT.md",
+      "lines": 104,
+      "bytes": 7522
+    },
+    {
+      "file": "docs/PLUGINS.md",
+      "lines": 487,
+      "bytes": 26786
+    },
+    {
+      "file": "docs/TRANSLATION_MEMORY_AUDIT.md",
+      "lines": 89,
+      "bytes": 5068
+    },
+    {
+      "file": "editor_bp.py",
+      "lines": 2483,
+      "bytes": 102451,
+      "functions": 136,
+      "classes": 0,
+      "imports": [
+        "auth",
+        "collections",
+        "config",
+        "csv",
+        "ctypes",
+        "db_mysql",
+        "flask",
+        "functools",
+        "hashlib",
+        "io",
+        "json",
+        "os",
+        "plugin_api",
+        "plugin_manager",
+        "presence",
+        "re",
+        "requests",
+        "secrets",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "template_manager",
+        "threading",
+        "translation_service",
+        "unicodedata",
+        "uuid",
+        "werkzeug.security",
+        "werkzeug.utils",
+        "zipfile"
+      ]
+    },
+    {
+      "file": "game_templates/Anemoi.json",
+      "lines": 18,
+      "bytes": 354
+    },
+    {
+      "file": "game_templates/demo.json",
+      "lines": 16,
+      "bytes": 424
+    },
+    {
+      "file": "game_templates/eden.json",
+      "lines": 9,
+      "bytes": 187
+    },
+    {
+      "file": "game_templates/Isla.json",
+      "lines": 26,
+      "bytes": 489
+    },
+    {
+      "file": "game_templates/Island.json",
+      "lines": 26,
+      "bytes": 491
+    },
+    {
+      "file": "game_templates/Island2.json",
+      "lines": 18,
+      "bytes": 336
+    },
+    {
+      "file": "game_templates/Kuro2.json",
+      "lines": 18,
+      "bytes": 404
+    },
+    {
+      "file": "game_templates/Kuro3.json",
+      "lines": 20,
+      "bytes": 470
+    },
+    {
+      "file": "game_templates/kurro.json",
+      "lines": 18,
+      "bytes": 421
+    },
+    {
+      "file": "game_templates/testp.json",
+      "lines": 18,
+      "bytes": 386
+    },
+    {
+      "file": "game_templates/Unity_Alba.json",
+      "lines": 9,
+      "bytes": 156
+    },
+    {
+      "file": "game_templates/Wings.json",
+      "lines": 18,
+      "bytes": 336
+    },
+    {
+      "file": "MOBILE_PLAN.md",
+      "lines": 124,
+      "bytes": 8266
+    },
+    {
+      "file": "msg_parser.py",
+      "lines": 146,
+      "bytes": 4745,
+      "functions": 3,
+      "classes": 0,
+      "imports": [
+        "re"
+      ]
+    },
+    {
+      "file": "native_overlay.py",
+      "lines": 2268,
+      "bytes": 98794,
+      "functions": 107,
+      "classes": 5,
+      "imports": [
+        "__future__",
+        "argparse",
+        "ctypes",
+        "hashlib",
+        "json",
+        "native_overlay_theme",
+        "os",
+        "pathlib",
+        "re",
+        "threading",
+        "time",
+        "tkinter",
+        "urllib.error",
+        "urllib.parse",
+        "urllib.request"
+      ]
+    },
+    {
+      "file": "native_overlay_theme.py",
+      "lines": 176,
+      "bytes": 8094,
+      "functions": 11,
+      "classes": 5,
+      "imports": [
+        "dataclasses",
+        "json",
+        "pathlib",
+        "re",
+        "tinycss2",
+        "tinycss2.color3",
+        "weakref"
+      ]
+    },
+    {
+      "file": "play-game.bat",
+      "lines": 50,
+      "bytes": 1977
+    },
+    {
+      "file": "plugin_api.py",
+      "lines": 116,
+      "bytes": 4050,
+      "functions": 10,
+      "classes": 5,
+      "imports": [
+        "dataclasses",
+        "inspect",
+        "typing"
+      ]
+    },
+    {
+      "file": "plugin_manager.py",
+      "lines": 286,
+      "bytes": 14404,
+      "functions": 18,
+      "classes": 1,
+      "imports": [
+        "contextlib",
+        "copy",
+        "importlib.util",
+        "json",
+        "logging",
+        "markupsafe",
+        "pathlib",
+        "plugin_api",
+        "plugin_manifest",
+        "sys",
+        "threading",
+        "traceback",
+        "uuid"
+      ]
+    },
+    {
+      "file": "plugin_manifest.py",
+      "lines": 76,
+      "bytes": 3691,
+      "functions": 5,
+      "classes": 0,
+      "imports": [
+        "copy",
+        "json",
+        "jsonschema",
+        "math",
+        "pathlib"
+      ]
+    },
+    {
+      "file": "PLUGIN_PLAN.md",
+      "lines": 40,
+      "bytes": 2715
+    },
+    {
+      "file": "plugin_web.py",
+      "lines": 220,
+      "bytes": 9744,
+      "functions": 13,
+      "classes": 0,
+      "imports": [
+        "auth",
+        "copy",
+        "editor_bp",
+        "flask",
+        "json",
+        "plugin_api",
+        "plugin_manager",
+        "plugin_manifest",
+        "template_manager",
+        "werkzeug.exceptions"
+      ]
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/plugin.json",
+      "lines": 34,
+      "bytes": 840
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/plugin.py",
+      "lines": 23,
+      "bytes": 709,
+      "functions": 4,
+      "classes": 0,
+      "imports": [
+        "plugin_api",
+        "tunnel"
+      ]
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/README.md",
+      "lines": 21,
+      "bytes": 2491
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/requirements.txt",
+      "lines": 1,
+      "bytes": 19
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/tunnel.py",
+      "lines": 180,
+      "bytes": 6319,
+      "functions": 10,
+      "classes": 1,
+      "imports": [
+        "os",
+        "platform",
+        "re",
+        "requests",
+        "subprocess",
+        "threading"
+      ]
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/plugin.json",
+      "lines": 26,
+      "bytes": 726
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/plugin.py",
+      "lines": 36,
+      "bytes": 1705,
+      "functions": 4,
+      "classes": 0,
+      "imports": [
+        "html",
+        "plugin_api",
+        "requests"
+      ]
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/README.md",
+      "lines": 21,
+      "bytes": 2185
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/requirements.txt",
+      "lines": 1,
+      "bytes": 19
+    },
+    {
+      "file": "plugins/deepseek/plugin.json",
+      "lines": 46,
+      "bytes": 1021
+    },
+    {
+      "file": "plugins/deepseek/plugin.py",
+      "lines": 62,
+      "bytes": 2806,
+      "functions": 3,
+      "classes": 0,
+      "imports": [
+        "plugin_api",
+        "requests"
+      ]
+    },
+    {
+      "file": "plugins/deepseek/README.md",
+      "lines": 33,
+      "bytes": 2925
+    },
+    {
+      "file": "plugins/deepseek/requirements.txt",
+      "lines": 1,
+      "bytes": 19
+    },
+    {
+      "file": "plugins/example_quality/panel.js",
+      "lines": 17,
+      "bytes": 1040
+    },
+    {
+      "file": "plugins/example_quality/plugin.json",
+      "lines": 12,
+      "bytes": 497
+    },
+    {
+      "file": "plugins/example_quality/plugin.py",
+      "lines": 25,
+      "bytes": 911,
+      "functions": 4,
+      "classes": 0,
+      "imports": [
+        "collections",
+        "plugin_api",
+        "re"
+      ]
+    },
+    {
+      "file": "plugins/example_quality/README.md",
+      "lines": 9,
+      "bytes": 1011
+    },
+    {
+      "file": "plugins/example_quality/requirements.txt",
+      "lines": 1,
+      "bytes": 85
+    },
+    {
+      "file": "plugins/gemini/plugin.json",
+      "lines": 47,
+      "bytes": 975
+    },
+    {
+      "file": "plugins/gemini/plugin.py",
+      "lines": 66,
+      "bytes": 3237,
+      "functions": 4,
+      "classes": 0,
+      "imports": [
+        "google",
+        "plugin_api"
+      ]
+    },
+    {
+      "file": "plugins/gemini/README.md",
+      "lines": 33,
+      "bytes": 3010
+    },
+    {
+      "file": "plugins/gemini/requirements.txt",
+      "lines": 1,
+      "bytes": 20
+    },
+    {
+      "file": "plugins/openai/plugin.json",
+      "lines": 45,
+      "bytes": 1030
+    },
+    {
+      "file": "plugins/openai/plugin.py",
+      "lines": 74,
+      "bytes": 3477,
+      "functions": 3,
+      "classes": 0,
+      "imports": [
+        "plugin_api",
+        "requests"
+      ]
+    },
+    {
+      "file": "plugins/openai/README.md",
+      "lines": 33,
+      "bytes": 2927
+    },
+    {
+      "file": "plugins/openai/requirements.txt",
+      "lines": 1,
+      "bytes": 19
+    },
+    {
+      "file": "presence.py",
+      "lines": 131,
+      "bytes": 4432,
+      "functions": 12,
+      "classes": 0,
+      "imports": [
+        "threading"
+      ]
+    },
+    {
+      "file": "public_tunnel.py",
+      "lines": 10,
+      "bytes": 362,
+      "functions": 1,
+      "classes": 0,
+      "imports": [
+        "plugin_manager",
+        "sys"
+      ]
+    },
+    {
+      "file": "requirements.txt",
+      "lines": 6,
+      "bytes": 80
+    },
+    {
+      "file": "schemas/plugin-v1.schema.json",
+      "lines": 55,
+      "bytes": 2728
+    },
+    {
+      "file": "static/advanced_features.js",
+      "lines": 295,
+      "bytes": 11782
+    },
+    {
+      "file": "static/appearance-settings.js",
+      "lines": 35,
+      "bytes": 2144
+    },
+    {
+      "file": "static/editor-mobile.js",
+      "lines": 301,
+      "bytes": 17603
+    },
+    {
+      "file": "static/editor.js",
+      "lines": 1115,
+      "bytes": 48038
+    },
+    {
+      "file": "static/i18n.js",
+      "lines": 1847,
+      "bytes": 117718
+    },
+    {
+      "file": "static/papaparse.min.js",
+      "lines": 7,
+      "bytes": 19469
+    },
+    {
+      "file": "static/plugin-host.js",
+      "lines": 128,
+      "bytes": 7403
+    },
+    {
+      "file": "static/plugin-settings.js",
+      "lines": 127,
+      "bytes": 9648
+    },
+    {
+      "file": "static/script.js",
+      "lines": 2202,
+      "bytes": 106668
+    },
+    {
+      "file": "static/script2.js",
+      "lines": 354,
+      "bytes": 18163
+    },
+    {
+      "file": "static/socket.io.min.js",
+      "lines": 7,
+      "bytes": 44191
+    },
+    {
+      "file": "static/theme-toggle.js",
+      "lines": 31,
+      "bytes": 1129
+    },
+    {
+      "file": "template_manager.py",
+      "lines": 895,
+      "bytes": 39253,
+      "functions": 57,
+      "classes": 3,
+      "imports": [
+        "abc",
+        "config",
+        "csv",
+        "glob",
+        "json",
+        "os",
+        "plugin_manager",
+        "re",
+        "typing",
+        "werkzeug.security",
+        "xml.dom.minidom",
+        "xml.etree.ElementTree"
+      ]
+    },
+    {
+      "file": "templates/appearance_assets.html",
+      "lines": 4,
+      "bytes": 261
+    },
+    {
+      "file": "templates/plugin_assets.html",
+      "lines": 5,
+      "bytes": 286
+    },
+    {
+      "file": "templates/runtime/appearance_assets_1.html",
+      "lines": 1,
+      "bytes": 121
+    },
+    {
+      "file": "templates/runtime/editor_1.html",
+      "lines": 3,
+      "bytes": 432
+    },
+    {
+      "file": "templates/runtime/editor_2.html",
+      "lines": 6,
+      "bytes": 259
+    },
+    {
+      "file": "templates/runtime/editor_3.html",
+      "lines": 5116,
+      "bytes": 227541
+    },
+    {
+      "file": "templates/runtime/editor_access_1.html",
+      "lines": 37,
+      "bytes": 1487
+    },
+    {
+      "file": "templates/runtime/editor_stats_1.html",
+      "lines": 1,
+      "bytes": 135
+    },
+    {
+      "file": "templates/runtime/editor_stats_2.html",
+      "lines": 291,
+      "bytes": 13285
+    },
+    {
+      "file": "templates/runtime/index_1.html",
+      "lines": 1,
+      "bytes": 135
+    },
+    {
+      "file": "templates/runtime/index_2.html",
+      "lines": 4,
+      "bytes": 175
+    },
+    {
+      "file": "templates/runtime/index_3.html",
+      "lines": 68,
+      "bytes": 2961
+    },
+    {
+      "file": "templates/runtime/my_projects_1.html",
+      "lines": 1,
+      "bytes": 135
+    },
+    {
+      "file": "templates/runtime/plugin_assets_1.html",
+      "lines": 1,
+      "bytes": 292
+    },
+    {
+      "file": "templates/runtime/translator_1.html",
+      "lines": 1,
+      "bytes": 135
+    },
+    {
+      "file": "templates/runtime/translator_2.html",
+      "lines": 6,
+      "bytes": 286
+    },
+    {
+      "file": "templates/runtime/translator_3.html",
+      "lines": 181,
+      "bytes": 10279
+    },
+    {
+      "file": "templates/runtime/translator_4.html",
+      "lines": 24,
+      "bytes": 963
+    },
+    {
+      "file": "tests/mobile_preview.py",
+      "lines": 141,
+      "bytes": 8935,
+      "functions": 7,
+      "classes": 1,
+      "imports": [
+        "http.server",
+        "jinja2",
+        "json",
+        "pathlib",
+        "re",
+        "struct",
+        "sys",
+        "urllib.parse",
+        "zlib"
+      ]
+    },
+    {
+      "file": "tests/plugin_preview.py",
+      "lines": 61,
+      "bytes": 2354,
+      "functions": 6,
+      "classes": 0,
+      "imports": [
+        "appearance",
+        "flask",
+        "mobile_preview",
+        "pathlib",
+        "plugin_manager",
+        "plugin_web",
+        "sys",
+        "test_plugins"
+      ]
+    },
+    {
+      "file": "tests/test_appearance.py",
+      "lines": 118,
+      "bytes": 6864,
+      "functions": 8,
+      "classes": 1,
+      "imports": [
+        "appearance",
+        "flask",
+        "json",
+        "pathlib",
+        "re",
+        "sys",
+        "tempfile",
+        "test_plugins",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_cloudflare_plugins.py",
+      "lines": 117,
+      "bytes": 6522,
+      "functions": 10,
+      "classes": 1,
+      "imports": [
+        "flask",
+        "pathlib",
+        "plugin_api",
+        "plugin_manager",
+        "plugin_web",
+        "plugins.cloudflare_quick_tunnel.tunnel",
+        "plugins.cloudflare_turnstile",
+        "sys",
+        "test_plugins",
+        "threading",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_native_overlay_theme.py",
+      "lines": 135,
+      "bytes": 7614,
+      "functions": 11,
+      "classes": 2,
+      "imports": [
+        "json",
+        "native_overlay",
+        "native_overlay_theme",
+        "pathlib",
+        "sys",
+        "tempfile",
+        "tkinter",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_overlay_close.py",
+      "lines": 91,
+      "bytes": 3332,
+      "functions": 8,
+      "classes": 1,
+      "imports": [
+        "native_overlay",
+        "pathlib",
+        "sys",
+        "threading",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_plugin_app.py",
+      "lines": 145,
+      "bytes": 7978,
+      "functions": 12,
+      "classes": 1,
+      "imports": [
+        "app",
+        "atexit",
+        "config",
+        "db_mysql",
+        "editor_bp",
+        "json",
+        "logging",
+        "pathlib",
+        "plugin_api",
+        "plugin_manager",
+        "re",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_plugin_contract.py",
+      "lines": 274,
+      "bytes": 14902,
+      "functions": 29,
+      "classes": 3,
+      "imports": [
+        "copy",
+        "functools",
+        "json",
+        "pathlib",
+        "plugin_api",
+        "plugin_manager",
+        "plugin_manifest",
+        "shutil",
+        "sys",
+        "tempfile",
+        "test_plugins",
+        "threading",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_plugins.py",
+      "lines": 184,
+      "bytes": 9935,
+      "functions": 18,
+      "classes": 4,
+      "imports": [
+        "copy",
+        "flask",
+        "json",
+        "pathlib",
+        "plugin_api",
+        "plugin_manager",
+        "plugin_web",
+        "sys",
+        "tempfile",
+        "translation_service",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_provider_plugins.py",
+      "lines": 127,
+      "bytes": 7676,
+      "functions": 10,
+      "classes": 1,
+      "imports": [
+        "google",
+        "pathlib",
+        "plugin_api",
+        "plugins.deepseek",
+        "plugins.gemini",
+        "plugins.openai",
+        "sys",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_translation_memory.py",
+      "lines": 116,
+      "bytes": 5591,
+      "functions": 13,
+      "classes": 1,
+      "imports": [
+        "concurrent.futures",
+        "contextlib",
+        "db_mysql",
+        "pathlib",
+        "sqlite3",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tests/test_translation_memory_web.py",
+      "lines": 52,
+      "bytes": 2877,
+      "functions": 5,
+      "classes": 1,
+      "imports": [
+        "test_plugin_app",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "file": "tools/check_native_overlay_themes.py",
+      "lines": 27,
+      "bytes": 937,
+      "functions": 1,
+      "classes": 0,
+      "imports": [
+        "argparse",
+        "native_overlay_theme",
+        "pathlib",
+        "sys"
+      ]
+    },
+    {
+      "file": "tools/check_plugins.py",
+      "lines": 35,
+      "bytes": 1562,
+      "functions": 1,
+      "classes": 0,
+      "imports": [
+        "argparse",
+        "pathlib",
+        "plugin_api",
+        "plugin_manager",
+        "sys"
+      ]
+    },
+    {
+      "file": "translation_service.py",
+      "lines": 38,
+      "bytes": 2529,
+      "functions": 1,
+      "classes": 0,
+      "imports": [
+        "plugin_api",
+        "plugin_manager",
+        "translator"
+      ]
+    },
+    {
+      "file": "translator.py",
+      "lines": 310,
+      "bytes": 12232,
+      "functions": 14,
+      "classes": 0,
+      "imports": [
+        "config",
+        "csv",
+        "json",
+        "logging",
+        "os",
+        "plugin_api",
+        "plugin_manager",
+        "random",
+        "re",
+        "requests",
+        "shutil",
+        "time",
+        "translation_service",
+        "uuid"
+      ]
+    },
+    {
+      "file": "translator_bp.py",
+      "lines": 37,
+      "bytes": 1218,
+      "functions": 1,
+      "classes": 0,
+      "imports": [
+        "auth",
+        "db_mysql",
+        "flask",
+        "plugin_manager",
+        "template_manager"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "file": "app.py",
+      "line": 202,
+      "name": "list_project_files_endpoint",
+      "decorators": [
+        "app.route('/projects/list_files', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 296,
+      "name": "init_project_upload",
+      "decorators": [
+        "app.route('/projects/init_upload', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 342,
+      "name": "read_project_file",
+      "decorators": [
+        "app.route('/projects/read_file', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 390,
+      "name": "finalize_project",
+      "decorators": [
+        "app.route('/projects/finalize', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 417,
+      "name": "get_project_data",
+      "decorators": [
+        "app.route('/project/get_data/<folder_name>')"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 468,
+      "name": "save_project_data",
+      "decorators": [
+        "app.route('/project/save_data', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 523,
+      "name": "get_sample_line",
+      "decorators": [
+        "app.route('/project/get_sample_line/<folder_name>')"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 646,
+      "name": "test_translation",
+      "decorators": [
+        "app.route('/project/test_translation', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 910,
+      "name": "login_page",
+      "decorators": [
+        "app.route('/login', methods=['GET', 'POST'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 947,
+      "name": "logout",
+      "decorators": [
+        "app.route('/logout', methods=['POST', 'GET'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 955,
+      "name": "admin_list_users",
+      "decorators": [
+        "app.route('/admin/users', methods=['GET'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 967,
+      "name": "admin_set_user_roles",
+      "decorators": [
+        "app.route('/admin/users/<int:uid>/roles', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 986,
+      "name": "admin_create_user",
+      "decorators": [
+        "app.route('/admin/users/create', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1005,
+      "name": "admin_change_password",
+      "decorators": [
+        "app.route('/admin/users/<int:uid>/password', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1015,
+      "name": "admin_toggle_user",
+      "decorators": [
+        "app.route('/admin/users/<int:uid>/toggle', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1026,
+      "name": "admin_get_project_access",
+      "decorators": [
+        "app.route('/admin/access/<folder>', methods=['GET'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1033,
+      "name": "admin_grant_access",
+      "decorators": [
+        "app.route('/admin/access/<folder>/grant', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1043,
+      "name": "clear_logs_endpoint",
+      "decorators": [
+        "app.route('/logs/clear', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1053,
+      "name": "admin_restart",
+      "decorators": [
+        "app.route('/admin/restart', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1068,
+      "name": "admin_revoke_access",
+      "decorators": [
+        "app.route('/admin/access/<folder>/revoke', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1080,
+      "name": "me",
+      "decorators": [
+        "app.route('/me')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1087,
+      "name": "change_own_password",
+      "decorators": [
+        "app.route('/me/password', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1104,
+      "name": "index",
+      "decorators": [
+        "app.route('/')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1117,
+      "name": "my_projects",
+      "decorators": [
+        "app.route('/my-projects')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1135,
+      "name": "get_status_snapshot",
+      "decorators": [
+        "app.route('/status')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1190,
+      "name": "start_processing",
+      "decorators": [
+        "app.route('/start', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1206,
+      "name": "translate_single_file_endpoint",
+      "decorators": [
+        "app.route('/file/translate/<path:key>', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1245,
+      "name": "stop_single_file_endpoint",
+      "decorators": [
+        "app.route('/file/stop/<path:key>', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1254,
+      "name": "stop_processing",
+      "decorators": [
+        "app.route('/stop', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1264,
+      "name": "create_project_manual",
+      "decorators": [
+        "app.route('/projects/create', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1292,
+      "name": "list_project_folders",
+      "decorators": [
+        "app.route('/utils/list_project_folders')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1299,
+      "name": "delete_template",
+      "decorators": [
+        "app.route('/templates/delete', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1321,
+      "name": "get_template_details",
+      "decorators": [
+        "app.route('/templates/get/<name>')"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1345,
+      "name": "file_control",
+      "decorators": [
+        "app.route('/file/control', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1364,
+      "name": "get_logs",
+      "decorators": [
+        "app.route('/file_logs/<path:key>')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1493,
+      "name": "get_config",
+      "decorators": [
+        "app.route('/get_config')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1510,
+      "name": "save_config",
+      "decorators": [
+        "app.route('/save_config', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1527,
+      "name": "list_templates",
+      "decorators": [
+        "app.route('/templates/list')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1533,
+      "name": "save_template",
+      "decorators": [
+        "app.route('/templates/save', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1556,
+      "name": "set_project_status",
+      "decorators": [
+        "app.route('/project/set_status/<folder>/<status>', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1562,
+      "name": "download_output",
+      "decorators": [
+        "app.route('/project/download_output/<folder>')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1599,
+      "name": "delete_project",
+      "decorators": [
+        "app.route('/project/delete/<folder>', methods=['POST'])",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1615,
+      "name": "review_get_data",
+      "decorators": [
+        "app.route('/review/get_data', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1672,
+      "name": "review_save_data",
+      "decorators": [
+        "app.route('/review/save', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1750,
+      "name": "get_history",
+      "decorators": [
+        "app.route('/history/<path:key>', methods=['GET'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1765,
+      "name": "get_comments",
+      "decorators": [
+        "app.route('/comments/<path:key>', methods=['GET'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1778,
+      "name": "post_comment",
+      "decorators": [
+        "app.route('/comments/<path:key>', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1792,
+      "name": "delete_comment",
+      "decorators": [
+        "app.route('/comments/delete/<int:comment_id>', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1803,
+      "name": "get_glossary",
+      "decorators": [
+        "app.route('/glossary/<folder>', methods=['GET'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1815,
+      "name": "save_glossary_term",
+      "decorators": [
+        "app.route('/glossary/<folder>', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1830,
+      "name": "delete_glossary_term",
+      "decorators": [
+        "app.route('/glossary/<folder>/<int:term_id>', methods=['DELETE'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1841,
+      "name": "tm_suggest",
+      "decorators": [
+        "app.route('/tm/<folder>/suggest', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "app.py",
+      "line": 1857,
+      "name": "tm_save",
+      "decorators": [
+        "app.route('/tm/<folder>/save', methods=['POST'])",
+        "login_required"
+      ]
+    },
+    {
+      "file": "appearance.py",
+      "line": 162,
+      "name": "settings",
+      "decorators": [
+        "appearance_bp.get('/api/settings')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "appearance.py",
+      "line": 170,
+      "name": "save",
+      "decorators": [
+        "appearance_bp.post('/api/settings')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "appearance.py",
+      "line": 183,
+      "name": "asset",
+      "decorators": [
+        "appearance_bp.get('/assets/<tid>/<path:name>')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 213,
+      "name": "api_get_guest_edit",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/guest_edit')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 221,
+      "name": "api_set_guest_edit",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/guest_edit', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 233,
+      "name": "api_get_guest_password",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/guest_password')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 241,
+      "name": "api_set_guest_password",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/guest_password', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 262,
+      "name": "api_get_download_access",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/download_access')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 275,
+      "name": "api_set_download_access",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/download_access', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 287,
+      "name": "api_download_edited",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/download_edited')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 304,
+      "name": "api_get_project_info",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/project_info')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 311,
+      "name": "api_set_project_info",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/project_info', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 327,
+      "name": "guest_access_page",
+      "decorators": [
+        "editor_bp.route('/<folder>/access')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 339,
+      "name": "api_guest_login",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/guest_login', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 373,
+      "name": "editor_page",
+      "decorators": [
+        "editor_bp.route('/<folder>/')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 409,
+      "name": "api_files",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/files')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 454,
+      "name": "api_file_status",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/file_status', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 489,
+      "name": "api_pipeline_status",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/pipeline_status', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 506,
+      "name": "api_assign_file",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/assign', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 524,
+      "name": "api_project_users",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/project_users')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 532,
+      "name": "api_user_roles",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/user_roles/<int:user_id>', methods=['GET', 'POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 568,
+      "name": "editor_avatar",
+      "decorators": [
+        "editor_bp.route('/<folder>/avatar/<path:name>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 584,
+      "name": "api_speakers",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/speakers')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 600,
+      "name": "api_upload_avatar",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/avatar/<path:speaker>', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 650,
+      "name": "api_list_attachments",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/attachments/<int:entry_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 667,
+      "name": "api_get_user_uploads",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/user_uploads')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 675,
+      "name": "api_set_user_uploads",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/user_uploads', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 687,
+      "name": "api_upload_attachment",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/attachments/<int:entry_id>', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 726,
+      "name": "api_delete_attachment",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/attachments/file/<int:attachment_id>', methods=['DELETE'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 746,
+      "name": "serve_attachment",
+      "decorators": [
+        "editor_bp.route('/<folder>/attachment/<int:attachment_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 764,
+      "name": "api_sync",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/sync', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 854,
+      "name": "api_dialogues",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/dialogues')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 868,
+      "name": "api_hook_index",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/hook_index')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1167,
+      "name": "api_hook_translate",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/hook_translate')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1273,
+      "name": "api_native_overlay_events",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/native_overlay/events')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1310,
+      "name": "api_native_overlay_state",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/native_overlay/state')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1352,
+      "name": "api_native_overlay_save",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/native_overlay/save', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1419,
+      "name": "api_overlay_window",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/overlay_window', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1485,
+      "name": "api_native_overlay_launch",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/native_overlay/launch', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1516,
+      "name": "api_search",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/search')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1537,
+      "name": "api_save",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/save', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1591,
+      "name": "api_bulk_replace",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/bulk_replace', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1637,
+      "name": "api_copy_source_to_target",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/copy_source_to_target', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1651,
+      "name": "api_lock",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/lock', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1669,
+      "name": "api_entry_status",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/entry_status', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1693,
+      "name": "api_history",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/history/<int:entry_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1701,
+      "name": "api_recent_edits",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/recent_edits')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1713,
+      "name": "api_filter_entries",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/filter_entries')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1727,
+      "name": "api_filter_files",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/filter_files')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1746,
+      "name": "api_get_comments",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/comments/<int:entry_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1754,
+      "name": "api_add_comment",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/comments/<int:entry_id>', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1805,
+      "name": "api_get_entry_lookup",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/entry/<int:entry_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1822,
+      "name": "api_get_tasks",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1830,
+      "name": "api_create_task",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1870,
+      "name": "api_update_task_status",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks/<int:task_id>/status', methods=['PATCH'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1885,
+      "name": "api_update_task_category",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks/<int:task_id>/category', methods=['PATCH'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1898,
+      "name": "api_delete_task",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks/<int:task_id>', methods=['DELETE'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1914,
+      "name": "api_get_task_comments",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks/<int:task_id>/comments')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1922,
+      "name": "api_add_task_comment",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tasks/<int:task_id>/comments', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1942,
+      "name": "api_notifications",
+      "decorators": [
+        "editor_bp.route('/api/notifications')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1952,
+      "name": "api_mark_notification_read",
+      "decorators": [
+        "editor_bp.route('/api/notifications/<int:notif_id>/read', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1961,
+      "name": "api_mark_all_notifications_read",
+      "decorators": [
+        "editor_bp.route('/api/notifications/read_all', methods=['POST'])"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 1970,
+      "name": "api_chat_unread",
+      "decorators": [
+        "editor_bp.route('/api/chat/unread')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2009,
+      "name": "api_get_chat_enabled",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat_enabled')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2017,
+      "name": "api_set_chat_enabled",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat_enabled', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2029,
+      "name": "api_chat_users",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/users')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2053,
+      "name": "api_list_chat_groups",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/groups')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2062,
+      "name": "api_create_chat_group",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/groups', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2087,
+      "name": "api_delete_chat_group",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/groups/<int:group_id>', methods=['DELETE'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2102,
+      "name": "api_update_chat_group_members",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/groups/<int:group_id>/members', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2138,
+      "name": "api_chat_group_thread",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/group_thread/<int:group_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2153,
+      "name": "api_chat_group_send",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/group_send', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2182,
+      "name": "api_chat_thread",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/thread/<int:other_id>')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2197,
+      "name": "api_chat_read",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/read/<int:other_id>', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2208,
+      "name": "api_chat_send",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/chat/send', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2246,
+      "name": "api_stats",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/stats')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2258,
+      "name": "api_get_stats_public",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/stats_public')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2266,
+      "name": "api_set_stats_public",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/stats_public', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2277,
+      "name": "api_page_stats",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/page_stats')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2291,
+      "name": "stats_page",
+      "decorators": [
+        "editor_bp.route('/<folder>/stats')"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2310,
+      "name": "api_list_groups",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/groups')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2318,
+      "name": "api_save_group",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/groups', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2334,
+      "name": "api_delete_group",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/groups/<int:group_id>', methods=['DELETE'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2377,
+      "name": "api_glossary",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/glossary')",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2386,
+      "name": "api_add_glossary",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/glossary', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2403,
+      "name": "api_update_glossary",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/glossary/<int:term_id>', methods=['PUT'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2422,
+      "name": "api_delete_glossary",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/glossary/<int:term_id>', methods=['DELETE'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2437,
+      "name": "api_tm",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/tm', methods=['GET', 'POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "editor_bp.py",
+      "line": 2460,
+      "name": "api_ai_translate",
+      "decorators": [
+        "editor_bp.route('/<folder>/api/ai_translate', methods=['POST'])",
+        "editor_login_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 59,
+      "name": "page",
+      "decorators": [
+        "plugin_bp.get('/')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 65,
+      "name": "settings",
+      "decorators": [
+        "plugin_bp.get('/api/settings')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 82,
+      "name": "update_settings",
+      "decorators": [
+        "plugin_bp.post('/api/settings/<pid>')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 128,
+      "name": "set_default",
+      "decorators": [
+        "plugin_bp.post('/api/default')",
+        "admin_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 151,
+      "name": "catalog",
+      "decorators": [
+        "plugin_bp.get('/api/catalog')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 157,
+      "name": "action",
+      "decorators": [
+        "plugin_bp.post('/api/actions/<pid>/<action>')",
+        "login_required"
+      ]
+    },
+    {
+      "file": "plugin_web.py",
+      "line": 203,
+      "name": "asset",
+      "decorators": [
+        "plugin_bp.get('/assets/<pid>/<path:name>')"
+      ]
+    },
+    {
+      "file": "tests/plugin_preview.py",
+      "line": 40,
+      "name": "dashboard",
+      "decorators": [
+        "app.get('/')"
+      ]
+    },
+    {
+      "file": "tests/plugin_preview.py",
+      "line": 45,
+      "name": "editor",
+      "decorators": [
+        "app.get('/editor/MobileTest/')"
+      ]
+    },
+    {
+      "file": "tests/plugin_preview.py",
+      "line": 50,
+      "name": "translator",
+      "decorators": [
+        "app.get('/translator/MobileTest/')"
+      ]
+    },
+    {
+      "file": "tests/plugin_preview.py",
+      "line": 55,
+      "name": "fixture_api",
+      "decorators": [
+        "app.route('/editor/MobileTest/api/<path:name>', methods=['GET', 'POST'])"
+      ]
+    },
+    {
+      "file": "translator_bp.py",
+      "line": 12,
+      "name": "translator_project",
+      "decorators": [
+        "translator_bp.route('/<folder>/')",
+        "translator_bp.route('/<folder>')",
+        "login_required"
+      ]
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".claude",
+      "files": 2,
+      "bytes": 329
+    },
+    {
+      "directory": ".mobile-test",
+      "files": 98,
+      "bytes": 2686334
+    },
+    {
+      "directory": "6",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "directory": "__pycache__",
+      "files": 41,
+      "bytes": 1861556
+    },
+    {
+      "directory": "appearance",
+      "files": 18,
+      "bytes": 599449
+    },
+    {
+      "directory": "backups",
+      "files": 2019,
+      "bytes": 84101820
+    },
+    {
+      "directory": "bin",
+      "files": 1,
+      "bytes": 54159760
+    },
+    {
+      "directory": "docs",
+      "files": 8,
+      "bytes": 112486
+    },
+    {
+      "directory": "game_templates",
+      "files": 21,
+      "bytes": 1171544
+    },
+    {
+      "directory": "plugins",
+      "files": 33,
+      "bytes": 72904
+    },
+    {
+      "directory": "projects",
+      "files": 1796,
+      "bytes": 42562455
+    },
+    {
+      "directory": "schemas",
+      "files": 1,
+      "bytes": 2728
+    },
+    {
+      "directory": "static",
+      "files": 12,
+      "bytes": 403956
+    },
+    {
+      "directory": "templates",
+      "files": 18,
+      "bytes": 259168
+    },
+    {
+      "directory": "tests",
+      "files": 23,
+      "bytes": 231604
+    },
+    {
+      "directory": "tools",
+      "files": 2,
+      "bytes": 2499
+    },
+    {
+      "directory": "translator",
+      "files": 1891,
+      "bytes": 272773844
+    }
+  ],
+  "nested_source_overlaps": [
+    {
+      "file": "app.py",
+      "identical": false
+    },
+    {
+      "file": "auth.py",
+      "identical": false
+    },
+    {
+      "file": "config.py",
+      "identical": false
+    },
+    {
+      "file": "db_mysql.py",
+      "identical": false
+    },
+    {
+      "file": "editor_bp.py",
+      "identical": false
+    },
+    {
+      "file": "msg_parser.py",
+      "identical": true
+    },
+    {
+      "file": "presence.py",
+      "identical": true
+    },
+    {
+      "file": "public_tunnel.py",
+      "identical": false
+    },
+    {
+      "file": "template_manager.py",
+      "identical": false
+    },
+    {
+      "file": "translator.py",
+      "identical": false
+    },
+    {
+      "file": "translator_bp.py",
+      "identical": false
+    },
+    {
+      "file": "static/advanced_features.js",
+      "identical": false
+    },
+    {
+      "file": "static/editor.js",
+      "identical": false
+    },
+    {
+      "file": "static/i18n.js",
+      "identical": false
+    },
+    {
+      "file": "static/papaparse.min.js",
+      "identical": true
+    },
+    {
+      "file": "static/script.js",
+      "identical": false
+    },
+    {
+      "file": "static/script2.js",
+      "identical": false
+    },
+    {
+      "file": "static/socket.io.min.js",
+      "identical": true
+    },
+    {
+      "file": "static/theme-toggle.js",
+      "identical": true
+    }
+  ]
+}

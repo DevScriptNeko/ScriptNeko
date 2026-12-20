@@ -1,0 +1,22 @@
+{
+  "id": "resource_akai_stream",
+  "name": "Success HD - fixed Unity texture streams",
+  "version": "1.2.0",
+  "entrypoint": "plugin.py",
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "enabled_by_default": false,
+  "description": "Success HD fixed native texture streams. Exact alpha, RGB, RGBA, BC1 and BC3 edits with separate mip levels.",
+  "capabilities": [
+    "image_codecs",
+    "archive_codecs"
+  ],
+  "image_codecs": [
+    "resource_akai_stream:rgba",
+    "resource_akai_stream:sprite96",
+    "resource_akai_stream:texture-planes"
+  ],
+  "archive_codecs": [
+    "resource_akai_stream:fixed-streams"
+  ]
+}

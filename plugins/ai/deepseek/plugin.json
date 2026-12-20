@@ -1,0 +1,58 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "version": "1.4.0",
+  "settings_version": 1,
+  "api_version": 2,
+  "entrypoint": "plugin.py",
+  "enabled_by_default": true,
+  "priority": 0,
+  "capabilities": [
+    "translation"
+  ],
+  "x-translation-models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "settings": {
+    "api_key": {
+      "type": "secret_list",
+      "label": "API key",
+      "default": []
+    },
+    "model": {
+      "type": "string",
+      "label": "Model",
+      "default": "deepseek-flash",
+      "required": true
+    },
+    "temperature": {
+      "type": "number",
+      "label": "Temperature",
+      "default": 1.3,
+      "min": 0,
+      "max": 2
+    },
+    "max_output_tokens": {
+      "type": "integer",
+      "label": "Response token limit (0 = API default budget)",
+      "default": 0,
+      "min": 0,
+      "max": 393216
+    },
+    "rotate_keys": {
+      "type": "boolean",
+      "label": "Rotate the key when retrying",
+      "default": true
+    },
+    "thinking_enabled": {
+      "type": "boolean",
+      "label": "Enable reasoning (may increase time and token usage)",
+      "default": false
+    }
+  },
+  "dependencies": {
+    "requests": "2.34.2"
+  },
+  "min_sdk": "2.6.0"
+}

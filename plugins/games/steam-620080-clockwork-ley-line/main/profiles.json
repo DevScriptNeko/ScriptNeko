@@ -1,0 +1,2566 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-dialogue-graphics-v1",
+      "version": "1.2.0",
+      "name": "A Clockwork Ley-Line: The Borderline of Dusk — dialogue and native images (partial)",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Windows Steam inputs. Native literal messages and choices, authored name references and 1,345 PNG/BMP/TGA/GE/PGD3 assets. Shared PGD3 bases are preserved. Mode-2 edits must preserve native chroma exactly. GE with opaque trailers and runtime remain outside verification.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    },
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-ge3-rank-v1",
+      "version": "1.3.0",
+      "name": "A Clockwork Ley-Line: The Borderline of Dusk — dialogue, GE3 and rank graphics",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Windows Steam inputs. Native literal messages and choices, authored name references and 1,345 PNG/BMP/TGA/GE/PGD3 assets. Shared PGD3 bases are preserved. Mode-2 edits must preserve native chroma exactly. The three pinned GE3 UI resources retain their exact native suffix while the pixel plane can be edited. Runtime behavior and the suffix purpose remain outside verification. Includes the two loose reward PNGs, preserving native colour mode, interlace choice and non-IDAT chunks.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_NO.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_YES.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYS_LAYOUT.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 32237,
+                  "suffix_sha256": "292fc70d2baea6c6495a7268b6ae000aa6d333850e71b5b932fbc8dd0c6f4bfe"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/a/ley1_exResult_1.png",
+          "sha256": "421be21c276c22615f905152d8520f53f2915368c8f5964c32522aa432923fc1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/a/ley1_exResult_1.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/a/ley1_exResult_1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/b/ley1_exResult_2.png",
+          "sha256": "b23528a48b4efb39d7493c90d37a75f04239aa624c2f378cadf3c5b28ddecfc4",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/b/ley1_exResult_2.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/b/ley1_exResult_2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    },
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-ge3-rank-prepared-mpeg2-v1",
+      "version": "1.4.0",
+      "name": "A Clockwork Ley-Line: The Borderline of Dusk — dialogue, graphics and prepared MPEG-2",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Windows Steam inputs. Native literal messages and choices, authored name references and 1,345 PNG/BMP/TGA/GE/PGD3 assets. Shared PGD3 bases are preserved. Mode-2 edits must preserve native chroma exactly. The three pinned GE3 UI resources retain their exact native suffix while the pixel plane can be edited. Runtime behavior and the suffix purpose remain outside verification. Includes the two loose reward PNGs, preserving native colour mode, interlace choice and non-IDAT chunks. Accepts a separately prepared MPEG-2 opening in its verified picture window.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_NO.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_YES.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYS_LAYOUT.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 32237,
+                  "suffix_sha256": "292fc70d2baea6c6495a7268b6ae000aa6d333850e71b5b932fbc8dd0c6f4bfe"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/a/ley1_exResult_1.png",
+          "sha256": "421be21c276c22615f905152d8520f53f2915368c8f5964c32522aa432923fc1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/a/ley1_exResult_1.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/a/ley1_exResult_1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/b/ley1_exResult_2.png",
+          "sha256": "b23528a48b4efb39d7493c90d37a75f04239aa624c2f378cadf3c5b28ddecfc4",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/b/ley1_exResult_2.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/b/ley1_exResult_2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "movie/opening.mpg",
+          "sha256": "eb932703801ad6ffaa8bf98f5afdae71b43629e3ac817d5aef250763deb70bfa",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/opening.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/opening.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    },
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-qualified-shared-ge-prepared-mpeg2-v1",
+      "version": "1.4.1",
+      "name": "Clockwork Ley-Line — independent shared base edits",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Windows Steam inputs. Native literal messages and choices, authored name references and 1,345 PNG/BMP/TGA/GE/PGD3 assets. Shared PGD3 bases are preserved. Mode-2 edits must preserve native chroma exactly. The three pinned GE3 UI resources retain their exact native suffix while the pixel plane can be edited. Runtime behavior and the suffix purpose remain outside verification. Includes the two loose reward PNGs, preserving native colour mode, interlace choice and non-IDAT chunks. Accepts a separately prepared MPEG-2 opening in its verified picture window. Adds edits within the common region of 49 shared GE bases, preserving all other dependent pixels.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_NO.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_YES.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYS_LAYOUT.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 32237,
+                  "suffix_sha256": "292fc70d2baea6c6495a7268b6ae000aa6d333850e71b5b932fbc8dd0c6f4bfe"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/a/ley1_exResult_1.png",
+          "sha256": "421be21c276c22615f905152d8520f53f2915368c8f5964c32522aa432923fc1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/a/ley1_exResult_1.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/a/ley1_exResult_1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/b/ley1_exResult_2.png",
+          "sha256": "b23528a48b4efb39d7493c90d37a75f04239aa624c2f378cadf3c5b28ddecfc4",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/b/ley1_exResult_2.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/b/ley1_exResult_2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "movie/opening.mpg",
+          "sha256": "eb932703801ad6ffaa8bf98f5afdae71b43629e3ac817d5aef250763deb70bfa",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/opening.mpg"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/opening.mpg",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    },
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-ge3-rank-prepared-wmv3-v1",
+      "version": "1.5.0",
+      "name": "A Clockwork Ley-Line: The Borderline of Dusk — dialogue, graphics and prepared WMV3",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Exact Windows Steam inputs. Native literal messages and choices, authored name references and 1,345 PNG/BMP/TGA/GE/PGD3 assets. Shared PGD3 bases are preserved. Mode-2 edits must preserve native chroma exactly. The three pinned GE3 UI resources retain their exact native suffix while the pixel plane can be edited. Runtime behavior and the suffix purpose remain outside verification. Includes the two loose reward PNGs, preserving native colour mode, interlace choice and non-IDAT chunks. Accepts a separately prepared WMV3 opening in its verified picture window.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_NO.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_YES.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYS_LAYOUT.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 32237,
+                  "suffix_sha256": "292fc70d2baea6c6495a7268b6ae000aa6d333850e71b5b932fbc8dd0c6f4bfe"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/a/ley1_exResult_1.png",
+          "sha256": "421be21c276c22615f905152d8520f53f2915368c8f5964c32522aa432923fc1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/a/ley1_exResult_1.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/a/ley1_exResult_1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/b/ley1_exResult_2.png",
+          "sha256": "b23528a48b4efb39d7493c90d37a75f04239aa624c2f378cadf3c5b28ddecfc4",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/b/ley1_exResult_2.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/b/ley1_exResult_2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "movie/opening.wmv",
+          "sha256": "76cc190275de700c64b53aa7257b025ba9c4dba7db70013c6b221ba8f97aa6a1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "movie/opening.wmv"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "movie/opening.wmv",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    },
+    {
+      "profile_id": "profile_clockwork_ley_line:windows-en-all-static-shared-ge",
+      "version": "1.6.0",
+      "name": "A Clockwork Ley-Line — all static graphics and English dialogue",
+      "engine": "Softpal: Sv20 literal calls and stored PAC with additive footer",
+      "edition": "Windows Steam app 620080 installation; exact source fingerprints; depot/build unverified",
+      "description": "Pinned English static files, including GE canvases shared by crops without a common region. Each edited canvas is written together with compensated dependent crops.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "data.pac",
+          "sha256": "ec6ca05888b04bf4dd54971db30f02ca80df5312e88dfb3ca36da043e793181c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "dialogue/softpal.sv20",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:sv20-dialogue",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "sv20-plain-text-list-literal-calls-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYSTEM.INI",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-sample-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-exact-quoted-system-ini-font-preview-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "etc.pac",
+          "sha256": "0e54c330aa4f317ced575ddcfaf6367a711fc0dd6698c12ba42be37863f6163c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mask.pac",
+          "sha256": "f5caf36f1d62dada39bcee292ad0c7a3b450dacbdffd08c90ea137bb476b023c",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "bmp/*.BMP",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_ponscripter:bmp-advisory-size",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "bmp-birgb-advisory-size-preserved-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sd.pac",
+          "sha256": "fa628a85b708f1aa6a8c8585633a77957724a499a403dfd1244c4ff4117f23d4",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "system.pac",
+          "sha256": "ee1cd207f8a1df7b1679d7df1640d77f04d4c31f730506d3b3975bedac65798d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "png/*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "tga/*.tga",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:tga",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-tga-raw-footer-v1"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_NO.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/POP_YES.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 403,
+                  "suffix_sha256": "338fc866b6017e522e55c5f2169f95f3b2982dd7ef674a8ad009b907f917f5ce"
+                }
+              }
+            },
+            {
+              "pattern": "native/SYS_LAYOUT.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode3-preserved-suffix",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge-mode3-exact-suffix-v1",
+                  "suffix_size": 32237,
+                  "suffix_sha256": "292fc70d2baea6c6495a7268b6ae000aa6d333850e71b5b932fbc8dd0c6f4bfe"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "face.pac",
+          "sha256": "37d4f8471141233fc50ce29ecfde1b43e2b89df5396960e177a02cbd559ca168",
+          "archive": {
+            "codec_id": "vn_softpal:clockwork-disjoint-shared-ge-pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "st.pac",
+          "sha256": "1b8fbd7a2b57d982a64f491b9f8e769f63a4e4727f545052261115b2581ab85a",
+          "archive": {
+            "codec_id": "vn_softpal:clockwork-disjoint-shared-ge-pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true,
+              "independent_shared_ge": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-detached-pgd-crop",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "clockwork-ge-shared-independent-pgd-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ev.pac",
+          "sha256": "fa0d93014b5acb3d853b8430b703c1aafd7d28903126882bb81ba6d10b7744d5",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false,
+              "graphics": true
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ge/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            },
+            {
+              "pattern": "pgd/*",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-pgd",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge03-pgd3-crop-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bk.pac",
+          "sha256": "235a78573454ba9888a246e0bdd8538454302cbd12888b60ef365d9a0fbe297d",
+          "archive": {
+            "codec_id": "vn_softpal:pac",
+            "version": "1.0.0",
+            "config": {
+              "variant": "softpal-stored-additive-eof-v1",
+              "scenario": false
+            }
+          },
+          "rules": [
+            {
+              "pattern": "native/*.PGD",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:ge-mode2",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-ge2-original-chroma-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/a/ley1_exResult_1.png",
+          "sha256": "421be21c276c22615f905152d8520f53f2915368c8f5964c32522aa432923fc1",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/a/ley1_exResult_1.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/a/ley1_exResult_1.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rank/b/ley1_exResult_2.png",
+          "sha256": "b23528a48b4efb39d7493c90d37a75f04239aa624c2f378cadf3c5b28ddecfc4",
+          "archive": {
+            "codec_id": "vn_softpal:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "rank/b/ley1_exResult_2.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "rank/b/ley1_exResult_2.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_softpal:clockwork-rank-png",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "softpal-clockwork-rank-truecolour-png-v1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "vndb_id": "v10016"
+    }
+  ]
+}

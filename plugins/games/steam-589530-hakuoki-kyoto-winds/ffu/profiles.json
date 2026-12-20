@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_hakuoki_kyoto_ffu:windows-589530-en-system_common",
+      "version": "1.0.0",
+      "name": "Hakuoki: Kyoto Winds — SYSTEM_COMMON glyph masks",
+      "engine": "DW_PACK / FFU format 3",
+      "edition": "Exact Windows app 589530",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v1715",
+      "description": "Edit existing glyph masks. Keep the paired index exact.",
+      "sources": [
+        {
+          "name": "data/SYSTEM_COMMON00000.pac",
+          "sha256": "b9e0e22660be9f001a56b7229ef1602d0bbee29848d8b7b5dcd479e15d09adf7",
+          "archive": {
+            "codec_id": "vn_dwpack:archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dw-pack-divide-huffman-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "window/font/advfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/SYSTEM_COMMON.cpk",
+          "sha256": "6fa73d45a196ee99f80687fb00e7c953440c0028b0c53985a0c1bf4735f74e5d",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "SYSTEM_COMMON.cpk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "SYSTEM_COMMON.cpk",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_hakuoki_kyoto_ffu:windows-589530-en-system_en",
+      "version": "1.0.0",
+      "name": "Hakuoki: Kyoto Winds — SYSTEM_EN glyph masks",
+      "engine": "DW_PACK / FFU format 3",
+      "edition": "Exact Windows app 589530",
+      "source_locales": [
+        "en"
+      ],
+      "vndb_id": "v1715",
+      "description": "Edit existing glyph masks. Keep the paired index exact.",
+      "sources": [
+        {
+          "name": "data/SYSTEM_EN00000.pac",
+          "sha256": "8d7fc6264372a73b20ce2ed1f6f1dcfb8845b22b13508cc32389376dea66490c",
+          "archive": {
+            "codec_id": "vn_dwpack:archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "dw-pack-divide-huffman-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "window/font/adv_sysfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/advfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/advfont2.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/msgfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            },
+            {
+              "pattern": "window/font/sysfont.ffu",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hakuoki_ffu:mask-index-atlas",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "hakuoki-ffu-format3-utf8-mask-indices-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/SYSTEM_EN.cpk",
+          "sha256": "15601619f9a2f19a0c3fc16bca56b32046c45affe091a7dd6ecd38afb27e4f7c",
+          "archive": {
+            "codec_id": "resource_loose_raster:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "SYSTEM_EN.cpk"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "SYSTEM_EN.cpk",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

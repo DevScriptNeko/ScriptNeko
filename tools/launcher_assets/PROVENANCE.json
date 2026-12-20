@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "source": "appearance/neko/logo.svg",
+  "source_sha256": "fb32278916e76f73e263b5a4a1952245b419be183296c2cd644f21025ee5c1fe",
+  "source_viewbox": [
+    0,
+    0,
+    1000,
+    966
+  ],
+  "display_source": "appearance/neko/logo-transparent.svg",
+  "display_source_sha256": "0105f28432c935d63f2e0ef9941738cd368cd69fb6b08a37423ccd58a59ab277",
+  "derivation": {
+    "source": "tools/derive_brand_logo.py",
+    "source_sha256": "f2788dae645caaeccfe716b02e19ec699800166a9f00166db9b2a8ba482733e2",
+    "command": "python -B tools/derive_brand_logo.py --check",
+    "scope": "Only the exact outside-white vector boundary is removed; original SVG and all interior white/artwork remain preserved."
+  },
+  "source_background": "Original purple and interior white preserved; only outside boundary is transparent",
+  "png": "tools/launcher_assets/scriptneko-icon.png",
+  "png_sha256": "ea898dd4e198cb30624f809288362594d2b929fb9e3d99f7412dae5bfd4a3627",
+  "png_dimensions": [
+    512,
+    512
+  ],
+  "mascot": {
+    "source": "appearance/neko/logo-mascot.svg",
+    "source_sha256": "52ec780425a90699028d50730eae1b7bfabf826474bb84fa3284969d9f9251fb",
+    "png": "tools/launcher_assets/scriptneko-mascot.png",
+    "png_sha256": "1135f6d019dcdc9b40cf7d2bdd395a84052c222b55215077972577a98625f878",
+    "pillow": "12.3.0",
+    "render_dimensions": [
+      1024,
+      1024
+    ],
+    "alpha_bounds": [
+      126,
+      160,
+      915,
+      859
+    ],
+    "png_dimensions": [
+      789,
+      699
+    ],
+    "derivation_command": "python -B tools/derive_brand_logo.py --variant mascot --check",
+    "conversion": "Chromium renders the unchanged isolated source vectors. Pillow crops only alpha=0 outer margins; interior RGBA pixels are copied without resampling or recoloring."
+  },
+  "icon": "tools/launcher_assets/scriptneko.ico",
+  "icon_sha256": "3e834e9883dd67b38e4ec399e0b8d0c8b492af64a3ddea84703885c207893395",
+  "sizes": [
+    16,
+    24,
+    32,
+    48,
+    64,
+    128,
+    256
+  ],
+  "provenance": "Owner confirmed on 2026-10-26 that this new ScriptNeko logo was created for them/in AI conversations. See docs/licenses/ASSETS.md; original license and trademark limitations remain.",
+  "conversion": "Renderer centers the complete derived SVG viewBox with object-fit:contain; no crop, additional path edits, recoloring or non-uniform scaling. Each icon size is rendered directly from the same derived SVG.",
+  "converter": {
+    "source": "tools/build_launcher_assets.cjs",
+    "source_sha256": "c411ddad9b6cdda38cff58b27d9753e4fce3bd995a6b4c6e1112ee5fa1de80e9",
+    "node": "v24.19.0",
+    "playwright": "1.63.0",
+    "chromium": "153.0.8010.12",
+    "encoding": "ICO with seven PNG-backed RGBA images"
+  },
+  "runtime_dependencies_added": []
+}

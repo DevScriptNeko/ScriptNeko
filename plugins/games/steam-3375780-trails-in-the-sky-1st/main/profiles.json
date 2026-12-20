@@ -1,0 +1,2871 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_trails_sky_1st:steam-windows-26315989-en",
+      "version": "1.0.0",
+      "name": "Trails in the Sky 1st Chapter — English dialogue and localized graphics",
+      "engine": "Falcom FPAC and SCP, DirectDraw Surface",
+      "edition": "Windows Steam 3375780 build 26315989, exact English archive fingerprints",
+      "description": "Edits qualified English script text, source-linked speakers, localized textures and loose PNG members of the misc archive. Shared environment textures, movies, fonts and additional UI tables remain outside this recipe.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "pac/steam/script_en.pac",
+          "package": {
+            "codec_id": "vn_falcom_trails:sky-first-english-story",
+            "version": "1.0.0",
+            "config": {
+              "variant": "trails-sky-en-native-text-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "pac/steam/script_en.pac",
+              "sha256": "b4ded5634e337c96ff4b03bcce095dff08bbb9a7f2e5d9ccde60b26b9fa61685"
+            },
+            {
+              "name": "pac/steam/table_en.pac",
+              "sha256": "38d613c9f60afaa6b7169129494a4ced24bb9c525541488107a8232ace1c8370"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "script_en/*.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "scp"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_active_voice.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "active-voice"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_books.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_books.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_help.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_help.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_blackjack.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_blackjack.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_card_battler.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_card_battler.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_poker.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_poker.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_quest.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_quest.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_text.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_text.tbl"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/image_en.pac",
+          "sha256": "a2435e9c017eff5a76bb2593ea39f9e6383c1ea9377e05b6907446dfc5436f98",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "asset_en/dx11/image/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "all"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/misc.pac",
+          "sha256": "a76e0447d33921d528fd6cf59d7ac319a4d2a5d7a0d24e7c173b88886d32e84f",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_trails_sky_1st:steam-windows-26315989-en-prepared-webm",
+      "version": "1.1.0",
+      "name": "Trails in the Sky 1st Chapter — English editing and prepared media",
+      "engine": "Falcom FPAC and SCP, DirectDraw Surface",
+      "edition": "Windows Steam 3375780 build 26315989, exact English archive fingerprints",
+      "description": "Optional exact-build profile with prepared VP9 slots for separately verified title graphics and captions.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "pac/steam/script_en.pac",
+          "package": {
+            "codec_id": "vn_falcom_trails:sky-first-english-story",
+            "version": "1.0.0",
+            "config": {
+              "variant": "trails-sky-en-native-text-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "pac/steam/script_en.pac",
+              "sha256": "b4ded5634e337c96ff4b03bcce095dff08bbb9a7f2e5d9ccde60b26b9fa61685"
+            },
+            {
+              "name": "pac/steam/table_en.pac",
+              "sha256": "38d613c9f60afaa6b7169129494a4ced24bb9c525541488107a8232ace1c8370"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "script_en/*.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "scp"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_active_voice.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "active-voice"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_books.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_books.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_help.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_help.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_blackjack.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_blackjack.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_card_battler.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_card_battler.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_poker.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_minigame_poker.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_quest.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_quest.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_text.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "ui",
+                  "member": "t_text.tbl"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/image_en.pac",
+          "sha256": "a2435e9c017eff5a76bb2593ea39f9e6383c1ea9377e05b6907446dfc5436f98",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "asset_en/dx11/image/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "all"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/misc.pac",
+          "sha256": "a76e0447d33921d528fd6cf59d7ac319a4d2a5d7a0d24e7c173b88886d32e84f",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/movie.pac",
+          "sha256": "4087144aa6fefd48bedd71032b96e1ef63c8d5fa573f7cd2e65fd339736f0fc2",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/movie_en.pac",
+          "sha256": "c364631fd9e0be3e628124a5ea9ba2b709580104adbcf3de9498f1d8c31e12d8",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.webm",
+              "kind": "passthrough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_trails_sky_1st:steam-windows-26315989-en-world-ui-common-graphics",
+      "version": "1.1.0",
+      "name": "Trails in the Sky 1st Chapter — English story, wider UI and common graphics",
+      "engine": "Falcom FPAC and SCP, DirectDraw Surface",
+      "edition": "Windows Steam 3375780 build 26315989, exact English archive fingerprints",
+      "description": "Adds qualified shop, achievement, map, item, skill and tutorial fields to the English story. Includes the 11,877 shared DDS textures, localized images and miscellaneous PNGs. A shared texture edit updates its relevant mip levels. Imports require room for the stock archive, workspace previews and any native export. Movies and additional fonts are separate work.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "pac/steam/script_en.pac",
+          "package": {
+            "codec_id": "vn_falcom_trails:sky-first-english-story-world-ui",
+            "version": "1.0.0",
+            "config": {
+              "variant": "trails-sky-en-world-ui-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "pac/steam/script_en.pac",
+              "sha256": "b4ded5634e337c96ff4b03bcce095dff08bbb9a7f2e5d9ccde60b26b9fa61685"
+            },
+            {
+              "name": "pac/steam/table_en.pac",
+              "sha256": "38d613c9f60afaa6b7169129494a4ced24bb9c525541488107a8232ace1c8370"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "script_en/*.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "scp"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_active_voice.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "active-voice"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_achievement.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_achievement.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_books.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_books.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_btlsys.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_btlsys.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_chapter.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_chapter.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_condition_info.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_condition_info.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_dlc.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_dlc.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_help.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_help.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_item.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_item.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_itemhelp.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_itemhelp.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_mapjump.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_mapjump.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_blackjack.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_blackjack.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_card_battler.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_card_battler.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_minigame_poker.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_poker.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_notemenu.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_notemenu.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_place.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_place.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_quest.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_quest.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_shop.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_shop.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_skill.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_skill.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_status.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_status.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_support_ability.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_support_ability.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_text.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_text.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table_en/t_tips.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_tips.tbl"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/image_en.pac",
+          "sha256": "a2435e9c017eff5a76bb2593ea39f9e6383c1ea9377e05b6907446dfc5436f98",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "asset_en/dx11/image/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "all"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/misc.pac",
+          "sha256": "a76e0447d33921d528fd6cf59d7ac319a4d2a5d7a0d24e7c173b88886d32e84f",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/image.pac",
+          "sha256": "48d5070e77d7f49ec950880212b002abd37a78a9339811cd347a12144063049b",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_trails_sky_1st:steam-windows-26315989-ja-native-localized-graphics",
+      "version": "1.0.0",
+      "name": "Trails in the Sky 1st Chapter — Japanese text and routed graphics",
+      "engine": "Falcom FPAC and SCP, DirectDraw Surface",
+      "edition": "Steam Windows build 26315989, exact Japanese stock fingerprints",
+      "description": "Japanese scenario, voice captions and UI with source-linked speakers, six system PNGs and 137 authored default-language DDS routes. Uses the exact local Steam build.",
+      "source_locales": [
+        "ja"
+      ],
+      "sources": [
+        {
+          "name": "pac/steam/script.pac",
+          "package": {
+            "codec_id": "vn_falcom_trails:sky-first-japanese-story-world-ui",
+            "version": "1.0.0",
+            "config": {
+              "variant": "trails-sky-ja-world-ui-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "pac/steam/script.pac",
+              "sha256": "7a75ba7c8bc9e111dc16f66a2c62ef9416c3687a59a1dc62bdadf9ae8292c494"
+            },
+            {
+              "name": "pac/steam/table.pac",
+              "sha256": "f99860280307d494925625937bfa5cb81ef9ef69a67774be8e4010ed5b254d9c"
+            }
+          ],
+          "rules": [
+            {
+              "pattern": "script/*.dat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "scp"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_active_voice.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-native-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "active-voice"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_achievement.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_achievement.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_books.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_books.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_btlsys.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_btlsys.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_chapter.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_chapter.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_condition_info.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_condition_info.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_dlc.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_dlc.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_help.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_help.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_item.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_item.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_itemhelp.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_itemhelp.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_mapjump.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_mapjump.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_minigame_blackjack.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_blackjack.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_minigame_card_battler.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_card_battler.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_minigame_poker.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_minigame_poker.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_notemenu.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_notemenu.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_place.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_place.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_quest.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_quest.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_shop.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_shop.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_skill.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_skill.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_status.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_status.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_support_ability.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_support_ability.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_text.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_text.tbl"
+                }
+              }
+            },
+            {
+              "pattern": "table/t_tips.tbl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_falcom_trails:sky-first-world-ui",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "world-ui",
+                  "member": "t_tips.tbl"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/misc.pac",
+          "sha256": "a76e0447d33921d528fd6cf59d7ac319a4d2a5d7a0d24e7c173b88886d32e84f",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "system/autoicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/backupicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/clearicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/saveicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/screenshot_copyright.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "system/systemicon.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:png",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pac/steam/image.pac",
+          "sha256": "48d5070e77d7f49ec950880212b002abd37a78a9339811cd347a12144063049b",
+          "archive": {
+            "codec_id": "vn_falcom_trails:plain",
+            "version": "1.0.0",
+            "config": {
+              "variant": "falcom-plain-fpac-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "asset/dx11/image/auto_save.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/btl001.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/btl002.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/btl005.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/camp000.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/camp002.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/camp003.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/camp011.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a042.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a043.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a045.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a045b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a046.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a047.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a049.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/efet_a050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/ficon00.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/highspeed.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/icons.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/m0_ob0050obj03.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/m0_ob0050obj03c.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/m0_ob0050obj03g.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/m0_ob0050obj03h.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/messagelog.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper01.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper02.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper02b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper03.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper03b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper04.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper04b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper05.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper05b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper06.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper06b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper07.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper07b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper08.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper08b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper09.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper10.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/newspaper10b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note000.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0020.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0060.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0070.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0070b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0080.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0090.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0100.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0110.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0120.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0120b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help0140.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help1050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help1070.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help1080.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help1090.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help1090b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2020.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2040.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2060.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2070b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2080.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2080b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2090.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2100.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2110.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2120.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2120b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2130.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2140.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2140b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2160.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2170.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2180.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2190.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2200.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2200b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2210.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2210b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2220.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2230.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help2240.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3010.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3020.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3030.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3060.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3070.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3080.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3090.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3100.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3110.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3110b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3120.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3130.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3140.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help3140b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help4020.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help4040b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help4050.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help4050b.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/note_help4060.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/option.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/option_keyconfig.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/quest_board.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/quest_rankup.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/quest_report.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/save0.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/shop000.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/sn_c0005.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/sn_c5004.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/time_limit.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/title0.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/title1.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_2002.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_2002_01.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_2002_02.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_2002_03.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_2004.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3000.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3009.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3010.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3019.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3020.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3029.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3030.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3039.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3040.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3059.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3059_01.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/vis1_3059_02.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/window3.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            },
+            {
+              "pattern": "asset/dx11/image/worldmap.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_falcom_trails:dds-base-mips",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "falcom-pc-dds-v1",
+                  "levels": "base-propagate"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

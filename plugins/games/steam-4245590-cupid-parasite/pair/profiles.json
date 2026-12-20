@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_cupid_pair:steam-4245590-en",
+      "version": "1.0.0",
+      "name": "Cupid Parasite (Steam EN, partial)",
+      "engine": "MEMFS RTEX",
+      "edition": "Windows Steam 4245590",
+      "vndb_id": "v25912",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Selected English TAT lines and speaker tags. Keep line count. RTEX tag 2 raw channel order and padded dimensions. Requires vn_cupid_pair.",
+      "sources": [
+        {
+          "name": "fsroot/common/script.memfs",
+          "files": [
+            {
+              "name": "fsroot/common/script.memfs",
+              "sha256": "c508c2afb5f30a9e7afc18eb679e6d5902e418d2749e2c341bbd155d406866b4"
+            },
+            {
+              "name": "fsroot/common/script.membody",
+              "sha256": "a8ce83b8b7580d068bbe4d32363705d940ae5e30dca65795c262a654afcb1cfd"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/common/script"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.tat",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cupid_pair:tat",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/image/scenario/chara.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/image/scenario/chara.memfs",
+              "sha256": "595291a8861366d9ce21bf23b44c2bf3fed1c3bfcb09e6096d9bdceace0da0c0"
+            },
+            {
+              "name": "fsroot/spec_win/image/scenario/chara.membody",
+              "sha256": "36b908a448d2ac9f8dea9d545ba51425ed809fc5e9542d87b0614265bb292b0e"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/image/scenario/chara"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/image/scenario/chara_face.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/image/scenario/chara_face.memfs",
+              "sha256": "c38d87969dc027d5620d5fad7e5d611f2ba186812ea98b694fe2d26a1c3fce0d"
+            },
+            {
+              "name": "fsroot/spec_win/image/scenario/chara_face.membody",
+              "sha256": "bbee7514318543c4bc89da45eb35a8dacfe15e8e84a67183bef1d8925d0865ca"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/image/scenario/chara_face"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/image/scenario/cutin.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/image/scenario/cutin.memfs",
+              "sha256": "306a8d5436c32c96c4cf98663f4d2faf1bb5aa2cb4ae95ecce3d8cfdd859664b"
+            },
+            {
+              "name": "fsroot/spec_win/image/scenario/cutin.membody",
+              "sha256": "0b865a8f5fa776f96ed0a95c990a8e3e76d2cc7890723893babe296b094ff6db"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/image/scenario/cutin"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/image/scenario/event.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/image/scenario/event.memfs",
+              "sha256": "58adf37ef7f50fc9da7bb02164f3f72fc87db5c787521c5a0b10a50d91002e8d"
+            },
+            {
+              "name": "fsroot/spec_win/image/scenario/event.membody",
+              "sha256": "4d170f4e73d02c0dc207f0934726a5b257144bc9c3d77f04d7c3b3c443d1f871"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/image/scenario/event"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/image/scenario/staging.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/image/scenario/staging.memfs",
+              "sha256": "b8a73ae9a21e4d57545e3a4e02498d8c3c3c314c6aa84d4b1fc013ae872e96a1"
+            },
+            {
+              "name": "fsroot/spec_win/image/scenario/staging.membody",
+              "sha256": "e709459f50ae90fa692ab7d804be7cf4018c1ef9535767f0c918ccc6dbdbb1de"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/image/scenario/staging"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/ssdata/cu_bac_01.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/ssdata/cu_bac_01.memfs",
+              "sha256": "3f364a558ba63c265fa9c1bb0823680fdf8771294c4abf5ef0d66fb0a64117f0"
+            },
+            {
+              "name": "fsroot/spec_win/ssdata/cu_bac_01.membody",
+              "sha256": "16c7eb84dafbd556fa953ad8564b6e232f2f517d25bd058731bfed9e82feec54"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/ssdata/cu_bac_01"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/ssdata/cu_bgm_01.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/ssdata/cu_bgm_01.memfs",
+              "sha256": "c8ef90f2fbf562f312892d2706edbfe28106e49035d0e239bbc0f60484832eea"
+            },
+            {
+              "name": "fsroot/spec_win/ssdata/cu_bgm_01.membody",
+              "sha256": "d4a72fcbf97671ef9fe8a515bf464c9b248fbf7e53a60f36cfbf0ddebc857896"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/ssdata/cu_bgm_01"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/ssdata/cu_eyeca.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/ssdata/cu_eyeca.memfs",
+              "sha256": "5dc515c483849b07fbe53829477343ea64526a7cb50185ef3ace4a3df33fba62"
+            },
+            {
+              "name": "fsroot/spec_win/ssdata/cu_eyeca.membody",
+              "sha256": "339ffd7ee01c2895d6e3269f9f4b21255712651c14922c9af8b4e228dc363d30"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/ssdata/cu_eyeca"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/ssdata/cu_loa_01.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/ssdata/cu_loa_01.memfs",
+              "sha256": "b686114c9711c33fe4768e90b3bb53a51d078a546ad08567eb8fbf3b0bb93ce8"
+            },
+            {
+              "name": "fsroot/spec_win/ssdata/cu_loa_01.membody",
+              "sha256": "33aab6438dcc75ec709c42d9a1cc62c6e2e232623e3c600893ab1bd6c28bebe3"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/ssdata/cu_loa_01"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "fsroot/spec_win/ssdata/cu_opt_01.memfs",
+          "files": [
+            {
+              "name": "fsroot/spec_win/ssdata/cu_opt_01.memfs",
+              "sha256": "a92b2c55a1d2069be0e8d9b4f0557e919c61964133746eb7fad211384e1dd1d0"
+            },
+            {
+              "name": "fsroot/spec_win/ssdata/cu_opt_01.membody",
+              "sha256": "0cc1e22f2f3b5dcd2c915850c74361d6f316457176b046f0e4ebd378a00894d5"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_cupid_pair:mem",
+            "version": "1.0.0",
+            "config": {
+              "bank": "fsroot/spec_win/ssdata/cu_opt_01"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.rtex",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cupid_pair:rtex2",
+                "version": "1.0.0",
+                "config": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

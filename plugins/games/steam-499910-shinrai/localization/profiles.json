@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_shinrai_localization:steam-windows-exact-v1",
+      "version": "1.2.0",
+      "name": "SHINRAI — English base dialogue and PNG graphics (partial)",
+      "engine": "RenPy 7.1.0.882; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 499910; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Disabled exact-source Windows profile: 11 base compiled scripts expose 7,727 editable fields; all 1,670 archive PNG and one loose PNG included. Exact no-op, joint text/image edit and ZIP bundling passed on this source edition. Four other compiled scripts have no projected units. Fonts, dynamic text and runtime remain unqualified; local store/depot/build unverified.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "625353d806f56999f046c674c43264fd7a7525562f99119c8f1b1ba8d156920f",
+          "archive": {
+            "codec_id": "vn_renpy_container:rpa3-py2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "rpa-3.0-python2-single-segment-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "extras.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "notebook-evidence.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-editable",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            },
+            {
+              "pattern": "investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash.png",
+          "sha256": "0fce51b2c6a12d9f2dec0082c77cd014646564e19e723b50ca6e421a733b65f4",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "presplash.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "presplash.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shinrai_localization:steam-windows-authored-speakers-v2",
+      "version": "1.3.0",
+      "name": "SHINRAI — English base dialogue and PNG graphics (partial)",
+      "engine": "RenPy 7.1.0.882; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 499910; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Exact English base with 7,727 fields, 5,095 sourced actor links and 1,671 PNG images. Dynamic continuations retain native aliases.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "625353d806f56999f046c674c43264fd7a7525562f99119c8f1b1ba8d156920f",
+          "archive": {
+            "codec_id": "vn_renpy_container:shinrai-local-character-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "shinrai-local-character-archive-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "extras.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "notebook-evidence.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash.png",
+          "sha256": "0fce51b2c6a12d9f2dec0082c77cd014646564e19e723b50ca6e421a733b65f4",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "presplash.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "presplash.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shinrai_localization:steam-windows-authored-speakers-ui-v3",
+      "version": "1.4.0",
+      "name": "SHINRAI — English dialogue, screen text, and PNG graphics (partial)",
+      "engine": "RenPy 7.1.0.882; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 499910; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Exact English base with native speaker labels, PNG graphics, and eight direct screen labels.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "625353d806f56999f046c674c43264fd7a7525562f99119c8f1b1ba8d156920f",
+          "archive": {
+            "codec_id": "vn_renpy_container:shinrai-local-character-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "shinrai-local-character-archive-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "extras.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "notebook-evidence.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1",
+                  "projection": "ui-only"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash.png",
+          "sha256": "0fce51b2c6a12d9f2dec0082c77cd014646564e19e723b50ca6e421a733b65f4",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "presplash.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "presplash.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    },
+    {
+      "profile_id": "profile_shinrai_localization:steam-windows-authored-speakers-ui-v4",
+      "version": "1.5.0",
+      "name": "SHINRAI — English dialogue, screen captions, title and PNG graphics",
+      "engine": "RenPy 7.1.0.882; standard RPA3 protocol2; PNG/JPEG",
+      "edition": "Windows local source set associated with Steam app 499910; local store/depot/build unverified; exact SHA-256 source pins",
+      "description": "Exact English base with native speaker labels, PNG graphics, and eight direct screen labels. Includes all eight saved-game fallback captions and both native window-title assignments.",
+      "sources": [
+        {
+          "name": "game/archive.rpa",
+          "sha256": "625353d806f56999f046c674c43264fd7a7525562f99119c8f1b1ba8d156920f",
+          "archive": {
+            "codec_id": "vn_renpy_container:shinrai-local-character-archive",
+            "version": "1.0.0",
+            "config": {
+              "variant": "shinrai-local-character-archive-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.PNG",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "extras.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter3.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "script.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc",
+                  "include_init_window_title": true
+                }
+              }
+            },
+            {
+              "pattern": "notebook-evidence.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "chapter2.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter5.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter1.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "chapter4.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc-editable"
+                }
+              }
+            },
+            {
+              "pattern": "endings.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "epilogue.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "investigation.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:shinrai-local-character-labels",
+                "version": "1.0.0",
+                "config": {
+                  "parent": "vn_renpy_container:rpyc"
+                }
+              }
+            },
+            {
+              "pattern": "screens.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "shinrai_display": "save-slots"
+                }
+              }
+            },
+            {
+              "pattern": "options.rpyc",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_renpy_container:rpyc-display-text",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "rpyc-7.1.0.882-unlocked-literals-v1",
+                  "projection": "ui-only",
+                  "shinrai_display": "window-title"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "game/presplash.png",
+          "sha256": "0fce51b2c6a12d9f2dec0082c77cd014646564e19e723b50ca6e421a733b65f4",
+          "archive": {
+            "codec_id": "vn_renpy_container:loose",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "presplash.png"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "presplash.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_renpy_container:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "source_locales": [
+        "en"
+      ]
+    }
+  ]
+}

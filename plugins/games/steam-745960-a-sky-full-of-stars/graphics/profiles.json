@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_a_sky_full_of_stars_graphics:steam-windows-build-6187244-raw-png-v1",
+      "version": "1.1.0",
+      "name": "A Sky Full of Stars — PNG and premultiplied PNAP graphics subset",
+      "engine": "ADV Player HD / WillPlus; explicit plain WillV2 subset",
+      "edition": "Windows Steam app 745960; supplied depot 745961 / build 6187244; exact source SHA-256",
+      "description": "Qualified PNG and explicitly premultiplied RGBA8 PNAP layers. PNAP edits must be exactly representable after premultiplied-alpha conversion. No dialogue, game-runtime, loader, font or full localization claim.",
+      "sources": [
+        {
+          "name": "Chip1.arc",
+          "sha256": "befe905961712e6464444ffdf542974a45bead38d406f2958ef8872cae0e15b7",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-raw-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip1A.arc",
+          "sha256": "d4fc1c452c92b16166e7c2dbefb9f88dca13088deb1a9f1d89c72608c40afb81",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-raw-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip2.arc",
+          "sha256": "af2f9e218ede1b7d640da00bab867c1158bf524e4ad6e6a12183c08d111a7bf1",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.[pP][nN][gG]",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Graphic.arc",
+          "sha256": "2707f00b2f644099e30c3407b9d6724b6c5a57a381ee41ab11e87a42b8b27cea",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "SysGraphic.arc",
+          "sha256": "5c9cc5158b395dd129dff80d66db698c97c7163e23e1978b14d277312faa39d2",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip3.arc",
+          "sha256": "0e7aec2cf25b95127c93aaa38d9f2626b05a2d46f7beaf7f08a923d1f8f29d7c",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip3A.arc",
+          "sha256": "4d38d806dee60166e12bdbdfbf39f27e127d621eab013b277c90fd811ce810cd",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.MOS",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip3B.arc",
+          "sha256": "a6c488a9fbe2cc62e3209f9d66dbcb32e05213c490eecc80235cdbb891d36700",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chip4.arc",
+          "sha256": "af73fa38caea6ae0359b7a60283138419ea5c7156a037f8190afc568a3a95824",
+          "archive": {
+            "codec_id": "vn_advhd_plain:will-v2-pnap",
+            "version": "1.0.0",
+            "config": {
+              "variant": "will-v2-pnap-utf16le-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.pna",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.MOS",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_advhd_plain:pnap",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "pnap-rgba8-premultiplied-layers-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

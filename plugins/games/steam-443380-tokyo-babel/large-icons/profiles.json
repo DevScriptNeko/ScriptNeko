@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_tokyo_babel_large_icons:windows-steam-443380-48-and-256-shell-icons",
+      "version": "1.0.0",
+      "name": "Tokyo Babel — Windows 48px and 256px icons",
+      "engine": "Unsigned Windows PE32 RT_ICON",
+      "edition": "Windows Steam app 443380",
+      "description": "Manual stock-only option for the 48px DIB and 256px PNG resources. The PNG must fit the original resource capacity and the original transparency is fixed. Restore the original launcher before switching from a patch that changed tokyobabel.exe.",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "name": "tokyobabel.exe",
+          "sha256": "ee8a74d9b31a049ca4e4941db97ba60449ae6dd986428a0afbccfcf8cde3806a",
+          "archive": {
+            "codec_id": "vn_tokyo_babel_large_icons:unsigned-fixed-resource-layout",
+            "version": "1.0.0",
+            "config": {
+              "variant": "tokyo-babel-neutral-48-256-icons-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ICON/108/0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tokyo_babel_large_icons:bounded-native-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tokyo-babel-rgba-256-slot"
+                }
+              }
+            },
+            {
+              "pattern": "ICON/109/0",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_tokyo_babel_large_icons:bounded-native-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "tokyo-babel-rgb24-48-slot"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

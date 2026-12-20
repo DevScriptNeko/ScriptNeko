@@ -1,0 +1,88 @@
+'use strict';
+const {test,expect,projectTab}=require('./editor_ui_public.cjs');
+const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN;
+const {handleDialogs}=require('./confirmation_ui_helpers.cjs');
+async function openMadman(page){await projectTab(page,'translator');await page.locator('#ai-team-tab').click();await page.locator('#ai-team-workspace [data-automation-open]').click();}
+test('Madman uses real commands, preserves pause across refresh and completes the synthetic project',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{localStorage.setItem('gtr_lang','en');localStorage.setItem('gtr_theme','dark');});
+ await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+ await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
+ await openMadman(page);const dialog=page.locator('#project-automation-dialog');await expect(dialog).toBeVisible();
+ const plan=dialog.locator('[data-automation-plan]');await expect(plan.locator('[data-plan=strict_cost]')).toBeChecked();
+ await dialog.locator('[data-automation-preflight]').click();await expect(dialog.locator('[data-automation-status]')).toContainText('verified billing bound');
+ await expect(dialog.locator('[data-automation-start]')).toBeDisabled();
+ const before=await page.evaluate(async()=>{const pid=JSON.parse(document.getElementById('scriptneko-editor-bootstrap').textContent).PROJECT_ID;return scriptNekoApi.request('/api/v1/projects/'+pid+'/automation/runs');});expect(before.runs).toHaveLength(0);
+ for(const key of ['strict_cost','include_graphics','create_patch','enrich'])await plan.locator('[data-plan='+key+']').uncheck();
+ await plan.locator('[data-plan=max_turns]').fill('30');await dialog.locator('[data-automation-consent]').check();
+ await dialog.locator('[data-automation-start]').click();await expect(dialog.locator('[data-automation-detail]')).toBeVisible();
+ await dialog.locator('[data-automation-control=pause]').click();await expect(dialog.locator('[data-automation-state]')).toHaveText('Paused',{timeout:20000});
+ await expect(dialog.locator('[data-automation-control=stop]')).toBeVisible();
+ await expect(dialog.locator('[data-automation-control=resume]')).toBeEnabled();
+ const calls=await dialog.locator('[data-automation-calls]').textContent();
+ await page.reload();await page.evaluate(()=>scriptNekoTestDOM.ready());await openMadman(page);
+ await dialog.locator('.sn-automation-run').first().click();await expect(dialog.locator('[data-automation-state]')).toHaveText('Paused');await expect(dialog.locator('[data-automation-calls]')).toHaveText(calls);
+ await dialog.locator('[data-automation-control=resume]').click();await expect(dialog.locator('[data-automation-state]')).toHaveText('Completed',{timeout:60000});
+ await expect(dialog.locator('[data-automation-steps] li')).not.toHaveCount(0);expect(await dialog.locator('[data-automation-bar]').evaluate(n=>n.value)).toBe(100);
+ await expect(dialog.locator('[data-automation-download]')).toBeHidden();
+ await page.screenshot({path:test.info().outputPath('madman-completed-dark.png')});
+ await dialog.locator('[data-automation-new]').click();
+ await expect(dialog.locator('[data-automation-create]')).toBeVisible();
+ await expect(dialog.locator('[data-automation-consent]')).not.toBeChecked();
+ await expect(dialog.locator('[data-automation-start]')).toBeDisabled();
+ await expect(plan.locator('[data-plan=max_turns]')).toHaveValue('30');
+ await expect(dialog.locator('[data-automation-detail]')).toBeHidden();
+ const health=await (await page.request.get(origin+'/__fixture_health')).json();expect(health.worker_errors).toEqual([]);
+ await dialog.locator('[data-automation-close]').click();
+ await page.locator('#ai-team-refresh').click();
+ await page.locator('.sn-ai-team-run').first().click();
+ await page.locator('#ai-team-review > details.sn-ai-team-technical > summary').click();
+ await page.locator('#ai-team-attempts .sn-ai-team-attempt > summary').first().click();
+ await page.locator('.sn-ai-team-attempt-body h4 button').first().click();
+ await expect(page.locator('.sn-ai-log-reader')).toBeVisible();
+ await expect(page.locator('.sn-ai-log-reader pre')).not.toBeEmpty();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('.sn-ai-log-reader')).toBeHidden();
+ expect(errors).toEqual([]);
+});
+test('AI submode is explicit and selecting Madman starts no model workflow',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('gtr_lang','en'));await handleDialogs(page,async dialog=>dialog.accept());
+ await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());await page.goto(origin+'/');
+ let starts=0;page.on('request',request=>{if(request.method()==='POST'&&/\/automation\/runs$/.test(new URL(request.url()).pathname))starts++;});
+ await page.evaluate(()=>openNewProjectModal());await page.locator('#np-name').fill('Synthetic Madman wizard');
+ await page.locator('#np-mode-ai').check();await expect(page.locator('[data-wizard-automation-choice]')).toBeVisible();await expect(page.locator('[name=np-ai-mode][value=assisted]')).toBeChecked();
+ await page.locator('[name=np-ai-mode][value=madman]').check();await expect(page.locator('[name=np-ai-mode][value=madman]')).toBeChecked();
+ const draft=await page.evaluate(()=>_collectWizardDraft());expect(draft.mode).toBe('ai');expect(draft.automation.mode).toBe('madman');expect(draft.automation.operation_id).toBe('');expect(starts).toBe(0);
+ await page.locator('#np-mode-manual').check();await expect(page.locator('[data-wizard-automation-choice]')).toBeHidden();expect(starts).toBe(0);
+});
+test('Madman plan stays inside desktop and mobile viewports in both themes and keeps edited model text on language change',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('gtr_lang','en'));await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());await openMadman(page);const dialog=page.locator('#project-automation-dialog');
+ await dialog.locator('[data-plan=model]').fill('my custom model');await page.evaluate(()=>I18N.setLang('pl'));await expect(dialog.locator('[data-plan=model]')).toHaveValue('my custom model');await expect(dialog.locator('[data-automation-start]')).toHaveText('Uruchom Madmana');await expect(dialog.locator('.sn-automation-run strong').first()).toHaveText('Ukończono');
+ for(const theme of ['light','dark'])for(const viewport of [{width:1440,height:941},{width:390,height:844}]){
+  await page.setViewportSize(viewport);await page.evaluate(value=>document.documentElement.setAttribute('data-theme',value),theme);
+  const box=await dialog.boundingBox();expect(box.x).toBeGreaterThanOrEqual(-1);expect(box.y).toBeGreaterThanOrEqual(-1);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width+1);expect(box.y+box.height).toBeLessThanOrEqual(viewport.height+1);
+  if(viewport.width===1440)expect(Math.abs(box.x+box.width/2-viewport.width/2)).toBeLessThan(2);
+  await page.screenshot({path:test.info().outputPath('madman-plan-'+theme+'-'+viewport.width+'.png')});
+ }
+});
+test('Madman explains an exhausted call budget, releases the project and allows a new limit',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('gtr_lang','en'));
+ await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+ await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());await openMadman(page);
+ const dialog=page.locator('#project-automation-dialog'),plan=dialog.locator('[data-automation-plan]');
+ for(const key of ['strict_cost','include_graphics','create_patch','enrich'])await plan.locator('[data-plan='+key+']').uncheck();
+ await plan.locator('[data-plan=max_turns]').fill('1');await dialog.locator('[data-automation-consent]').check();
+ await dialog.locator('[data-automation-start]').click();
+ await expect(dialog.locator('[data-automation-state]')).toHaveText('Limit reached',{timeout:45000});
+ await expect(dialog.locator('[data-automation-guidance]')).toContainText('1/1');
+ await expect(dialog.locator('[data-automation-control=resume]')).toBeHidden();
+ await dialog.locator('[data-automation-control=stop]').click();
+ await expect(dialog.locator('[data-automation-state]')).toHaveText('Stopped');
+ await expect(dialog.locator('[data-automation-control=resume]')).toBeHidden();
+ await expect(dialog.locator('[data-automation-guidance]')).toContainText('New run');
+ await dialog.locator('[data-automation-new]').click();
+ await expect(plan.locator('[data-plan=max_turns]')).toHaveValue('1');
+ await plan.locator('[data-plan=max_turns]').fill('30');
+ await expect(dialog.locator('[data-automation-start]')).toBeDisabled();
+ await expect(dialog.locator('[data-automation-consent]')).not.toBeChecked();
+});

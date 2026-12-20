@@ -1,0 +1,90 @@
+{
+  "profiles": [
+    {
+      "description": "Manual recipe for two clear message tables and resource-only Windows captions. Same-width CP932 or UTF-16 text; UI only.",
+      "edition": "Exact Steam Windows app 632710 English source",
+      "engine": "ExHIBIT",
+      "name": "Princess Evangile W Happiness — English system UI",
+      "profile_id": "profile_exhibit_wh_clear:windows-steam-632710-ui-en-v1",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_exhibit_clear:loose",
+            "config": {
+              "member_name": "ExHIBIT.EN"
+            },
+            "version": "1.0.0"
+          },
+          "name": "ExHIBIT.EN",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_exhibit_clear:plaintext-menu-tables",
+                "config": {
+                  "carrier": "ExHIBIT.EN"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "ExHIBIT.EN"
+            }
+          ],
+          "sha256": "93832e15743aad4d2d4653bd1f05149c16ea5fa15b147d6877ba8c5b3bc0453d"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_exhibit_clear:loose",
+            "config": {
+              "member_name": "RESIDENT.EN"
+            },
+            "version": "1.0.0"
+          },
+          "name": "RESIDENT.EN",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_exhibit_clear:plaintext-menu-tables",
+                "config": {
+                  "carrier": "RESIDENT.EN"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "RESIDENT.EN"
+            }
+          ],
+          "sha256": "bfbbfe0735ccad1af0c4869717b31a3ca6dd47dca3049fa4b9969e5668ba4565"
+        },
+        {
+          "archive": {
+            "codec_id": "vn_exhibit_clear:loose",
+            "config": {
+              "member_name": "lang_en.dll"
+            },
+            "version": "1.0.0"
+          },
+          "name": "lang_en.dll",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_exhibit_clear:windows-resource-captions",
+                "config": {
+                  "variant": "exhibit-w-happiness-language-en-win32-literal-captions-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "dialogue",
+              "pattern": "lang_en.dll"
+            }
+          ],
+          "sha256": "771e20ad231911c34a6f50f551b70c9ee2879daf467530e92c9f62b8e53f3700"
+        }
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "schema_version": 1
+}

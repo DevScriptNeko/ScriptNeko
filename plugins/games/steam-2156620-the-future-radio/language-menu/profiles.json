@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_future_radio_language_menu:steam-2156620-four-language-selector-labels",
+      "version": "1.0.0",
+      "name": "The Future Radio and the Artificial Pigeons — four language menu labels",
+      "engine": "Unity TextMeshPro",
+      "edition": "Windows Steam 2156620",
+      "source_locales": [
+        "en",
+        "ja",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "description": "Manual prototype for the four language choice captions, keeping button behavior unchanged.",
+      "sources": [
+        {
+          "name": "The Future Radio and the Artificial Pigeons_Data/level0",
+          "sha256": "5839e8d6f1afca2dd92e6c85bc747b7f0b81d89acd201bc498d3a27a6b9605ba",
+          "archive": {
+            "codec_id": "vn_future_radio_language_menu:serialized-language-menu",
+            "version": "1.0.0",
+            "config": {
+              "variant": "future-radio-exact-2021-language-menu"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.frlabel",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_future_radio_language_menu:tmp-language-label",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "future-radio-exact-2021-language-menu"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_rose_guns_days_s2_shell:steam-4514210-windows-shell-icons",
+      "version": "1.0.0",
+      "name": "Rose Guns Days Season 2 — optional Windows shell icons",
+      "engine": "PE32 icon resources",
+      "edition": "Exact local Windows launcher associated with Steam app 4514210",
+      "vndb_id": "v9678",
+      "description": "Nine Windows launcher icon sizes. RGB edits preserve original transparency, icon-group metadata and other executable resources. This profile covers the launcher icons.",
+      "source_locales": ["en"],
+      "sources": [
+        {
+          "name": "RoseGunsDays2.exe",
+          "sha256": "5038372c9a5821b590ed6ba54e8c384135aa6ff4acee7de3b9a34a9bbcd2945c",
+          "archive": {
+            "codec_id": "vn_nknoevl_extra:pe-pictures",
+            "version": "1.0.0",
+            "config": {"variant": "pe32-icon-cursor-components-v1"}
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "ICON/[1-9]/1033",
+              "codec": {
+                "codec_id": "vn_nknoevl_extra:pe-dib",
+                "version": "1.0.0",
+                "config": {"variant": "pe-rt-icon-cursor-32bpp-dib-v1"}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

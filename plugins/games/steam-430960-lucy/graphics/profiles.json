@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_lucy_graphics:windows-steam-430960-graphics-v1",
+      "version": "1.0.0",
+      "name": "Lucy -The Eternity She Wished For- — qualified graphics",
+      "engine": "NKNOEVL PACKAGE resource family; runtime engine unverified",
+      "edition": "Windows Steam app 430960; exact Images.nkpack and Particles.nkpack; depot/build unverified",
+      "description": "885 fully qualified JPEG/PNG images; one cursor left passthrough. Every selection passed full native decode and byte-identical empty/equal no-op. Two native archive no-ops, two one-pixel PNG rebuilds and two bounded actual host import/no-op/edit/export samples passed; original full SHA/stat unchanged. Native edits append after the complete old file and preserve all unselected records. JPEG edits follow the public raster codec lossy native representation. Graphics only; no TXT/XML/Lua script interpreter, dialogue, particle semantics, fonts, audio/video or game-runtime certification. No original resources bundled.",
+      "sources": [
+        {
+          "name": "Images.nkpack",
+          "sha256": "32e7ecbac285638883e0b95da98f2357d90a13a1d29dcecbd86647aed965af72",
+          "archive": {
+            "codec_id": "vn_nknoevl:nkpack",
+            "version": "1.0.0",
+            "config": {
+              "variant": "nknoevl-zlib-utf8-backslash-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "Particles.nkpack",
+          "sha256": "d0733ab41593e6ff19713727b967e9664414caff368846d42054d91d0151c641",
+          "archive": {
+            "codec_id": "vn_nknoevl:nkpack",
+            "version": "1.0.0",
+            "config": {
+              "variant": "nknoevl-zlib-utf8-backslash-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.jpg",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "jpeg"
+                }
+              }
+            },
+            {
+              "pattern": "*.png",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_nknoevl:raster",
+                "version": "1.0.0",
+                "config": {
+                  "format": "png"
+                }
+              }
+            },
+            {
+              "pattern": "*",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

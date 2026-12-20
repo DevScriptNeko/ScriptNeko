@@ -1,0 +1,36 @@
+{
+  "api_version": 2,
+  "version": "1.2.0",
+  "enabled_by_default": false,
+  "min_sdk": "2.25.0",
+  "description": "Honjo native dialogue and script-linked speaker names, 609 positive Texture2D objects. Requires vn_unity_container with Windows x64 Crunch helper.",
+  "id": "vn_paranormasight_stream",
+  "name": "PARANORMASIGHT — dialogue and streamed graphics provider",
+  "entrypoint": "plugin.py",
+  "capabilities": [
+    "package_codecs",
+    "formats",
+    "archive_codecs",
+    "image_codecs"
+  ],
+  "package_codecs": [
+    "vn_paranormasight_stream:textures",
+    "vn_paranormasight_stream:honjo-dialogue",
+    "vn_paranormasight_stream:honjo-outer-unity2021-textures"
+  ],
+  "settings": {},
+  "formats": [
+    "vn_paranormasight_stream:honjo-text"
+  ],
+  "archive_codecs": [
+    "vn_paranormasight_stream:honjo-complete-texture-archive",
+    "vn_paranormasight_stream:honjo-texture-archive",
+    "vn_paranormasight_stream:honjo-r8-archive"
+  ],
+  "image_codecs": [
+    "vn_paranormasight_stream:honjo-bc7",
+    "vn_paranormasight_stream:honjo-complete-bc3",
+    "vn_paranormasight_stream:honjo-large-raw",
+    "vn_paranormasight_stream:honjo-r8-image"
+  ]
+}

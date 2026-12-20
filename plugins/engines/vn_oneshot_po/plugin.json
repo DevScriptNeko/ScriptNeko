@@ -1,0 +1,26 @@
+{
+  "id": "vn_oneshot_po",
+  "name": "OneShot — native PO slots and portrait context",
+  "version": "0.6.0",
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "capabilities": [
+    "formats",
+    "package_codecs"
+  ],
+  "formats": [
+    "vn_oneshot_po:english-projection",
+    "vn_oneshot_po:complete-english-projection",
+    "vn_oneshot_po:english-named-speakers",
+    "vn_oneshot_po:existing-localized-po",
+    "vn_oneshot_po:english-verified-silver-maize"
+  ],
+  "package_codecs": [
+    "vn_oneshot_po:english-slot",
+    "vn_oneshot_po:complete-english-slot",
+    "vn_oneshot_po:existing-localized-po"
+  ],
+  "description": "Bounded, inert reads and control-preserving edits for edition-pinned OneShot PO slots. Supports English projects and optional installed non-English slots."
+}

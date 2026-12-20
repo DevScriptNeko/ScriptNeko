@@ -1,0 +1,42 @@
+{
+  "profiles": [
+    {
+      "description": "Edit the RGB pixels of eight Windows shell components while preserving their original masks and dimensions.",
+      "edition": "Exact unsigned Windows launcher for Steam app 2983260",
+      "engine": "PE32+ icon resources",
+      "name": "LUNARiA — optional Windows shell icons",
+      "profile_id": "profile_lunaria_windows_shell:steam-2983260-exact-windows-icons",
+      "source_locales": [
+        "en"
+      ],
+      "sources": [
+        {
+          "archive": {
+            "codec_id": "vn_lunaria_windows_shell:exact-pe64-icon-groups",
+            "config": {
+              "variant": "lunaria-exact-pe64-shell-icons-v1"
+            },
+            "version": "1.0.0"
+          },
+          "name": "LUNARiA.exe",
+          "rules": [
+            {
+              "codec": {
+                "codec_id": "vn_lunaria_windows_shell:fixed-24bit-icon",
+                "config": {
+                  "variant": "lunaria-24bit-xor-and-icon-v1"
+                },
+                "version": "1.0.0"
+              },
+              "kind": "image",
+              "pattern": "ICON/[1-8]/1041"
+            }
+          ],
+          "sha256": "9743e6ac7713bdac04e4fd0b23e3352a972782e4bdc38ff0b72ee69922e529ce"
+        }
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "schema_version": 1
+}

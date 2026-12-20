@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "python": "3.14.8",
+  "upstream_build": "20261009",
+  "target": "linux-x86_64",
+  "archive_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.14.8%2B20261009-x86_64-unknown-linux-gnu-pgo%2Blto-full.tar.zst",
+  "archive_sha256": "d4d83a2dbb9b7ee12373219113e9aa59ad943b8d381a43837209945bb5596e66",
+  "base_files": {
+    "bin/python3.14": "68e35e0a45f5cd1a28c0bfece2a328d9efca7f66b16e767bd69db4099c1d53d6",
+    "lib/libpython3.14.so.1.0": "f32c60761121c08e3d044702dd423ab70fa01c2eb247ec47e08a101e7fa5a1e0",
+    "lib/libtcl9.0.so": "ade8803ec44f874099cd330f14ee39592aeccd02b4f2e7764fe16c6b005cc2fc",
+    "lib/libtcl9tk9.0.so": "a578b9f852d3ebc646bdf09d9f2ba81d0900162e985bbce50535a42284133c5d",
+    "lib/python3.14/lib-dynload/_dbm.cpython-314-x86_64-linux-gnu.so": "f9c78382c7374f73a560954c15f14ffff68f318238725e9cc5e2df87acbb97ef",
+    "lib/python3.14/lib-dynload/_tkinter.cpython-314-x86_64-linux-gnu.so": "938203c844b5a73586f2ef3f2443a9500bd96bc00da675494d0150b74d68269c"
+  },
+  "binding_method": "Unmodified GNU ELF build IDs survive upstream install-only stripping; all selected actual native stdlib/executable/Tcl IDs match the pinned full build",
+  "omitted_modules": [
+    "_dbm (Sleepycat BerkeleyDB; not used by ScriptNeko)"
+  ],
+  "files": {
+    "PYTHON.json": "40265c0f355e06988b992e8ad38a026c2c350a0c97349935bf125d1eaad739c2",
+    "licenses/LICENSE.bdb.txt": "3bdff06e69991c94664f2ef5c5f8096f60b7dbec071756ea6cc26b445e06ec5b",
+    "licenses/LICENSE.bzip2.txt": "1f38bbc7caacafd65169276d759c0d88c991b753b643ce35d0e45ea1971dd441",
+    "licenses/LICENSE.cpython.txt": "86e61415828a8b5b06ec8d024e6f086ce155a8b85fd0c419c0ba4dc004e74fdd",
+    "licenses/LICENSE.expat.txt": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+    "licenses/LICENSE.libedit.txt": "29cea33c32bbc9785142386377915612a2fa786482c46843383384aded2e09b1",
+    "licenses/LICENSE.libffi.txt": "deaf3a42effb551a5b140fa9afefed183a27f1341c6d1bf430d106a5e6931fc0",
+    "licenses/LICENSE.liblzma.txt": "9a4062de0a2c388a98cf35a35d348b62fa97c838a71c3c28ee1a2d7d0a565b02",
+    "licenses/LICENSE.libuuid.txt": "122ee1f7e258f2c3c0e538a75c037684f420454bf3850ddc74ce750bbf5fe86b",
+    "licenses/LICENSE.libX11.txt": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+    "licenses/LICENSE.libXau.txt": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+    "licenses/LICENSE.libxcb.txt": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+    "licenses/LICENSE.mpdecimal.txt": "669512af7219f58be03a398766d7c9da11a3b3df9d3f05cb74c5ceca25c8da3b",
+    "licenses/LICENSE.ncurses.txt": "87a4c4442337b8968ef956031c406b74f9cb7149b7ba87311bdaba534816201c",
+    "licenses/LICENSE.openssl-1.1.txt": "9c04cce50c4989d5601dd8b07f6ab922c40388b66ac736c9007cb1ed9d9dd560",
+    "licenses/LICENSE.openssl-3.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "licenses/LICENSE.sqlite.txt": "38bef3d28b24f145ea293bd3b6eb4b20396982abc8303128fb493986ea5bc719",
+    "licenses/LICENSE.tcl.txt": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+    "licenses/LICENSE.tix.txt": "3ac5cdd0bef6c43ce34c6a7ced452081d9e5a0bf94082b9f9147d23ec9e214f5",
+    "licenses/LICENSE.zlib.txt": "818922b2620f12801a12bf78e399644a30990e66824abd8ca8ec24d451d6f92c",
+    "licenses/LICENSE.zstd.txt": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+  },
+  "missing_upstream_zstd_notice_recovered": {
+    "url": "https://raw.githubusercontent.com/facebook/zstd/v1.5.7/LICENSE",
+    "component": "zstd",
+    "version": "1.5.7",
+    "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+    "bytes": 1549,
+    "runtime_version_evidence": "Actual compression.zstd.zstd_version=1.5.7 in reviewed CPython3.14.8"
+  },
+  "scope": "Exact notices/provenance and technical native binding; not blanket ownership or public distribution legal clearance"
+}

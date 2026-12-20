@@ -1,0 +1,20 @@
+<div class="v3-project-controls">
+    <div id="v3-project-filters" class="v3-filter-tabs" aria-label="Project filters" data-i18n-aria-label="v3.projects.filterLabel">
+        {% for state, caption in [('all','v3.projects.all'),('recent','v3.projects.recent'),('tasks','v3.projects.openTasks'),('drafts','v3.projects.drafts')] %}
+        <button type="button" data-project-filter="{{ state }}"{% if state == 'all' %} class="active"{% endif %} aria-pressed="{{ 'true' if state == 'all' else 'false' }}"{% if state == 'recent' %} data-i18n-title="v3.projects.recentHint"{% endif %}><span data-i18n="{{ caption }}">{{ state }}</span> <span class="v3-filter-count" data-project-filter-count="{{ state }}">0</span></button>
+        {% endfor %}
+    </div>
+    <label class="sn-project-mobile-filter"><span data-i18n="v3.projects.filterLabel">Project filters</span><select data-project-status-select>{% for state, caption in [('all','v3.projects.all'),('recent','v3.projects.recent'),('tasks','v3.projects.openTasks'),('drafts','v3.projects.drafts')] %}<option value="{{ state }}" data-i18n="{{ caption }}">{{ state }}</option>{% endfor %}</select></label>
+    <label class="sn-project-sort"><span data-i18n="v3.projects.sort">Sort</span><select id="v3-project-sort"><option value="name" data-i18n="v3.projects.sortName">Name A–Z</option><option value="recent" data-i18n="v3.projects.sortRecent">Last opened</option><option value="progress" data-i18n="v3.projects.sortProgress">Translation progress</option><option value="status" data-i18n="v3.projects.sortStatus">Status</option></select></label>
+    <div class="v3-view-controls sn-project-desktop-layout">
+        <button type="button" data-project-layout="list" aria-pressed="true" title="List" data-i18n-title="v3.projects.list" aria-label="List" data-i18n-aria-label="v3.projects.list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></button>
+        <button type="button" data-project-layout="grid" aria-pressed="false" title="Cards" data-i18n-title="v3.projects.cards" aria-label="Cards" data-i18n-aria-label="v3.projects.cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+    </div>
+    <div class="sn-project-mobile-layout">
+        <span data-i18n="v3.design.projects.layout">Project layout</span>
+        <div class="v3-view-controls" role="group" aria-label="Project layout" data-i18n-aria-label="v3.design.projects.layout">
+            <button type="button" data-project-layout="list" aria-pressed="true" data-i18n="v3.projects.list">Lista</button>
+            <button type="button" data-project-layout="grid" aria-pressed="false" data-i18n="v3.projects.cards">Karty</button>
+        </div>
+    </div>
+</div>

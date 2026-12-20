@@ -1,0 +1,11 @@
+# Wizard source selection and game recognition: historical record
+
+Historical English summary prepared on 26 October 2026. Original `docs/v3/WIZARD_INTAKE_PLAN.md` is retained in the maintainer archive `reference/documentation-history/2026-10-26/original-documentation.zip`, original-file SHA-256 `b4fb7b4540beb0bd5d7a9d0b4be61eab2e4fe42fe8c10ace263913a3d0fe88fe`. This records its dated implementation and evidence, not current release acceptance.
+
+Separate basics (`start`) and source (`files`) stages introduced one chooser for game folders, files, ZIP archives or installed library entries. Loose TXT/JSON/CSV/XLS/XLSX/ODS files retained relative paths and bytes through bounded atomic import. Native packages reused the existing plugin selection, import, cancellation and retry protocol.
+
+Profiles matched required paths and pinned SHA-256 values, including data subfolders. Only a unique confirmed match was automatically selected; manual override remained available. Hashing ran in a bounded worker and obsolete detection could be cancelled. Nonmatching files were not uploaded. No game was executed; using an EXE as format data required an explicit recipe.
+
+VNDB became optional after the glossary through generic enrichment, with profile VNDB ID as a possible initial value. Folder intake defaulted to dialogue and graphics import, with independent checkboxes and graphics localization enabled. Selecting neither was invalid. Choices persisted with immutable import identity and were checked before finalization. Local installed-game cover previews are a later separate feature.
+
+Historical 18 October evidence recorded five new wizard and two existing creation scenarios, 46 journal checks, 103 client/draft/worker checks and 115 distinct backend passes with one symlink-privilege skip. Six import-kind UI flows and the Escape/checkbox regression passed, alongside type, catalog, theme and allowlist checks. Layout measured 531/531 px at 1366×768 and 600/600 px at 390×844 without overflow; this was not a physical-phone test. An idle-checked live restart preserved project flags, IDs, counters and the ISLAND entry digest. Original commands, recovery details and receipts remain archived. Current [wizard contract](FORMAT_EDITOR_AND_PROJECT_WIZARD.md) and [library guide](../en/getting-started/first-project.md).

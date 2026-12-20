@@ -1,0 +1,58 @@
+{% include '@host/runtime/appearance_assets_1.html' %}
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg', v='full-logo1') }}">
+<script src="{{ url_for('static', filename='appearance-layout.js') }}"></script>
+<script type="application/json" id="scriptneko-appearance-customization">{{ {'customization': appearance_customization|default({'palettes': {'light': {}, 'dark': {}}, 'images': {'sidebar': none, 'topbar': none}}), 'defaults': appearance_default_images}|tojson }}</script>
+<script src="{{ url_for('static', filename='appearance-customization.js') }}"></script>
+    <script src="{{ url_for('static', filename='appearance-transfer.js') }}"></script>
+<meta name="scriptneko-user-id" content="{{ session.get('user_id', '') }}">
+<meta name="scriptneko-installation-id" content="{{ browser_installation_id }}">
+<meta name="scriptneko-guest-id" content="{{ browser_guest_id }}">
+<script src="{{ url_for('static', filename='browser-scope.js') }}"></script>
+<script src="{{ url_for('static', filename='ai-role-avatar.js') }}"></script>
+<script src="{{ url_for('static', filename='workspace-sidebar.js') }}"></script>
+<script src="{{ url_for('static', filename='workspace-navigation.js') }}" defer></script>
+<script src="{{ url_for('static', filename='browser-storage-lock.js') }}"></script>
+<script src="{{ url_for('static', filename='scoped-draft-store.js') }}"></script>
+<script src="{{ url_for('static', filename='edit-receipts.js') }}"></script>
+<script src="{{ url_for('static', filename='draft-recovery.js') }}"></script>
+<script src="{{ url_for('static', filename='wizard-drafts.js') }}"></script>
+<script src="{{ url_for('static', filename='character-mapping.js') }}"></script>
+<script src="{{ url_for('static', filename='project-character-workspace.js') }}"></script>
+<script src="{{ url_for('static', filename='character-gender-check.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='character-gender-check.css') }}">
+<meta name="csrf-token" content="{{ csrf_token() if csrf_token is defined else '' }}">
+<script src="{{ url_for('static', filename='api-client.js') }}"></script>
+<script src="{{ url_for('static', filename='project-link-client.js') }}"></script>
+<script src="{{ url_for('static', filename='workspace-project-card.js') }}"></script>
+<script src="{{ url_for('static', filename='glossary-client.js') }}"></script>
+<script src="{{ url_for('static', filename='glossary-csv.js') }}"></script>
+<script src="{{ url_for('static', filename='character-csv.js') }}"></script>
+<script src="{{ url_for('static', filename='request-security.js') }}"></script>
+<script src="{{ url_for('static', filename='ui-components.js') }}"></script>
+<script src="{{ url_for('static', filename='translation-language-picker.js') }}"></script>
+<script src="{{ url_for('static', filename='spelling-settings.js') }}"></script>
+<script src="{{ url_for('static', filename='global-settings.js') }}"></script>
+<script src="{{ url_for('static', filename='mcp-tunnel-client.js') }}" defer></script>
+<script src="{{ url_for('static', filename='mcp-settings.js') }}" defer></script>
+<script src="{{ url_for('static', filename='ai-assistant-settings.js') }}" defer></script>
+<script src="{{ url_for('static', filename='member-ai-chat.js') }}"></script>
+<script src="{{ url_for('static', filename='support-diagnostics.js') }}" defer></script>
+<script src="{{ url_for('static', filename='process-client.js') }}"></script>
+<script src="{{ url_for('static', filename='translation-diagnostics.js') }}"></script>
+<script src="{{ url_for('static', filename='translation-preview-client.js') }}"></script>
+<script src="{{ url_for('static', filename='job-controls.js') }}"></script>
+<script src="{{ url_for('static', filename='queue-controls.js') }}"></script>
+<script src="{{ url_for('static', filename='queue-starts.js') }}"></script>
+{% for stylesheet in (ui_appearance|default({'css': []})).css %}
+<link rel="stylesheet" data-appearance-css href="{{ url_for('appearance.asset', tid=ui_appearance.id, name=stylesheet) }}">
+{% endfor %}
+
+<script src="{{ url_for('static', filename='session-client.js') }}" defer></script>
+<script src="{{ url_for('static', filename='self-account.js') }}" defer></script>
+
+{% if session.get("user_role") == "admin" %}{% include "@host/project-automation.html" %}
+<link rel="stylesheet" href="{{ url_for('static', filename='project-automation.css') }}"><script src="{{ url_for('static', filename='project-automation.js') }}" defer></script>{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='interface-clarity.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='wizard-review.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='editor-clarity.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='workspace-media.css') }}">

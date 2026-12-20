@@ -1,0 +1,24 @@
+# E11 — historical development acceptance journal
+
+> **Historical checkpoint — reviewed 27 October 2026.** Dates, versions, counts and acceptance results below describe the original recorded scope. They are preserved as history and do not certify the current package, provider availability or every platform. Where an execution date was not recorded, this review date does not supply one. Use current implementation files and release-specific evidence for present behavior.
+
+
+This English summary covers dated work from 2026-09-22 through the final M04i entry on 2026-09-25. **The journal itself remained partial**; later [H04](H04_RESULTS.md)/[R01](R01_WINDOWS_RESULTS.md) evidence must not be attributed to these earlier runs. The exact 2,472-line original is retained in the maintainer's 2026-10-26 documentation archive.
+
+## E11.2 author trial
+
+Phrasebook demonstrated an offline two-phrase en→pl provider and JSON format using only public SDK 1.1/standard library, no host SQL/private manager. An out-of-repository selftest with different CWD checked provider/roundtrip, empty target, metadata, repeat render/immutable snapshots and malformed/duplicate/unsupported input. Host integration exercised actual HTTP project creation, queue/editor AI, reviewed import, manual empty save, idempotency/revision conflict, ZIP and disabled-provider/format errors. Temporary Author Mint inherited Neko through Theme API 3/DOM 1 without copying controllers. Chromium Author Mint/Plum 320/390/1280 light/dark, overflow, drawers/task popup, focus/Escape, save/reload and separate overlay: **2/2 PASS 34.1 s**, mobile screenshot reviewed.
+
+The trial reproduced a TemplateManager facade that omitted plugin formats. Its then-current runtime-registry fallback and explicit-registry override fixed it with two-installation isolation; that historical facade was later removed during M06. Format/harness onboarding and recipe-name-versus-ID explanations were corrected. Focused author 6/6 PASS 12.013 s; 2 plugin manifests valid; architecture 113/0. Full regression 314 Python: 313 PASS/1 skip 288.986 s; Chromium 18 PASS 1.6 min. Original negative facade proof retained. Later journal entries record E11.3 compatibility review, E11.4 readiness and incremental E11.1 feature coverage rather than whole-product certification.
+
+## Feature and migration progression
+
+The journal records administrator/wizard behavior; recipe JSON/XML/CSV/SC/Unity forms, collection paths, XPath/namespaces, required/filter/target fields, CSV target_column/id_mode; file-group identity/CRUD; search, assignment/ranks, notifications/presence, statistics, project settings/list/retirement, history/Info, notes, speaker avatars, guest passwords/session/edit/download and project roles. Evidence distinguished actual HTTP/browser behavior from fixture errors, partial APIs and mocked providers. Fixes include typed/current DTOs, literal rendering, late-response/draft protection, explicit schema versions, loss-of-ACK recovery and correct form-field semantics.
+
+M02a/b moved accounts/membership to current APIs. M03a–d moved project status/retirement, dashboard, ZIP import/wizard finalization and atomic configuration/samples to v1. M04a–i moved dialogue discussion/history, tasks/replies, project information, review discussion, file catalog/entry location, exports, guest/download settings and subsequent read contracts. Each moved consumers/tests/OpenAPI together, retained durable IDs/ACL/CAS/retry and removed replaced entry points rather than adding permanent aliases. Later full contracts remain in the corresponding developer guides.
+
+## Final recorded M04i gate
+
+Full Python: **655 tests, 654 PASS+1 skip**, 780.907 s. Full Chromium: **155/155**, 10.7 min, both exit 0. Final expired-session schema correction permits a shared error response without code; focused statistics contract 16/16 PASS 27.477 s after full runs, without production/UI changes. Node 21/21; Ruff PASS; architecture 177/0; Neko 1/0, examples 2/0; diff/doc-links/schema references valid. Expected mocked plugin/socket/TM failures and google.genai/temp-resource warnings remained logs, not hidden. Checkpoint m04i-source.zip/restored copy: **519 source files byte-matched**. Fixtures stopped/20135–20136 released; private data/configuration/historical translator/20133 untouched.
+
+At the final entry M04i was complete, M04j file groups was specified but not yet accepted, remaining M04/M05/M06 and environmental E10/E11.1 gates remained open. File groups are ordered key lists, not chat groups, file moves or grants; planned migration required explicit actor/project identity, member/unlocked-guest reads, administrator writes, project-scoped group IDs, CAS/idempotent create/retry and preservation of ordering/missing keys. No repeated full gate was required without new changes or a concrete regression concern.

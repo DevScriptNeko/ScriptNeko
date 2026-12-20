@@ -1,0 +1,1 @@
+Independent bounded exact-edition SMSG English system text. Unchanged language entries, row topology, percent placeholders and engine controls are preserved. This package includes no original game assets. Runtime localization path is outside the native structure tests.

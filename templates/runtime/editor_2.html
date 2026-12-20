@@ -1,0 +1,5 @@
+<script>
+  const GTR_USER = { username: {{ username|tojson }}, role: {{ user_role|tojson }} };
+  const GTR_IS_ADMIN = GTR_USER.role === 'admin';
+  const GTR_FOLDER = {{ folder|tojson }};
+</script>

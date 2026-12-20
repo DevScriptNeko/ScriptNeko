@@ -1,0 +1,17 @@
+<section class="sn-settings-card sn-module-access" id="module-access-settings" aria-labelledby="module-access-title">
+    <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('sliders') }}</span><div><h3 id="module-access-title" data-i18n="moduleAccess.title">Module access</h3><p data-i18n="moduleAccess.hint">The project enables a module, the account permits its use, and project roles determine what the person may do.</p></div></header>
+    <div class="sn-module-access-toolbar">
+        <div class="sn-module-access-tabs" role="group" aria-label="Access scope" data-i18n-aria-label="moduleAccess.scope"><button type="button" class="btn btn-secondary" data-module-access-scope="accounts" aria-pressed="true" data-i18n="moduleAccess.accounts">Accounts</button><button type="button" class="btn btn-secondary" data-module-access-scope="projects" aria-pressed="false" data-i18n="moduleAccess.projects">Projects</button></div>
+        <label class="sn-settings-field"><span id="module-access-selection-label" data-i18n="moduleAccess.account">Account</span><select class="form-select" id="module-access-selection" aria-labelledby="module-access-selection-label" disabled></select></label>
+    </div>
+    <form id="module-access-form">
+        <p class="sn-module-access-explanation" id="module-access-explanation" data-i18n="moduleAccess.accountHint">Allow these modules in projects this account already has access to.</p>
+        <fieldset class="sn-module-access-grid" id="module-access-grid" disabled><legend class="sr-only" data-i18n="moduleAccess.modules">Modules</legend>
+            {% for code,label in [('dialogues','Dialogues'),('tasks','Tasks'),('translation','Translation and AI team'),('characters','Characters'),('glossary','Glossary'),('statistics','Statistics'),('graphics','Graphics'),('movies','Videos'),('chat','Chat'),('ai_chat','AI chat'),('notes','Notes')] %}
+            <label class="sn-module-access-option"><input type="checkbox" name="{{ code }}" data-module-access="{{ code }}"><span data-i18n="moduleAccess.module.{{ code }}">{{ label }}</span></label>
+            {% endfor %}
+        </fieldset>
+        <p class="form-help sn-module-access-ai-hint" data-i18n="moduleAccess.aiHint">AI chat also requires project approval, an enabled provider, and available token limits. Checking this box does not grant access to a project.</p>
+        <div class="sn-module-access-savebar"><p id="module-access-status" class="sn-settings-status" role="status" aria-live="polite"></p><div class="sn-settings-actions"><button type="button" class="btn btn-secondary" id="module-access-reload" data-i18n="globalSettings.reload">Reload settings</button><button type="submit" class="btn btn-primary" id="module-access-save" data-i18n="settings.save" disabled>Save settings</button></div></div>
+    </form>
+</section>

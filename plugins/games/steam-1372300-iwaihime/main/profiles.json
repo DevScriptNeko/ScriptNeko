@@ -1,0 +1,1621 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-v1",
+      "version": "1.1.0",
+      "name": "Iwaihime — multilingual dialogue and native XTX images (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "Exact original Steam files. 20297 authored message indices per supported language; 10451 direct speaker references; 4420 full-resolution and thumbnail XTX surfaces and 1883 system XTX surfaces. Other opcodes, opaque banks, fonts and runtime outside verification.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-multilingual-scenario-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-offset-table-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-v2",
+      "version": "1.2.0",
+      "name": "Iwaihime — multilingual dialogue, XTX images and glyph atlas (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "20,297 authored messages per language; 10,451 source speaker references; 6,410 game texture entries and the 8,192-slot glyph atlas. Additional script forms, opaque banks and motion assets remain outside the verified scope.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-package",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-multilingual-scenario-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-offset-table-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-v3",
+      "version": "1.3.0",
+      "name": "Iwaihime — multilingual dialogue, history and native XTX graphics (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "20,297 authored messages and 88 additional display and history fields per locale. 10,451 original authored speaker associations. Includes 6,410 editable graphical textures and an 8,192-slot glyph atlas.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-with-history",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-multilingual-scenario-with-history-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime-history",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table-with-history",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-offset-table-with-history-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-v4",
+      "version": "1.4.0",
+      "name": "Iwaihime — multilingual dialogue, history, speaker labels and XTX graphics (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "20,297 authored messages, 88 additional display/history fields and 2 special-window dialogue lines with their exact original speaker associations, per native locale. 10,453 authored speaker associations. Includes 6,410 graphical textures and the 8,192-slot glyph atlas.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-with-window-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-scenario-with-window-speakers-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime-window",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table-with-window-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-table-with-window-speakers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-launcher-v5",
+      "version": "1.5.0",
+      "name": "Iwaihime — multilingual dialogue, XTX graphics and launcher resources (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "20,297 authored messages, 88 additional display/history fields and 2 special-window dialogue lines with their exact original speaker associations, per native locale. 10,453 authored speaker associations. Includes 6,410 graphical textures and the 8,192-slot glyph atlas. Adds 22 launcher dialogue/caption strings and two native 256px launcher icon resources.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-with-window-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-scenario-with-window-speakers-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime-window",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table-with-window-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-table-with-window-speakers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "iw.exe",
+          "sha256": "31220596963b40304296bcb5026b969d9c74a9f5508e5c23612a26f28876a71c",
+          "rules": [
+            {
+              "pattern": "launcher/icon-01.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/icon-02.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-language.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-language.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-103.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-103.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-07.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-07.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-19.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-19.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-20.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-20.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-26.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-26.res"
+                }
+              }
+            }
+          ],
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:launcher-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-exact-pe-resources-v1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-dialogue-xtx-launcher-movies-v6",
+      "version": "1.6.0",
+      "name": "Iwaihime — multilingual text, launcher, native graphics and prepared movies (partial)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "20,297 authored messages, 88 additional display/history fields and 2 special-window dialogue lines with their exact original speaker associations, per native locale. 10,453 authored speaker associations. Includes 6,410 graphical textures and the 8,192-slot glyph atlas. Adds 22 launcher dialogue/caption strings and two native 256px launcher icon resources. Provides stock-bound release admission for eight loose WMV3/WMA Pro movies.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-with-window-speakers",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-scenario-with-window-speakers-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime-window",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table-with-window-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-table-with-window-speakers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "iw.exe",
+          "sha256": "31220596963b40304296bcb5026b969d9c74a9f5508e5c23612a26f28876a71c",
+          "rules": [
+            {
+              "pattern": "launcher/icon-01.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/icon-02.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-language.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-language.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-103.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-103.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-07.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-07.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-19.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-19.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-20.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-20.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-26.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-26.res"
+                }
+              }
+            }
+          ],
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:launcher-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-exact-pe-resources-v1"
+            }
+          }
+        },
+        {
+          "name": "data/movie/000e0.drt",
+          "sha256": "4f263625b0e6ea23e08d9e585cbef0900466a39131ea1d3f6b9b82b9c3441b8b",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/000e0.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/000e0.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/000e1.drt",
+          "sha256": "c3aee2451add501057c90144068ca0747f5332c3af338dd62d92229c636f7fdd",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/000e1.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/000e1.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/000j0.drt",
+          "sha256": "5833e4af1b17de50e9864538e752336dc9b48e22245bcca8428256f7d450532b",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/000j0.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/000j0.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/000j1.drt",
+          "sha256": "5527f85a7943b29f869ea2d80333b30514603947afd6664fd0760ffb0eb6ff4d",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/000j1.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/000j1.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/001e0.drt",
+          "sha256": "a057b6351883a8e043f47247b6262474f479dda50acced651d186ebd839139d9",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/001e0.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/001e0.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/001e1.drt",
+          "sha256": "51ebcdcd59112f9313bec9215adc45d4299155f87fe049729bbbaa1f2cb3d149",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/001e1.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/001e1.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/001j0.drt",
+          "sha256": "dfee3c9f94fb78dd30ebf09d7121d0750b890d73dafe88ef37fa061eef819faa",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/001j0.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/001j0.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        },
+        {
+          "name": "data/movie/001j1.drt",
+          "sha256": "b1a707e732f45e133f8f7e6e2e0648d6f2db6ef7b01eea6f4c50ab7ff6c516f3",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "data/movie/001j1.drt"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "data/movie/001j1.drt",
+              "kind": "passthrough",
+              "codec": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_iwaihime:windows-steam-indexed-dialogue-xtx-launcher-v7",
+      "version": "1.7.0",
+      "name": "Iwaihime — indexed dialogue, XTX graphics and launcher (manual)",
+      "engine": "CRIWARE: ITOC CPK, CRILAYLA, Xenos XTX and Iwaihime language tables",
+      "edition": "Windows Steam app 1372300 installation; exact source fingerprints; depot/build unverified",
+      "vndb_id": "v17863",
+      "description": "All 20,305 numbered message occurrences, 27 unnumbered occurrences and 57 window/history fields. 10,477 explicit character links. Static graphics and launcher resources. Excludes unverified bank contents and movie replacement.",
+      "source_locales": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "sources": [
+        {
+          "name": "data/sn.bin",
+          "package": {
+            "codec_id": "vn_cri_iwaihime:scenario-indexed-actor-links",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-indexed-actor-links-v1"
+            }
+          },
+          "files": [
+            {
+              "name": "data/sn.bin",
+              "sha256": "21c6283f4754594e679b4afccf1e7a487652f547b4d7190fc1951a1f40e8340f"
+            },
+            {
+              "name": "data/l/0.m",
+              "sha256": "bb907f3bc8aeba4d38815667c4eb9f1accb26aa5a35528369c737cd963a862fe"
+            },
+            {
+              "name": "data/l/1.m",
+              "sha256": "a55e5ced1c5d8aa78106a90af7c8ee9871958d4d07f0efed4ca8de25cb3bdc98"
+            },
+            {
+              "name": "data/l/2.m",
+              "sha256": "c6b191ae96ea4c39017f43a394adc21a7a20a0fe3520f6f8d5279af27c60c501"
+            },
+            {
+              "name": "data/l/3.m",
+              "sha256": "42d115a41579cc21b1e4d03a0ee3cdc1551f334dfc4565f21d8c52906aca747d"
+            }
+          ],
+          "rules": [
+            {
+              "kind": "dialogue",
+              "pattern": "scenario/messages.iwaihime-window",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:message-table-with-window-speakers",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-locale-table-with-window-speakers-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bg.cpk",
+          "sha256": "e1fd5c363b7ef0210e0e3949027324cbc38557eb82bb8902e9ae1f71c949b9e0",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": true
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/bgs.cpk",
+          "sha256": "5a43cfbea3742638bf152ea203e680dbc366358eb8c5908ea0126c5dcfdf5ad7",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:plain-itoc",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-itoc-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/sys.cpk",
+          "sha256": "d78e908d51cd991afdf08aa58d01e39a1f2ba49a5c4360120b2a41a04552b207",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:system-itoc-type-one",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-cpk-7-14-system-bc3-and-bgr565-v1",
+              "compressed": false
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "images/*/*.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-image",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-xenos-argb-bc3-v1"
+                }
+              }
+            },
+            {
+              "kind": "image",
+              "pattern": "bgr565/*",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-system-bgr565-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "data/font48.xtx",
+          "sha256": "2bb354cd926199afdf0839bf5b4bfbde258557629cc2b28f368a878be0a9ee39",
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:single-file",
+            "version": "1.0.0",
+            "config": {
+              "member_name": "font48.xtx"
+            }
+          },
+          "rules": [
+            {
+              "kind": "image",
+              "pattern": "font48.xtx",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:xtx-type-one",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-font48-gray4-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "iw.exe",
+          "sha256": "31220596963b40304296bcb5026b969d9c74a9f5508e5c23612a26f28876a71c",
+          "rules": [
+            {
+              "pattern": "launcher/icon-01.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/icon-02.dib",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-icon",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "iwaihime-steam-bgra-32-bit-icon-v1"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-language.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-language.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/dialog-103.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "dialog-103.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-07.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-07.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-19.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-19.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-20.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-20.res"
+                }
+              }
+            },
+            {
+              "pattern": "launcher/strings-26.res",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_cri_iwaihime:launcher-windows-text",
+                "version": "1.0.0",
+                "config": {
+                  "member": "strings-26.res"
+                }
+              }
+            }
+          ],
+          "archive": {
+            "codec_id": "vn_cri_iwaihime:launcher-resources",
+            "version": "1.0.0",
+            "config": {
+              "variant": "iwaihime-steam-exact-pe-resources-v1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

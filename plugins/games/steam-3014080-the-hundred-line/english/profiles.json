@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_hundred_line_en:windows-steam-23391396-en",
+      "version": "1.0.0",
+      "name": "The Hundred Line — English messages, speaker labels, UI and DDS",
+      "engine": "Media.Vision MDB1 and EXPA",
+      "edition": "Local Windows Steam 3014080, reported build 23391396, exact local hashes only",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Five English text archives, including base and patch copies. Linked message columns are edited together. Empty and masked names remain unattributed. Runtime unverified. Includes image archives for all installed locale variants. Requires vn_unity_container, vn_hundred_art and vn_hundred_line.",
+      "sources": [
+        {
+          "name": "gamedata/app_romA_text01.dx11.mvgl",
+          "sha256": "9ea1cb6beee7c84b30453bfbf4c40dd390be750e49277376a1d2b269b0b45279",
+          "archive": {
+            "codec_id": "vn_hundred_line:mdb1-english",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_romA_text01.dx11.mvgl",
+              "roles": "{}"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.thl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hundred_line:expa-english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "english-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_steam_text01.dx11.mvgl",
+          "sha256": "0f3458f1e39334961eabd20d3a40bac9bfc61797f4c843efb6406d5d53455365",
+          "archive": {
+            "codec_id": "vn_hundred_line:mdb1-english",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_steam_text01.dx11.mvgl",
+              "roles": "{}"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.thl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hundred_line:expa-english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "english-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_text01.dx11.mvgl",
+          "sha256": "34713a3f12515075c253c1dd78b8a14b1c5b74dc1c5e9b5c07ad5746cdaab658",
+          "archive": {
+            "codec_id": "vn_hundred_line:mdb1-english",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_text01.dx11.mvgl",
+              "roles": "{\"1\":\"Takumi Sumino\",\"2\":\"Takemaru Yakushiji\",\"3\":\"Hiruko Shizuhara\",\"4\":\"Darumi Amemiya\",\"5\":\"Eito Aotsuki\",\"6\":\"Tsubasa Kawana\",\"7\":\"Gaku Maruko\",\"8\":\"Ima Tsukumo\",\"9\":\"Kako Tsukumo\",\"10\":\"Shouma Ginzaki\",\"11\":\"Nozomi Kirifuji\",\"12\":\"Kurara Oosuzuki\",\"13\":\"Kyoshika Magadori\",\"14\":\"Yugamu Omokage\",\"15\":\"Moko Mojiro\",\"16\":\"Eva\",\"17\":\"Shion\",\"18\":\"Sirei\",\"19\":\"Nigou\",\"99\":\"Takumi Sumino\",\"101\":\"Murvrum\",\"102\":\"Pakron\",\"103\":\"Addamaque\",\"104\":\"Quenzelle\",\"105\":\"Parmith\",\"107\":\"Zen'ta\",\"108\":\"Valla-Garzo\",\"109\":\"Szanshin\",\"110\":\"Nyewgank\",\"111\":\"Turamtammi\",\"112\":\"Dahl'xia\",\"113\":\"V'ehxness\",\"201\":\"Takumi's Mom\",\"202\":\"Karua Kashimiya\",\"203\":\"Karua\",\"204\":\"Mr. Sirei\",\"205\":\"Ms. Nigou\",\"207\":\"Ghostly Woman\",\"208\":\"Figure in Black\",\"209\":\"Old Man\",\"210\":\"Kamyuhn\",\"211\":\"Villager\",\"215\":\"Kako-G\",\"251\":\"Other Takumi\",\"253\":\"Other Hiruko\",\"254\":\"Other Darumi\",\"255\":\"Other Eito\",\"257\":\"Other Gaku\",\"261\":\"Other Nozomi\",\"266\":\"Other Eva\",\"270\":\"Other V'ehxness\",\"271\":\"Other Eito 2\",\"272\":\"Other Eito 3\",\"273\":\"Other Eito 4\",\"274\":\"Other Eito 5\",\"275\":\"Futuran Child\",\"276\":\"Sponsor\",\"277\":\"Sponsor 2\",\"278\":\"Sponsor 3\",\"279\":\"Sponsor 4\",\"280\":\"Sponsor 5\",\"281\":\"Sponsor 6\",\"283\":\"Futuran Girl\",\"301\":\"All\",\"302\":\"???\",\"303\":\"Defense System\",\"304\":\"Announcement\",\"305\":\"\",\"306\":\"PA System\",\"308\":\"Lock\",\"310\":\"Door\",\"311\":\"Mother\",\"312\":\"Young Man\",\"313\":\"Father\",\"314\":\"Humanity\",\"317\":\"Takumi IV\",\"318\":\"Letter\",\"319\":\"Shadowy Figure\",\"320\":\"Noise\",\"321\":\"Message\",\"322\":\"Doll\",\"325\":\"Zombie Hiruko\",\"327\":\"All Four\",\"333\":\"G'ie Queen\",\"335\":\"All\",\"340\":\"G'ie\",\"343\":\"The Curse\",\"344\":\"Boy\",\"345\":\"Girl\",\"346\":\"Kid\",\"347\":\"Female Student\",\"348\":\"Young Woman\",\"349\":\"Middle-Aged Man\",\"350\":\"Middle-Aged Woman\",\"351\":\"Old Man\",\"352\":\"Old Woman\",\"354\":\"Moko?\",\"359\":\"Creature\",\"360\":\"X\",\"361\":\"Retsnom\",\"362\":\"Holy Jumonji Sword\",\"363\":\"Darumarr\",\"372\":\"Announcement\",\"382\":\"G'ie's Voice\",\"394\":\"Futuran 1\",\"395\":\"Futuran 2\",\"396\":\"Futuran 3\",\"397\":\"Moko & Kurara\",\"398\":\"Takumi & Hiruko\",\"2631102\":\"Supreme Commander\"}"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.thl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hundred_line:expa-english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "english-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_text01.dx11.mvgl",
+          "sha256": "88fb6d9ea531c77d480b5847baacd1247c9126909c9bdd2bc707b145f0f4487c",
+          "archive": {
+            "codec_id": "vn_hundred_line:mdb1-english",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_text01.dx11.mvgl",
+              "roles": "{}"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.thl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hundred_line:expa-english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "english-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_text01.dx11.mvgl",
+          "sha256": "74c8167c7eb2f8be663babad35c50cf6f30d04369073a50fbf10e6da80182d1c",
+          "archive": {
+            "codec_id": "vn_hundred_line:mdb1-english",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_text01.dx11.mvgl",
+              "roles": "{\"1\":\"Takumi Sumino\",\"2\":\"Takemaru Yakushiji\",\"3\":\"Hiruko Shizuhara\",\"4\":\"Darumi Amemiya\",\"5\":\"Eito Aotsuki\",\"6\":\"Tsubasa Kawana\",\"7\":\"Gaku Maruko\",\"8\":\"Ima Tsukumo\",\"9\":\"Kako Tsukumo\",\"10\":\"Shouma Ginzaki\",\"11\":\"Nozomi Kirifuji\",\"12\":\"Kurara Oosuzuki\",\"13\":\"Kyoshika Magadori\",\"14\":\"Yugamu Omokage\",\"15\":\"Moko Mojiro\",\"16\":\"Eva\",\"17\":\"Shion\",\"18\":\"Sirei\",\"19\":\"Nigou\",\"99\":\"Takumi Sumino\",\"101\":\"Murvrum\",\"102\":\"Pakron\",\"103\":\"Addamaque\",\"104\":\"Quenzelle\",\"105\":\"Parmith\",\"107\":\"Zen'ta\",\"108\":\"Valla-Garzo\",\"109\":\"Szanshin\",\"110\":\"Nyewgank\",\"111\":\"Turamtammi\",\"112\":\"Dahl'xia\",\"113\":\"V'ehxness\",\"201\":\"Takumi's Mom\",\"202\":\"Karua Kashimiya\",\"203\":\"Karua\",\"204\":\"Mr. Sirei\",\"205\":\"Mr. Nigou\",\"207\":\"Ghostly Woman\",\"208\":\"Figure in Black\",\"209\":\"Old Man\",\"210\":\"Kamyuhn\",\"215\":\"Kako-G\",\"251\":\"Other Takumi\",\"253\":\"Other Hiruko\",\"254\":\"Other Darumi\",\"255\":\"Other Eito\",\"257\":\"Other Gaku\",\"261\":\"Other Nozomi\",\"266\":\"Other Eva\",\"270\":\"Other V'ehxness\",\"271\":\"Other Eito 2\",\"272\":\"Other Eito 3\",\"273\":\"Other Eito 4\",\"275\":\"Futuran Child\",\"276\":\"Sponsor\",\"277\":\"Sponsor 2\",\"278\":\"Sponsor 3\",\"279\":\"Sponsor 4\",\"280\":\"Sponsor 5\",\"281\":\"Sponsor 6\",\"283\":\"Futuran Girl\",\"301\":\"All\",\"302\":\"???\",\"303\":\"Defense System\",\"304\":\"Announcement\",\"305\":\"\",\"306\":\"PA System\",\"308\":\"Lock\",\"310\":\"Door\",\"311\":\"Mother\",\"312\":\"Young Man\",\"313\":\"Father\",\"314\":\"Humanity\",\"317\":\"Takumi IV\",\"318\":\"Letter\",\"319\":\"Shadowy Figure\",\"320\":\"Noise\",\"322\":\"Doll\",\"325\":\"Zombie Hiruko\",\"327\":\"All Four\",\"333\":\"G'ie Queen\",\"335\":\"All\",\"340\":\"G'ie\",\"343\":\"The Curse\",\"344\":\"Boy\",\"345\":\"Girl\",\"346\":\"Kid\",\"347\":\"Female Student\",\"348\":\"Young Woman\",\"349\":\"Middle-Aged Man\",\"350\":\"Middle-Aged Woman\",\"351\":\"Old Man\",\"352\":\"Old Woman\",\"359\":\"Creature\",\"360\":\"X\",\"362\":\"Holy Jumonji Sword\",\"363\":\"Darumarr\",\"382\":\"G'ie's Voice\",\"394\":\"Futuran 1\",\"395\":\"Futuran 2\",\"396\":\"Futuran 3\",\"397\":\"Moko & Kurara\",\"398\":\"Takumi & Hiruko\",\"2541101\":\"Squad Four Commander\",\"2631102\":\"Supreme Commander\"}"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "*.thl",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_hundred_line:expa-english",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "english-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_0.dx11.mvgl",
+          "sha256": "7330d64ec3fc841a8f088472a13969e4ee0d635217effe4492c7f4ead858a790",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_0.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_1.dx11.mvgl",
+          "sha256": "edc36b2e11dc55e23b8db4ad5aa81b2920f7361858d4ebc1227358aed7806dfc",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_1.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_2.dx11.mvgl",
+          "sha256": "07b49eb32e21f392922d909a952370ffc28f73de84d313ead2ea8dddf75010d0",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_2.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_3.dx11.mvgl",
+          "sha256": "75e425ef43184deadbf385ab1e86184beafd9e38e5ac155c016aec82bd067b36",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_3.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_steam_0.dx11.mvgl",
+          "sha256": "854d6add598e6392c97e9a70f4ce09bb61b9567f2989daaf765786dcbc6f11bf",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_steam_0.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_steam_1.dx11.mvgl",
+          "sha256": "a1ebecbd20201d0726f8125bef7b96caf2a28c18510b1e1154cfe4adb475e203",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_steam_1.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_steam_2.dx11.mvgl",
+          "sha256": "14298f39f14712fe8ee3e23e6f11e00907879afbcfe9938c09b1283f4253bca4",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_steam_2.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/app_steam_3.dx11.mvgl",
+          "sha256": "dfaf5693084c415b962a6aff9f804849b62eead5beb20a77ab2ec8191fae4e7f",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "app_steam_3.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_0.dx11.mvgl",
+          "sha256": "c230f36d92e6a9b56c4ad431816a3e95f2d4f1095231b3003da17bafd6e920cb",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_0.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_1.dx11.mvgl",
+          "sha256": "7ab65051c90d4b68276a3ce8447d00c644737e4a490ef961ab038ee126ce1100",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_1.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_2.dx11.mvgl",
+          "sha256": "90b72e07d79549702a62e5ce7f109b703968330fdfcc300a6dc8a3d67178a823",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_2.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_3.dx11.mvgl",
+          "sha256": "aca271a1bd923c3ea17ae17a0dccf8b10f5ec3859a626e37b276e94c91c4a4ef",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_3.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_8.dx11.mvgl",
+          "sha256": "2defdb0d96b5966069ce332744e405dce8ce785250ce2e2652cba509badd14a8",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_8.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_0.dx11.mvgl",
+          "sha256": "7f34edc0da967dce8dbe97567dc86904bd87e27bd059a50e09806bca05152042",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_0.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_1.dx11.mvgl",
+          "sha256": "5edf64a9b01a045fcbfe108d3d8ff3ee6f0d4160d1c6fa280b4f8e70cab81c57",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_1.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_2.dx11.mvgl",
+          "sha256": "a932502447def177151df38f2d72a758b4e7d6ba719c06052ce8c8e551a1c31f",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_2.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_3.dx11.mvgl",
+          "sha256": "80423807cd8d8a2f025a7639314aa2877fcd74df7b07afe50c5b1f207bd7fd8c",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_3.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamedata/patch_steam_8.dx11.mvgl",
+          "sha256": "ea15553e71b5e1bf99230459a2c570e19175ef0134e8d22c9b855b6f0902d22c",
+          "archive": {
+            "codec_id": "vn_hundred_art:mdb1",
+            "version": "1.0.0",
+            "config": {
+              "archive": "patch_steam_8.dx11.mvgl"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "images/*.dds",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_hundred_art:dds",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "thl-dx11-dds-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

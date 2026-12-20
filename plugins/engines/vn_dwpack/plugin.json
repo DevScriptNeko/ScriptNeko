@@ -1,0 +1,26 @@
+{
+  "id": "vn_dwpack",
+  "name": "DW_PACK and Hakuoki STCM2L resources",
+  "version": "1.0.0",
+  "api_version": 2,
+  "min_sdk": "2.25.0",
+  "entrypoint": "plugin.py",
+  "enabled_by_default": false,
+  "description": "Read and rebuild plain DW_PACK Huffman archives, selected Hakuoki text and source name calls, and qualified TID/PNG graphics.",
+  "capabilities": [
+    "archive_codecs",
+    "formats",
+    "image_codecs"
+  ],
+  "archive_codecs": [
+    "vn_dwpack:archive",
+    "vn_dwpack:edo-logo-pac"
+  ],
+  "formats": [
+    "vn_dwpack:hakuoki-dialogue"
+  ],
+  "image_codecs": [
+    "vn_dwpack:tid-raster",
+    "vn_dwpack:png"
+  ]
+}

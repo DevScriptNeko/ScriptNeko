@@ -1,0 +1,326 @@
+{
+  "server": {
+    "title": "Set up a team installation",
+    "steps": [
+      {
+        "anchor": "browser-setup-on-a-headless-server",
+        "title": "First administrator",
+        "detail": "For a new host, finish setup over SSH and stop the process.",
+        "example": "--profile local"
+      },
+      {
+        "anchor": "start-the-team-profile",
+        "title": "Start team mode",
+        "detail": "Reuse the data directory and run one instance.",
+        "example": "--profile team"
+      },
+      {
+        "anchor": "https-and-proxy",
+        "title": "Check access",
+        "detail": "Forward requests to the loopback address.",
+        "example": "127.0.0.1:20134"
+      }
+    ]
+  },
+  "backups-and-updates": {
+    "title": "Keep a working way back",
+    "steps": [
+      {
+        "anchor": "find-your-active-data-directory",
+        "title": "Identify your data",
+        "detail": "Use your normal startup options. Keep plugin files separately.",
+        "example": "--print-data-dir"
+      },
+      {
+        "anchor": "create-and-verify",
+        "title": "Stop and verify",
+        "detail": "Back up the matching data directory.",
+        "example": "neko-before-update.zip"
+      },
+      {
+        "anchor": "restore-safely",
+        "title": "Test recovery",
+        "detail": "Restore into a separate directory.",
+        "example": "D:\\Recovered\\neko"
+      }
+    ]
+  },
+  "distribution": {
+    "title": "Choose the right package",
+    "steps": [
+      {
+        "anchor": "two-packaging-paths-one-application",
+        "title": "Check the target",
+        "detail": "Match the operating system and launcher.",
+        "example": "Windows x64"
+      },
+      {
+        "anchor": "start-your-copy",
+        "title": "Start the launcher",
+        "detail": "Keep the system folder beside the launcher.",
+        "example": "ScriptNeko.exe"
+      },
+      {
+        "anchor": "integrity-and-acceptance",
+        "title": "Test the ZIP",
+        "detail": "Check the extracted package.",
+        "example": "--verify-package"
+      }
+    ]
+  },
+  "offline-build": {
+    "title": "Follow the build",
+    "steps": [
+      {
+        "anchor": "inputs",
+        "title": "Inputs",
+        "detail": "Collect runtimes, launcher and sources.",
+        "example": "windows-runtime.zip + linux-runtime.zip"
+      },
+      {
+        "anchor": "layout",
+        "title": "Package layout",
+        "detail": "Locate the application and interpreter.",
+        "example": "ScriptNeko-offline.zip"
+      },
+      {
+        "anchor": "verification",
+        "title": "Verification",
+        "detail": "Check the final extracted copy.",
+        "example": "--verify-package"
+      }
+    ]
+  },
+  "architecture": {
+    "title": "Trace a feature from the UI",
+    "steps": [
+      {
+        "anchor": "trace-a-dialogue-edit",
+        "title": "Dialogue edit",
+        "detail": "Find the checks before a write.",
+        "example": "Hello → Witaj"
+      },
+      {
+        "anchor": "trace-a-game-import",
+        "title": "Game import",
+        "detail": "Follow a folder to the selected profile.",
+        "example": "Folder → project"
+      },
+      {
+        "anchor": "trace-an-ai-decision",
+        "title": "AI decision",
+        "detail": "See where a result is committed.",
+        "example": "Cześć or Witaj?"
+      }
+    ],
+    "parallel": true
+  },
+  "plugin-sdk": {
+    "title": "Choose where to begin",
+    "steps": [
+      {
+        "anchor": "choose-a-starting-point",
+        "title": "Choose a capability",
+        "detail": "Find a matching extension point.",
+        "example": "Translate one line"
+      },
+      {
+        "anchor": "build-against-the-public-contract",
+        "title": "Use the SDK",
+        "detail": "Check the supported contract.",
+        "example": "plugin.py → setup"
+      },
+      {
+        "anchor": "check-locally",
+        "title": "Test locally",
+        "detail": "Load the plugin in a disposable host.",
+        "example": "Hello → Cześć"
+      }
+    ]
+  },
+  "plugin-tutorial": {
+    "title": "Build Phrasebook offline",
+    "steps": [
+      {
+        "anchor": "prepare-a-separate-development-installation",
+        "title": "Isolate the host",
+        "detail": "Copy the example into a test installation.",
+        "example": "Phrasebook enabled"
+      },
+      {
+        "anchor": "import-translate-edit-and-export-a-synthetic-document",
+        "title": "Try a document",
+        "detail": "Check a translated line and its export.",
+        "example": "a.phrasebook → Witaj"
+      },
+      {
+        "anchor": "build-a-zip-and-check-installation",
+        "title": "Reinstall",
+        "detail": "Test the ZIP in a clean host.",
+        "example": "Load plugin ZIP"
+      }
+    ]
+  },
+  "game-plugins": {
+    "title": "Plan game support",
+    "steps": [
+      {
+        "anchor": "separate-reusable-code-from-edition-data",
+        "title": "Engine",
+        "detail": "Describe the reusable codec.",
+        "example": "Archive → lines"
+      },
+      {
+        "anchor": "organize-bundled-profiles-by-game",
+        "title": "Profile",
+        "detail": "Identify the exact game edition.",
+        "example": "File path + hash"
+      },
+      {
+        "anchor": "make-a-bundled-edition-discoverable",
+        "title": "Discovery",
+        "detail": "Tell the host how to find a match.",
+        "example": "folder_discovery.json"
+      }
+    ]
+  },
+  "game-plugin-tutorial": {
+    "title": "Test the sample format",
+    "steps": [
+      {
+        "anchor": "register-the-engine-through-public-contracts",
+        "title": "Register the codec",
+        "detail": "Read the sample format.",
+        "example": "SNDEMO1"
+      },
+      {
+        "anchor": "pin-a-data-only-edition-profile",
+        "title": "Pin the edition",
+        "detail": "Match its resources to the engine.",
+        "example": "data/message.sndemo"
+      },
+      {
+        "anchor": "verify-the-host-workflow",
+        "title": "Test in host B",
+        "detail": "Compare one changed message and its envelope.",
+        "example": "Translated synthetic message"
+      }
+    ]
+  },
+  "sdk-reference": {
+    "title": "Navigate the SDK",
+    "steps": [
+      {
+        "anchor": "find-the-contract-for-a-task",
+        "title": "Find a contract",
+        "detail": "Match your task to an API.",
+        "example": "documents.read"
+      },
+      {
+        "anchor": "input-and-output-bounds",
+        "title": "Check limits",
+        "detail": "Verify the allowed input size and type.",
+        "example": "How much input?"
+      },
+      {
+        "anchor": "errors-and-uncertain-outcomes",
+        "title": "Handle failure",
+        "detail": "Decide what can be retried.",
+        "example": "Can I retry?"
+      }
+    ]
+  },
+  "contributing": {
+    "title": "Prepare a contribution",
+    "steps": [
+      {
+        "anchor": "prepare-a-change",
+        "title": "Scope",
+        "detail": "Identify the affected feature.",
+        "example": "One reproducible change"
+      },
+      {
+        "anchor": "development-tools",
+        "title": "Verify",
+        "detail": "Run the appropriate checks.",
+        "example": "Focused test + suite"
+      },
+      {
+        "anchor": "documentation-maintenance",
+        "title": "Document",
+        "detail": "Refresh the guide and screenshots.",
+        "example": "Step + screenshot"
+      }
+    ]
+  },
+  "api": {
+    "title": "Follow an API operation",
+    "steps": [
+      {
+        "anchor": "edit-one-dialogue",
+        "title": "Read the line",
+        "detail": "Find the IDs and current revision.",
+        "example": "unit_id 01 → entry ID"
+      },
+      {
+        "anchor": "send-the-change",
+        "title": "Send one edit",
+        "detail": "Keep the receipt and operation ID.",
+        "example": "PATCH → 200 OK"
+      },
+      {
+        "anchor": "verify-the-saved-entry",
+        "title": "Verify the save",
+        "detail": "Compare the latest text with the receipt.",
+        "example": "GET → target_text"
+      }
+    ]
+  },
+  "source-map": {
+    "title": "Locate a change",
+    "steps": [
+      {
+        "anchor": "follow-a-feature-from-the-interface-to-a-test",
+        "title": "Follow a feature",
+        "detail": "Start with the visible action.",
+        "example": "editor-chat.js"
+      },
+      {
+        "anchor": "reproduce-the-inventory",
+        "title": "Check coverage",
+        "detail": "Locate the UI test and compare the inventory.",
+        "example": "test_chat_dock_ui.cjs"
+      },
+      {
+        "anchor": "keep-documentation-current",
+        "title": "Update the guide",
+        "detail": "Show a real reply at the matching instruction.",
+        "example": "Human chat"
+      }
+    ]
+  },
+  "licenses": {
+    "title": "Locate the materials you need",
+    "steps": [
+      {
+        "anchor": "included-source",
+        "title": "Source",
+        "detail": "Find the editable application archive.",
+        "example": "ScriptNeko-source.zip"
+      },
+      {
+        "anchor": "component-notices",
+        "title": "Notices",
+        "detail": "Read the bundled component files.",
+        "example": "THIRD_PARTY_NOTICES.txt"
+      },
+      {
+        "anchor": "redistributing-an-application-or-patch",
+        "title": "Delivery",
+        "detail": "Distinguish app and game materials.",
+        "example": "--extract-source"
+      }
+    ],
+    "parallel": true
+  }
+}

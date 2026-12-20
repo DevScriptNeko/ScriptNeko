@@ -1,0 +1,2926 @@
+{
+  "schema_version": 1,
+  "policy": "Candidates require manual consumer review; an exception literal is not automatically an untranslated widget",
+  "source_inventory": "docs/v3/LOCALIZATION_AUDIT_FILES.json",
+  "candidates": [
+    {
+      "file": "static/api-client.js",
+      "line": 33,
+      "column": 59,
+      "value": "API requests must use the current server",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 34,
+      "column": 79,
+      "value": "Unsupported response type",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 55,
+      "column": 40,
+      "value": "Server did not confirm an empty response",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 58,
+      "column": 40,
+      "value": "Server returned an invalid response",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 64,
+      "column": 40,
+      "value": "Server returned invalid JSON",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 67,
+      "column": 87,
+      "value": "`Request failed (${response.status})`",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "static_fragments": "Request failed ( {dynamic} )",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 75,
+      "column": 57,
+      "value": "Request timed out",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 75,
+      "column": 100,
+      "value": "Request cancelled",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/api-client.js",
+      "line": 75,
+      "column": 122,
+      "value": "Could not reach the server",
+      "context": "call:ApiError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/batch-edit-client.js",
+      "line": 66,
+      "column": 92,
+      "value": "Missing command owner",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/batch-edit-client.js",
+      "line": 83,
+      "column": 113,
+      "value": "Invalid batch options",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/batch-edit-client.js",
+      "line": 91,
+      "column": 65,
+      "value": "Invalid batch preview",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/batch-edit-client.js",
+      "line": 110,
+      "column": 64,
+      "value": "Missing valid acknowledgement. Retry the same command.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/browser-scope.js",
+      "line": 11,
+      "column": 81,
+      "value": "Browser account identity unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/browser-scope.js",
+      "line": 16,
+      "column": 29,
+      "value": "Browser account identity unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/browser-scope.js",
+      "line": 21,
+      "column": 70,
+      "value": "Missing project identity",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/browser-scope.js",
+      "line": 26,
+      "column": 83,
+      "value": "Missing guest session identity",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/chat-command-client.js",
+      "line": 41,
+      "column": 92,
+      "value": "Missing chat account owner",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/chat-command-client.js",
+      "line": 60,
+      "column": 103,
+      "value": "Retry the previous operation first.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/chat-command-client.js",
+      "line": 63,
+      "column": 98,
+      "value": "Invalid chat command",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/chat-command-client.js",
+      "line": 73,
+      "column": 64,
+      "value": "Missing valid acknowledgement. Retry the same command.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/chat-command-client.js",
+      "line": 74,
+      "column": 65,
+      "value": "Missing acknowledgement. Retry the same command.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/comment-read-store.js",
+      "line": 6,
+      "column": 110,
+      "value": "Missing reader identity",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/comment-read-store.js",
+      "line": 9,
+      "column": 130,
+      "value": "Invalid read destination",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/comment-read-store.js",
+      "line": 17,
+      "column": 89,
+      "value": "Invalid read marker",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/comment-read-store.js",
+      "line": 21,
+      "column": 62,
+      "value": "Invalid comment snapshot",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/comment-read-store.js",
+      "line": 23,
+      "column": 36,
+      "value": "Read marker storage unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/dialogue-query-client.js",
+      "line": 26,
+      "column": 78,
+      "value": "Invalid query page; reload the results",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/edit-drafts.js",
+      "line": 98,
+      "column": 95,
+      "value": "Draft belongs to a different project or document",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/edit-receipts.js",
+      "line": 47,
+      "column": 64,
+      "value": "The edit outcome is unconfirmed. Retry the original command.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-activity.js",
+      "line": 14,
+      "column": 100,
+      "value": "Missing activity control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-batch-edits.js",
+      "line": 24,
+      "column": 164,
+      "value": "Missing batch field: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-chat.js",
+      "line": 27,
+      "column": 41,
+      "value": "Missing chat control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-chat.js",
+      "line": 33,
+      "column": 114,
+      "value": "Invalid chat field: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-chat.js",
+      "line": 39,
+      "column": 72,
+      "value": "Missing chat button: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-editing.js",
+      "line": 195,
+      "column": 112,
+      "value": "Draft identity is unavailable",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-editing.js",
+      "line": 212,
+      "column": 101,
+      "value": "Entry is locked",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-entry-view.js",
+      "line": 16,
+      "column": 73,
+      "value": "Missing entry control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-file-groups.js",
+      "line": 15,
+      "column": 103,
+      "value": "Missing file group control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-file-groups.js",
+      "line": 17,
+      "column": 115,
+      "value": "Invalid group field: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-files.js",
+      "line": 12,
+      "column": 43,
+      "value": "Missing file catalogue control",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-glossary.js",
+      "line": 10,
+      "column": 126,
+      "value": "Missing glossary control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-imports.js",
+      "line": 69,
+      "column": 42,
+      "value": "Missing synchronization control",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-lifetime.js",
+      "line": 11,
+      "column": 72,
+      "value": "Editor lifetime is ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-lifetime.js",
+      "line": 91,
+      "column": 55,
+      "value": "Editor lifetime is disposed",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-media.js",
+      "line": 15,
+      "column": 40,
+      "value": "Missing media control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-overlay.js",
+      "line": 107,
+      "column": 70,
+      "value": "Overlay control is missing",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-project-settings.js",
+      "line": 70,
+      "column": 100,
+      "value": "Missing project setting: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-realtime.js",
+      "line": 26,
+      "column": 39,
+      "value": "Realtime owner is disposed",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-search.js",
+      "line": 22,
+      "column": 97,
+      "value": "Missing search control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-search.js",
+      "line": 24,
+      "column": 109,
+      "value": "Invalid search input: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-search.js",
+      "line": 26,
+      "column": 111,
+      "value": "Invalid search select: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-statistics.js",
+      "line": 54,
+      "column": 81,
+      "value": "Invalid statistics calendar",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-statistics.js",
+      "line": 72,
+      "column": 70,
+      "value": "Statistics require a canonical project ID",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-statistics.js",
+      "line": 74,
+      "column": 46,
+      "value": "Statistics require a document window",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-statistics.js",
+      "line": 92,
+      "column": 100,
+      "value": "Missing statistics control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-stats.js",
+      "line": 6,
+      "column": 32,
+      "value": "Missing statistics bootstrap",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-stats.js",
+      "line": 8,
+      "column": 103,
+      "value": "Invalid statistics project ID",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-tasks.js",
+      "line": 13,
+      "column": 121,
+      "value": "Missing tasks control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-tasks.js",
+      "line": 99,
+      "column": 159,
+      "value": "Missing task form",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-tasks.js",
+      "line": 824,
+      "column": 59,
+      "value": "Date is outside the supported range",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-tasks.js",
+      "line": 830,
+      "column": 54,
+      "value": "Reversed dates",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-workflow.js",
+      "line": 30,
+      "column": 103,
+      "value": "Missing workflow control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-workflow.js",
+      "line": 51,
+      "column": 73,
+      "value": "Invalid pipeline select",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/editor-workflow.js",
+      "line": 53,
+      "column": 74,
+      "value": "Invalid pipeline button",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/entry-edit-client.js",
+      "line": 24,
+      "column": 96,
+      "value": "Missing command owner",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/entry-edit-client.js",
+      "line": 28,
+      "column": 71,
+      "value": "Reload the entry before saving",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/entry-edit-client.js",
+      "line": 38,
+      "column": 91,
+      "value": "No pending command",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/entry-edit-client.js",
+      "line": 57,
+      "column": 86,
+      "value": "Confirm the previous command before submitting a different change",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/global-settings.js",
+      "line": 30,
+      "column": 184,
+      "value": "Missing settings owner",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/global-settings.js",
+      "line": 121,
+      "column": 61,
+      "value": "Invalid pending store",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 23,
+      "column": 69,
+      "value": "Invalid glossary acknowledgement",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 33,
+      "column": 69,
+      "value": "No pending glossary replacement",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 37,
+      "column": 72,
+      "value": "Glossary save in progress",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 40,
+      "column": 90,
+      "value": "Outdated glossary read",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 47,
+      "column": 56,
+      "value": "Glossary save in progress",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 48,
+      "column": 57,
+      "value": "Load the glossary before saving",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/glossary-client.js",
+      "line": 51,
+      "column": 50,
+      "value": "Retry the pending glossary save before making another change",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 14,
+      "column": 124,
+      "value": "Invalid language registry",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 19,
+      "column": 83,
+      "value": "Invalid language metadata",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 23,
+      "column": 172,
+      "value": "Invalid language catalogs",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 25,
+      "column": 122,
+      "value": "Invalid English source",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 27,
+      "column": 155,
+      "value": "Invalid language catalog",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 31,
+      "column": 130,
+      "value": "Invalid language message",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 33,
+      "column": 84,
+      "value": "Invalid language message parameters",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 39,
+      "column": 37,
+      "value": "The host localization bootstrap must precede i18n.js",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/i18n.js",
+      "line": 57,
+      "column": 41,
+      "value": "Language registry unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/overlay-window-client.js",
+      "line": 22,
+      "column": 49,
+      "value": "Could not reach the server",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/overlay-window-client.js",
+      "line": 31,
+      "column": 42,
+      "value": "Invalid window response",
+      "context": "call:onError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/overlay-window-client.js",
+      "line": 40,
+      "column": 53,
+      "value": "Could not register the window",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/overlay-window-client.js",
+      "line": 43,
+      "column": 60,
+      "value": "Invalid window registration",
+      "context": "call:onError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/personal-notes.js",
+      "line": 9,
+      "column": 100,
+      "value": "Missing note control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 34,
+      "column": 105,
+      "value": "Plugin is disabled, unknown or already registered",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 35,
+      "column": 66,
+      "value": "Expected a setup function",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 38,
+      "column": 72,
+      "value": "Plugin is disposed",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 41,
+      "column": 72,
+      "value": "Expected a cleanup function",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 61,
+      "column": 144,
+      "value": "Expected a local message key",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 67,
+      "column": 110,
+      "value": "Expected event and listener",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 91,
+      "column": 116,
+      "value": "Expected an object payload",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 93,
+      "column": 59,
+      "value": "Unknown plugin action",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 95,
+      "column": 109,
+      "value": "Project ID required",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/plugin-host.js",
+      "line": 112,
+      "column": 41,
+      "value": "Plugin setup must be synchronous",
+      "context": "call:TypeError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/presence-client.js",
+      "line": 36,
+      "column": 56,
+      "value": "Could not join project presence",
+      "context": "call:onError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/presence-client.js",
+      "line": 48,
+      "column": 40,
+      "value": "Could not update project presence",
+      "context": "call:onError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 25,
+      "column": 50,
+      "value": "Pending restart owner or storage is invalid. Preserve the original record.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 33,
+      "column": 68,
+      "value": "Cannot preserve restart intent. Keep this tab open and restore browser storage.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 39,
+      "column": 59,
+      "value": "Invalid process status",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 51,
+      "column": 83,
+      "value": "Restart is managed by the external process supervisor.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 52,
+      "column": 69,
+      "value": "A restart was already requested for this process.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 57,
+      "column": 85,
+      "value": "Process replacement failed. Restart using the launcher or supervisor.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 62,
+      "column": 144,
+      "value": "Restart was not confirmed",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 63,
+      "column": 78,
+      "value": "Process replacement failed. Restart using the launcher or supervisor.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 81,
+      "column": 53,
+      "value": "Process replacement failed. Restart using the launcher or supervisor.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/process-client.js",
+      "line": 84,
+      "column": 46,
+      "value": "A ready new process was not confirmed. Check the launcher and configured port, then retry this check.",
+      "context": "call:ProcessError",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 97,
+      "column": 43,
+      "value": "The server returned an invalid configuration.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 100,
+      "column": 43,
+      "value": "The acknowledgement does not match the submitted configuration.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 107,
+      "column": 90,
+      "value": "Invalid configuration owner.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 113,
+      "column": 91,
+      "value": "Could not preserve the draft. Keep this tab open and restore browser storage access.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 123,
+      "column": 70,
+      "value": "Check the languages, parsers, instructions and characters.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 124,
+      "column": 60,
+      "value": "Load the configuration first.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 126,
+      "column": 101,
+      "value": "Draft revision is missing.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 143,
+      "column": 78,
+      "value": "Retry the previous save or explicitly reload the server version before submitting a different command.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 145,
+      "column": 99,
+      "value": "Choose a parser, languages and a nonempty custom instruction.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 147,
+      "column": 105,
+      "value": "Draft revision is missing.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 152,
+      "column": 97,
+      "value": "No pending save to retry.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 162,
+      "column": 36,
+      "value": "Project configuration panel is missing.",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-configuration.js",
+      "line": 164,
+      "column": 96,
+      "value": "Missing control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-cover.js",
+      "line": 7,
+      "column": 37,
+      "value": "Missing project cover section",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-cover.js",
+      "line": 9,
+      "column": 95,
+      "value": "Missing cover control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/project-cover.js",
+      "line": 30,
+      "column": 47,
+      "value": "Invalid project cover response",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/scoped-draft-store.js",
+      "line": 10,
+      "column": 94,
+      "value": "Missing draft owner",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/scoped-draft-store.js",
+      "line": 14,
+      "column": 43,
+      "value": "Storage unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/scoped-draft-store.js",
+      "line": 19,
+      "column": 107,
+      "value": "Invalid draft",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/scoped-draft-store.js",
+      "line": 34,
+      "column": 81,
+      "value": "Draft storage unavailable or changed. Keep this tab open; restore access or recover the text explicitly.",
+      "context": "property:error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/self-account.js",
+      "line": 20,
+      "column": 105,
+      "value": "Invalid account",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/translation-preview-client.js",
+      "line": 14,
+      "column": 43,
+      "value": "Invalid preview response",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-navigation.js",
+      "line": 40,
+      "column": 49,
+      "value": "Missing sidebar session identity",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-navigation.js",
+      "line": 227,
+      "column": 49,
+      "value": "Workspace already has a global settings owner",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-project-card.js",
+      "line": 18,
+      "column": 39,
+      "value": "Project card DOM missing: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-project-card.js",
+      "line": 86,
+      "column": 68,
+      "value": "Project card template missing",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-translator.js",
+      "line": 25,
+      "column": 62,
+      "value": "Canonical project identity required",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-translator.js",
+      "line": 27,
+      "column": 35,
+      "value": "Translator panel unavailable",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    },
+    {
+      "file": "static/workspace-translator.js",
+      "line": 29,
+      "column": 112,
+      "value": "Missing translator control: ",
+      "context": "call:Error",
+      "kind": "javascript",
+      "classification": "user_error",
+      "reason": "Error/result prose may reach a user; review transport versus display ownership"
+    }
+  ],
+  "diagnostic_files": [
+    {
+      "file": "appearance.py",
+      "classifications": {
+        "api_diagnostic": 19,
+        "diagnostic": 6
+      }
+    },
+    {
+      "file": "auth.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "config.py",
+      "classifications": {
+        "api_diagnostic": 6,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "editor_bp.py",
+      "classifications": {
+        "api_diagnostic": 5,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "examples/plugins/phrasebook/plugin.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "examples/plugins/workbench/plugin.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "http_security.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "native_overlay_theme.py",
+      "classifications": {
+        "api_diagnostic": 20
+      }
+    },
+    {
+      "file": "plugin_manager.py",
+      "classifications": {
+        "api_diagnostic": 33
+      }
+    },
+    {
+      "file": "plugin_manifest.py",
+      "classifications": {
+        "api_diagnostic": 19
+      }
+    },
+    {
+      "file": "plugin_web.py",
+      "classifications": {
+        "api_diagnostic": 9,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/plugin.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "plugins/cloudflare_quick_tunnel/tunnel.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "plugins/cloudflare_turnstile/plugin.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "plugins/deepseek/plugin.py",
+      "classifications": {
+        "api_diagnostic": 13
+      }
+    },
+    {
+      "file": "plugins/discord/plugin.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "plugins/example_quality/plugin.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "plugins/gemini/plugin.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "plugins/openai/plugin.py",
+      "classifications": {
+        "api_diagnostic": 14
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/appearance_settings.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/attachment_images.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/bounded_replace.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/dashboard_files.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/device_credentials.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/diagnostic_files.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/document_transfers.py",
+      "classifications": {
+        "api_diagnostic": 23
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/edit_export.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/editing.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/export_archive.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/global_settings_store.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/accounts.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/attachments.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/batch_edits.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/chat.py",
+      "classifications": {
+        "api_diagnostic": 5,
+        "diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/dashboard.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/device_connections.py",
+      "classifications": {
+        "api_diagnostic": 4,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/dialogue_discussion.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/dialogue_queries.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/dialogue_translation.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/document_imports.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/entry_edits.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/file_catalog.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/file_groups.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/file_workflow.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/global_settings.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/glossary.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/guest_access.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/guest_entry.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/hook_lookup.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/job_controls.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/job_queries.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/job_retention.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/local_device.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/localization.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/native_edits.py",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/native_reads.py",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/notifications.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/operations.py",
+      "classifications": {
+        "api_diagnostic": 4,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/overlay_windows.py",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_covers.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_exports.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_features.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_info.py",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_page_context.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/project_session.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/projects.py",
+      "classifications": {
+        "api_diagnostic": 10,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/queue_controls.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/recipe_previews.py",
+      "classifications": {
+        "api_diagnostic": 4,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/recipe_sources.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/recipes.py",
+      "classifications": {
+        "api_diagnostic": 4,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/review_discussion.py",
+      "classifications": {
+        "api_diagnostic": 2,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/review_documents.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/review_edits.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/self_account.py",
+      "classifications": {
+        "api_diagnostic": 6,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/sessions.py",
+      "classifications": {
+        "api_diagnostic": 8,
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/speakers.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/statistics.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/tasks.py",
+      "classifications": {
+        "api_diagnostic": 7,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/translation_diagnostics.py",
+      "classifications": {
+        "api_diagnostic": 4,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/translation_memory.py",
+      "classifications": {
+        "api_diagnostic": 1,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/http/translation_previews.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/image_validation.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/integrity_json.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/job_preparation.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/native_launcher.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/notification_tokens.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/overlay_windows.py",
+      "classifications": {
+        "api_diagnostic": 10
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/accounts.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/chat.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/collaboration_identity_schema.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/document_identity_schema.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/edits.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/file_groups.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/file_resource_identity_schema.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/job_identity_schema.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/job_queries.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/jobs.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/languages.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/migrations.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/project_exports.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/project_identity_migration.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/project_recipe_assignments.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/projects.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/query_snapshot_schema.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/recipe_definitions.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/review_documents.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/sessions.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/persistence/translation_diagnostics.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/plugin_actions.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/plugin_administration.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/plugin_formats.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/plugin_host.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/plugin_state.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/presence_socket.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/process_control.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_archives.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_creations.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_import_recovery.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_retirements.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_samples.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/project_sources.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/queue_baselines.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/queue_sources.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/recipe_sources.py",
+      "classifications": {
+        "api_diagnostic": 18
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/recipe_storage.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/recipe_store.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/speaker_avatars.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/storage.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/translation_jobs.py",
+      "classifications": {
+        "api_diagnostic": 22,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/adapters/win32_overlay.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/avatar_migration.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/cli.py",
+      "classifications": {
+        "cli_help": 7,
+        "diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/configuration.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/context_migration.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/creation_copy.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/factory.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/import_publications.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/lifecycle.py",
+      "classifications": {
+        "api_diagnostic": 6,
+        "diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/locking.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/migration.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/publication.py",
+      "classifications": {
+        "api_diagnostic": 3,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/queue_migration.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/recipe_migration.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/recovery.py",
+      "classifications": {
+        "api_diagnostic": 33
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/retirement_copy.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/server.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/bootstrap/settings.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/desktop/drafts.py",
+      "classifications": {
+        "native_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/desktop/launcher.py",
+      "classifications": {
+        "cli_diagnostic": 6,
+        "cli_help": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/desktop/preferences.py",
+      "classifications": {
+        "native_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/desktop/transport.py",
+      "classifications": {
+        "native_diagnostic": 25
+      }
+    },
+    {
+      "file": "src/scriptneko/desktop/windows.py",
+      "classifications": {
+        "native_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/domain/translation.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/contracts.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/csv_format.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/json_format.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/line_formats.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/msg_format.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/preview.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/recipes.py",
+      "classifications": {
+        "api_diagnostic": 16
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/registry.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/text.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/formats/xml_format.py",
+      "classifications": {
+        "api_diagnostic": 10
+      }
+    },
+    {
+      "file": "src/scriptneko/languages.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/localization.py",
+      "classifications": {
+        "api_diagnostic": 26
+      }
+    },
+    {
+      "file": "src/scriptneko/paths.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/sdk/contracts.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/sdk/local_device.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/sdk/services.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/sdk/testing.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/services/accounts.py",
+      "classifications": {
+        "api_diagnostic": 10
+      }
+    },
+    {
+      "file": "src/scriptneko/services/appearance_settings.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/services/attachments.py",
+      "classifications": {
+        "api_diagnostic": 13
+      }
+    },
+    {
+      "file": "src/scriptneko/services/batch_edits.py",
+      "classifications": {
+        "api_diagnostic": 15
+      }
+    },
+    {
+      "file": "src/scriptneko/services/chat.py",
+      "classifications": {
+        "api_diagnostic": 17
+      }
+    },
+    {
+      "file": "src/scriptneko/services/dashboard.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/services/device_connections.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/dialogue_discussion.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/services/dialogue_queries.py",
+      "classifications": {
+        "api_diagnostic": 17
+      }
+    },
+    {
+      "file": "src/scriptneko/services/dialogue_translation.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/services/discussion_pages.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/services/document_imports.py",
+      "classifications": {
+        "api_diagnostic": 15
+      }
+    },
+    {
+      "file": "src/scriptneko/services/edits.py",
+      "classifications": {
+        "api_diagnostic": 31
+      }
+    },
+    {
+      "file": "src/scriptneko/services/file_catalog.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/services/file_groups.py",
+      "classifications": {
+        "api_diagnostic": 14
+      }
+    },
+    {
+      "file": "src/scriptneko/services/file_workflow.py",
+      "classifications": {
+        "api_diagnostic": 16
+      }
+    },
+    {
+      "file": "src/scriptneko/services/first_administrator.py",
+      "classifications": {
+        "api_diagnostic": 3
+      }
+    },
+    {
+      "file": "src/scriptneko/services/global_settings.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/services/glossary.py",
+      "classifications": {
+        "api_diagnostic": 17
+      }
+    },
+    {
+      "file": "src/scriptneko/services/guest_access.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/guest_entry.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/services/hook_lookup.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/services/job_controls.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/services/job_queries.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/services/job_retention.py",
+      "classifications": {
+        "api_diagnostic": 6,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/services/job_submissions.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/services/jobs.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/services/native_reads.py",
+      "classifications": {
+        "api_diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/services/notifications.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/overlay_windows.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/services/plugin_actions.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/services/plugin_administration.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/services/presence.py",
+      "classifications": {
+        "api_diagnostic": 14
+      }
+    },
+    {
+      "file": "src/scriptneko/services/presence_policy.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/services/process_operations.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_admin.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_configuration.py",
+      "classifications": {
+        "api_diagnostic": 14
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_covers.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_exports.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_features.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_imports.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/services/project_info.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/projects.py",
+      "classifications": {
+        "api_diagnostic": 23
+      }
+    },
+    {
+      "file": "src/scriptneko/services/queue_controls.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/services/queue_starts.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "src/scriptneko/services/recipe_previews.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/services/recipe_samples.py",
+      "classifications": {
+        "api_diagnostic": 4
+      }
+    },
+    {
+      "file": "src/scriptneko/services/recipe_sources.py",
+      "classifications": {
+        "api_diagnostic": 2
+      }
+    },
+    {
+      "file": "src/scriptneko/services/recipes.py",
+      "classifications": {
+        "api_diagnostic": 13
+      }
+    },
+    {
+      "file": "src/scriptneko/services/review_discussion.py",
+      "classifications": {
+        "api_diagnostic": 11
+      }
+    },
+    {
+      "file": "src/scriptneko/services/review_documents.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/services/self_account.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/sessions.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/services/speakers.py",
+      "classifications": {
+        "api_diagnostic": 6
+      }
+    },
+    {
+      "file": "src/scriptneko/services/statistics.py",
+      "classifications": {
+        "api_diagnostic": 7
+      }
+    },
+    {
+      "file": "src/scriptneko/services/tasks.py",
+      "classifications": {
+        "api_diagnostic": 67,
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "src/scriptneko/services/translation_diagnostics.py",
+      "classifications": {
+        "api_diagnostic": 9
+      }
+    },
+    {
+      "file": "src/scriptneko/services/translation_memory.py",
+      "classifications": {
+        "api_diagnostic": 5
+      }
+    },
+    {
+      "file": "src/scriptneko/services/translation_previews.py",
+      "classifications": {
+        "api_diagnostic": 15
+      }
+    },
+    {
+      "file": "src/scriptneko/settings.py",
+      "classifications": {
+        "api_diagnostic": 8
+      }
+    },
+    {
+      "file": "src/scriptneko/themes/dom.py",
+      "classifications": {
+        "api_diagnostic": 12
+      }
+    },
+    {
+      "file": "static/advanced_features.js",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "static/dialogue-editor.js",
+      "classifications": {
+        "diagnostic": 3
+      }
+    },
+    {
+      "file": "static/editor.js",
+      "classifications": {
+        "diagnostic": 2
+      }
+    },
+    {
+      "file": "static/plugin-host.js",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "static/script.js",
+      "classifications": {
+        "diagnostic": 1
+      }
+    },
+    {
+      "file": "translator_bp.py",
+      "classifications": {
+        "diagnostic": 1
+      }
+    }
+  ],
+  "_documentation": {
+    "reviewed_on": "2026-10-27",
+    "scope": "Historical machine evidence, retained as a dated source/checkpoint inventory. Not a current-tree scan, release acceptance or list of current runtime requirements.",
+    "original_sha256": "68a177f2702a0affca080100bfcfa563344463ccd74ad0a74ce31d8fdd5c5b1f",
+    "original_copy": "originals/docs/v3/LOCALIZATION_AUDIT_FINDINGS.json",
+    "original_copy_location": "Maintainer documentation audit evidence under .artifacts/docs-exhaustive-audit-20261027; not part of user data.",
+    "captured_fields": "Original paths, identifiers, source expressions, hashes, line numbers, counters and language native names remain evidence data. They must not be translated, repaired or treated as present instructions.",
+    "current_review": "All 143 candidate records and 237 diagnostic-file summaries were structurally reviewed. The English reason marks possible display sinks requiring manual consumer review; it does not assert 143 current UI defects. File locations are historical."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "profile_corpse_factory:windows-1414250-en-native-v2",
+      "version": "2.0.0",
+      "name": "Corpse Factory — native English dialogue, choices, default UI and all game textures",
+      "engine": "Naninovel registry1 / Unity2020.3.22f1",
+      "edition": "Reviewed exact Windows SHA-256 sources associated with app1414250; store/depot provenance unverified",
+      "source_locales": [
+        "en"
+      ],
+      "description": "Reviewed native English localization and complete game image scope: 34,075 PrintText fields, 26 choices, 192 DefaultUI labels and 329 uGUI/TMP initial text objects; 45,809 literal runs retain 17,648 explicit AuthorId links across 40 native IDs. All 731 positive game textures /763 mip views support exact native edits, including arbitrary RGBA32 colour for changed BC images. Native markup, expressions, references, resource prefixes and unselected fields remain protected. Eight-input all-target mixed SDK export and final ten-input registry/no-op plus complete changed SDK import are qualified; all 10 original sources remain pinned. Runtime/fonts and Linux actual-corpus execution remain unverified.",
+      "sources": [
+        {
+          "name": "CORPSE FACTORY_Data/resources.assets",
+          "files": [
+            {
+              "name": "CORPSE FACTORY_Data/resources.assets",
+              "sha256": "a1d42b06cd1f7c0618835c797c49f1e9e80eed9a8997e5888435606827dabd05"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/Managed/Assembly-CSharp.dll",
+              "sha256": "c356654ef3b35a41231ebf15396ac2d4670f0e78698f3d9fc0ae7737d3b15f71"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/Managed/Elringus.Naninovel.Runtime.dll",
+              "sha256": "73ad44620abafadfe0ad753a5cbdd0233d7b5cd712c6bc24ac77355090da2071"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/Managed/Naninovel.Common.dll",
+              "sha256": "d621cf2782992be16db6fa7f37e44aa2b0127c26f2b00fda44bb6d40438c61a8"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/globalgamemanagers.assets",
+              "sha256": "e8feecc8dc68de4655d7435b3e9d8baf6f5c44f893948b7ba062ac55b7632fb5"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/resources.assets.resS",
+              "sha256": "2c7cd87ae24b0dafdc51dc40cfa63bc764c3af0b5a903142c1d5f1de9fada78d"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/resources.resource",
+              "sha256": "fe1dd084dee51489c34c07f4f7a5f176e040f9c0758f912e9f92a64eabd94f63"
+            },
+            {
+              "name": "UnityPlayer.dll",
+              "sha256": "ad8b6b1e6672cfc284b04383e5d025949c65de1ab850a21321fa24ac9cbbb675"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/Managed/UnityEngine.UI.dll",
+              "sha256": "5dc00e049061c3fc2cbf2893f9da30b9bc229fd2e7a5bdf37e88fcc20268d669"
+            },
+            {
+              "name": "CORPSE FACTORY_Data/Managed/Unity.TextMeshPro.dll",
+              "sha256": "23ddad3a27a84e35117fbc653f1358eee8d1c58c23458fb20bb74a4a1873a98e"
+            }
+          ],
+          "package": {
+            "codec_id": "vn_unity_container:corpse-factory-complete-native-localization",
+            "version": "1.0.0",
+            "config": {
+              "variant": "corpse-factory-reviewed-complete-native-localization-v1"
+            }
+          },
+          "rules": [
+            {
+              "pattern": "ui-text/*.object",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:corpse-factory-ui-initial-text-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "corpse-factory-unity2020-ugui-tmp-initial-text-v1"
+                }
+              }
+            },
+            {
+              "pattern": "*.texture2d",
+              "kind": "image",
+              "codec": {
+                "codec_id": "vn_unity_container:corpse-factory-lossless-rgba32",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "corpse-factory-unity2020-lossless-bc-rgba32-v1",
+                  "unity_version": "2020.3.22f1"
+                }
+              }
+            },
+            {
+              "pattern": "script/*.object",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:corpse-factory-literal-runs",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "corpse-factory-naninovel-registry1-literal-runs-v1"
+                }
+              }
+            },
+            {
+              "pattern": "ui/*.object",
+              "kind": "dialogue",
+              "codec": {
+                "codec_id": "vn_unity_container:corpse-factory-default-ui-literals",
+                "version": "1.0.0",
+                "config": {
+                  "variant": "corpse-factory-managed-text-provider-default-ui-v1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html class="neko-base neko-workspace" data-neko-page="unavailable" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ScriptNeko V3</title>
+    <link rel="stylesheet" href="{{ appearance_url('theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='interface-clarity.css') }}">
+{% include '@host/runtime/localization.html' %}
+    <script defer src="{{ url_for('static',filename='i18n.js') }}"></script>
+    <script defer src="{{ url_for('static',filename='workspace-i18n.js') }}"></script>
+    <script defer src="{{ url_for('static',filename='theme-toggle.js') }}"></script>
+</head>
+<body class="neko-workspace v3-app v3-status-page">
+    <main class="v3-unavailable-card">
+        <p class="v3-unavailable-code">{{ status_code }}</p>
+        {% if general|default(false) %}
+        <h1 data-i18n="v3.pageMissing">Page not found</h1>
+        <p data-i18n="v3.checkAddress">Check the address or return to the home page.</p>
+        {% elif status_code == 403 %}
+        <h1 data-i18n="v3.accessTitle">Project access denied</h1>
+        <p data-i18n="v3.accessHint">Ask the administrator for access or sign in with a project member account.</p>
+        {% elif status_code == 503 %}
+        <h1 data-i18n="v3.pageUnavailable">Project unavailable</h1>
+        <p data-i18n="v3.noDatabase">Project data is temporarily unavailable.</p>
+        {% else %}
+        <h1 data-i18n="v3.pageUnavailable">Projekt niedostępny</h1>
+        <p data-i18n="v3.pageUnavailableHint">Projekt został usunięty lub odnośnik nie wskazuje właściwego projektu.</p>
+        {% endif %}
+        {% if not session.get('user_id') %}
+        <a class="btn btn-primary" href="{{ url_for('index') }}" data-i18n="v3.goHome">Back to home</a>
+        {% else %}
+        <a class="btn btn-primary" href="{{ url_for('index') }}" data-i18n="v3.backProjects">Wróć do projektów</a>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<div class="settings-section" id="settings-plugins" role="tabpanel" aria-labelledby="settings-plugins-tab" hidden>
+    <section class="sn-settings-card">
+        <header class="sn-settings-card-head"><span class="sn-settings-icon">{{ sn_icon('plug') }}</span><div><h3 data-i18n="plugins.title">Plugins</h3><p data-i18n="pluginCatalog.description">Manage application extensions, game engines and their game profiles.</p></div><button type="button" class="btn btn-secondary" id="plugin-settings-reload" data-i18n="pluginAdmin.reload">Load current settings</button></header>
+        <p id="plugin-catalog-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+        <details class="sn-plugin-installer" open>
+            <summary id="plugin-installer-title" data-i18n="pluginPackages.title">Add plugins</summary>
+            <div class="sn-plugin-installer-source">
+                <label class="sn-settings-field" for="plugin-repository-url"><span data-i18n="pluginPackages.catalogUrl">Catalog URL (HTTPS)</span><input type="url" id="plugin-repository-url" class="form-input" maxlength="2048" placeholder="https://example.org/scriptneko-plugins.json" autocomplete="off"></label>
+                <button type="button" id="plugin-repository-load" class="btn btn-secondary" data-i18n="pluginPackages.loadCatalog">Load catalog</button>
+                <button type="button" id="plugin-package-upload" class="btn btn-secondary" data-i18n="pluginPackages.uploadZip">Load plugin ZIP</button>
+                <input type="file" id="plugin-package-file" accept=".zip,application/zip" hidden>
+            </div>
+            <p class="sn-plugin-catalog-hint" data-i18n="pluginPackages.hint">Use a direct ScriptNeko catalog JSON URL or a plugin ZIP. Installation keeps plugins disabled.</p>
+            <p id="plugin-package-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+            <div id="plugin-repository-results" class="sn-plugin-installer-results" hidden></div>
+            <div id="plugin-package-preview" class="sn-plugin-package-preview" hidden></div>
+        </details>
+        <nav class="sn-plugin-catalog-tabs" role="tablist" aria-label="Plugin categories" data-i18n-aria-label="pluginCatalog.categories">
+            <button type="button" id="plugin-category-utilities" class="btn btn-secondary" role="tab" aria-selected="true" tabindex="0" aria-controls="plugin-catalog-panel" data-plugin-category="utilities"><span data-i18n="pluginCatalog.utilities">Utilities</span><span class="sn-plugin-catalog-count" data-plugin-count>0</span></button>
+            <button type="button" id="plugin-category-engines" class="btn btn-secondary" role="tab" aria-selected="false" tabindex="-1" aria-controls="plugin-catalog-panel" data-plugin-category="engines"><span data-i18n="pluginCatalog.engines">Engines and codecs</span><span class="sn-plugin-catalog-count" data-plugin-count>0</span></button>
+            <button type="button" id="plugin-category-profiles" class="btn btn-secondary" role="tab" aria-selected="false" tabindex="-1" aria-controls="plugin-catalog-panel" data-plugin-category="profiles"><span data-i18n="pluginCatalog.profiles">Game profiles</span><span class="sn-plugin-catalog-count" data-plugin-count>0</span></button>
+        </nav>
+        <section id="plugin-catalog-panel" role="tabpanel" aria-labelledby="plugin-category-utilities">
+            <div class="sn-plugin-catalog-toolbar">
+                <label class="sn-settings-field sn-plugin-catalog-search" for="plugin-catalog-search"><span data-i18n="pluginCatalog.searchLabel">Search</span><input type="search" id="plugin-catalog-search" class="form-input" maxlength="200" autocomplete="off" placeholder="Search plugins" data-i18n-placeholder="pluginCatalog.searchPlugins"></label>
+                <label class="sn-settings-field" for="plugin-catalog-state"><span data-i18n="pluginCatalog.state">State</span><select id="plugin-catalog-state" class="form-select"><option value="all" data-i18n="pluginCatalog.stateAll">All states</option><option value="enabled" data-i18n="pluginAdmin.enabled">Enabled</option><option value="disabled" data-i18n="v3.settingsDesign.global.disabled">Disabled</option><option value="error" data-i18n="pluginCatalog.stateError">With errors</option></select></label>
+                <label class="sn-settings-field" id="plugin-profile-owner-field" for="plugin-profile-owner" hidden><span data-i18n="pluginCatalog.engine">Engine</span><select id="plugin-profile-owner" class="form-select"><option value="" data-i18n="pluginCatalog.allEngines">All engines</option></select></label>
+            </div>
+            <p id="plugin-catalog-hint" class="sn-plugin-catalog-hint" data-i18n="pluginCatalog.hint.utilities">Tools and integrations. AI providers are configured in Translation.</p>
+            <p id="plugin-profile-status" class="sn-settings-status" role="status" aria-live="polite"></p>
+            <div id="plugin-settings-list" class="sn-settings-plugin-list" aria-live="polite"></div>
+            <div id="plugin-catalog-pager" class="sn-plugin-catalog-pager" hidden></div>
+        </section>
+    </section>
+</div>
+<div id="plugin-config-dialog" class="modal-overlay sn-settings-plugin-dialog">
+      <section class="modal sn-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="plugin-config-title">
+        <header class="sn-settings-dialog-head"><span class="sn-settings-icon">{{ sn_icon('plug') }}</span><div><p class="sn-settings-eyebrow" data-i18n="v3.settingsDesign.global.pluginConfiguration">Plugin configuration</p><h3 id="plugin-config-title"></h3><p id="plugin-config-description"></p></div><button type="button" class="modal-close" id="plugin-config-close" aria-label="Close" data-i18n-aria-label="common.close">×</button></header>
+        <div id="plugin-config-forms" class="sn-settings-modal-body"></div>
+      </section>
+    </div>
