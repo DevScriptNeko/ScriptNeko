@@ -257,11 +257,15 @@ for (const path of ['/', '/translator/Fixture/']) test('scoped job intent uses r
   await page.reload();
   await expect(page.locator('#job-control-pending')).toBeVisible();
   expect(calls).toBe(1);
-  await page.evaluate(() => {
+  // The pending intent is restored from this tab before the first project
+  // snapshot finishes. Observe the real destination before simulating its loss.
+  await page.waitForFunction(key => renderedJobDestinations.has(key), key);
+  await page.evaluate(async () => {
     window.listAccessProjects = () => {
       throw Error('Folder lookup is forbidden');
     };
     window.fetchStatusSnapshot = async () => renderProjects({}, {});
+    await statusSnapshotRequest?.promise;
     renderProjects({}, {});
   });
   await expect(page.locator('#projects-container [data-job-command]')).toHaveCount(0);

@@ -12,7 +12,11 @@ Do not copy the controller into a theme package.
 
 An account uses localStorage within the browser origin. Its key is
 `scriptneko:notes:v1:` + the JSON array `[installation_id, "account", user_id, project_id]`.
-The record is exactly `{version:1, scope:[...], content:"tekst"}`. Ownership comes
+The key is stable across record revisions. New writes use
+`{version:2, scope:[...], content:"text", id, parent}`. The two revision fields
+are 32-digit lowercase hexadecimal identifiers. The parent is null on the
+first write or when updating a legacy `{version:1, scope:[...], content:"text"}`
+record. Reading a legacy note leaves it unchanged. Ownership comes
 from `browser-scope.js` and host metadata. Account/folder names do not participate
 in identity; renaming does not transfer notes to another user/project.
 Another installation on the same origin has its own space. Moving to
@@ -52,8 +56,17 @@ a timed delay nor a write retry. The same adapter handles monotonic
 comment acknowledgements and wizard drafts. Each tab also sequences its own writes. A detected external
 change blocks overwrite and shows two explicit confirmation actions:
 save my version or load the saved version (discarding the local draft and invalidating
-its pending write). A storage event refreshes a clean tab; a dirty tab
+its pending write). A storage event normally refreshes a clean tab. A dirty tab
 retains text and shows a conflict. There is no unlocked-write path.
+
+A Web Lock orders callbacks but another process may still observe a stale
+storage snapshot. Each tab remembers the parent of its last write in memory.
+When a refresh finds a different revision with the same parent and different
+text, the displaced tab journals its text again and reports a conflict. A
+deliberate overwrite uses the current revision as its parent, so other clean
+tabs adopt it. This check covers concurrent sibling writes while the displaced
+tab is active. It cannot restore text from a closed tab or reconstruct a full
+revision history.
 
 Shared notes require HTTPS/localhost and a browser with Web Locks. Its absence
 has a dedicated message; text remains the tab's draft. Guest notes

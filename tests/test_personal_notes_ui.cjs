@@ -525,6 +525,11 @@ noteConcurrencyTest('actual shared lock prevents simultaneous tabs from losing e
   // Both writers must actually wait for the held browser lock.
   await expect.poll(() => coordinator.evaluate(async key =>
     (await navigator.locks.query()).pending.filter(lock => lock.name === key).length, key)).toBe(2);
+  // Both independent journals must already contain the typed text while
+  // the shared write is still blocked.
+  for (const [i, tab] of tabs.entries()) {
+    expect(await tab.evaluate(key => JSON.parse(sessionStorage.getItem(key + ':draft'))?.content, key)).toBe(texts[i]);
+  }
   // Queue a reader behind both writers. Releasing the barrier alone says nothing
   // about when background tabs have actually completed their storage work.
   const saved = await coordinator.evaluate(async key => {

@@ -369,7 +369,9 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     await expect(guest.locator('#download-files-btn')).toBeDisabled();
     const download = guest.waitForEvent('download');
     release();
-    await download;
+    const saved = await download;
+    const bytes = await fs.readFile(await saved.path());
+    expect(bytes.subarray(0, 2).toString()).toBe('PK');
     await guest.evaluate(() => window.downloadTest);
     await expect(guest.locator('#download-files-btn')).toBeEnabled();
   } finally {

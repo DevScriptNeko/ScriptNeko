@@ -535,8 +535,18 @@ test('recipe samples stay literal and XML/CSV mappings save and reopen with type
     }
   }];
   for (const sample of cases) {
-    await settings(page, 'templates');
+    // openSettings refreshes labels while the launcher is already visible.
+    const labels = await page.evaluateHandle(() => {
+      const state = {ready:false};
+      document.addEventListener('i18n:changed', () => { state.ready=true; }, {once:true});
+      return state;
+    });
+    try {
+      await settings(page, 'templates');
+      await expect.poll(() => labels.evaluate(state => state.ready)).toBe(true);
+    } finally { await labels.dispose(); }
     await page.locator('#settings-templates [onclick="openTemplateEditor()"]').click();
+    await expect(page.locator('#template-editor-modal')).toBeVisible();
     await page.locator('#sample-file-input').setInputFiles({
       name: 'fixture.' + sample.ext,
       mimeType: 'text/plain',

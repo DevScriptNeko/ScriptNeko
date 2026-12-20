@@ -1,7 +1,7 @@
 import type {EditorLifetime} from './editor-runtime';
 export interface PersonalNoteStore {
     load(): string; stage(text: string): void; save(force?: boolean): Promise<void>;
-    refresh(): string; discard(): string; text(): string; problem(): string|null; dirty(): boolean;
+    refresh(published?: string|null): string; discard(): string; text(): string; problem(): string|null; dirty(): boolean;
 }
 export interface HistoricalNotes {items: Array<{label: string; text: string}>; failures: string[]}
 export interface PersonalNotesPorts {

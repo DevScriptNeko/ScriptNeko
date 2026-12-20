@@ -86,7 +86,13 @@
                 const url=window.URL.createObjectURL(result.blob), anchor=document.createElement('a');
                 try {
                     anchor.href=url;anchor.download=`${ports.folder}_${read.kind}.zip`;document.body.append(anchor);anchor.click();
-                } finally {anchor.remove();window.URL.revokeObjectURL(url);}
+                } finally {
+                    anchor.remove();
+                    // WebKit can start reading the URL after click() returns.
+                    // Release it on suspension or after the browser takes over.
+                    const release=lifetime.own(()=>window.URL.revokeObjectURL(url));
+                    lifetime.timeout(release,1000);
+                }
                 if(currentChoice)closeChoice(false);
                 toast(t('editor.downloadReady',{name:anchor.download}),'ok');
             } catch {toast(t('editor.downloadFailed'),'err');}

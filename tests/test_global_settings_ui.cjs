@@ -113,7 +113,12 @@ for (const path of ['/', '/translator/Fixture/']) test(`settings ${path} preserv
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.v3-nav')).toBeVisible();
+    // Wait for the drawer transition at 900px before crossing the breakpoint.
+    await page.locator('#v3-sidebar').evaluate(async el => {
+      await Promise.allSettled(el.getAnimations().map(animation => animation.finished));
+    });
     await page.setViewportSize({width: 901, height: 844});
+    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(901);
     await expect(toggle).toBeHidden();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('.v3-nav')).toBeVisible();

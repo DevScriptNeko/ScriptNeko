@@ -14,13 +14,18 @@ async function start(page) {
     height: 900
   });
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
-  await page.goto('http://127.0.0.1:20136/__fixture_login');
-  await page.evaluate(()=>scriptNekoTestDOM.ready());
-  const fixture = await page.evaluate(() => scriptNekoApi.result('/__fixture_batch', {
-    method: 'POST',
-    json: {}
-  }));
-  await page.goto(`http://127.0.0.1:20136/editor/${fixture.folder}/`);
+  // Create the project without opening a second editor and interrupting
+  // its live subscription as the editor under test starts.
+  const origin = process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20136';
+  const login = await page.request.get(origin + '/__fixture_login');
+  expect(login.status()).toBe(200);
+  const token = (await login.text()).match(/name="csrf-token" content="([^"]+)"/)[1];
+  const prepared = await page.request.post(origin + '/__fixture_batch', {
+    headers: {'X-CSRF-Token': token}, data: {}
+  });
+  expect(prepared.status()).toBe(200);
+  const fixture = await prepared.json();
+  await page.goto(origin + `/editor/${fixture.folder}/`);
   await page.evaluate(()=>scriptNekoTestDOM.ready());
   await chooseFile(page, 'a.json');
   await expect(page.locator('#tgt-ta')).toBeVisible();

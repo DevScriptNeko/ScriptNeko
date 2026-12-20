@@ -5258,8 +5258,9 @@ html:where(.neko-workspace) { font-size: 15px; }
 .sn-settings-heading>div { flex: 1; min-width: 0; }
 .sn-settings-heading>.btn { margin-inline-start: auto; }
 /* The settings button styles must not expose a closed mobile drawer on desktop. */
-@media (width > 900px) {
-    .sn-settings .sn-settings-heading > .v3-menu-toggle { display: none; }
+.sn-settings .sn-settings-heading > .v3-menu-toggle { display: none; }
+@media (max-width:900px) {
+    .sn-settings .sn-settings-heading > .v3-menu-toggle { display: inline-flex; }
 }
 .sn-settings-title,.sn-settings-heading h1 { margin: 0; color: var(--text); font-size: 29px !important; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
 .sn-settings-scope { margin-inline-start: auto; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); background: var(--surface); font-size: 12px; overflow-wrap: anywhere; }

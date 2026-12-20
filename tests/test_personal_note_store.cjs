@@ -24,6 +24,36 @@ test('simultaneous tabs serialize writes and preserve the losing text as an expl
     assert.equal(b.refresh(),'B');assert.equal(f.open().load(),'A');
     await b.save(true);assert.equal(f.open().load(),'B');
 });
+test('two successful writes from the same stale snapshot restore the displaced tab draft',async()=>{
+    for(const baseline of [null,JSON.stringify({version:1,scope,content:'Legacy'}),'saved']){
+        const f=fixture(),key=Scope.key(scope,'notes',1);
+        if(baseline==='saved'){
+            const original=f.open();original.load();original.stage('Base');await original.save();
+        }else if(baseline!==null) f.storage.setItem(key,baseline);
+        const snapshot=f.storage.getItem(key),otherJournal=disk();
+        const a=f.open(),b=f.open(scope,otherJournal);
+        a.load();b.load();a.stage('First');b.stage('Second');
+        await a.save();
+        // Simulate an out-of-date storage snapshot at the next lock acquisition.
+        const get=f.storage.getItem;
+        f.storage.getItem=k=>k===key?snapshot:get(k);
+        try {await b.save();}finally{f.storage.getItem=get;}
+        assert.equal(JSON.parse(get(key)).content,'Second');
+        assert.equal(b.refresh(),'Second');assert.equal(b.dirty(),false);
+        const event=get(key);
+        if(baseline==='saved'){
+            b.stage('Second!');await b.save();
+            assert.equal(JSON.parse(get(key)).content,'Second!');
+        }
+        assert.equal(a.refresh(baseline==='saved'?event:undefined),'First');assert.equal(a.problem(),'changed');
+        assert.equal(a.dirty(),true);
+        const reload=f.open();assert.equal(reload.load(),'First');assert.equal(reload.problem(),'changed');
+        await assert.rejects(reload.save(),{noteCode:'changed'});
+        await reload.save(true);assert.equal(b.refresh(),'First');assert.equal(b.problem(),null);
+        b.stage('Sequential');await b.save();assert.equal(reload.refresh(),'Sequential');
+        assert.equal(reload.dirty(),false);assert.equal(f.journal.length,0);
+    }
+});
 test('typing while the shared lock is held retains the newer text and rebases it on its own receipt',async()=>{
     const f=fixture();let release,held;
     const lock=f.lock;const barrier=new Promise(resolve=>release=resolve);

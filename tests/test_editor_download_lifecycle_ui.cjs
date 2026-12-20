@@ -121,7 +121,7 @@ for (const kind of ['edited', 'output']) for (const settleInactive of [false, tr
     await verifyZip(await downloaded, kind);
     await expect(button).toBeEnabled();
     expect(reads).toBe(1);
-    expect(await page.evaluate(() => zipResourceEvidence)).toEqual({
+    await expect.poll(() => page.evaluate(() => zipResourceEvidence)).toEqual({
       created: 1,
       revoked: 1,
       aborted: 0

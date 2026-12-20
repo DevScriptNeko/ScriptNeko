@@ -160,7 +160,7 @@
             lifetime.listen(window,'storage',event=>{
                 const changed=/** @type {StorageEvent} */ (event);
                 if(!current() || changed.key!==key || changed.storageArea!==storage)return;
-                try{ta.value=store.refresh();renderLinks();}catch{}
+                try{ta.value=store.refresh(changed.newValue);renderLinks();}catch{}
                 problem();status();
             });
         }
