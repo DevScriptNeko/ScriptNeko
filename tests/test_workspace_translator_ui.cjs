@@ -53,7 +53,12 @@ test('file action menu stays square, centered and keyboard operable in light/dar
     await login(page);const project=await importProject(page,'Menu layout regression');
     try{
         await finalize(page,project);await openProject(page,project);
-        await translationReady(page);await settledTranslationReads(page);
+        await translatorStartup(page);
+        const menuTrigger=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"] .v3-translator-more>summary');
+        await menuTrigger.focus();
+        await expect(menuTrigger).toBeFocused();
+        await page.evaluate(()=>document.dispatchEvent(new CustomEvent('i18n:changed')));
+        await expect(menuTrigger).toBeFocused();
         for(const theme of ['light','dark'])for(const width of [1440,1280,390,320]){
             await page.setViewportSize({width,height:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
             const row=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"]'),trigger=row.locator('.v3-translator-more>summary'),icon=trigger.locator('svg');
@@ -120,6 +125,17 @@ function translationReadCounts(page,id) {
         if(url.pathname==='/api/v1/jobs'&&url.searchParams.get('project_id')===id)counts.snapshots++;
         if(/\/api\/v1\/jobs\/[^/]+\/(batches|attempts)\//.test(url.pathname))counts.private++;
     });return counts;
+}
+async function translatorStartup(page) {
+    await page.evaluate(()=>scriptNekoTestDOM.ready());
+    await translationReady(page);
+    // Joining can enqueue an immediate catalogue refresh while both regions
+    // are briefly idle. Complete an explicit read before operating on a row.
+    await settledTranslationReads(page);
+    const feed=page.waitForResponse(response=>new URL(response.url()).pathname.endsWith('/translation-batches')&&response.request().method()==='GET');
+    await page.locator('#v3-translator-refresh').click();
+    expect((await feed).status()).toBe(200);
+    await settledTranslationReads(page);
 }
 async function settledTranslationReads(page) {
     await expect(page.locator('#v3-translator-files')).toHaveAttribute('aria-busy','false');
@@ -501,10 +517,7 @@ test('translator file command replays its frozen lost ACK after reload and a fai
     await login(page);let selected;
     try{
         selected=await importProject(page,'Per-file receipt');await finalize(page,selected);await openProject(page,selected);
-        // The live join reconciles the catalogue and replaces the file rows.
-        // Wait for that read before pressing Start on the freshly rendered row.
-        await translationReady(page);
-        await settledTranslationReads(page);
+        await translatorStartup(page);
         let original,receipt;
         await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{original=route.request().postDataJSON();const response=await route.fetch();expect(response.status()).toBe(200);receipt=await response.json();await route.abort('connectionfailed');},{times:1});
         await page.locator('[data-file-command="start"][data-command-file="dialogue.json"]').click();
@@ -514,10 +527,12 @@ test('translator file command replays its frozen lost ACK after reload and a fai
         const outage=route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,error:'Synthetic catalogue outage'})});
         await page.route('**/api/v1/projects/'+selected.id+'/files',outage);await page.reload();
         await expect(page.locator('#v3-translator-status')).toContainText('Could not refresh');
+        await page.evaluate(()=>scriptNekoTestDOM.ready());
+        await translationReady(page);await settledTranslationReads(page);
         const retry=page.locator('#v3-translator-pending [data-pending-file-action="retry"]');await expect(retry).toBeEnabled();
         let replay;
         await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{expect(route.request().postDataJSON()).toEqual(original);const response=await route.fetch();replay=await response.json();await route.fulfill({response});},{times:1});
-        await retry.click();await expect(page.locator('#v3-translator-pending')).toBeHidden();expect(replay.replayed).toBe(true);expect(replay.job.id).toBe(receipt.job.id);
+        await retry.press('Enter');await expect(page.locator('#v3-translator-pending')).toBeHidden();expect(replay.replayed).toBe(true);expect(replay.job.id).toBe(receipt.job.id);
         await expect(page.locator('#v3-translator-primary')).toBeDisabled();
         // A live join and replay both invalidate the catalogue. Finish the
         // failed reads before requesting the authoritative queued row.

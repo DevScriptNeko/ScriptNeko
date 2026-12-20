@@ -348,7 +348,7 @@
                 const main=fileButton(isAdmin?label:'openEditor',file.file_key,isAdmin?action:'open',action==='open'||!isAdmin?'open':action==='pause'?'pause':'start');
                 main.disabled=action==='open'||!isAdmin?!!file.missing||openingFile===file.file_key:!!file.missing&&!attempt||fileBlocked(file.file_key,attempt);controls.append(main);
                 const details=document.createElement('details');details.className='v3-translator-more';details.id='v3-translator-row-'+encodeURIComponent(file.file_key)+'-menu';details.open=openMenus.has(details.id);
-                const trigger=node('summary');trigger.append(icon('more'));trigger.setAttribute('aria-label',text('actionsFor',{file:file.file_key}));details.append(trigger);
+                const trigger=node('summary');trigger.id=details.id+'-trigger';trigger.append(icon('more'));trigger.setAttribute('aria-label',text('actionsFor',{file:file.file_key}));details.append(trigger);
                 const menu=node('div','v3-translator-more-menu');
                 if(isAdmin){const logs=fileButton('viewHistory',file.file_key,'logs');menu.append(logs);}
                 if(action!=='open'&&isAdmin){const edit=fileButton('openEditor',file.file_key,'open');edit.disabled=!!file.missing||openingFile===file.file_key;menu.append(edit);}
