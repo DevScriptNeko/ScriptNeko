@@ -6,6 +6,11 @@ const {
   test,
   expect
 } = require('./editor_ui_transport.cjs');
+// Closing a browser context can skip pagehide. Release this test's polling
+// connection before the next test signs in as the same fixture account.
+test.afterEach(async ({page}) => {
+  if (!page.isClosed()) await page.evaluate(() => { window.scriptNekoTransportProbe?.socket()?.disconnect(); });
+});
 async function start(page, isolated = false) {
   await page.route('**/*', route => {
     const url = new URL(route.request().url());

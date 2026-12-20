@@ -106,8 +106,11 @@ with patch.object(tk.Tk, 'deiconify'), patch.object(tk.Toplevel, 'deiconify'), p
             self.port = listener.getsockname()[1]
         self.base = f'http://127.0.0.1:{self.port}'
         self.server = ExitStack()
+        # A child process may retain its inherited Windows log handle briefly.
+        # Let the OS remove the log on last close, outside the data tree, and
+        # stop the server before closing the parent's handle (ExitStack is LIFO).
+        self.log = self.resources.enter_context(tempfile.TemporaryFile(mode='w+b'))
         self.resources.callback(self.stop_server)
-        self.log = self.resources.enter_context((self.directory / 'server.log').open('wb'))
         self.start_server()
         self.client = NativeTransport(self.base, self.project_id, self.token)
         self.client.handshake()

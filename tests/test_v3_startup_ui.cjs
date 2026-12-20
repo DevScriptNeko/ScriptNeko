@@ -38,7 +38,7 @@ async function prepareProject(editorPage,errors) {
         return project;
     } finally {page.off('request',track);}
 }
-async function install(page,{mobile=false,checkPollingNavigation=false}={}) {
+async function install(page,{mobile=false,checkPollingNavigation=false,openEditor=true}={}) {
     await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:1000});
     const navigationErrors=checkPollingNavigation?editorPageErrors(page,origin):null;
     const errors=[];
@@ -59,6 +59,7 @@ async function install(page,{mobile=false,checkPollingNavigation=false}={}) {
     await page.context().route(/\/(local-devices|local-overlay-windows|tunnel)(\/|$)/,route=>route.abort());
     const {id,editor}=await prepareProject(page,errors);
     await page.bringToFront();
+    if(!openEditor)return {errors,id,editor,navigationErrors};
     // The fixture blocks local device access. Finish that startup POST before navigating away.
     const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url()===origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
     await page.goto(editor);await ready(page);await prepared;
@@ -196,7 +197,10 @@ test('a delayed file deep link consumes only its parameters and retains the late
 });
 
 test('catalogue failure publishes readiness once and a late successful retry cannot reopen an old task or replace a newer tab',async({page})=>{
-    const {errors,id,editor}=await install(page),taskId=await createTask(page,id,'V3 delayed startup task');
+    // Seed on the fixture owner. Opening an editor to create the task would
+    // interrupt its live task refresh when navigating to the deep link.
+    const {errors,id,editor}=await install(page,{openEditor:false});
+    const taskId=await createTask(fixturePages.get(page),id,'V3 delayed startup task');
     let releaseFailure,releaseSuccess,releaseCancelled,requests=0,successes=0,cancelledReads=0,cancelledReplies=0,mode='failure';
     const failure=new Promise(resolve=>releaseFailure=resolve),success=new Promise(resolve=>releaseSuccess=resolve),cancelled=new Promise(resolve=>releaseCancelled=resolve);
     const pattern='**/api/v1/projects/'+id+'/files';

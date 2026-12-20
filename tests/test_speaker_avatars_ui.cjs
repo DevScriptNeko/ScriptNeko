@@ -20,7 +20,9 @@ async function open(page){
  await page.locator('#v3-config-character-list [data-character-choice]').filter({has:page.getByText(speaker,{exact:true})}).click();
  await expect(page.locator('.avatar-row')).toHaveCount(3);await expect(row(page)).toBeVisible();
  // The portrait loads lazily. Selecting a character can leave its row below the mobile viewport.
- await row(page).scrollIntoViewIfNeeded();
+ // Reopening refreshes the list. Resolve and scroll the current row in one browser turn.
+ await row(page).evaluate(node=>node.scrollIntoView({block:'nearest'}));
+ await expect(row(page)).toBeInViewport();
 }
 const row=page=>page.locator('.avatar-row').filter({has:page.getByText(speaker,{exact:true})});
 const upload=page=>row(page).locator('input').setInputFiles({name:'portrait.png',mimeType:'image/png',buffer:png});

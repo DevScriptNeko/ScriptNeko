@@ -511,31 +511,48 @@ const noteConcurrencyTest = test.extend({
 noteConcurrencyTest('actual shared lock prevents simultaneous tabs from losing either note', async ({
   page, concurrentNotes: {other, coordinator}
 }) => {
-  await coordinator.evaluate(() => {
-    const key = ScriptNekoBrowserScope.key(ScriptNekoBrowserScope.editor(document, scriptNekoTestHTTP.config().PROJECT_ID), 'notes', 1);
+  const key = await coordinator.evaluate(() =>
+    ScriptNekoBrowserScope.key(ScriptNekoBrowserScope.editor(document, scriptNekoTestHTTP.config().PROJECT_ID), 'notes', 1));
+  await coordinator.evaluate(key => {
     window.notesBarrier = navigator.locks.request(key, async () => {
       window.notesLockHeld = true;
       await new Promise(resolve => window.releaseNotesLock = resolve);
     });
-  });
+  }, key);
   await expect.poll(() => coordinator.evaluate(() => window.notesLockHeld)).toBe(true);
-  await Promise.all([page.locator('#sticky-ta').fill('First simultaneous draft'), other.locator('#sticky-ta').fill('Second simultaneous draft')]);
+  const tabs = [page, other], texts = ['First simultaneous draft', 'Second simultaneous draft'];
+  await Promise.all(tabs.map((tab, i) => tab.locator('#sticky-ta').fill(texts[i])));
   // Both writers must actually wait for the held browser lock.
-  // Releasing immediately after typing can otherwise serialize the saves.
-  await expect.poll(() => coordinator.evaluate(async () => {
-    const key = ScriptNekoBrowserScope.key(ScriptNekoBrowserScope.editor(document, scriptNekoTestHTTP.config().PROJECT_ID), 'notes', 1);
-    return (await navigator.locks.query()).pending.filter(lock => lock.name === key).length;
-  })).toBe(2);
-  await coordinator.evaluate(() => releaseNotesLock());
-  await expect.poll(async () => [await page.locator('#sticky-ft').textContent(), await other.locator('#sticky-ft').textContent()].filter(text => text.includes('Another tab')).length).toBe(1);
-  await expect(page.locator('#sticky-ta')).toHaveValue('First simultaneous draft');
-  await expect(other.locator('#sticky-ta')).toHaveValue('Second simultaneous draft');
-  const loser = (await page.locator('#sticky-ft').textContent()).includes('Another tab') ? page : other;
-  await loser.reload();
-  await loser.evaluate(() => scriptNekoTestDOM.ready());
-  await open(loser);
-  await expect(loser.locator('#sticky-ft')).toContainText('Another tab');
-  await expect(loser.locator('#sticky-ta')).not.toHaveValue('');
+  await expect.poll(() => coordinator.evaluate(async key =>
+    (await navigator.locks.query()).pending.filter(lock => lock.name === key).length, key)).toBe(2);
+  // Queue a reader behind both writers. Releasing the barrier alone says nothing
+  // about when background tabs have actually completed their storage work.
+  const saved = await coordinator.evaluate(async key => {
+    const read = navigator.locks.request(key, () => JSON.parse(localStorage.getItem(key))?.content);
+    releaseNotesLock();
+    await window.notesBarrier;
+    return read;
+  }, key);
+  expect(texts).toContain(saved);
+  const winner = texts.indexOf(saved), loser = 1 - winner;
+  const verify = async i => {
+    const tab = tabs[i], footer = tab.locator('#sticky-ft');
+    await expect(tab.locator('#sticky-ta')).toHaveValue(texts[i]);
+    await expect(footer).toHaveAttribute('data-state', i === winner ? 'saved' : 'conflict');
+    if (i === loser) await expect(footer).toContainText('Another tab');
+    else await expect(footer).toBeHidden();
+    expect(await tab.evaluate(key => ({
+      shared: JSON.parse(localStorage.getItem(key))?.content,
+      draft: JSON.parse(sessionStorage.getItem(key + ':draft'))?.content ?? null
+    }), key)).toEqual({shared: saved, draft: i === loser ? texts[i] : null});
+  };
+  await Promise.all(tabs.map((_, i) => verify(i)));
+  for (const i of [loser, winner]) {
+    await tabs[i].reload();
+    await tabs[i].evaluate(() => scriptNekoTestDOM.ready());
+    await open(tabs[i]);
+    await verify(i);
+  }
 });
 test('unavailable Web Locks preserves a tab draft and never reports it as shared saved notes', async ({
   page
