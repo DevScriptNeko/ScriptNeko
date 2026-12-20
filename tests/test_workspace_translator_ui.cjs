@@ -21,6 +21,17 @@ async function login(page,user=1,project=null) {
     expect((await page.request.get(origin+'/__fixture_login?user='+user,{maxRedirects:0})).status()).toBe(302);
     await page.goto(project?origin+'/editor/'+encodeURIComponent(project.folder)+'/?project_id='+project.id:origin+'/editor/Fixture/');await page.evaluate(()=>scriptNekoTestDOM.ready());
 }
+// Editor readiness precedes the optional, deferred native overlay request.
+// Finish that request before a reload or removal of the temporary project.
+async function withOverlayPreparation(page, navigate) {
+    const prepared=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().startsWith(origin+'/api/v1/projects/')&&r.url().endsWith('/local-devices/native-prepare'));
+    await navigate();
+    const response=await prepared;
+    expect(response.url()).toBe(origin+'/api/v1/projects/'+await page.evaluate(()=>scriptNekoTestHTTP.config().PROJECT_ID)+'/local-devices/native-prepare');
+    // The local native service is unavailable on the Linux runner.
+    expect([200,503]).toContain(response.status());
+    expect(await response.finished()).toBeNull();
+}
 async function importProject(page,name) {
     return page.evaluate(async({bytes,name})=>{
         const form=new FormData();form.set('name',name);form.set('folder','WorkspaceTranslator-'+crypto.randomUUID().replace(/-/g,''));
@@ -453,9 +464,10 @@ test('retained translator start replays its exact command during a failed catalo
 });
 
 test('retained translator pause replays an actual running-job pause receipt despite its cancel request, then waits for the safe stop',async({page})=>{
-    await login(page);let selected;
+    await withOverlayPreparation(page,()=>login(page));let selected;
     try {
-        selected=await importProject(page,'Translator running recovery');await finalize(page,selected);await openProject(page,selected);
+        selected=await importProject(page,'Translator running recovery');await finalize(page,selected);
+        await withOverlayPreparation(page,()=>openProject(page,selected));
         const committed=page.waitForResponse(async response=>response.url()===origin+'/api/v1/job-queue/start'&&response.status()===200&&(await response.json()).state==='completed');
         await clickProjectControl(page);await committed;
         await page.evaluate(id=>scriptNekoApi.request('/__fixture_translator_job_state',{json:{project_id:id,state:'running'}}),selected.id);
@@ -467,7 +479,10 @@ test('retained translator pause replays an actual running-job pause receipt desp
         },{times:1});
         await clickProjectControl(page);await expect(page.locator('#v3-translator-pending')).toBeVisible();
         expect((await job(page,selected.id))).toMatchObject({state:'running',cancel_requested:true});expect((await metadata(page,selected.id)).status).toBe('active');
-        await page.reload();await expect(page.locator('#v3-translator-files')).toContainText('Pausing…');
+        // The pause acknowledgment is lost, but its live update can still
+        // start a file-list read. Let that finish before replacing the document.
+        await settledTranslationReads(page);
+        await withOverlayPreparation(page,()=>page.reload());await expect(page.locator('#v3-translator-files')).toContainText('Pausing…');
         await expect(page.locator('#v3-translator-primary')).toHaveText('Confirm pending pause');await expect(page.locator('#v3-translator-primary')).toBeEnabled();
         await page.route('**/api/v1/job-queue/pause',async route=>{
             expect(route.request().postDataJSON()).toEqual(original);const response=await route.fetch();expect(response.status()).toBe(200);
@@ -478,6 +493,7 @@ test('retained translator pause replays an actual running-job pause receipt desp
         expect((await job(page,selected.id))).toMatchObject({state:'running',cancel_requested:true});
         await page.evaluate(id=>scriptNekoApi.request('/__fixture_translator_job_state',{json:{project_id:id,state:'paused'}}),selected.id);
         await page.locator('#v3-translator-refresh').click();await expect(page.locator('#v3-translator-primary')).toHaveText('Resume translation');await expect(page.locator('#v3-translator-primary')).toBeEnabled();
+        await settledTranslationReads(page);
     }finally {
         if(selected&&(await job(page,selected.id))?.state==='running')await page.evaluate(id=>scriptNekoApi.request('/__fixture_translator_job_state',{json:{project_id:id,state:'paused'}}),selected.id);
         await cleanup(page,[selected]);
@@ -970,7 +986,7 @@ test('translator batch bars follow one lifecycle and expose frozen matching rows
 });
 
 test('translator batch technical history pages over one hundred retries and rejects stale detail reads without issuing job commands',async({page})=>{
-    await login(page);let selected,release;
+    await withOverlayPreparation(page,()=>login(page));let selected,release;
     try {
         selected=await importProject(page,'Batch technical history and read failure');await finalize(page,selected);
         const history=await prepareBatches(page,selected,Array(21).fill('sent'));
@@ -979,7 +995,7 @@ test('translator batch technical history pages over one hundred retries and reje
         const file=(await fileJob(page,selected.id,'dialogue.json')).job;
         const feed=(await (await page.request.get(origin+'/api/v1/projects/'+selected.id+'/translation-batches?file_key=dialogue.json')).json());
         expect(feed.total).toBe(1);const retryBatch=feed.items[0];expect(retryBatch.attempts_total).toBe(103);
-        await openProject(page,selected);await openFileTranslationDetails(page);
+        await withOverlayPreparation(page,()=>openProject(page,selected));await openFileTranslationDetails(page);
         const technical=await openBatchTechnical(page,retryBatch.batch_id);
         const chooser=technical.locator('select[data-batch-attempt]');await expect(chooser.locator('option')).toHaveCount(100);await expect(chooser).toHaveValue(extra.records[2].id);
         await expect(technical.locator('[data-batch-attempt-pagination]')).toHaveText('1 / 2');

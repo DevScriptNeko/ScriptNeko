@@ -5257,6 +5257,10 @@ html:where(.neko-workspace) { font-size: 15px; }
 .sn-settings.v3-docked .sn-settings-heading { padding: 0 0 23px !important; margin-bottom: 0; border: 0 !important; }
 .sn-settings-heading>div { flex: 1; min-width: 0; }
 .sn-settings-heading>.btn { margin-inline-start: auto; }
+/* The settings button styles must not expose a closed mobile drawer on desktop. */
+@media (width > 900px) {
+    .sn-settings .sn-settings-heading > .v3-menu-toggle { display: none; }
+}
 .sn-settings-title,.sn-settings-heading h1 { margin: 0; color: var(--text); font-size: 29px !important; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
 .sn-settings-scope { margin-inline-start: auto; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); background: var(--surface); font-size: 12px; overflow-wrap: anywhere; }
 .sn-settings-eyebrow { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }

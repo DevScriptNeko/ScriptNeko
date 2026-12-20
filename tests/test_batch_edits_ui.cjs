@@ -13,7 +13,7 @@ const {
   expect
 } = require("./editor_ui_public.cjs");
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20136';
-async function setup(page) {
+async function setup(page, kind = 'replace') {
   await page.addInitScript(installStorageProbe);
   await page.setViewportSize({
     width: 390,
@@ -30,7 +30,7 @@ async function setup(page) {
   await page.evaluate(() => scriptNekoTestDOM.ready());
   await chooseFile(page, 'a.json');
   await handleDialogs(page, dialog => dialog.accept());
-  await open(page);
+  await open(page, kind);
 }
 async function open(page,kind='replace') {
   await page.evaluate(() => {
@@ -38,7 +38,13 @@ async function open(page,kind='replace') {
     document.querySelector('[data-project-settings-tab="tools"]').click();
   });
   await expect(page.locator('#settings-pane-bulk')).toBeVisible();
-  await page.locator('[data-settings-tool="'+(kind==='copy-source'?'copy':'replace')+'"]').click();
+  // The file list above the tools changes their position when it loads at 390px.
+  await expect(page.locator('#group-file-selector input[type="checkbox"]').first()).toBeEnabled();
+  const tool = kind === 'copy-source' ? 'copy' : 'replace';
+  const button = page.locator('[data-settings-tool="' + tool + '"]');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-settings-tool-pane="' + tool + '"]')).toBeVisible();
 }
 async function preview(page, kind = 'replace') {
   if (kind === 'replace') {
@@ -46,7 +52,6 @@ async function preview(page, kind = 'replace') {
     await page.locator('#bulk-replace').fill('Dog <literal>');
     await page.locator('button[onclick="ScriptNekoEditor.actions.previewBulkReplace()"]').click();
   } else {
-    await page.locator('[data-settings-tool="copy"]').click();
     await page.locator('#copy-src-only-empty').uncheck();
     await page.locator('button[onclick="ScriptNekoEditor.actions.copySourceToTarget()"]').click();
   }
@@ -104,7 +109,7 @@ test('mobile preview is literal, read-only and invalidates when options change',
 for (const kind of ['replace', 'copy-source']) test(`${kind} retries the exact committed command after lost acknowledgement and reload`, async ({
   page
 }) => {
-  await setup(page);
+  await setup(page, kind);
   await preview(page, kind);
   const sent = [];
   let lost = true,

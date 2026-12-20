@@ -95,11 +95,28 @@ for (const path of ['/', '/translator/Fixture/']) test(`settings ${path} preserv
       height: 844
     });
     await page.evaluate(mode => document.documentElement.dataset.theme = mode, mode);
+    if (path === '/') {
+      const toggle = page.locator('#settings-modal .v3-menu-toggle');
+      await expect(toggle).toHaveCount(1);
+      if (width <= 900) await expect(toggle).toBeVisible();
+      else await expect(toggle).toBeHidden();
+    }
     expect(await page.locator('#settings-modal').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     await page.screenshot({
       path: info.outputPath(`settings-${width}-${mode}.png`),
       animations: 'disabled'
     });
+  }
+  if (path === '/') {
+    const toggle = page.locator('#settings-modal .v3-menu-toggle');
+    await page.setViewportSize({width: 900, height: 844});
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.v3-nav')).toBeVisible();
+    await page.setViewportSize({width: 901, height: 844});
+    await expect(toggle).toBeHidden();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.v3-nav')).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

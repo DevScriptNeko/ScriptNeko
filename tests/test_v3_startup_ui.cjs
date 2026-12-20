@@ -216,6 +216,7 @@ test('catalogue failure publishes readiness once and a late successful retry can
     };
     await page.route(pattern,handler);
     try {
+        const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url()===origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
         await page.goto(editor+'?task='+taskId+'&keep=failure#tab=tasks&task='+taskId);
         await expect.poll(()=>requests).toBeGreaterThan(0);await expect(page.locator('#tasks-detail-title')).toHaveText('V3 delayed startup task');
         await expect(page.locator('#tasks-detail-delete-btn')).toBeEnabled();
@@ -229,6 +230,8 @@ test('catalogue failure publishes readiness once and a late successful retry can
         await expect(page.locator('body')).toHaveAttribute('data-v3-tab','glossary');expect((await location(page)).hash).toBe('#tab=glossary');
         expect((await location(page)).query.keep).toBe('retry-latest');await ready(page);
         await page.goBack();await expect(page.locator('body')).toHaveAttribute('data-v3-tab','editor');await ready(page);expect(errors).toEqual([]);
+        // Only the catalogue read of the next page is meant to be interrupted.
+        await prepared;
         mode='cancelled';await page.goto(editor+'?keep=departing#tab=editor');
         await expect.poll(()=>heldResponses).toBeGreaterThan(0);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);

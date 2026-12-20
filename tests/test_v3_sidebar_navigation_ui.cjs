@@ -215,14 +215,24 @@ test('compact sidebar keeps accessible translated navigation and reloads the can
 });
 
 test('compact sidebar preserves its preference across projects and Back/Forward',async({page})=>{
+    // Do not tear down a live editor during its startup refresh. The fixture
+    // deliberately rejects local-device requests, including the deferred POST.
+    const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url().endsWith('/local-devices/native-prepare'));
+    await page.addInitScript(()=>document.addEventListener('editor:file-selected',event=>{
+        if(event.detail.background)window.sidebarStartupRefreshed=true;
+    }));
     const errors=await start(page),folder='V3CompactSidebar-'+Date.now();let created;
     const button=page.locator('#v3-sidebar-collapse'),width=()=>page.locator('#v3-sidebar').evaluate(node=>Math.round(node.getBoundingClientRect().width));
     try {
         await button.click();await expect(button).toHaveAttribute('aria-expanded','false');
-        await page.goto(origin+'/');await expect(button).toHaveAttribute('aria-expanded','false');await expect.poll(width).toBe(72);
+        await page.waitForFunction(()=>window.sidebarStartupRefreshed===true);
+        expect((await prepared).url()).toBe(origin+'/api/v1/projects/'+await projectId(page)+'/local-devices/native-prepare');
+        await openDashboard(page,()=>page.goto(origin+'/'));await expect(button).toHaveAttribute('aria-expanded','false');await expect.poll(width).toBe(72);
         created=await request(page,'/projects','POST',{folder,name:'Sidebar preference scope',templates:['fixture'],engine:'workbench'});expect(created.id).toMatch(/^[a-f0-9]{32}$/);
         await page.evaluate(()=>fetchStatusSnapshot());
+        const secondPreparation=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url()===origin+'/api/v1/projects/'+created.id+'/local-devices/native-prepare');
         await page.goto(origin+'/editor/'+folder+'/?project_id='+created.id+'#tab=tasks');await ready(page);await active(page,'tasks');await expect.poll(width).toBe(72);
+        await secondPreparation;
         await button.click();await expect(button).toHaveAttribute('aria-expanded','true');
         await page.goBack();await expect(page).toHaveURL(origin+'/');await expect(button).toHaveAttribute('aria-expanded','true');
         await button.click();await expect(button).toHaveAttribute('aria-expanded','false');
