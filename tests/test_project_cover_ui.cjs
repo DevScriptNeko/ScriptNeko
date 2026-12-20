@@ -13,7 +13,15 @@ async function login(page,user){
     expect(response.status()).toBe(302);
 }
 async function settings(page,url){
+    // Finish the local overlay probe before leaving the editor. WebKit can
+    // report a cancelled fetch as a page error during dashboard navigation.
+    const projectId=new URL(url).searchParams.get('project_id');
+    const prepareUrl=origin+'/api/v1/projects/'+projectId+'/local-devices/native-prepare';
+    const prepared=page.waitForResponse(r=>r.url()===prepareUrl&&r.request().method()==='POST');
     await page.goto(url);await page.evaluate(()=>scriptNekoTestDOM.ready());
+    const response=await prepared;
+    expect([200,503]).toContain(response.status());
+    expect(await response.finished()).toBeNull();
     await projectTab(page,'settings');await projectSettingsSection(page,'general');
     await expect(page.locator('#v3-project-cover')).toBeVisible();
 }
@@ -24,12 +32,24 @@ test('project cover uploads original PNG, appears on project cards, stays read-o
     await page.addInitScript(()=>{if(localStorage.getItem('gtr_lang')===null)localStorage.setItem('gtr_lang','en');});
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     await login(page,1);
-    await page.goto(origin+'/');
-    await page.waitForFunction(()=>Object.values(window.__projectsCache||{}).some(p=>p.folder==='Fixture'));
+    // A dashboard keeps polling. Check each state in its own tab so
+    // opening the editor never cancels a pending dashboard request.
+    const dashboards=[];
+    async function dashboardTab(){
+        const tab=await page.context().newPage();
+        dashboards.push(tab);
+        tab.on('pageerror',error=>errors.push(error.message));
+        await tab.setViewportSize({width:390,height:844});
+        await tab.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+        await tab.goto(origin+'/');
+        await tab.waitForFunction(()=>Object.values(window.__projectsCache||{}).some(p=>p.folder==='Fixture'));
+        return tab;
+    }
+    const dashboard=await dashboardTab();
     const folder='CoverGUI-'+randomUUID(),name='Cover GUI fixture';
     let projectId,member;
     try {
-        const project=await page.evaluate(async({folder,name})=>scriptNekoApi.request('/api/v1/projects',{method:'POST',json:{folder,name,templates:['fixture']}}),{folder,name});
+        const project=await dashboard.evaluate(async({folder,name})=>scriptNekoApi.request('/api/v1/projects',{method:'POST',json:{folder,name,templates:['fixture']}}),{folder,name});
         projectId=project.id;expect(projectId).toMatch(/^[a-f0-9]{32}$/);
         const url=origin+'/editor/'+encodeURIComponent(folder)+'/?project_id='+projectId;
         const endpoint='/api/v1/projects/'+projectId+'/cover';
@@ -60,12 +80,12 @@ test('project cover uploads original PNG, appears on project cards, stays read-o
         const content=await page.request.get(origin+endpoint+'/content?revision='+saved.cover.revision);
         expect(content.status()).toBe(200);expect(await content.body()).toEqual(image);
         expect(content.headers()['cache-control']).toContain('no-store');
-        await page.goto(origin+'/');
-        const card=page.locator('.project-section[data-project-id="'+projectId+'"]');
+        const savedDashboard=await dashboardTab();
+        const card=savedDashboard.locator('.project-section[data-project-id="'+projectId+'"]');
         await expect(card.locator('.v3-project-cover img')).toHaveAttribute('src',source);
         await card.scrollIntoViewIfNeeded();
         await expect.poll(()=>card.locator('.v3-project-cover img').evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
-        await page.evaluate(async id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2/roles',{method:'PUT',json:{roles:['translator']}}),projectId);
+        await dashboard.evaluate(async id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2/roles',{method:'PUT',json:{roles:['translator']}}),projectId);
         member=await browser.newPage({viewport:{width:390,height:844}});
         await member.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
         await login(member,2);await settings(member,url);
@@ -75,16 +95,19 @@ test('project cover uploads original PNG, appears on project cards, stays read-o
         await expect.poll(()=>member.locator('#v3-cover-image').evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
         await member.goto(origin+'/');
         await expect(member.locator('.project-section[data-project-id="'+projectId+'"] .v3-project-cover img')).toHaveAttribute('src',source);
+        await page.bringToFront();
         await settings(page,url);await expect(page.locator('#v3-cover-remove')).toBeEnabled();
         const removal=page.waitForResponse(response=>new URL(response.url()).pathname===endpoint&&response.request().method()==='DELETE');
         await handleDialogs(page, dialog=>dialog.accept(), {once:true});await page.locator('#v3-cover-remove').click();
         const removed=await removal;expect(removed.status()).toBe(200);expect((await removed.json()).cover).toBeNull();
         await expect(page.locator('#v3-cover-image')).toBeHidden();await expect(page.locator('#v3-cover-empty')).toBeVisible();
         await expect(page.locator('#v3-cover-status')).toHaveText('Okładka usunięta.');
-        await page.goto(origin+'/');await expect(card).toBeVisible();await expect(card.locator('.v3-project-cover img')).toHaveCount(0);
+        const updated=(await dashboardTab()).locator('.project-section[data-project-id="'+projectId+'"]');
+        await expect(updated).toBeVisible();await expect(updated.locator('.v3-project-cover img')).toHaveCount(0);
         expect(errors).toEqual([]);
     } finally {
         await member?.close();
-        if(projectId){await page.goto(origin+'/');await page.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id,{method:'DELETE',json:{delete_folder:true},responseType:'empty'}),projectId);}
+        if(projectId)await dashboard.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id,{method:'DELETE',json:{delete_folder:true},responseType:'empty'}),projectId);
+        await Promise.all(dashboards.map(tab=>tab.close()));
     }
 });

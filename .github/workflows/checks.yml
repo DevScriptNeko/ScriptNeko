@@ -171,6 +171,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4]
+        engine: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -185,50 +186,62 @@ jobs:
       - run: uv sync --locked --extra mcp --extra game-assets
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:types
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
-      - name: Full V3 regression with fresh fixtures for each browser engine
-        run: pnpm test:ui:matrix --shard=${{ matrix.shard }}/4 --reporter=list,json
+      - run: pnpm exec playwright install --with-deps ${{ matrix.engine }}
+      - name: Full V3 regression with fresh fixtures
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: .artifacts/browser-matrix/${{ matrix.engine }}.json
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .artifacts/browser-matrix
+          # Keep the complete log in the artifact. Print failures and test results
+          # without the hundreds of thousands of successful fixture requests.
+          pnpm exec playwright test --shard=${{ matrix.shard }}/4 --browser=${{ matrix.engine }} \
+            --output=.artifacts/browser-matrix/${{ matrix.engine }} --reporter=list,json 2>&1 \
+            | tee .artifacts/browser-matrix.log \
+            | sed -u -E '/\[WebServer\].*127\.0\.0\.1 - - .* HTTP\/1\.[01]" [23][0-9][0-9] -/d'
+      # The additional Chromium suites run once per shard.
       - name: First installation and project automation
-        if: matrix.shard == 1
+        if: matrix.engine == 'chromium' && matrix.shard == 1
         run: |
           pnpm exec playwright test --config playwright.setup.config.cjs
           pnpm exec playwright test --config playwright.automation.config.cjs
       - name: Native folder intake on desktop and mobile
-        if: matrix.shard == 2
+        if: matrix.engine == 'chromium' && matrix.shard == 2
         run: pnpm test:native:ui
       - name: Native import cancellation and recovery
-        if: matrix.shard == 2
+        if: matrix.engine == 'chromium' && matrix.shard == 2
         run: pnpm test:native:cancel
       - name: Project wizard basics, files, recovery and responsive layouts
-        if: matrix.shard == 3
+        if: matrix.engine == 'chromium' && matrix.shard == 3
         run: |
           pnpm test:wizard:redesign
           pnpm test:wizard:draft-identity
           pnpm test:prompt-default:ui
       - name: Verified game-folder application and recovery on synthetic files
-        if: matrix.shard == 4
+        if: matrix.engine == 'chromium' && matrix.shard == 4
         run: |
           pnpm test:game:application
           pnpm test:game:application:ui
       - name: Local game-launch controls with synthetic native operations
-        if: matrix.shard == 4
+        if: matrix.engine == 'chromium' && matrix.shard == 4
         run: pnpm test:game:launch:ui
       - name: Remembered game directory and native application with synthetic data
-        if: matrix.shard == 4
+        if: matrix.engine == 'chromium' && matrix.shard == 4
         run: |
           pnpm test:game:directory:ui
           pnpm test:game:native-application:ui
       - name: Plugin catalog scale, drafts and responsive layouts
-        if: matrix.shard == 1
+        if: matrix.engine == 'chromium' && matrix.shard == 1
         run: pnpm test:plugins:catalog
       - name: Cached VNDB panel, real host import and wizard integration
-        if: matrix.shard == 1
+        if: matrix.engine == 'chromium' && matrix.shard == 1
         run: |
           pnpm test:vndb:panel
           pnpm test:vndb:ui
           pnpm test:wizard:enrichment
       - name: AI assistant, settings, diagnostic reports and dialogue tags
-        if: matrix.shard == 3
+        if: matrix.engine == 'chromium' && matrix.shard == 3
         run: |
           pnpm exec playwright test --config tests/playwright.ai-assistant.config.cjs
           pnpm exec playwright test --config tests/playwright.ai-assistant-settings.config.cjs
@@ -241,9 +254,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-regression-${{ matrix.shard }}
+          name: browser-regression-${{ matrix.shard }}-${{ matrix.engine }}
           path: |
             .artifacts/browser-matrix/
+            .artifacts/browser-matrix.log
+            .artifacts/first-run-browser-20261025/ui-report.json
+            .artifacts/first-run-browser-20261025/ui-results/
+            .artifacts/madman-ui-20261026/report.json
+            .artifacts/madman-ui-20261026/results/
+            .artifacts/vndb-wizard/playwright/
+            .artifacts/project-graphics-ui-results.json
             .artifacts/native-sdk-tests/wizard-*.png
             .artifacts/native-import-cancel-ui/
             .artifacts/wizard-redesign-ui/

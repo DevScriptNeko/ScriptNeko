@@ -15,10 +15,16 @@ async function start(page,configure=true) {
     height: 844
   });
   await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
-  await page.goto(origin + '/__fixture_login');
-  await page.evaluate(() => scriptNekoTestDOM.ready());
+  expect((await page.request.get(origin + '/__fixture_login', {maxRedirects: 0})).status()).toBe(302);
   await page.goto(origin + '/');
+  await page.evaluate(() => I18N.ready);
+  // Let the dashboard finish its first render before opening the mobile drawer.
+  await expect(page.locator('#projects-container')).toHaveAttribute('aria-busy', 'false');
+  await page.waitForFunction(() => Object.values(window.__projectsCache || {}).some(p => p.folder === 'Fixture'));
   await openGlobalSettings(page);
+  // Opening the modal refreshes its localized labels. Finish that render
+  // before selecting the narrow mobile provider tab.
+  await page.evaluate(() => I18N.refresh());
   await translationSection(page,'providers');
   await expect(page.locator('[data-plugin-configure=deepseek]')).toBeEnabled();
   if(configure)await configurePlugin(page,'deepseek');

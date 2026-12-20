@@ -7,7 +7,8 @@ const pluginFixtureOrigin=process.env.SCRIPTNEKO_PLUGIN_UI_ORIGIN || 'http://127
 
 const {
   test,
-  expect
+  expect,
+  installTransport
 } = require('./editor_ui_transport.cjs');
 const {
   chooseFile,
@@ -34,6 +35,19 @@ test('plugin UI fixture composes the real localization bootstrap and read API',a
   expect(catalogue.status()).toBe(200);expect(catalogue.headers()['cache-control']).toBe('no-store');
   const data=await catalogue.json();expect(typeof data.catalogs.en['common.close']).toBe('string');expect(typeof data.catalogs.pl['common.close']).toBe('string');
   expect((await request.get(pluginFixtureOrigin+'/api/v1/localization?language=../../private')).status()).toBe(400);
+});
+// The fixture reuses one account across cases. Let the namespace disconnect
+// drain before Playwright destroys the context and cancels in-flight polling.
+test.afterEach(async ({ context }) => {
+  for (const page of context.pages()) {
+    await page.evaluate(async () => {
+      const socket = window.scriptNekoTransportProbe?.socket();
+      if (!socket?.connected) return;
+      const closed = new Promise(resolve => socket.io.engine.once('close', resolve));
+      socket.disconnect();
+      await closed;
+    });
+  }
 });
 async function isolated(page, width = 390) {
   await page.setViewportSize({
@@ -740,7 +754,7 @@ test('browser overlay closes promptly offline and restores its unsaved draft', a
   await expect(reopened.locator('#ov-tgt')).toHaveValue('Offline overlay draft');
   await reopened.close();
 });
-async function overlayEditing(page) {
+async function overlayEditing(page, { live = false } = {}) {
   await installPiPDocument(page);
   await page.addInitScript(simulatePiP);
   const errors = [];
@@ -763,6 +777,7 @@ async function overlayEditing(page) {
     });
   });
   await isolated(page, 1280);
+  if (live) await installTransport(page.context());
   while (await page.locator('#btn-prev').isEnabled()) await page.locator('#btn-prev').click();
   async function open() {
     const opening = page.waitForEvent('popup', {
@@ -780,6 +795,13 @@ async function overlayEditing(page) {
     await popup.locator('#ov-gear').click();
     await popup.locator('#ov-set-frameless').check();
     await popup.locator('#ov-gear').click();
+    if (live) {
+      // A rendered entry does not imply that entry_updated is subscribed yet.
+      for (const windowPage of [page, popup]) {
+        await expect.poll(() => windowPage.evaluate(() =>
+          scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);
+      }
+    }
     return popup;
   }
   return {
@@ -870,7 +892,7 @@ test('overlay editing: standalone save and navigation keep each translation boun
   const {
     open,
     errors
-  } = await overlayEditing(page);
+  } = await overlayEditing(page, { live: true });
   // A superseded refresh can finish without publishing editor:file-selected.
   // Track actual popup reads from startup, before open() returns the window.
   const context = page.context(), reads = new Set();
@@ -923,7 +945,7 @@ test('overlay editing: committed parent changes update a focused clean popup and
   const {
     open,
     errors
-  } = await overlayEditing(page);
+  } = await overlayEditing(page, { live: true });
   const popup = await open();
   try {
     const entryId = Number(await popup.locator('#ov-tgt').getAttribute('data-entry-id'));

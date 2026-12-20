@@ -211,20 +211,26 @@ test('translator owns project start and pause receipts across lost ACK, reload a
     }finally {await cleanup(page,[selected,other]);}
 });
 
-test('member translator is a real read-only file view and opens the selected file in editor without requesting admin jobs',async({page})=>{
-    await page.setViewportSize({width:390,height:844});await login(page);
-    const id=await page.evaluate(()=>scriptNekoTestHTTP.config().PROJECT_ID);
-    const expectedTranslation=await page.evaluate(async()=>{
+test('member translator is a real read-only file view and opens the selected file in editor without requesting admin jobs',async({page,browser})=>{
+    await page.setViewportSize({width:390,height:844});
+    // Keep the fixture owner signed in separately. Replacing a live editor
+    // document during a role switch interrupts its pending background reads.
+    const owner=await browser.newPage();
+    owner.on('pageerror',error=>pageErrors.get(page).push(error.message));
+    let id,existed;
+    try {
+    await installTransport(owner);await login(owner);
+    id=await owner.evaluate(()=>scriptNekoTestHTTP.config().PROJECT_ID);
+    const expectedTranslation=await owner.evaluate(async()=>{
         const catalogue=await scriptNekoTestHTTP.request('/files');
         const selected=catalogue.files.find(file=>file.file_key==='dialogue.json');
         const entries=await scriptNekoTestHTTP.readDocument(selected);return entries.dialogues[0].target_text;
     });
-    const existed=await page.evaluate(async id=>(await scriptNekoApi.request('/api/v1/projects/'+id+'/members')).items.some(user=>user.id===2),id);
-    if(!existed)await page.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2',{method:'PUT',responseType:'empty'}),id);
-    try {
-    await login(page,2);
+    existed=await owner.evaluate(async id=>(await scriptNekoApi.request('/api/v1/projects/'+id+'/members')).items.some(user=>user.id===2),id);
+    if(!existed)await owner.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2',{method:'PUT',responseType:'empty'}),id);
     let administrativeReads=0,mutations=0;
     page.on('request',request=>{const url=new URL(request.url());if(url.pathname==='/api/v1/jobs'||url.pathname.endsWith('/translation-batches'))administrativeReads++;if(url.pathname.startsWith('/api/v1/job-queue/'))mutations++;});
+    await login(page,2);
     await projectTab(page,'translator');await expect(page.locator('#v3-translator-files [data-file-key="dialogue.json"]')).toBeVisible();
     await expect(page.locator('#v3-translator-permissions')).toContainText('available to administrators');
     await expect(page.locator('#v3-translator-primary')).toBeHidden();await expect(page.locator('#v3-translator-pause')).toBeHidden();
@@ -236,7 +242,9 @@ test('member translator is a real read-only file view and opens the selected fil
     await expect.poll(()=>page.evaluate(()=>scriptNekoTestHTTP.fileKey())).toBe('dialogue.json');
     expect(administrativeReads).toBe(0);expect(mutations).toBe(0);
     }finally {
-        if(!existed){await login(page);await page.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2',{method:'DELETE',responseType:'empty'}),id);}
+        try {
+            if(existed===false)await owner.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2',{method:'DELETE',responseType:'empty'}),id);
+        }finally{await owner.close();}
     }
 });
 
@@ -490,10 +498,14 @@ test('translator file command replays its frozen lost ACK after reload and a fai
     await login(page);let selected;
     try{
         selected=await importProject(page,'Per-file receipt');await finalize(page,selected);await openProject(page,selected);
-        let original,receipt,lostAck;const acknowledged=new Promise(resolve=>{lostAck=resolve;});
-        await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{original=route.request().postDataJSON();const response=await route.fetch();expect(response.status()).toBe(200);receipt=await response.json();await route.abort('connectionfailed');lostAck();},{times:1});
+        // The live join reconciles the catalogue and replaces the file rows.
+        // Wait for that read before pressing Start on the freshly rendered row.
+        await translationReady(page);
+        await settledTranslationReads(page);
+        let original,receipt;
+        await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{original=route.request().postDataJSON();const response=await route.fetch();expect(response.status()).toBe(200);receipt=await response.json();await route.abort('connectionfailed');},{times:1});
         await page.locator('[data-file-command="start"][data-command-file="dialogue.json"]').click();
-        await acknowledged;
+        await expect.poll(() => receipt?.job?.id).toBeTruthy();
         await expect(page.locator('#v3-translator-pending')).toContainText('command response was not confirmed');
         await expect(page.locator('#v3-translator-primary')).toBeDisabled();expect((await fileJob(page,selected.id,'dialogue.json')).job.id).toBe(receipt.job.id);
         const outage=route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,error:'Synthetic catalogue outage'})});
@@ -503,19 +515,25 @@ test('translator file command replays its frozen lost ACK after reload and a fai
         let replay;
         await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{expect(route.request().postDataJSON()).toEqual(original);const response=await route.fetch();replay=await response.json();await route.fulfill({response});},{times:1});
         await retry.click();await expect(page.locator('#v3-translator-pending')).toBeHidden();expect(replay.replayed).toBe(true);expect(replay.job.id).toBe(receipt.job.id);
-        await expect(page.locator('#v3-translator-primary')).toBeDisabled();await page.unroute('**/api/v1/projects/'+selected.id+'/files',outage);await page.locator('#v3-translator-refresh').click();
+        await expect(page.locator('#v3-translator-primary')).toBeDisabled();
+        // A live join and replay both invalidate the catalogue. Finish the
+        // failed reads before requesting the authoritative queued row.
+        await translationReady(page);await settledTranslationReads(page);
+        await page.unroute('**/api/v1/projects/'+selected.id+'/files',outage);await page.locator('#v3-translator-refresh').click();
         const row=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"]');await expect(row.locator('[data-state]')).toHaveText('Queued');
-        await row.locator('summary').click();await row.locator('[data-file-command="cancel"]').click();await answerConfirmation(page,true);await expect(row.locator('[data-state]')).toHaveText('Cancelled');
-        const restart=async accepted=>{
-            const reset=row.locator('[data-file-command="reset"]');
-            if(!await reset.isVisible())await row.locator('summary').click();
-            await reset.click();await answerConfirmation(page,accepted);
+        const confirmCommand=async(command,accepted)=>{
+            await settledTranslationReads(page);
+            const button=row.locator('[data-file-command="'+command+'"]');
+            if(!await row.locator('details').evaluate(details=>details.open))await row.locator('summary').click();
+            await expect(button).toBeVisible();await expect(button).toBeEnabled();
+            await button.click();await answerConfirmation(page,accepted);
             await expect(page.locator('.sn-confirm-dialog')).toBeHidden();
         };
-        await restart(false);
+        await confirmCommand('cancel',true);await expect(row.locator('[data-state]')).toHaveText('Cancelled');
+        await confirmCommand('reset',false);
         await expect(row.locator('[data-state]')).toHaveText('Cancelled');
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).toBe(receipt.job.id);
-        await restart(true);await expect(row.locator('[data-state]')).toHaveText('Queued');
+        await confirmCommand('reset',true);await expect(row.locator('[data-state]')).toHaveText('Queued');
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).not.toBe(receipt.job.id);
     }finally{await cleanup(page,[selected]);}
 });

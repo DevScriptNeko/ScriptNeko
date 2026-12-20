@@ -29,6 +29,9 @@ async function setup(browser) {
   await member.request.get(origin + '/__fixture_relay_login');
   await member.goto(origin + `/editor/${encodeURIComponent(projects[0].folder)}/`);
   await member.evaluate(() => scriptNekoTestDOM.ready());
+  // The dashboard only issues fixture API calls. Release its polling session
+  // while the context can still deliver the disconnect, just like the member's.
+  await admin.evaluate(() => { scriptNekoTransportProbe.socket()?.disconnect(); });
   await member.evaluate(() => scriptNekoTransportProbe.socket().disconnect());
   return {
     admin,

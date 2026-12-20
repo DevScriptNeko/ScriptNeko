@@ -142,9 +142,19 @@ test('a remote browser without PiP opens the selected entry in a real browser po
 });
 
 test('standalone dialogue opens before delayed resource reads and retains later glossary and character enrichment',async({page})=>{
-    const errors=await editor(page,1440,900,true);
-    expect((await page.evaluate(()=>scriptNekoApi.result('/__fixture_avatars',{method:'POST',json:{}}))).fixture).toBe(true);
-    await page.goto(origin+'/editor/AvatarFixture/');
+    // Seed via HTTP so opening the project never interrupts an unrelated
+    // editor's first notification read. Keep the remote proxy and popup.
+    const errors=[];page.on('pageerror',error=>errors.push(error.message));
+    await page.setViewportSize({width:1440,height:900});
+    await installSyntheticTLSProxy(page.context(),origin);
+    const login=await page.request.get(origin+'/__fixture_login');
+    expect(login.status()).toBe(200);
+    const token=(await login.text()).match(/name="csrf-token" content="([^"]+)"/)[1];
+    const folder='AvatarFixture-'+require('node:crypto').randomUUID().replaceAll('-','');
+    const prepared=await page.request.post(origin+'/__fixture_avatars',{headers:{'X-CSRF-Token':token},data:{folder}});
+    expect((await prepared.json()).fixture).toBe(true);
+    await page.setExtraHTTPHeaders({'X-Forwarded-For':'192.0.2.34','X-Forwarded-Proto':'https'});
+    await page.goto(origin+'/editor/'+folder+'/');
     await expect(page.locator('html')).toHaveAttribute('data-editor-ready','true');
     const fixture=await page.evaluate(async()=>{
         const entries=await scriptNekoTestHTTP.entries(),configuration=await scriptNekoTestHTTP.request('/configuration');

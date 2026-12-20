@@ -230,7 +230,12 @@ class ProjectPackageTransfers:
             if path.is_symlink() or path.is_junction():
                 raise ProjectError('conflict', 'Linked package storage cannot be budgeted')
             if path.is_file():
-                total += path.stat().st_size
+                try:
+                    total += path.stat().st_size
+                except FileNotFoundError:
+                    # Cleanup can remove a snapshot after completion is visible.
+                    # Keep counting the retained ZIP and all other entries.
+                    continue
         return total
 
     def _export_budget(self, conn, actor_id, project_id):

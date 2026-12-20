@@ -98,6 +98,30 @@ class ProjectPackageTransferTests(unittest.TestCase):
             self.assertEqual(rejected.exception.code,'too_large')
         self.assertEqual(len(list(self.service.directory.iterdir())),1)
 
+    def test_upload_counts_retained_zip_when_export_snapshot_disappears_during_admission(self):
+        source = self.source.project_packages
+        with patch.object(source, '_cleanup_completed') as cleanup:
+            size = len(self.exported())
+        identity, kind = cleanup.call_args.args
+        snapshot = source._directory(identity) / 'snapshot'
+        is_file = Path.is_file
+
+        def finish_cleanup(path):
+            regular = is_file(path)
+            if regular and path.is_relative_to(snapshot):
+                source._cleanup_completed(identity, kind)
+            return regular
+
+        limits = replace(source.engine.limits, max_pending_bytes=size + 7)
+        command = dict(operation_id=uuid4().hex, filename='new.zip', size=4)
+        with patch.object(source.engine, 'limits', limits), patch.object(Path, 'is_file', finish_cleanup):
+            with self.assertRaises(ProjectError) as rejected:
+                source.upload(1, command)
+            self.assertEqual(rejected.exception.code, 'too_large')
+        self.assertFalse(snapshot.exists())
+        with patch.object(source.engine, 'limits', replace(limits, max_pending_bytes=size + 8)):
+            self.assertEqual(source.upload(1, command)['status'], 'uploading')
+
     def test_small_export_reserves_project_inventory_instead_of_maximum_package(self):
         identity = uuid4().hex
         service = self.source.project_packages

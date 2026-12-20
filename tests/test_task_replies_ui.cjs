@@ -16,11 +16,16 @@ async function start(page, {
     height: 844
   });
   await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.fallback() : r.abort());
-  await page.goto(origin + '/__fixture_login');
-  await page.evaluate(() => scriptNekoTestDOM.ready());
-  const fixture = await page.evaluate(() => scriptNekoApi.request('/__fixture_task_replies', {
-    json: {}
-  }));
+  // Prepare the discussion over HTTP without opening a second editor
+  // and leaving its subscription alive during navigation.
+  const login = await page.request.get(origin + '/__fixture_login');
+  expect(login.status()).toBe(200);
+  const token = (await login.text()).match(/name="csrf-token" content="([^"]+)"/)[1];
+  const prepared = await page.request.post(origin + '/__fixture_task_replies', {
+    headers: {'X-CSRF-Token': token}, data: {}
+  });
+  expect(prepared.status()).toBe(200);
+  const fixture = await prepared.json();
   await page.goto(origin + `/editor/${fixture.folder}/`);
   await page.evaluate(() => scriptNekoTestDOM.ready());
   if (live) await expect.poll(() => page.evaluate(() => scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);else await page.evaluate(() => scriptNekoTransportProbe.socket().disconnect());
