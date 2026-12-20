@@ -199,7 +199,7 @@ test('a delayed file deep link consumes only its parameters and retains the late
 test('catalogue failure publishes readiness once and a late successful retry cannot reopen an old task or replace a newer tab',async({page})=>{
     // Seed on the fixture owner. Opening an editor to create the task would
     // interrupt its live task refresh when navigating to the deep link.
-    const {errors,id,editor}=await install(page,{openEditor:false});
+    const {errors,id,editor,navigationErrors}=await install(page,{openEditor:false,checkPollingNavigation:true});
     const taskId=await createTask(fixturePages.get(page),id,'V3 delayed startup task');
     let releaseFailure,releaseSuccess,releaseCancelled,requests=0,successes=0,cancelledReads=0,heldResponses=0,cancelledReplies=0,mode='failure';
     const failure=new Promise(resolve=>releaseFailure=resolve),success=new Promise(resolve=>releaseSuccess=resolve),cancelled=new Promise(resolve=>releaseCancelled=resolve);
@@ -241,6 +241,7 @@ test('catalogue failure publishes readiness once and a late successful retry can
         expect(cancelledReplies).toBe(cancelledReads);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);
         await expect(page.locator('html')).not.toHaveAttribute('data-editor-ready','true');expect(errors).toEqual([]);
+        expect(navigationErrors).toEqual([]);
     } finally {releaseFailure();releaseSuccess();releaseCancelled();await page.unroute(pattern,handler);await removeTask(page,id,taskId);}
 });
 

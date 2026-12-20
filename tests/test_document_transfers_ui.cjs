@@ -28,6 +28,11 @@ async function importCase(page, count = 1) {
     width: 390,
     height: 844
   });
+  // Multi-page fixtures open a second editor. Finish the first editor's
+  // deferred device request before replacing its document.
+  const prepared = count === 1 ? null : page.waitForResponse(response =>
+    response.request().method() === 'POST' && response.url().startsWith(origin + '/api/v1/projects/') &&
+    response.url().endsWith('/local-devices/native-prepare'));
   await page.goto(origin + '/__fixture_login');
   await page.evaluate(() => scriptNekoTestDOM.ready());
   await page.evaluate(()=>I18N.setLang('pl'));
@@ -45,7 +50,11 @@ async function importCase(page, count = 1) {
     await ScriptNekoEditor.actions.refreshFiles();
     return response.json();
   }, count);
-  if (count !== 1) {
+  if (prepared) {
+    const response = await prepared;
+    expect(response.url()).toBe(origin + '/api/v1/projects/' + await page.evaluate(() => scriptNekoTestHTTP.config().PROJECT_ID) + '/local-devices/native-prepare');
+    expect([200, 503]).toContain(response.status());
+    expect(await response.finished()).toBeNull();
     await page.goto(origin + '/editor/' + (count === 26 ? 'ImportPages' : 'ImportLarge') + '/');
     await page.evaluate(() => scriptNekoTestDOM.ready());
   }
