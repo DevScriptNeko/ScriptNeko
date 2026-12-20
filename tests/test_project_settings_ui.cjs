@@ -549,8 +549,12 @@ test('settings keyboard: template validation and conflict reload preserve delibe
   await page.keyboard.press('Enter');
   expect((await retry).status()).toBe(409);
   expect(writes.at(-1)).toEqual(writes.at(-2));
+  // Response headers can arrive before the retry releases the busy controls.
+  const reload=page.locator('#v3-config-reload');
+  await expect(reload).toBeEnabled();
+  await reload.focus();
+  await expect(reload).toBeFocused();
   const reloaded=page.waitForResponse(response=>response.url()===origin+keyboardPath(page) && response.request().method()==='GET');
-  await page.locator('#v3-config-reload').focus();
   await page.keyboard.press('Enter');
   expect((await reloaded).status()).toBe(200);
   await expect(page.locator('#v3-config-prompt')).toHaveValue('Concurrent version');
