@@ -92,7 +92,9 @@ test('1205 tasks have global metrics, bounded selectable pages, keyboard details
       expect(await first.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     }
     if(width<400)for(const selector of ['#tasks-search','#tasks-new-btn','#tasks-status-filter','#tasks-category-filter','#tasks-assignee-filter','[data-task-page-size]','.sn-task-row-status','.sn-task-row-category']){
-      expect((await page.locator(selector).first().boundingBox()).height).toBeGreaterThanOrEqual(44);
+      // Firefox's Playwright boundingBox can report 43.999969px for a 44px DOMRect.
+      const height = await page.locator(selector).first().evaluate(el => el.getBoundingClientRect().height);
+      expect(height, selector).toBeGreaterThanOrEqual(44);
     }
     await page.screenshot({
       path: info.outputPath('tasks-' + mode + '-'+width+'.png'),

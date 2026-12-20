@@ -90,7 +90,12 @@ for(const width of [1440,390]){
         await openFiles(page);const handles=await page.locator('#file-list .file-item').elementHandles();
         try{
             await row(page,"Bob's.json").click();await expect.poll(()=>hold.held).toBe(true);await active(page,"Bob's.json");
-            hold.release();await expect(page.locator('#placeholder-area')).toContainText('Synthetic selection read failure');
+            hold.release();
+            const failure=page.locator('#placeholder-area');
+            await expect(failure.locator('strong')).toHaveText("Bob's.json");
+            await expect(failure).toContainText('Could not load this file.');
+            await expect(failure).not.toContainText('Synthetic selection read failure');
+            await expect(failure.getByRole('button',{name:'Retry',exact:true})).toBeVisible();
             await active(page,"Bob's.json");await sameRows(handles);expect(state.requests).toEqual([]);
             await chooseFile(page,'a.json');await active(page,'a.json');await expect(page.locator('#src-ta')).toContainText('Alpha first');
             await sameRows(handles);expect(state.requests).toEqual([]);expect(state.errors).toEqual([]);

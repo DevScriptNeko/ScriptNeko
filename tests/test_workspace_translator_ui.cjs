@@ -506,10 +506,16 @@ test('translator file command replays its frozen lost ACK after reload and a fai
         await expect(page.locator('#v3-translator-primary')).toBeDisabled();await page.unroute('**/api/v1/projects/'+selected.id+'/files',outage);await page.locator('#v3-translator-refresh').click();
         const row=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"]');await expect(row.locator('[data-state]')).toHaveText('Queued');
         await row.locator('summary').click();await row.locator('[data-file-command="cancel"]').click();await answerConfirmation(page,true);await expect(row.locator('[data-state]')).toHaveText('Cancelled');
-        if(!await row.locator('details').evaluate(details=>details.open))await row.locator('summary').click();
-        await row.locator('[data-file-command="reset"]').click();await answerConfirmation(page,false);
+        const restart=async accepted=>{
+            const reset=row.locator('[data-file-command="reset"]');
+            if(!await reset.isVisible())await row.locator('summary').click();
+            await reset.click();await answerConfirmation(page,accepted);
+            await expect(page.locator('.sn-confirm-dialog')).toBeHidden();
+        };
+        await restart(false);
+        await expect(row.locator('[data-state]')).toHaveText('Cancelled');
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).toBe(receipt.job.id);
-        await row.locator('[data-file-command="reset"]').click();await answerConfirmation(page,true);await expect(row.locator('[data-state]')).toHaveText('Queued');
+        await restart(true);await expect(row.locator('[data-state]')).toHaveText('Queued');
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).not.toBe(receipt.job.id);
     }finally{await cleanup(page,[selected]);}
 });

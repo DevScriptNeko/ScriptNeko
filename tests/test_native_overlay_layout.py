@@ -97,7 +97,16 @@ class NativeLayoutTests(unittest.TestCase):
         self.pump(.18)
         self.assertGreaterEqual(overlay.settings_done_button.winfo_width(), overlay.settings_done_button.winfo_reqwidth())
         self.assertGreaterEqual(overlay.theme_reset.winfo_width(), overlay.theme_reset.winfo_reqwidth())
-        self.assertGreater(overlay.theme_reset.winfo_y(), overlay.theme_refresh.winfo_y())
+        refresh, reset = overlay.theme_refresh, overlay.theme_reset
+        # At 96 DPI both labels can fit side by side even in a 320 px window.
+        if reset.winfo_y() == refresh.winfo_y():
+            self.assertGreaterEqual(refresh.winfo_width(), refresh.winfo_reqwidth())
+            self.assertGreaterEqual(reset.winfo_x(), refresh.winfo_x() + refresh.winfo_width())
+            self.assertLessEqual(reset.winfo_x() + reset.winfo_width(), reset.master.winfo_width())
+            # Exercise the stacked layout even when the host uses smaller fonts.
+            overlay._layout_settings_sections(refresh.winfo_reqwidth() + reset.winfo_reqwidth() - 1)
+            overlay.root.update_idletasks()
+        self.assertGreaterEqual(reset.winfo_y(), refresh.winfo_y() + refresh.winfo_height())
         overlay.toggle_settings()
         overlay.auto_expand_height_var.set(False)
         overlay.root.geometry('300x150+40+100')
@@ -108,6 +117,31 @@ class NativeLayoutTests(unittest.TestCase):
         overlay.toggle_settings()
         self.pump(.12)
         self.assertEqual(overlay.root.winfo_height(), 150)
+
+    def test_theme_action_labels_wrap_and_recover_on_resize(self):
+        overlay = self.overlay
+        buttons = overlay.theme_refresh, overlay.theme_reset
+        # Exercise wrapping even when the host runs at 96 DPI.
+        labels = ('Refresh available overlay templates', 'Reset the current overlay style')
+        for button, label in zip(buttons, labels):
+            button.configure(text=label)
+        overlay.toggle_settings()
+        wide = sum(button.winfo_reqwidth() for button in buttons) + 160
+        for width in (300, wide, 320):
+            with self.subTest(width=width):
+                overlay.root.geometry(f'{width}x500+40+100')
+                self.pump(.18)
+                for button, label in zip(buttons, labels):
+                    self.assertEqual(button.itemcget(button._label, 'text'), label)
+                    left, top, right, bottom = button.bbox(button._label)
+                    self.assertGreaterEqual(min(left, top), 0)
+                    self.assertLessEqual(right, button.winfo_width())
+                    self.assertLessEqual(bottom, button.winfo_height())
+                if width == wide:
+                    self.assertEqual(buttons[0].winfo_y(), buttons[1].winfo_y())
+                    self.assertLessEqual(buttons[0].winfo_x() + buttons[0].winfo_width(), buttons[1].winfo_x())
+                else:
+                    self.assertGreaterEqual(buttons[1].winfo_y(), buttons[0].winfo_y() + buttons[0].winfo_height())
 
     def test_settings_cards_reflow_and_theme_selection_stays_after_all_cards(self):
         overlay = self.overlay

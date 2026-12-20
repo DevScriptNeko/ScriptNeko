@@ -119,6 +119,22 @@
             window.location.replace(editorUrl);
         } else if (destination === 'login') {
             window.location.replace(loginUrl);
+        } else if (form) {
+            // Localization hides the body during startup, which can suppress native autofocus.
+            const root = document.documentElement;
+            const focusPassword = () => {
+                if (!intent && document.activeElement === document.body) {
+                    form.querySelector('#password-input[autofocus]')?.focus();
+                }
+            };
+            if (root.hasAttribute('data-i18n-loading')) {
+                const observer = new MutationObserver(() => {
+                    if (root.hasAttribute('data-i18n-loading')) return;
+                    observer.disconnect();
+                    focusPassword();
+                });
+                observer.observe(root, {attributes: true, attributeFilter: ['data-i18n-loading']});
+            } else focusPassword();
         }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});

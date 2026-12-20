@@ -1059,7 +1059,10 @@ test('graphics compact uploader leaves readable latest comments and still upload
   await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const box=selector=>{const value=document.querySelector(selector).getBoundingClientRect();return {top:value.top,bottom:value.bottom,left:value.left,right:value.right,width:value.width,height:value.height};};
   const list=document.getElementById('graphics-latest-comments'),bounds=list.getBoundingClientRect(),rows=Array.from(list.querySelectorAll('.sn-graphics-latest-comment'),row=>row.getBoundingClientRect());
-  const statusBar=document.getElementById('graphics-status-shortcuts'),statuses=Array.from(statusBar.querySelectorAll('[data-graphics-set-status]'),button=>{const rect=button.getBoundingClientRect();return {top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right};});
+  const statusBar=document.getElementById('graphics-status-shortcuts'),statuses=Array.from(statusBar.querySelectorAll('[data-graphics-set-status]'),button=>{
+   const rect=button.getBoundingClientRect(),label=button.querySelector('span');
+   return {top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right,labelWidth:label.clientWidth,textWidth:label.scrollWidth};
+  });
   const rect=element=>{if(!element)return null;const value=element.getBoundingClientRect();return {top:value.top,bottom:value.bottom,left:value.left,right:value.right,width:value.width,height:value.height};};
   const layout=element=>{if(!element)return null;const style=getComputedStyle(element);return {...rect(element),id:element.id,hidden:element.hidden,clientWidth:element.clientWidth,scrollWidth:element.scrollWidth,display:style.display,visibility:style.visibility,flexBasis:style.flexBasis,flexGrow:style.flexGrow,flexShrink:style.flexShrink,flexWrap:style.flexWrap,minWidth:style.minWidth,gap:style.gap,fontSize:style.fontSize,lineHeight:style.lineHeight,whiteSpace:style.whiteSpace,overflowX:style.overflowX,overflowY:style.overflowY};};
   const textRects=element=>{if(!element)return [];const range=document.createRange();range.selectNodeContents(element);return Array.from(range.getClientRects(),value=>({top:value.top,bottom:value.bottom,left:value.left,right:value.right,width:value.width,height:value.height}));};
@@ -1084,8 +1087,24 @@ test('graphics compact uploader leaves readable latest comments and still upload
     expect(visibleActions.length).toBeGreaterThan(0);
     for(const button of visibleActions){expect(pixelDelta(button.left-heading.left),button.id+' left edge').toBeGreaterThanOrEqual(-1);expect(pixelDelta(button.right-heading.right),button.id+' right edge').toBeLessThanOrEqual(1);expect(pixelDelta(button.top-heading.top),button.id+' top edge').toBeGreaterThanOrEqual(-1);expect(pixelDelta(button.bottom-heading.bottom),button.id+' bottom edge').toBeLessThanOrEqual(1);}
    }
-   expect(geometry.statuses).toHaveLength(5);expect(pixelDelta(Math.max(...geometry.statuses.map(status=>status.top))-Math.min(...geometry.statuses.map(status=>status.top)))).toBeLessThanOrEqual(1);
-   for(let index=1;index<geometry.statuses.length;index++)expect(pixelDelta(geometry.statuses[index].left-geometry.statuses[index-1].right)).toBeGreaterThanOrEqual(0);
+   // Localized status labels wrap onto a new row instead of being clipped.
+   const {statuses,statusBar}=geometry;
+   expect(statuses).toHaveLength(5);
+   expect(statusBar.scrollWidth).toBeLessThanOrEqual(statusBar.clientWidth);
+   let rows=1;
+   for(const [index,status] of statuses.entries()){
+    expect(status.labelWidth).toBeGreaterThan(0);
+    expect(status.textWidth).toBeLessThanOrEqual(status.labelWidth);
+    expect(pixelDelta(status.left-statusBar.left)).toBeGreaterThanOrEqual(0);
+    expect(pixelDelta(status.right-statusBar.right)).toBeLessThanOrEqual(0);
+    expect(pixelDelta(status.top-statusBar.top)).toBeGreaterThanOrEqual(0);
+    expect(pixelDelta(status.bottom-statusBar.bottom)).toBeLessThanOrEqual(0);
+    const previous=statuses[index-1];
+    if(!previous)continue;
+    if(Math.abs(status.top-previous.top)<=1)expect(pixelDelta(status.left-previous.right)).toBeGreaterThanOrEqual(0);
+    else {rows++;expect(pixelDelta(status.top-previous.bottom)).toBeGreaterThanOrEqual(0);}
+   }
+   expect(rows).toBeLessThanOrEqual(viewport.width>900?2:3);
    expect(geometry.drop.height).toBeGreaterThanOrEqual(44);expect(geometry.drop.height).toBeLessThanOrEqual(100);
    await expect(page.locator('#graphics-inline-version-drop .sn-graphics-file-choice')).toHaveCount(0);
    const text=geometry.dropInstruction;expect(pixelDelta(text.left-geometry.drop.left)).toBeGreaterThanOrEqual(0);expect(pixelDelta(text.right-geometry.drop.right)).toBeLessThanOrEqual(0);expect(pixelDelta(text.top-geometry.drop.top)).toBeGreaterThanOrEqual(0);expect(pixelDelta(text.bottom-geometry.drop.bottom)).toBeLessThanOrEqual(0);

@@ -42,7 +42,7 @@ for (const width of [390, 1280]) test(`export keyboard: retry, both ZIPs and ret
   await page.keyboard.press('Tab');
   await expect(exportChoice(page)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#ed-toast')).toHaveText('Temporary export failure');
+  await expect(page.locator('#editor-download-choice #editor-download-status:visible')).toHaveText('Temporary export failure');
   await expect(exportChoice(page)).toBeEnabled();
   await expect(exportChoice(page)).toBeFocused();
   const first = page.waitForEvent('download');
@@ -121,7 +121,7 @@ for (const width of [390, 1280]) test(`editor export keyboard: retry and late re
   await page.keyboard.press('Enter');
   await exportChoice(page).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#ed-toast')).toHaveText('Temporary export failure');
+  await expect(page.locator('#editor-download-choice #editor-download-status:visible')).toHaveText('Temporary export failure');
   await expect(button).toBeEnabled();
   await expect(exportChoice(page)).toBeFocused();
   const download = page.waitForEvent('download');
@@ -178,12 +178,12 @@ test('Editor export rejects HTML and server failure, restores the launcher and r
   page.on('download', () => downloads++);
   await page.route(pattern, route => route.fulfill({status: 503, json: {success: false, error: 'Export failed'}}), {times: 1});
   await chooseEditorExport(page);
-  await expect(page.locator('#ed-toast')).toHaveText('Export failed');
+  await expect(page.locator('#editor-download-choice #editor-download-status:visible')).toHaveText('Export failed');
   await expect(button).toBeEnabled();
   expect(reads).toBe(1);
   await page.route(pattern, route => route.fulfill({contentType: 'text/html', body: 'Sign in'}), {times: 1});
   await chooseEditorExport(page);
-  await expect(page.locator('#ed-toast')).toHaveText('Could not download the file. Please try again.');
+  await expect(page.locator('#editor-download-choice #editor-download-status:visible')).toHaveText('Could not download the file. Please try again.');
   await expect(button).toBeEnabled();
   expect(downloads).toBe(0);
   const download = page.waitForEvent('download');

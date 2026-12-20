@@ -561,6 +561,9 @@ test('20 conflict suspension cycles release all old dialog actions and restore o
     expect(await page.evaluate(() => conflictResourceEvidence())).toBe(0);
     await transition(page, 'pageshow');
     await expect(dialog).toHaveCount(1);
+    // Complete the polling handshake before suspending again so pagehide can close its transport.
+    await expect.poll(() => page.evaluate(() => scriptNekoTransportProbe.join()?.subscription_id),
+        {intervals: [100, 200]}).toMatch(/^[a-f0-9]{32}$/);
     await expect(dialog.locator('pre').first()).toHaveText('Conflict kept across twenty suspensions');
     expect(await page.evaluate(() => conflictResourceEvidence())).toBe(4);
   }

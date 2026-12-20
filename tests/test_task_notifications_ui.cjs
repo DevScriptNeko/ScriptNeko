@@ -5,7 +5,7 @@ const {
   test,
   expect
 } = require('./editor_ui_transport.cjs');
-const origin = 'http://127.0.0.1:20136';
+const origin = process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20136';
 async function setup(browser) {
   const admin = await browser.newPage(),
     member = await browser.newPage();

@@ -136,6 +136,10 @@ test('20 hook suspend and resume cycles detach old callbacks and restore the con
         await page.evaluate(index=>scriptNekoHookSocketProbe.replay(index,'Beta first'),index);
         await expect(page.locator('#hook-status-text')).toHaveText('Connected');
         await expect(page.locator('#src-ta')).toContainText('Alpha first');
+        // The native hook can open before Socket.IO has joined the project.
+        // Finish that handshake before suspending again so the next cycle
+        // does not strand a pending polling transport on the fixture server.
+        await expect.poll(()=>page.evaluate(()=>scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);
         evidence.cycles.push({cycle,time:Date.now(),connections:connections.map(row=>({url:row.url,closed:row.closed}))});
     }
     expect(connections).toHaveLength(21);send('Alpha second');evidence.sentCurrentTextAt=Date.now();

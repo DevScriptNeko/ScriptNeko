@@ -17,7 +17,7 @@ class LauncherFixture(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='ScriptNeko launchery Łódź ')
         self.addCleanup(temporary.cleanup)
-        self.work = Path(temporary.name)
+        self.work = Path(temporary.name).resolve()
         self.package = self.work / 'Paczka ze spacjami Żółć'
         self.package.mkdir()
         self.cwd = self.work / 'Inny katalog roboczy Ą'

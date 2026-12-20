@@ -38,7 +38,7 @@ class RoundedButton(tk.Canvas):
         'highlightbackground': '#3a405b', 'highlightcolor': '#aa8aff',
         'outline': '#3a405b', 'activeoutline': '', 'focuscolor': '',
         'radius': 9, 'anchor': tk.CENTER, 'justify': tk.CENTER,
-        'icon': '',
+        'icon': '', 'wrap': False,
         'underline': -1, 'overrelief': tk.FLAT, 'default': tk.NORMAL,
     }
     _aliases = {'background': 'bg', 'foreground': 'fg', 'borderwidth': 'bd'}
@@ -217,6 +217,14 @@ class RoundedButton(tk.Canvas):
         self.coords(self._label, width / 2, height / 2 + (1 if self._pressed else 0))
         self.itemconfigure(self._label, text=self._text(), fill=foreground,
                            font=options['font'], justify=options['justify'])
+        if options['wrap']:
+            # Keep the natural width for the parent's row/column decision.
+            # Tk wraps translated text using the actual font and available pixels.
+            self.itemconfigure(self._label, width=max(1, width - 2 * self._pixels(options['padx']) - 2))
+            _, top, _, bottom = self.bbox(self._label)
+            needed = round(bottom - top + 2 * self._pixels(options['pady']) + 2)
+            if needed != self.winfo_reqheight():
+                super().configure(height=needed)
         if options['icon'] == 'copy':
             # Vector strokes never pass through a font fallback/ClearType
             # renderer on the Windows colour-keyed overlay.

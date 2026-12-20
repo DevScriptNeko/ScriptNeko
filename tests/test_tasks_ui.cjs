@@ -129,7 +129,7 @@ test('lost create and reply acknowledgements reuse tokens without duplicate writ
     });
   });
   await page.locator('[onclick="ScriptNekoEditor.actions.submitNewTask()"]').click();
-  await expect(page.locator('#ed-toast')).toContainText('Could not reach the server');
+  await expect(page.locator('#ed-toast.show.err:visible')).toHaveText('Disconnected from the server.');
   await expect(page.locator('[onclick="ScriptNekoEditor.actions.submitNewTask()"]').first()).toBeEnabled();
   await expect(page.locator('#tasks-new-view')).toBeVisible();
   await page.locator('[onclick="ScriptNekoEditor.actions.submitNewTask()"]').click();
@@ -156,8 +156,12 @@ test('lost create and reply acknowledgements reuse tokens without duplicate writ
       });
     });
     await page.locator('#tasks-comment-input').fill('Retry me');
+    // The creation error can still be visible. Wait for this reply to fail before checking its message.
+    const failedReply = page.waitForEvent('requestfailed', request =>
+      request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/tasks/' + id + '/comments'));
     await page.locator('[onclick="ScriptNekoEditor.actions.postTaskComment()"]').click();
-    await expect(page.locator('#ed-toast')).toContainText('Could not reach the server');
+    await failedReply;
+    await expect(page.locator('#ed-toast.show.err:visible')).toHaveText('Disconnected from the server.');
     await expect(page.locator('[onclick="ScriptNekoEditor.actions.postTaskComment()"]').first()).toBeEnabled();
     await expect(page.locator('#tasks-comment-input')).toHaveValue('Retry me');
     await page.locator('[onclick="ScriptNekoEditor.actions.postTaskComment()"]').click();

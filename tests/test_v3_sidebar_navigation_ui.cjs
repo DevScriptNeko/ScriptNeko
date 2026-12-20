@@ -97,10 +97,12 @@ test('desktop sidebar replaces the global menu and preserves edits, project iden
 });
 
 test('mobile sidebar routes a real task deep link, keeps its draft and releases focus and inert state',async({page},info)=>{
+    const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url().endsWith('/local-devices/native-prepare'));
     const errors=await start(page,{mobile:true}),id=await projectId(page),title='Sidebar task <literal> '+Date.now();let taskId;
     try {
         const result=await request(page,'/projects/'+id+'/tasks','POST',{command_version:2,title,body:'Task opened from its captured link',operation_id:await page.evaluate(()=>scriptNekoApi.operationId())});
         expect(result.success).toBe(true);taskId=result.task_id;
+        expect((await prepared).url()).toBe(origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
         await page.goto(origin+'/editor/Fixture/?project_id='+id+'&task='+taskId+'&keep=mobile#tab=tasks&task='+taskId);await ready(page);await active(page,'tasks');
         await expect(page.locator('#tasks-detail-title')).toHaveText(title);
         await page.locator('#tasks-comment-input').fill('Unsent reply retained across sidebar visits');
@@ -130,7 +132,13 @@ test('mobile sidebar routes a real task deep link, keeps its draft and releases 
         }
         await projectTab(page,'editor',{keyboard:true});await released(page);
         await projectTab(page,'glossary',{keyboard:true});await released(page);
-        await page.goBack();await active(page,'editor');await page.goBack();await active(page,'tasks');
+        await page.goBack();await active(page,'editor');
+        // A retained title and draft can appear before the restored task has been read.
+        const detail=page.waitForResponse(origin+'/api/v1/projects/'+id+'/tasks/'+taskId);
+        await page.goBack();await active(page,'tasks');
+        expect((await detail).status()).toBe(200);
+        // Detail controls unlock after the comments, activity and attachments have settled.
+        await expect(page.locator('#tasks-detail-delete-btn')).toBeEnabled();
         await expect(page.locator('#tasks-detail-title')).toHaveText(title);await expect(page.locator('#tasks-comment-input')).toHaveValue('Unsent reply retained across sidebar visits');
         await page.reload();await ready(page);await active(page,'tasks');await expect(page.locator('#tasks-detail-title')).toHaveText(title);
         expect(await page.evaluate(()=>new URL(location.href).searchParams.get('project_id'))).toBe(id);
@@ -227,6 +235,8 @@ test('compact sidebar preserves its preference across projects and Back/Forward'
 });
 
 test('compact sidebar preferences isolate accounts at the same origin',async({page})=>{
+    // The local-device route is deliberately blocked. Let it finish before changing the session.
+    const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url().endsWith('/local-devices/native-prepare'));
     await page.addInitScript(()=>document.addEventListener('editor:file-selected',event=>{
         if(event.detail.background)window.sidebarStartupRefreshed=true;
     }));
@@ -234,6 +244,7 @@ test('compact sidebar preferences isolate accounts at the same origin',async({pa
         await button.click();await expect(button).toHaveAttribute('aria-expanded','false');
         // Cookies change accounts while origin storage remains the same.
         await page.waitForFunction(()=>window.sidebarStartupRefreshed===true);
+        expect((await prepared).url()).toBe(origin+'/api/v1/projects/'+await projectId(page)+'/local-devices/native-prepare');
         expect((await page.request.get(origin+'/__fixture_login?user=2',{maxRedirects:0})).status()).toBe(302);
         await page.goto(origin+'/');
         await expect(button).toHaveAttribute('aria-expanded','true');expect(await width()).toBeGreaterThan(72);

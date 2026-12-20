@@ -191,9 +191,15 @@ test('K06d translation lost ACK then access denial keeps exact intent through re
     void 0;
     return scriptNekoTestDOM.saveCurrent(document.getElementById('tgt-ta').value);
   });
-  await save();
-  await save();
-  await expect(page.locator('#ed-toast')).toContainText('Fixture edit access denied');
+  await page.evaluate(() => scriptNekoTestDOM.flush());
+  const indicator = page.locator('#save-indicator');
+  const retry = indicator.getByRole('button', {name: 'Retry', exact: true});
+  await expect(indicator).toContainText('Save not confirmed');
+  await expect(indicator).toContainText('Network error');
+  await retry.click();
+  await expect(indicator).toContainText('Fixture edit access denied');
+  await expect(retry).toBeEnabled();
+  await expect(page.locator('#tgt-ta')).toHaveValue('Translation original intent');
   expect(await page.evaluate(async () => !!scriptNekoTestStorage.editor().records[(await scriptNekoTestHTTP.current()).id]?.request)).toBe(true);
   await page.reload();
   await page.evaluate(() => scriptNekoTestDOM.ready());
@@ -411,10 +417,12 @@ test('lost translation acknowledgement recovers after reload with the same opera
     });
   });
   await page.locator('#tgt-ta').fill('Original pending translation');
-  await page.evaluate(async () => {
-    void 0;
-    return scriptNekoTestDOM.saveCurrent(document.getElementById('tgt-ta').value);
-  });
+  await page.evaluate(() => scriptNekoTestDOM.flush());
+  const indicator = page.locator('#save-indicator');
+  await expect(indicator).toContainText('Save not confirmed');
+  await expect(indicator).toContainText('Network error');
+  await expect(indicator.getByRole('button', {name: 'Retry', exact: true})).toBeEnabled();
+  await expect(page.locator('#tgt-ta')).toHaveValue('Original pending translation');
   await page.reload();
   await page.evaluate(() => scriptNekoTestDOM.ready());
   await page.locator('#tgt-ta').fill('New typing after reconnect');

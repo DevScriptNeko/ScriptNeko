@@ -667,7 +667,7 @@ function updateJsonContainer() {
         editorState.structure=null;editorState.maxSamples=0;editorState.sampleIndex=0;
         document.getElementById('sample-navigation')?.setAttribute('hidden','');
         document.getElementById('file-structure-tree').replaceChildren();
-        resetPreviewValues();setAlert(error.message,'error');return false;
+        resetPreviewValues('error');setAlert(error.message,'error');return false;
     }
 }
 
@@ -907,7 +907,7 @@ async function updateMappingPreview(retry = false) {
     let config;
     try {config = tabular ? readTabularConfig() : json ? readJsonConfig() : readXmlConfig();} catch (error) {
         state.mappingPreview = null;
-        resetPreviewValues();
+        resetPreviewValues('error');
         if (error.field && retry) {
             const details=error.field.closest('details');
             if(details)details.open=true;
@@ -964,7 +964,7 @@ async function updateMappingPreview(retry = false) {
         } catch (error) {
             if (state === editorState && state.mappingPreview === preview && recipeReadCurrent(version)) {
                 preview.failed = true;
-                resetPreviewValues();setAlert(error.message, 'error');
+                resetPreviewValues('error');setAlert(error.message, 'error');
             }
             return false;
         }
@@ -984,7 +984,7 @@ async function updatePluginMappingPreview(retry = false) {
     const state = editorState, version = recipeReadVersion;
     let config;
     try {config = readPluginRecipeConfig();} catch (error) {
-        state.mappingPreview = null;resetPreviewValues();setAlert(error.message,'error');return false;
+        state.mappingPreview = null;resetPreviewValues('error');setAlert(error.message,'error');return false;
     }
     if (state.originalContent === null) {setRecipePreviewStatus('waiting',window.t('tpl.previewUnavailable'));return true;}
     const key = JSON.stringify(config);
@@ -1004,7 +1004,7 @@ async function updatePluginMappingPreview(retry = false) {
             renderTreeForSample(0);showMappingPreview(result.units);setAlert('');return true;
         } catch (error) {
             if (state === editorState && state.mappingPreview === preview && recipeReadCurrent(version)) {
-                preview.failed = true;resetPreviewValues();setAlert(error.message,'error');
+                preview.failed = true;resetPreviewValues('error');setAlert(error.message,'error');
             }
             return false;
         }
@@ -1834,13 +1834,13 @@ function changeSampleIndex(dir) {
     renderTreeForSample(newIdx);
 }
 
-function resetPreviewValues() {
+function resetPreviewValues(status = 'waiting') {
     document.getElementById('recipe-preview-rows')?.replaceChildren();
     ['preview-dialog-id', 'preview-dialog', 'preview-speaker', 'preview-gender', 'preview-target', 'preview-target-field'].forEach(id => {
         const el = document.getElementById(id);
         if(el) {el.textContent = '---';delete el.dataset.targetState;}
     });
-    setRecipePreviewStatus('waiting');
+    setRecipePreviewStatus(status);
 }
 
 function updatePreview() {

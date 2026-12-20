@@ -87,9 +87,9 @@ test('closing or disposing during navigation preflight prevents stale execution'
 });
 test('dirty navigation denial stays visible, preserves the panel and cannot retry on polling',async()=>{
  const f=await fixture();try{
-  await navigationSend(f,{navigationCode:'unsaved'});await expect(f.page.locator('#ai-assistant-status')).toHaveText(messages['native.unsavedDraft']);
+  await navigationSend(f,{navigationCode:'unsaved'});await expect(f.page.locator('#ai-assistant-status')).toHaveText(messages['moduleAccess.unsaved']);
   await f.page.evaluate(async()=>{window.__scopeState.navigationCode='';await window.__scopeOwner.refresh();});
-  await expect(f.page.locator('#ai-assistant-status')).toHaveText(messages['native.unsavedDraft']);await expect(f.page.locator('#ai-assistant-panel')).toBeVisible();
+  await expect(f.page.locator('#ai-assistant-status')).toHaveText(messages['moduleAccess.unsaved']);await expect(f.page.locator('#ai-assistant-panel')).toBeVisible();
   assert.equal(await f.page.evaluate(()=>window.__scopeState.navigationReads),1);assert.equal(await f.page.evaluate(()=>window.__scopeState.navigations.length),0);assert.deepEqual(f.errors,[]);
  }finally{await f.close();}
 });

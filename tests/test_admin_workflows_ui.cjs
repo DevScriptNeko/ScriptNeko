@@ -3330,7 +3330,10 @@ test('wizard refuses to upload without durable command storage', async ({
   await page.locator('#np-btn-next').click();await continueWizardCollections(page);
   await expect(page.locator('#np-btn-next')).toBeEnabled();
   expect(imports).toBe(0);
-  expect(messages).toHaveLength(1);
+  const feedback = page.locator('#np-feedback[role="alert"]');
+  await expect(feedback).toBeVisible();
+  await expect(feedback).toHaveText('Cannot save the draft in this browser. Free storage or allow site storage, then retry.');
+  expect(messages).toEqual([]);
   expect(await page.evaluate(() => createWizardDraftStore().read())).toMatchObject({stage:'files',uploadIntent:null,projectId:''});
   await page.evaluate(() => {
     Storage.prototype.setItem = originalStorageSet;

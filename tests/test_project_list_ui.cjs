@@ -194,8 +194,8 @@ test('literal project name and quoted folder keep settings and editor actions wo
   page
 }) => {
   await start(page);
-  const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  const {editorPageErrors} = require('./editor_page_errors.cjs');
+  const errors = editorPageErrors(page, origin);
   const folder = "Bob's #project",
     name = 'Bob\'s "<literal>" project';
   await create(page, folder, name);

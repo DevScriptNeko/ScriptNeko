@@ -144,7 +144,7 @@ test('selected collaborators receive only explicit roles and access survives a r
         await page.reload();await page.locator('.btn-new-project').first().click();
         const resume=page.locator('.sn-confirm-dialog[open]');
         await expect(resume.locator('#sn-confirm-message')).toContainText(name);
-        await resume.getByRole('button',{name:'Confirm',exact:true}).click();
+        await resume.getByRole('button',{name:'Resume',exact:true}).click();
         await expect(page.locator('#np-step-4')).toBeVisible();await expect(page.locator('#np-access-team')).toBeChecked();
         await page.locator('#np-members-open').click();
         await expect(page.locator('#np-members [data-member-select="2"]')).toBeChecked();

@@ -177,8 +177,12 @@ test('mobile two-session presence, waves, direct chat, entry notifications and p
             expect(enabled.allow_graphics).toBe(features.allow_graphics);
         }
         const memberErrors=await start(member,{mobile:true,user:2});
+        // A sender may see the new member before that member's join ACK arrives.
+        await expect.poll(()=>member.evaluate(()=>scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);
+        await expect(member.locator('.presence-avatar[title="fixture-admin"]')).toHaveCount(1);
         await tools(page);const avatar=page.locator('.presence-avatar[title="fixture-member"]');await expect(avatar).toBeVisible();
         await avatar.click();await page.locator('[onclick="ScriptNekoEditor.actions.presenceMenuWave()"]').click();
+        await expect.poll(()=>member.evaluate(()=>scriptNekoTransportProbe.delivered('presence.v1.wave').payload?.from_participant_id)).toBe('user:1');
         await expect(member.locator('#ed-toast')).toContainText('fixture-admin');
         await avatar.click();await page.locator('#presence-menu-chat').click();const adminThread=chatThread(page,'user:2');
         await expect(adminThread.locator('.sn-chat-window-name')).toHaveText('fixture-member');
@@ -248,8 +252,12 @@ test('web overlay loads Neko CSS, persists options, saves bound text and closes 
         await expect.poll(()=>popup.evaluate(()=>getComputedStyle(document.body).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
         await popup.locator('#ov-gear').click();await popup.locator('#ov-set-src').check();
         await popup.locator('#ov-set-fs').evaluate(input=>{input.value='18';input.dispatchEvent(new Event('input',{bubbles:true}));});
-        await expect(popup.locator('#ov-src')).toBeVisible();await expect(popup.locator('#ov-set-fs-val')).toHaveText('18px');
-        await popup.keyboard.press('Escape');const text='V3 bound overlay '+Date.now();await popup.locator('#ov-tgt').fill(text);await popup.locator('#ov-tgt').press('Control+Enter');
+        await expect(popup.locator('#ov-set-fs-val')).toHaveText('18px');
+        // The compact overlay gives settings the full body until dismissed.
+        await popup.keyboard.press('Escape');
+        await expect(popup.locator('#ov-settings')).toBeHidden();
+        await expect(popup.locator('#ov-src')).toBeVisible();
+        const text='V3 bound overlay '+Date.now();await popup.locator('#ov-tgt').fill(text);await popup.locator('#ov-tgt').press('Control+Enter');
         await expect.poll(async()=> (await current(page)).target_text).toBe(text);await expect(page.locator('#tgt-ta')).toHaveValue(text);
         await popup.screenshot({path:info.outputPath('v3-web-overlay.png')});
         // PiP uses the browser frame's close control; its custom close button is

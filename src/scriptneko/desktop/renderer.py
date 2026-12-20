@@ -315,6 +315,8 @@ class NativeOverlay:
         actions.pack(fill='x', pady=4)
         self.theme_refresh = self._button(actions, self.tr('native.refreshTemplates'), self._refresh_native_themes)
         self.theme_reset = self._button(actions, self.tr('native.resetStyle'), lambda: self._choose_native_theme(reset=True))
+        self.theme_refresh.configure(wrap=True)
+        self.theme_reset.configure(wrap=True)
         self.theme_refresh.pack(side='left', padx=(0, 4))
         self.theme_reset.pack(side='left')
         self.native_theme_errors = tk.StringVar(value='\n'.join(f'{k}: {v}' for k, v in self.theme_registry.errors.items()))
@@ -1151,7 +1153,8 @@ class NativeOverlay:
         if not hasattr(self, "settings_cards"):
             return
         if hasattr(self, 'theme_refresh'):
-            stacked = width < self.theme_refresh.winfo_reqwidth() + self.theme_reset.winfo_reqwidth() + 8
+            # The content frame reserves 8 px and each horizontal button has a 4 px gap.
+            stacked = width - 8 < self.theme_refresh.winfo_reqwidth() + self.theme_reset.winfo_reqwidth() + 8
             for button in (self.theme_refresh, self.theme_reset):
                 button.pack_configure(side='top' if stacked else 'left', fill='x' if stacked else 'none',
                                       padx=(0, 0 if stacked else 4), pady=2 if stacked else 0)

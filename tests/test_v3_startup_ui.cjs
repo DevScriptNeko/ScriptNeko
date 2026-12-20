@@ -59,7 +59,9 @@ async function install(page,{mobile=false,checkPollingNavigation=false}={}) {
     await page.context().route(/\/(local-devices|local-overlay-windows|tunnel)(\/|$)/,route=>route.abort());
     const {id,editor}=await prepareProject(page,errors);
     await page.bringToFront();
-    await page.goto(editor);await ready(page);
+    // The fixture blocks local device access. Finish that startup POST before navigating away.
+    const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url()===origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
+    await page.goto(editor);await ready(page);await prepared;
     expect(await projectId(page)).toBe(id);
     // Each scenario starts from a settled fixture. Its next navigation owns
     // the held request; an older document's background refresh must not join it.
@@ -208,8 +210,10 @@ test('catalogue failure publishes readiness once and a late successful retry can
     try {
         await page.goto(editor+'?task='+taskId+'&keep=failure#tab=tasks&task='+taskId);
         await expect.poll(()=>requests).toBeGreaterThan(0);await expect(page.locator('#tasks-detail-title')).toHaveText('V3 delayed startup task');
+        await expect(page.locator('#tasks-detail-delete-btn')).toBeEnabled();
         await tab(page,'settings');releaseFailure();await ready(page);
         await expect(page.locator('body')).toHaveAttribute('data-v3-tab','settings');await expect(page.locator('#v3-config-fields')).toHaveJSProperty('disabled',false);
+        await expect(page.locator('#project-link-create')).toBeEnabled();
         await tab(page,'editor');await expect(page.locator('#file-list-status')).toContainText('V3 synthetic catalogue unavailable');
         mode='success';await page.locator('#file-list-status button').click();await expect.poll(()=>successes).toBeGreaterThan(0);
         await tab(page,'glossary');await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('keep','retry-latest');history.replaceState(history.state,'',url);});

@@ -78,13 +78,13 @@ test('glossary fits desktop heights without form scrolling while its actual term
     }
 });
 
-test('translator keeps its stable project action beside the status filter in desktop and mobile themes',async({page},info)=>{
+test('translator keeps its stable project action beside the desktop filter and below the mobile filter',async({page},info)=>{
     const errors=await start(page);await projectTab(page,'translator');
     await expect(page.locator('#v3-translator-summary,[data-translator-metric]')).toHaveCount(0);
     await expect(page.locator('.v3-translator .v3-panel-heading,#v3-translator-provider,#v3-translator-settings')).toHaveCount(0);
     const action=page.locator('.v3-translator-toolbar > .v3-translator-project-controls #v3-translator-primary');
     await expect(action).toBeVisible();
-    for(const width of [1440,360,320]) {
+    for(const width of [1440,768,721,720,360,320]) {
         await page.setViewportSize({width,height:900});
         for(const theme of ['light','dark']) {
             await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
@@ -94,11 +94,21 @@ test('translator keeps its stable project action beside the status filter in des
                     const rect=id=>document.getElementById(id).getBoundingClientRect().toJSON();
                     return {filter:rect('v3-translator-filter'),start:rect('v3-translator-primary'),
                         toolbar:document.querySelector('.v3-translator-toolbar').getBoundingClientRect().toJSON(),
-                        width:document.documentElement.scrollWidth};
+                        width:document.documentElement.scrollWidth,compact:matchMedia('(max-width: 720px)').matches};
                 });
                 const detail=JSON.stringify({width,theme,language,geometry});
-                expect(geometry.start.left,detail).toBeGreaterThanOrEqual(geometry.filter.right);
-                expect(Math.abs(geometry.start.bottom-geometry.filter.bottom),detail).toBeLessThanOrEqual(1);
+                // A non-overlay scrollbar can put a 721px window below the CSS breakpoint.
+                if(width<=720 || (width===721 && geometry.compact)) {
+                    expect(geometry.start.top,detail).toBeGreaterThan(geometry.filter.bottom);
+                    for(const control of [geometry.filter,geometry.start]) {
+                        expect(Math.abs(control.left-geometry.toolbar.left),detail).toBeLessThanOrEqual(1);
+                        expect(Math.abs(control.right-geometry.toolbar.right),detail).toBeLessThanOrEqual(1);
+                        expect(control.height,detail).toBeGreaterThanOrEqual(width<=650?44:36);
+                    }
+                } else {
+                    expect(geometry.start.left,detail).toBeGreaterThanOrEqual(geometry.filter.right);
+                    expect(Math.abs(geometry.start.bottom-geometry.filter.bottom),detail).toBeLessThanOrEqual(1);
+                }
                 expect(geometry.start.top,detail).toBeGreaterThanOrEqual(geometry.toolbar.top);
                 expect(geometry.start.right,detail).toBeLessThanOrEqual(geometry.toolbar.right+1);
                 expect(geometry.start.height,detail).toBeGreaterThanOrEqual(width<=1024?44:38);

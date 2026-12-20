@@ -22,15 +22,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_current_recipe_has_native_text_complete_images_and_frozen_font_routes():
     folder = plugin_path(ROOT / "plugins", "profile_kanon")
-    manifest = json.loads((folder / "plugin.json").read_text())
+    manifest = json.loads((folder / "plugin.json").read_text(encoding="utf-8"))
     validate_manifest(manifest)
     (profile,) = read_profile_bundle(folder, manifest)
     assert manifest["version"] == profile.version == "1.2.0"
     assert profile.vndb_id == "v33" and profile.source_locales == ("en",)
-    value = json.loads((folder / "profiles.json").read_text())["profiles"][0]
+    value = json.loads((folder / "profiles.json").read_text(encoding="utf-8"))["profiles"][0]
     assert profile_to_dict(profile) == value
     Draft202012Validator(
-        json.loads((ROOT / "schemas/game-profile-v1.schema.json").read_text())
+        json.loads((ROOT / "schemas/game-profile-v1.schema.json").read_text(encoding="utf-8"))
     ).validate(value)
     physical = [
         f.name

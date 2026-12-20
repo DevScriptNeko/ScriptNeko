@@ -240,7 +240,8 @@ test('guest password, editor save, ZIP download, password rotation and revocatio
       allow: false
     });
     await guest.locator('#tgt-ta').fill('Guest draft after revoke');
-    await expect(guest.locator('#save-indicator')).toHaveText('Save failed');
+    await expect(guest.locator('#save-indicator')).toContainText('Save not confirmed. Your text is still in the editor. Project access denied');
+    await expect(guest.locator('#save-indicator').getByRole('button', {name: 'Retry'})).toBeEnabled();
     await expect(guest.locator('#tgt-ta')).toHaveValue('Guest draft after revoke');
     expect((await guest.request.get(origin + (await guest.evaluate(() => '/api/v1/projects/' + scriptNekoTestHTTP.config().PROJECT_ID + '/files')))).status()).toBe(401);
     expect((await guest.request.get(origin + (await guest.evaluate(() => '/api/v1/projects/' + scriptNekoTestHTTP.config().PROJECT_ID + '/exports/edited')))).status()).toBe(401);
@@ -313,7 +314,7 @@ test('a revoked guest download reports denial instead of an empty project', asyn
       allow_guest: false
     });
     await chooseEditorExport(guest);
-    await expect(guest.locator('#ed-toast')).toContainText('Project downloads are disabled');
+    await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Project downloads are disabled');
   } finally {
     await context.close();
   }
@@ -344,12 +345,14 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
       times: 1
     });
     await chooseEditorExport(guest);
-    await expect(guest.locator('#ed-toast')).toContainText('Could not download');
+    await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
+    const failed = guest.waitForEvent('requestfailed', request => request.url().endsWith('/exports/edited'));
     await guest.route('**/api/v1/projects/*/exports/edited', r => r.abort(), {
       times: 1
     });
     await chooseEditorExport(guest);
-    await expect(guest.locator('#ed-toast')).toContainText('Could not download');
+    await failed;
+    await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
     await guest.route('**/api/v1/projects/*/exports/edited', async r => {
       requests++;
       held = true;

@@ -138,10 +138,19 @@ test('Task history table, filters and real change popovers fit desktop and mobil
                     expect(box.minHeight).toBe(44);
                 }
             }
-            const changes=page.locator('#tasks-activity-list>tr:has(.updated)');await changes.locator('summary').click();
-            const panel=await changes.locator('.v3-task-history-change-panel').boundingBox();expect(panel.x).toBeGreaterThanOrEqual(0);expect(panel.x+panel.width).toBeLessThanOrEqual(width+1);
-            await changes.locator('summary').press('Escape');await page.locator('#tasks-activity-dates>summary').click();
-            const dates=await page.locator('.v3-task-history-date-panel').boundingBox();expect(dates.x).toBeGreaterThanOrEqual(0);expect(dates.x+dates.width).toBeLessThanOrEqual(width+1);
+            // Scrolling outside an open popover dismisses it. Bring each
+            // trigger into view before clicking and measuring the visible panel.
+            async function checkPopover(trigger,panel){
+                await trigger.scrollIntoViewIfNeeded();
+                await trigger.click();
+                await expect(panel).toBeVisible();
+                const box=await panel.boundingBox();
+                expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width+1);
+            }
+            const changes=page.locator('#tasks-activity-list>tr:has(.updated)');
+            await checkPopover(changes.locator('summary'),changes.locator('.v3-task-history-change-panel'));
+            await changes.locator('summary').press('Escape');
+            await checkPopover(page.locator('#tasks-activity-dates>summary'),page.locator('.v3-task-history-date-panel'));
             await page.locator('#tasks-activity-from').press('Escape');await page.screenshot({path:info.outputPath('task-history-'+width+'-'+theme+'.png'),fullPage:true,animations:'disabled'});
         }
         for(const language of ['pl','ko','en']){

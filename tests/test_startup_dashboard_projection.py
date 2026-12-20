@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -47,6 +48,11 @@ class StartupDashboardProjectionTests(unittest.TestCase):
             runtime.start()
             runtime.start()
             self.assertEqual(app.test_client().get('/login').status_code, 200)
+            # Login is immediate, but health requires the supervisor's first successful cycle.
+            deadline = time.monotonic() + 5
+            while runtime.supervisor_success is None and time.monotonic() < deadline:
+                time.sleep(.02)
+            self.assertEqual(runtime.supervisor_failures, 0)
             self.assertEqual(app.test_client().get('/healthz').status_code, 200)
         self.assertEqual(runtime.dashboard_files.states, {})
 

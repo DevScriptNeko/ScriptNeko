@@ -112,7 +112,7 @@ for (const receipt of ['valid', 'lost', 'forged']) test(`task create ${receipt} 
     release();
     if (receipt !== 'valid') {
       await expect(createButton(page)).toBeEnabled();
-      await expect(page.locator('#ed-toast')).toContainText(receipt === 'lost' ? 'Could not reach the server' : 'Task acknowledgement is invalid');
+      await expect(page.locator('#ed-toast.show.err:visible')).toHaveText(receipt === 'lost' ? 'Disconnected from the server.' : 'Task acknowledgement is invalid. Keep the draft and retry the same command.');
       await expect(page.locator('#tasks-new-view')).toBeVisible();
       expect(bodies).toHaveLength(1);
       await createButton(page).click();
@@ -218,7 +218,7 @@ for (const lost of [false, true]) test(`task reply ${lost ? 'lost' : 'valid'} re
     release();
     await expect(replyButton(page)).toBeEnabled();
     if (lost) {
-      await expect(page.locator('#ed-toast')).toContainText('Could not reach the server');
+      await expect(page.locator('#ed-toast.show.err:visible')).toHaveText('Disconnected from the server.');
       await expect(page.locator('#tasks-comment-input')).toHaveValue('Original reply');
       await replyButton(page).click();
       await expect(page.locator('#tasks-comment-input')).toHaveValue('');
@@ -317,7 +317,7 @@ for (const kind of ['status', 'delete']) for (const lost of [false, true]) test(
     if (kind === 'status') await expect(page.locator('#tasks-detail-status')).toHaveValue('in_progress');
     release();
     if (lost) {
-      await expect(page.locator('#ed-toast')).toContainText('Could not reach the server');
+      await expect(page.locator('#ed-toast.show.err:visible')).toHaveText('Disconnected from the server.');
       expect(bodies).toHaveLength(1);
       await action();
       if (kind === 'delete') await expect(page.locator('#tasks-detail-view')).toBeHidden();else await expect.poll(() => bodies.length).toBe(2);

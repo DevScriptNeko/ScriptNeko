@@ -108,7 +108,10 @@ for (const action of ['message', 'create', 'patch', 'delete']) test(`K06d chat $
   await handleDialogs(page, dialog => dialog.accept());
   const submit = page.locator(action === 'message' ? '.sn-chat-window[data-active="true"] .chatw-send' : action === 'create' ? '[onclick="ScriptNekoEditor.actions.submitNewGroup()"]' : action === 'patch' ? '[onclick="ScriptNekoEditor.actions.saveManageGroup()"]' : '#managegroup-delete-btn');
   await submit.click();
-  await expect(page.locator('#ed-toast')).toContainText('Keep this tab open');
+  const warning = page.locator(action === 'message'
+    ? '.sn-chat-window[data-active="true"] .sn-chat-send-error[role="alert"]' : '#ed-toast');
+  await expect(warning).toBeVisible();
+  await expect(warning).toContainText('Keep this tab open');
   expect(commands).toHaveLength(0);
   const retained = await page.evaluate(() => Object.values(window.chatStorageAttempts.at(-1).records)[0]);
   await page.evaluate(() => {
@@ -174,7 +177,9 @@ for (const defect of ['json', 'owner', 'version', 'nested']) test(`K06d chat ${d
   await expect(page.locator('.sn-chat-window[data-active="true"] .chatw-send')).toBeEnabled();
   await page.locator('.sn-chat-window[data-active="true"] textarea').fill('New message');
   await page.locator('.sn-chat-window[data-active="true"] .chatw-send').click();
-  await expect(page.locator('#ed-toast')).toContainText('Keep this tab open');
+  const activeChat = page.locator('.sn-chat-window[data-active="true"]');
+  await expect(activeChat.locator('.sn-chat-send-error[role="alert"]:visible')).toContainText('Keep this tab open');
+  await expect(activeChat.locator('textarea')).toHaveValue('New message');
   expect(commands).toHaveLength(0);
   expect(await page.evaluate(key => sessionStorage.getItem(key), evidence.key)).toBe(evidence.raw);
 });
@@ -307,7 +312,8 @@ test('K06d chat lost ACK and auth denial retain the exact intent for receipt rec
   }, id);
   await expect(page.locator('.sn-chat-window[data-active="true"] .chatw-send')).toBeEnabled();
   await page.locator('.sn-chat-window[data-active="true"] .chatw-send').click();
-  await expect(page.locator('#ed-toast')).toContainText('Fixture chat access denied');
+  await expect(page.locator('.sn-chat-window[data-active="true"] .sn-chat-send-error[role="alert"]:visible'))
+    .toContainText('Fixture chat access denied');
   await expect(page.locator('.sn-chat-window[data-active="true"] .chatw-send')).toHaveAttribute('title', /Retry|Ponów/);
   await expect(page.locator('.sn-chat-window[data-active="true"] textarea')).toHaveJSProperty('readOnly', true);
   await page.locator('.sn-chat-window[data-active="true"] .chatw-send').click();
@@ -650,7 +656,11 @@ test('AI and entry details discard late responses; file failure and empty file a
   const file = await page.evaluate(async () => await scriptNekoTestHTTP.file());
   await page.route('**/documents/*/entries?*', route => route.abort());
   await page.evaluate(file => ScriptNekoEditor.actions.openFile(file.file_key), file);
-  await expect(page.locator('#placeholder-area')).toContainText('Could not reach');
+  const placeholder = page.locator('#placeholder-area');
+  await expect(placeholder.locator('strong')).toHaveText(file.file_key);
+  await expect(placeholder).toContainText('Could not load this file.');
+  const retry = placeholder.getByRole('button', {name: 'Retry', exact: true});
+  await expect(retry).toBeEnabled();
   await expect(page.locator('#dialogue-view')).toBeHidden();
   await page.unroute('**/documents/*/entries?*');
   await page.route('**/documents/*/entries?*', route => route.fulfill({
@@ -663,7 +673,7 @@ test('AI and entry details discard late responses; file failure and empty file a
       next_offset: null
     }
   }));
-  await page.evaluate(file => ScriptNekoEditor.actions.openFile(file.file_key), file);
+  await retry.click();
   await expect(page.locator('#placeholder-area')).toContainText('No entries found');
   await page.unroute('**/documents/*/entries?*');
   await page.evaluate(file => ScriptNekoEditor.actions.openFile(file.file_key), file);
@@ -690,6 +700,7 @@ test('translation backdrop keeps text geometry and scrolling at mobile widths', 
       const a = getComputedStyle(ta),
         b = getComputedStyle(bd);
       return {
+        position: ta.scrollTop,
         scroll: Math.abs(ta.scrollTop - bd.scrollTop),
         font: a.fontSize === b.fontSize,
         line: a.lineHeight === b.lineHeight,
@@ -697,8 +708,12 @@ test('translation backdrop keeps text geometry and scrolling at mobile widths', 
         width: Math.abs(ta.getBoundingClientRect().width - bd.getBoundingClientRect().width)
       };
     });
-    expect(geometry).toEqual({
-      scroll: 0,
+    // Firefox can quantize textarea and backdrop scroll offsets differently.
+    // They must agree to within half a CSS pixel.
+    const {position, scroll, ...dimensions} = geometry;
+    expect(position).toBeGreaterThan(0);
+    expect(scroll).toBeLessThan(0.5);
+    expect(dimensions).toEqual({
       font: true,
       line: true,
       spacing: true,
@@ -829,7 +844,11 @@ test('overlay editing: standalone offline draft survives closing and reopening w
     await popup.locator('#ov-tgt').press('Control+Enter');
     await expect(popup.locator('#ov-tgt')).toHaveAttribute('data-dirty', '0');
     await expect(page.locator('#tgt-ta')).toHaveValue(parent);
-    await test.step('close the acknowledged popup', () => popup.close());
+    await test.step('close the acknowledged popup', async () => {
+      const closed = popup.waitForEvent('close');
+      await popup.locator('#ov-close').click();
+      await closed;
+    });
     popup = await test.step('open after acknowledged close', () => open());
     await expect(popup.locator('#ov-tgt')).toHaveValue(draft);
     expect((await draftRecords(popup))[entryId]).toBeUndefined();

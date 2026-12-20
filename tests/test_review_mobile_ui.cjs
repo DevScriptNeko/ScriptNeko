@@ -59,6 +59,10 @@ for (const translator of [false, true]) test(`review layout keeps long filenames
   await expect(page.locator('#review-filename')).toHaveText(key);
   await expect(input).toHaveAccessibleName(/Translation.*long-key-/);
   await expect(close).toHaveAccessibleName('Close');
+  // The header can already fit while the opening animation still moves the modal.
+  await modal.evaluate(async el => {
+    await Promise.all(el.getAnimations().map(animation => animation.finished));
+  });
   for (const theme of ['light', 'dark']) for (const [width, height] of [[320, 844], [390, 360], [844, 390], [1280, 900]]) {
     await page.setViewportSize({
       width,

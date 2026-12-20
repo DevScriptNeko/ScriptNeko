@@ -14,22 +14,20 @@ async function admin(page) {
   await page.evaluate(() => scriptNekoTestDOM.ready());
 }
 async function member(page, info) {
-  await admin(page);
+  // Keep the admin editor's pending responses out of the member's login session.
   const username = 'form-' + info.workerIndex + '-' + Date.now();
-  await page.evaluate(({
-    username,
-    password
-  }) => scriptNekoApi.request('/api/v1/users', {
-    json: {
-      username,
-      password,
-      role: 'translator'
-    }
-  }), {
-    username,
-    password
-  });
-  await page.context().clearCookies();
+  const context = await page.context().browser().newContext();
+  try {
+    await require('./editor_ui_public.cjs').installPublic(context);
+    const owner = await context.newPage();
+    await admin(owner);
+    await owner.evaluate(({username, password}) => scriptNekoApi.request('/api/v1/users', {
+      json: {username, password, role: 'translator'}
+    }), {username, password});
+  } finally {
+    await context.close();
+  }
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await page.setViewportSize({
     width: 320,
     height: 640

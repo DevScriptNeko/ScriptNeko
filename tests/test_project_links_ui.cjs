@@ -71,7 +71,10 @@ test('link management opens editing without login and revokes an already open gu
         await expect.poll(()=>guest.evaluate(async()=>{const entry=await scriptNekoTestHTTP.current();return entry?.target_text;})).toBe('Link visitor translation');
         await page.locator('#project-link-revoke').click();await expect(page.locator('#project-link-status')).toContainText(/odwołany|wyłączony/);
         expect((await guest.request.get(origin+base+'/files')).status()).toBe(401);
-        await guest.locator('#tgt-ta').fill('Blocked after revoke');await expect(guest.locator('#save-indicator')).toHaveText(/failed|niepowodzenie|Nie udało/i);
+        await guest.locator('#tgt-ta').fill('Blocked after revoke');
+        await expect(guest.locator('#save-indicator')).toContainText('Save not confirmed. Your text is still in the editor. Project access denied');
+        await expect(guest.locator('#save-indicator').getByRole('button', {name: 'Retry'})).toBeEnabled();
+        await expect(guest.locator('#tgt-ta')).toHaveValue('Blocked after revoke');
         await guest.goto(shared);await expect(guest.locator('#error-msg')).toContainText(/link/i);expect(new URL(guest.url()).hash).toBe('');
         await expect(page.locator('#project-link-value')).toHaveValue('');
     } finally {await context.close();await fresh.close();}

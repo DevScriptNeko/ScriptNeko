@@ -105,6 +105,9 @@ mediaLifecycleTest('drawing text survives 20 persisted transitions with one font
         await transition(page,'pagehide');expect(await page.evaluate(()=>mediaResourceEvidence())).toEqual({font:0,urls:0});
         await transition(page,'pageshow');expect(await page.evaluate(()=>mediaResourceEvidence())).toEqual({font:1,urls:0});
         await expect(page.locator('.draw-text-input')).toHaveValue('Keep this caption');
+        // Complete the polling handshake before suspending again so pagehide can close its transport.
+        await expect.poll(() => page.evaluate(() => scriptNekoTransportProbe.join()?.subscription_id),
+            {intervals: [100, 200]}).toMatch(/^[a-f0-9]{32}$/);
     }
     await page.locator('[onclick="ScriptNekoEditor.actions.saveDrawing()"]').click();await expect(page.locator('#draw-modal')).toBeHidden();
     expect(await page.evaluate(()=>mediaResourceEvidence())).toEqual({font:0,urls:0});

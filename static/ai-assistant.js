@@ -194,7 +194,7 @@
                 }
                 return;
             }
-            if(navigationIssue==='navigationUnsaved'){status.textContent=t('native.unsavedDraft');return;}
+            if(navigationIssue==='navigationUnsaved'){status.textContent=t('moduleAccess.unsaved');return;}
             status.textContent=navigationIssue==='navigationUnavailable'?t('editor.notificationTargetUnavailable'):'';
         }
         function controls(){

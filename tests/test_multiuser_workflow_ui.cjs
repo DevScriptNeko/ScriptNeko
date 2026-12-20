@@ -239,6 +239,15 @@ test('five real accounts work from GUI project creation and import through confl
       expect(loaded.status()).toBe(200);
       await loaded.finished();
     }
+    // Jump directly to distant entries using the public editor navigation.
+    // Sending 19 synchronous Next clicks can overflow one polling payload and
+    // disconnect the client just before the concurrent edits.
+    async function jumpToEntry(editor,index){
+      const entry=await editor.evaluate(async index=>(await scriptNekoTestHTTP.entries())[index],index);
+      expect(await editor.evaluate(row=>ScriptNekoEditor.actions.navigateToEntry(row.file_key,row.id),entry)).toBe(true);
+      await expect(editor.locator('#meta-key')).toHaveText(entry.unit_id);
+      await expect(editor.locator('#dlg-counter')).toHaveText((index+1)+' / 20');
+    }
     for(let i=0;i<5;i++){
       // Six simultaneous long-poll clients can exhaust one WebKit network
       // process. Keep all clients live and divide them across two devices.
@@ -253,7 +262,8 @@ test('five real accounts work from GUI project creation and import through confl
       await editor.evaluate(()=>scriptNekoTestDOM.ready());await chooseFile(editor,'chapter-a.json');
       expect((await(await editor.request.get(origin+'/api/v1/session')).json()).user.id).toBe(accounts[i].id);
       for(let j=0;j<4;j++){
-        await editor.evaluate(index=>scriptNekoTestDOM.selectIndex(index),i*4+j);
+        if(j===0&&i>0)await jumpToEntry(editor,i*4);
+        else await selectSavedDialogue(editor,i*4+j);
         await save(editor,`Użytkownik ${i}: tłumaczenie ${j} 🐱`);
       }
       await editor.evaluate(()=>ScriptNekoEditor.actions.switchV2Tab('comments'));
@@ -317,7 +327,7 @@ test('five real accounts work from GUI project creation and import through confl
     const competitors=editors.slice(0,3),results=[];let waiting=0,release;
     const barrier=new Promise(resolve=>release=resolve);
     for(const [index,editor] of competitors.entries()){
-      await chooseFile(editor,'chapter-b.json');await editor.evaluate(()=>scriptNekoTestDOM.selectIndex(19));
+      await chooseFile(editor,'chapter-b.json');await jumpToEntry(editor,19);
       await editor.route('**/documents/*/entries/*',async route=>{
         if(route.request().method()!=='PATCH')return route.fallback();
         const body=route.request().postDataJSON();if(++waiting===3)release();await barrier;
@@ -328,8 +338,19 @@ test('five real accounts work from GUI project creation and import through confl
     await expect.poll(()=>results.length,{timeout:15000}).toBe(3);
     expect(results.map(r=>r.status).sort()).toEqual([200,409,409]);
     const losers=results.filter(r=>r.status===409).map(r=>r.index),retained=losers[0],discarded=losers[1];
+    // route.fetch() completes before the clients consume their 409 responses.
+    for(const index of losers)await expect(competitors[index].locator('#edit-conflict-dialog')).toBeVisible();
+    const retry=competitors[retained].waitForResponse(r=>/\/entries\/\d+$/.test(r.url())&&
+      r.request().method()==='PATCH'&&r.request().postDataJSON().changes.target_text==='Concurrent human draft '+retained);
     await competitors[retained].locator('#edit-conflict-dialog').getByRole('button',{name:'Keep my text and retry the save',exact:true}).click();
+    const saved=await retry;
+    expect(saved.status()).toBe(200);
     await expect(competitors[retained].locator('#tgt-ta')).not.toHaveClass(/dirty/);
+    // The other client receives the new revision asynchronously. A clean local
+    // input does not establish that the remote conflict is ready for review.
+    const entryId=saved.url().split('/').pop();
+    await expect.poll(()=>competitors[discarded].evaluate(id=>scriptNekoTestStorage.editor().records[id]?.remote?.target_text,entryId),{timeout:15000})
+      .toBe('Concurrent human draft '+retained);
     const dialog=competitors[discarded].locator('#edit-conflict-dialog');
     const load=dialog.getByRole('button',{name:'Load server version',exact:true});
     await load.click();
@@ -340,7 +361,7 @@ test('five real accounts work from GUI project creation and import through confl
     await expect(dialog).toHaveCount(0);
     await expect(competitors[discarded].locator('#tgt-ta')).toHaveValue('Concurrent human draft '+retained);
     mark('Three concurrent GUI drafts: CAS 200/409/409, explicit retain and explicit discard, two history writes');
-    await chooseFile(page,'chapter-b.json');await page.evaluate(()=>scriptNekoTestDOM.selectIndex(19));
+    await chooseFile(page,'chapter-b.json');await jumpToEntry(page,19);
     await page.locator('#lock-btn').click();await page.locator('#lock-note-input').fill('Checked through the GUI');
     const lockedAck=page.waitForResponse(r=>/\/entries\/\d+$/.test(r.url())&&r.request().method()==='PATCH'&&r.request().postDataJSON().changes.is_locked===true);
     await page.locator('[onclick="ScriptNekoEditor.actions.confirmLock()"] ').click();
@@ -376,7 +397,8 @@ test('five real accounts work from GUI project creation and import through confl
       const editor=editors[i];
       const tools=editor.locator('#mobile-tools-toggle');
       if(await tools.isVisible()&&await tools.getAttribute('aria-expanded')!=='true')await tools.click();
-      await editor.locator('[onclick="ScriptNekoEditor.actions.toggleUserMenu()"] ').click();
+      await editor.locator('#user-avatar-btn').click();
+      await expect(editor.locator('#user-dropdown')).toBeVisible();
       await editor.locator('[data-session-command=logout] button').click();await expect(editor).toHaveURL(/\/login/);
       await login(editor,accounts[i].username,password,'/editor/'+folder+'/');
       expect((await(await editor.request.get(origin+'/api/v1/session')).json()).user.id).toBe(accounts[i].id);

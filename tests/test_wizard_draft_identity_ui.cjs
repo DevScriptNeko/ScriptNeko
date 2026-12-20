@@ -38,7 +38,10 @@ async function setup(page,kind,{different=false,bound=false}={}){
         const draft={...ScriptNekoWizardDrafts.empty(),name:'test',folder:project.folder,stage:'files'};
         if(bound){
             const configuration=await scriptNekoApi.request('/api/v1/projects/'+project.id+'/configuration');
-            Object.assign(draft,{projectId:project.id,wizFolder:project.folder,stage:'formats',files:['dialogue.json'],configurationRevision:configuration.revision});
+            // resolveWizardProject saves the configuration baseline together with its revision.
+            Object.assign(draft,{projectId:project.id,wizFolder:project.folder,stage:'formats',files:['dialogue.json'],
+                configurationRevision:configuration.revision,
+                enrichmentBaseline:{characters:configuration.characters,glossary:configuration.glossary,storyContext:configuration.story_context}});
         }else if(kind==='native')draft.pluginDrafts={game_assets:{data:native,suggestions:{}}};
         else Object.assign(draft,{uploadId:operation,uploadIntent:{name:'test',folder:project.folder,sha256:'b'.repeat(64),source_locale:'en',target_locale:'pl',import_kinds:['dialogue','image']}});
         await store.write(draft);
@@ -101,7 +104,8 @@ test('an acknowledged canonical project ID keeps the existing one-card draft beh
     const cards=page.locator('#projects-container .draft-section');await expect(cards).toHaveCount(1);
     await cards.locator('[data-project-action="resume-draft"]').click();
     await expect(page.locator('#new-project-wizard')).toHaveClass(/active/);
+    await expect(page.locator('#new-project-wizard')).toHaveAttribute('aria-busy','false');
     await expect(page.locator('#np-step-2')).toBeVisible();
-    expect((await page.evaluate(()=>createWizardDraftStore().read())).projectId).toBe(project.id);
+    expect(await page.evaluate(()=>createWizardDraftStore().read())).toMatchObject({projectId:project.id,stage:'formats'});
     expect(dialogs).toEqual([]);expect(resumeCommands).toEqual([]);expect(errors).toEqual([]);
 });
