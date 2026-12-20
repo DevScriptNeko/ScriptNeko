@@ -187,7 +187,7 @@ async function openBatchTechnical(page,id) {
 }
 
 test('translator owns project start and pause receipts across lost ACK, reload and resume; other project stays queued',async({page},testInfo)=>{
-    await page.setViewportSize({width:360,height:800});await login(page);
+    await page.setViewportSize({width:360,height:800});await withOverlayPreparation(page,()=>login(page));
     let selected,other;
     try {
         selected=await importProject(page,'Translator selected');await finalize(page,selected);
@@ -197,7 +197,7 @@ test('translator owns project start and pause receipts across lost ACK, reload a
             for(let step=0;step<5;step++) {const receipt=await scriptNekoApi.request('/api/v1/job-queue/start',{json:command});if(receipt.state!=='pending')return receipt;}
             throw new Error('Synthetic single-file manifest did not finish');
         },other.id);
-        await openProject(page,selected);
+        await withOverlayPreparation(page,()=>openProject(page,selected));
         let startBody=null;
         await page.route('**/api/v1/job-queue/start',async route=>{
             startBody=route.request().postDataJSON();expect(startBody.project_id).toBe(selected.id);
@@ -206,7 +206,8 @@ test('translator owns project start and pause receipts across lost ACK, reload a
         await clickProjectControl(page);
         await expect(page.locator('#v3-translator-pending')).toContainText('project and identity remain fixed');
         expect(await job(page,selected.id)).toBeNull();expect((await job(page,other.id)).state).toBe('queued');
-        await page.reload();await expect(page.locator('#v3-translator-primary')).toHaveText('Continue confirmed scope');
+        await settledTranslationReads(page);
+        await withOverlayPreparation(page,()=>page.reload());await expect(page.locator('#v3-translator-primary')).toHaveText('Continue confirmed scope');
         await page.route('**/api/v1/job-queue/start',async route=>{expect(route.request().postDataJSON()).toEqual(startBody);await route.continue();},{times:1});
         await clickProjectControl(page);await expect.poll(async()=>(await job(page,selected.id))?.state).toBe('queued');
         let pauseBody=null;
@@ -218,9 +219,13 @@ test('translator owns project start and pause receipts across lost ACK, reload a
         await expect(page.locator('#v3-translator-pending')).toContainText('pause response was not confirmed');
         expect((await job(page,selected.id)).state).toBe('paused');expect((await metadata(page,selected.id)).status).toBe('active');
         expect((await job(page,other.id)).state).toBe('queued');
-        await page.reload();await expect(page.locator('#v3-translator-primary')).toHaveText('Confirm pending pause');
+        await settledTranslationReads(page);
+        await withOverlayPreparation(page,()=>page.reload());await expect(page.locator('#v3-translator-primary')).toHaveText('Confirm pending pause');
         await page.route('**/api/v1/job-queue/pause',async route=>{expect(route.request().postDataJSON()).toEqual(pauseBody);await route.continue();},{times:1});
+        // The queue receipt can change the label before the project PATCH commits.
+        const paused=page.waitForResponse(r=>r.request().method()==='PATCH'&&r.url()===origin+'/api/v1/projects/'+selected.id+'/status');
         await clickProjectControl(page);await expect(page.locator('#v3-translator-primary')).toHaveText('Resume translation');
+        expect((await paused).status()).toBe(200);
         expect((await metadata(page,selected.id)).status).toBe('paused');
         const stopping=async route=>{const response=await route.fetch(),data=await response.json();for(const item of data.items){item.state='running';item.cancel_requested=true;}await route.fulfill({response,json:data});};
         await page.route('**/api/v1/jobs?**',stopping);await page.locator('#v3-translator-refresh').click();
@@ -530,9 +535,10 @@ test('translator table paginates real files and selected commands change only th
 });
 
 test('translator file command replays its frozen lost ACK after reload and a failed read; cancel and restart require actual confirmation',async({page})=>{
-    await login(page);let selected;
+    await withOverlayPreparation(page,()=>login(page));let selected;
     try{
-        selected=await importProject(page,'Per-file receipt');await finalize(page,selected);await openProject(page,selected);
+        selected=await importProject(page,'Per-file receipt');await finalize(page,selected);
+        await withOverlayPreparation(page,()=>openProject(page,selected));
         await translatorStartup(page);
         let original,receipt;
         await page.route('**/api/v1/projects/'+selected.id+'/translation-jobs',async route=>{original=route.request().postDataJSON();const response=await route.fetch();expect(response.status()).toBe(200);receipt=await response.json();await route.abort('connectionfailed');},{times:1});
@@ -541,7 +547,9 @@ test('translator file command replays its frozen lost ACK after reload and a fai
         await expect(page.locator('#v3-translator-pending')).toContainText('command response was not confirmed');
         await expect(page.locator('#v3-translator-primary')).toBeDisabled();expect((await fileJob(page,selected.id,'dialogue.json')).job.id).toBe(receipt.job.id);
         const outage=route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,error:'Synthetic catalogue outage'})});
-        await page.route('**/api/v1/projects/'+selected.id+'/files',outage);await page.reload();
+        await settledTranslationReads(page);
+        await page.route('**/api/v1/projects/'+selected.id+'/files',outage);
+        await withOverlayPreparation(page,()=>page.reload());
         await expect(page.locator('#v3-translator-status')).toContainText('Could not refresh');
         await page.evaluate(()=>scriptNekoTestDOM.ready());
         await translationReady(page);await settledTranslationReads(page);
@@ -569,6 +577,7 @@ test('translator file command replays its frozen lost ACK after reload and a fai
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).toBe(receipt.job.id);
         await confirmCommand('reset',true);await expect(row.locator('[data-state]')).toHaveText('Queued');
         expect((await fileJob(page,selected.id,'dialogue.json')).job.id).not.toBe(receipt.job.id);
+        await settledTranslationReads(page);
     }finally{await cleanup(page,[selected]);}
 });
 
