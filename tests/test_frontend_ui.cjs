@@ -794,7 +794,9 @@ async function overlayEditing(page, { live = false } = {}) {
     await expect(popup.locator('#ov-counter')).toHaveText('1 / 2');
     await popup.locator('#ov-gear').click();
     await popup.locator('#ov-set-frameless').check();
-    await popup.locator('#ov-gear').click();
+    await popup.locator('#ov-settings-close').click();
+    await expect(popup.locator('#ov-gear')).toHaveAttribute('aria-expanded', 'false');
+    await expect(popup.locator('#ov-settings')).toBeHidden();
     if (live) {
       // A rendered entry does not imply that entry_updated is subscribed yet.
       for (const windowPage of [page, popup]) {
@@ -863,8 +865,15 @@ test('overlay editing: standalone offline draft survives closing and reopening w
       }
     }), entryId);
     await page.context().unroute('**/api/v1/projects/*/documents/*/entries/*');
-    await popup.locator('#ov-tgt').press('Control+Enter');
-    await expect(popup.locator('#ov-tgt')).toHaveAttribute('data-dirty', '0');
+    await popup.bringToFront();
+    const target = popup.locator('#ov-tgt');
+    await target.focus();
+    await expect(target).toBeFocused();
+    const saved = popup.waitForResponse(response => response.request().method() === 'PATCH'
+      && new URL(response.url()).pathname.endsWith('/entries/' + entryId));
+    await target.press('Control+Enter');
+    expect((await saved).status()).toBe(200);
+    await expect(target).toHaveAttribute('data-dirty', '0');
     await expect(page.locator('#tgt-ta')).toHaveValue(parent);
     await test.step('close the acknowledged popup', async () => {
       const closed = popup.waitForEvent('close');
