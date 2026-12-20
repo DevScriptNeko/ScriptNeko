@@ -57,6 +57,13 @@ async function setup(page,kind,{different=false,bound=false}={}){
     await page.reload();
     const scans=[];
     page.on('request',request=>{
+        // An Engine.IO polling client may still be connecting after reload.
+        // Exclude only the Socket.IO CONNECT packet, never event payloads
+        // or a command to an import endpoint.
+        const url=new URL(request.url());
+        if(request.method()==='POST' && url.origin===origin && url.pathname==='/socket.io/'
+            && url.searchParams.get('transport')==='polling' && url.searchParams.get('EIO')==='4'
+            && request.postData()==='40')return;
         // The unbound Files screen may inspect the disposable local library.
         // Verify this read separately from commands that would restart an import.
         if(kind==='sources' && !bound && request.method()==='POST'

@@ -338,6 +338,9 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     await login(guest);
     await editorEntered(guest);
     await guest.evaluate(() => scriptNekoTestDOM.ready());
+    // Keep the guest download in the foreground even when the previous
+    // policy update activated the administrator tab.
+    await guest.bringToFront();
     await guest.route('**/api/v1/projects/*/exports/edited', r => r.fulfill({
       contentType: 'text/html',
       body: '<html>Sign in</html>'
@@ -346,7 +349,9 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     });
     await chooseEditorExport(guest);
     await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
-    const failed = guest.waitForEvent('requestfailed', request => request.url().endsWith('/exports/edited'));
+    const failed = guest.waitForEvent('requestfailed', {
+      predicate: request => request.url().endsWith('/exports/edited'), timeout: 15000
+    });
     await guest.route('**/api/v1/projects/*/exports/edited', r => r.abort(), {
       times: 1
     });
@@ -355,9 +360,11 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
     await guest.route('**/api/v1/projects/*/exports/edited', async r => {
       requests++;
+      const response = await r.fetch();
+      expect(response.status()).toBe(200);
       held = true;
       await new Promise(resolve => release = resolve);
-      await r.continue();
+      await r.fulfill({response});
     });
     await guest.evaluate(() => {
       window.downloadTest = ScriptNekoEditor.actions.downloadEditorFiles();
@@ -367,13 +374,16 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     await guest.evaluate(() => ScriptNekoEditor.actions.downloadEditorFiles());
     expect(requests).toBe(1);
     await expect(guest.locator('#download-files-btn')).toBeDisabled();
-    const download = guest.waitForEvent('download');
+    const download = guest.waitForEvent('download', {timeout: 15000});
     release();
     const saved = await download;
     const bytes = await fs.readFile(await saved.path());
     expect(bytes.subarray(0, 2).toString()).toBe('PK');
     await guest.evaluate(() => window.downloadTest);
     await expect(guest.locator('#download-files-btn')).toBeEnabled();
+    expect(requests).toBe(1);
+    // Finish the download on the guest page before disposing its context.
+    await guest.close();
   } finally {
     release?.();
     await context.close();

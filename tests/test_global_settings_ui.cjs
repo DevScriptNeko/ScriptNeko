@@ -109,7 +109,12 @@ for (const path of ['/', '/translator/Fixture/']) test(`settings ${path} preserv
   }
   if (path === '/') {
     const toggle = page.locator('#settings-modal .v3-menu-toggle');
+    // Linux WebKit excludes the classic scrollbar from CSS media widths.
+    // Measure it with the drawer closed, since opening it locks body scrolling.
     await page.setViewportSize({width: 900, height: 844});
+    const gutter = await page.evaluate(() => matchMedia('(width: 900px)').matches
+      ? 0 : innerWidth - document.documentElement.clientWidth);
+    await expect.poll(() => page.evaluate(() => matchMedia('(max-width: 900px)').matches)).toBe(true);
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.v3-nav')).toBeVisible();
@@ -117,8 +122,9 @@ for (const path of ['/', '/translator/Fixture/']) test(`settings ${path} preserv
     await page.locator('#v3-sidebar').evaluate(async el => {
       await Promise.allSettled(el.getAnimations().map(animation => animation.finished));
     });
-    await page.setViewportSize({width: 901, height: 844});
-    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(901);
+    await expect.poll(() => page.evaluate(() => matchMedia('(width: 900px)').matches)).toBe(true);
+    await page.setViewportSize({width: 901 + gutter, height: 844});
+    await expect.poll(() => page.evaluate(() => matchMedia('(width: 901px)').matches)).toBe(true);
     await expect(toggle).toBeHidden();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('.v3-nav')).toBeVisible();

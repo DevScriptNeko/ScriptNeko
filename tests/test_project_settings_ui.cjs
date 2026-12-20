@@ -663,6 +663,9 @@ for (const destination of ['search','other-project']) test(`settings keyboard: d
     await page.route('**/api/v1/dashboard',async route=>{
       const response=await route.fetch();held=true;await gate;await route.fulfill({response});
     },{times:1});
+    // Start the refresh after installing the interceptor. The regular polling
+    // period is itself five seconds, as long as the default assertion timeout.
+    await page.evaluate(()=>{void fetchStatusSnapshot();});
     await expect.poll(()=>held).toBe(true);
     const next=destination==='search'?page.locator('#project-search'):projectButton(page,'SettingsB');
     await next.focus();
