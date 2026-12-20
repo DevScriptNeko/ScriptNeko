@@ -53,6 +53,7 @@ test('file action menu stays square, centered and keyboard operable in light/dar
     await login(page);const project=await importProject(page,'Menu layout regression');
     try{
         await finalize(page,project);await openProject(page,project);
+        await translationReady(page);await settledTranslationReads(page);
         for(const theme of ['light','dark'])for(const width of [1440,1280,390,320]){
             await page.setViewportSize({width,height:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
             const row=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"]'),trigger=row.locator('.v3-translator-more>summary'),icon=trigger.locator('svg');
@@ -62,9 +63,11 @@ test('file action menu stays square, centered and keyboard operable in light/dar
             expect(buttonBox.x+buttonBox.width).toBeLessThanOrEqual(cell.x+cell.width+.1);
             expect(Math.abs(buttonBox.x+buttonBox.width/2-iconBox.x-iconBox.width/2)).toBeLessThan(1);
             expect(Math.abs(buttonBox.y+buttonBox.height/2-iconBox.y-iconBox.height/2)).toBeLessThan(1);
-            await trigger.focus();await page.keyboard.press('Space');await expect(row.locator('.v3-translator-more')).toHaveAttribute('open','');
+            await trigger.press('Space');await expect(row.locator('.v3-translator-more')).toHaveAttribute('open','');
             await expect(row.locator('.v3-translator-more-menu')).toBeVisible();
             await trigger.press('Space');await expect(row.locator('.v3-translator-more')).not.toHaveAttribute('open','');
+            // Let the popover finish closing before the next viewport change.
+            await expect(row.locator('.v3-translator-more-menu')).toBeHidden();
             await page.screenshot({path:info.outputPath('file-menu-'+theme+'-'+width+'.png')});
         }
     }finally{await cleanup(page,[project]);}

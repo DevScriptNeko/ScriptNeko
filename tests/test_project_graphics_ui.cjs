@@ -492,7 +492,17 @@ test('graphics saved and cleared status messages never resize normal or fullscre
   for(const [key,status]of [['1','not_started'],['2','todo'],['3','in_progress'],['4','in_review'],['5','approved']]){
    await target.focus();await page.keyboard.press(key);if(status==='approved'){await expect(page.locator('.sn-confirm-dialog')).toBeVisible();await page.locator('.sn-confirm-dialog button').last().click();}
    await expect(page.locator('#graphics-detail-status')).toHaveValue(status);await expect(page.locator('#graphics-workspace-content')).toHaveAttribute('aria-busy','false');
-   await expect(message).toContainText(/saved|zapis/i);await previewFrames(page,3);
+   await expect(message).toContainText(/saved|zapis/i);
+   if(status==='todo'){
+    // A real-time echo can arrive after the write has finished. The refresh
+    // must not erase the confirmation in either preview.
+    const detailRead=page.waitForResponse(r=>r.request().method()==='GET'&&new URL(r.url()).pathname===project.graphics+'/'+asset.id);
+    await page.evaluate(project_id=>window.dispatchEvent(new CustomEvent('graphics:changed',{detail:{project_id}})),project.project_id);
+    expect((await detailRead).status()).toBe(200);
+    await expect(page.locator('#graphics-workspace-content')).toHaveAttribute('aria-busy','false');
+    await expect(message).toContainText(/saved|zapis/i);
+   }
+   await previewFrames(page,3);
   }
   await expect(message).toHaveText('');await previewFrames(page,4);
   const samples=await page.evaluate(()=>{window.__graphicSaveMeasurement.running=false;return window.__graphicSaveMeasurement.samples;});
@@ -1179,9 +1189,29 @@ test('graphics review notes stay locked and preserve their draft during a curren
 for(const width of [1440,390])test('withdraw localized version preserves original and historical task images '+width,async({page})=>{
  await page.setViewportSize({width,height:width===390?844:900});const project=await setup(page);await upload(page,'delete-fixture.png');
  await expect(page.locator('#graphics-delete-version')).toBeHidden();await expect(page.locator('#graphics-upload-version')).toHaveCount(0);
- await page.locator('#graphics-inline-version-file').setInputFiles(file('localized-fixture.png'));await page.locator('#graphics-inline-version-submit').click();
- await expect(page.locator('.sn-graphics-version-row')).toHaveCount(2);await expect(page.locator('#graphics-delete-version')).toBeVisible();
+ // Trigger a second read while the post-upload detail request is in flight.
+ // The queued refresh must keep the new version selected, even if the
+ // previous selection was the original.
+ const before=(await request(page,project.graphics)).graphics[0];
+ const prefix=project.graphics+'/'+before.id;
+ await page.locator('#graphics-inline-version-file').setInputFiles(file('localized-fixture.png'));
+ await expect(page.locator('#graphics-workspace-content')).toHaveAttribute('aria-busy','false');
+ let refreshed=false;
+ await page.route('**'+prefix+'?**',async route=>{
+  const response=await route.fetch();
+  if(!refreshed && (await response.json()).graphic?.localization?.current_version_id){
+   refreshed=true;
+   await page.evaluate(project_id=>window.dispatchEvent(new CustomEvent('graphics:changed',{detail:{project_id}})),project.project_id);
+  }
+  await route.fulfill({response});
+ });
+ await page.locator('#graphics-inline-version-submit').click();
+ await expect(page.locator('.sn-graphics-version-row')).toHaveCount(2);
+ await expect(page.locator('#graphics-workspace-content')).toHaveAttribute('aria-busy','false');
+ expect(refreshed).toBe(true);
  const asset=(await request(page,project.graphics)).graphics[0],localized=asset.localization.current_version_id;
+ await expect(page.locator('#graphics-version-select')).toHaveValue(localized);
+ await expect(page.locator('#graphics-delete-version')).toBeVisible();
  await request(page,project.graphics+'/'+asset.id+'/tasks','POST',{operation_id:op(),version_id:localized,task:{title:'Pinned deleted version',category:'other',assign_everyone:true}});
  await page.locator('#graphics-delete-version').click();await expect(page.locator('.sn-confirm-dialog')).toBeVisible();
  await page.locator('.sn-confirm-dialog button').first().click();await expect(page.locator('.sn-graphics-version-row')).toHaveCount(2);

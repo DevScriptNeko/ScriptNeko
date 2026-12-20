@@ -201,13 +201,17 @@ test('catalogue failure publishes readiness once and a late successful retry can
     // interrupt its live task refresh when navigating to the deep link.
     const {errors,id,editor}=await install(page,{openEditor:false});
     const taskId=await createTask(fixturePages.get(page),id,'V3 delayed startup task');
-    let releaseFailure,releaseSuccess,releaseCancelled,requests=0,successes=0,cancelledReads=0,cancelledReplies=0,mode='failure';
+    let releaseFailure,releaseSuccess,releaseCancelled,requests=0,successes=0,cancelledReads=0,heldResponses=0,cancelledReplies=0,mode='failure';
     const failure=new Promise(resolve=>releaseFailure=resolve),success=new Promise(resolve=>releaseSuccess=resolve),cancelled=new Promise(resolve=>releaseCancelled=resolve);
     const pattern='**/api/v1/projects/'+id+'/files';
     const handler=async route=>{
         if(mode==='failure'){requests++;await failure;return route.fulfill({status:503,json:{success:false,code:'unavailable',error:'V3 synthetic catalogue unavailable'}});}
+        // Count requests at interception, even while the server is still
+        // preparing another response for the departing document.
+        const departing=mode==='cancelled';
+        if(departing)cancelledReads++;
         const response=await route.fetch();expect(response.status()).toBe(200);
-        if(mode==='cancelled'){cancelledReads++;await cancelled;await route.fulfill({response});cancelledReplies++;return;}
+        if(departing){heldResponses++;await cancelled;await route.fulfill({response});cancelledReplies++;return;}
         successes++;await success;await route.fulfill({response});
     };
     await page.route(pattern,handler);
@@ -226,10 +230,12 @@ test('catalogue failure publishes readiness once and a late successful retry can
         expect((await location(page)).query.keep).toBe('retry-latest');await ready(page);
         await page.goBack();await expect(page.locator('body')).toHaveAttribute('data-v3-tab','editor');await ready(page);expect(errors).toEqual([]);
         mode='cancelled';await page.goto(editor+'?keep=departing#tab=editor');
-        await expect.poll(()=>cancelledReads).toBeGreaterThan(0);
+        await expect.poll(()=>heldResponses).toBeGreaterThan(0);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);
         await pageTransition(page,false);releaseCancelled();
-        await expect.poll(()=>cancelledReplies).toBe(cancelledReads);await renderedTurn(page);
+        await expect.poll(()=>cancelledReads-cancelledReplies).toBe(0);
+        await renderedTurn(page);
+        expect(cancelledReplies).toBe(cancelledReads);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);
         await expect(page.locator('html')).not.toHaveAttribute('data-editor-ready','true');expect(errors).toEqual([]);
     } finally {releaseFailure();releaseSuccess();releaseCancelled();await page.unroute(pattern,handler);await removeTask(page,id,taskId);}

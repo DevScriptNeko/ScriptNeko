@@ -55,6 +55,8 @@ async function selectWizardArchive(page, origin, buffer, name = 'fixture.zip') {
   const input = page.locator('#np-import-files');
   await expect(input).toBeEnabled();
   await input.setInputFiles({name, mimeType:'application/zip', buffer});
+  // The filename is published only after the worker finishes scanning the ZIP.
+  await page.locator('#np-input-controls[aria-busy="false"]').waitFor({state:'attached'});
   await expect(page.locator('#np-zip-filename')).toContainText(name);
   await expect(page.locator('#np-btn-next')).toBeEnabled();
 }

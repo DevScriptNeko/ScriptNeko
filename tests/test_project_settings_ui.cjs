@@ -454,10 +454,14 @@ for (const path of ['/', '/translator/SettingsA/']) for (const width of [390, 12
       if (request.method() === 'PATCH' && request.url() === origin + keyboardPath(page)) writes.push(request.postDataJSON());
     });
     await expect(page.locator('#v3-config-preset-source option[value="global:instructions"]')).toHaveCount(1);
-    await page.locator('#v3-config-preset-source').focus();
+    const presetSource = page.locator('#v3-config-preset-source');
+    // The global option exists even while the preset list is still loading.
+    await expect(presetSource).toBeEnabled();
+    await presetSource.focus();
+    await expect(presetSource).toBeFocused();
     await page.keyboard.press('Home');
     await page.keyboard.press('ArrowDown');
-    await expect(page.locator('#v3-config-preset-source')).toHaveValue('global:instructions');
+    await expect(presetSource).toHaveValue('global:instructions');
     await page.keyboard.press('Tab');
     await expect(page.locator('#v3-config-preset-apply')).toBeFocused();
     await page.keyboard.press('Enter');

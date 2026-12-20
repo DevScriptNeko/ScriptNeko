@@ -982,10 +982,15 @@ function (root) {
         }
         /** Read into local variables, then publish the complete selection in one render.
          * The previous graphic remains visible, with editing locked, while requests are pending.
-         * @param {boolean} [restore] @param {string} [id] @param {string} [requestedVersion] @param {string} [chosen] */
-        async function loadDetail(restore=false,id=selectedId,requestedVersion=selectedVersion,chosen=selectedLocale){
+         * @param {boolean} [restore] @param {string} [id] @param {string} [requestedVersion] @param {string} [chosen]
+         * @param {boolean} [background] */
+        async function loadDetail(restore=false,id=selectedId,requestedVersion=selectedVersion,chosen=selectedLocale,background=false){
             if(!active||!id||disposed)return false;
-            const ticket=++generation;detailLoading=true;message('loading');controls();
+            const ticket=++generation;detailLoading=true;
+            // A live refresh of this graphic may race its save acknowledgement.
+            // Keep the original confirmation timer. Errors still replace it.
+            if(!background||statusKind!=='success')message('loading');
+            controls();
             try{
                 const reads=await Promise.all([
                     api.request(base+'/'+id+'?locale='+encodeURIComponent(chosen)),
@@ -1024,7 +1029,9 @@ function (root) {
                 tasks=/** @type {import('../docs/project-graphics').GraphicTask[]} */(tasksResponse.tasks);
                 history=/** @type {import('../docs/project-graphics').GraphicActivity[]} */(activityResponse.activity);
                 selectedVersion=requested?.id||detail.graphic.localization?.current_version_id||detail.graphic.current_source_version_id||'';
-                detailLoading=false;if(!pending())message('');renderDetail(restore);return true;
+                detailLoading=false;
+                if(!pending()&&(!background||statusKind!=='success'))message('');
+                renderDetail(restore);return true;
             }catch(error){if(active&&ticket===generation)message(issue(error),'error');return false;}
             finally{if(ticket===generation){detailLoading=false;controls();if(refreshQueued){refreshQueued=false;refresh();}}}
         }
@@ -1071,7 +1078,18 @@ function (root) {
                     localizationRevision=result.graphic.localization.revision;
                 }
                 if(detail)saveDraft();
-                if(active){await Promise.all([loadTags(),selectedId?loadDetail():loadList()]);message(success,'success');}
+                if(active){
+                    // Select an acknowledged upload in the first detail read. A
+                    // queued live refresh then inherits the new version instead
+                    // of resetting the preview to the previous selection.
+                    const uploaded=submitted?.method==='POST'&&submitted.path===base+'/'+selectedId+'/versions'
+                        &&version(result.version)&&result.version.graphic_id===selectedId
+                        &&result.version.project_id===projectId?result.version:null;
+                    const restore=!!uploaded&&uploaded.kind==='localized'&&uploaded.locale!==selectedLocale;
+                    const read=selectedId?loadDetail(restore,selectedId,uploaded?.id??selectedVersion):loadList();
+                    await Promise.all([loadTags(),read]);
+                    message(success,'success');
+                }
                 return result;
             }catch(error){message(issue(error),'error');return null;}
             finally{writing=false;controls();if(active&&detail)renderReview();}
@@ -1124,7 +1142,7 @@ function (root) {
             if(result){
                 inlineFiles.delete(item.id);renderInlineUpload();
                 if(dialog('version-dialog').open)dialog('version-dialog').close();
-                if(result.version&&version(result.version)){await chooseVersion(result.version.id);selectTab('translation');}
+                if(selectedId===item.id&&version(result.version))selectTab('translation');
             }
         }
         async function uploadVersion(){const file=input('version-file').files?.[0];if(file)await saveVersion(file,uploadKind,select('version-locale').value);}
@@ -1242,7 +1260,7 @@ function (root) {
         listen(view,'graphics:changed',event=>{if(event instanceof view.CustomEvent&&event.detail?.project_id===projectId)refresh();});
         listen(view,'popstate',()=>{if(!active)return;const hash=new URLSearchParams(view.location.hash.slice(1)),id=hash.get('graphic');if(hash.get('tab')==='graphics'){if(identity(id)&&(id!==selectedId||detailLoading))void openGraphic(id,false,hash.get('version')||'');else if(!id){++generation;detailLoading=false;selectedId='';detail=null;el('detail-view').hidden=true;el('list-view').hidden=false;void loadList();}}});
         listen(view,'beforeunload',event=>{if(writing||pending()||queue.some(item=>item.state==='queued'||item.state==='uploading')){event.preventDefault();/** @type {BeforeUnloadEvent} */(event).returnValue='';}});
-        function refresh(){if(!active||disposed)return;if(detailLoading){refreshQueued=true;return;}if(metadataDirty||localizationDirty||el('comments-list').querySelector('.sn-graphics-comment-edit')){message('remoteChange','warning');controls();return;}void loadTags();if(selectedId)void loadDetail();else void loadList();}
+        function refresh(){if(!active||disposed)return;if(detailLoading){refreshQueued=true;return;}if(metadataDirty||localizationDirty||el('comments-list').querySelector('.sn-graphics-comment-edit')){message('remoteChange','warning');controls();return;}void loadTags();if(selectedId)void loadDetail(false,selectedId,selectedVersion,selectedLocale,true);else void loadList();}
         function open(){
             if(active||disposed||!allowed)return;
             active=true;

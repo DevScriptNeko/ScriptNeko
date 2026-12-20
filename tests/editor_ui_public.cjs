@@ -91,15 +91,22 @@ const test=base.test.extend({
     }
 });
 /** Open the actual responsive sidebar before addressing one of its links. */
-async function openWorkspaceNavigation(page) {
+async function openWorkspaceNavigation(page,{keyboard=false}={}) {
+    // The editor can signal readiness before the mobile toolbar finishes
+    // loading. Keep keyboard navigation on the keyboard through the drawer.
+    await page.waitForLoadState('load');
     const navigation=page.locator('.v3-nav');
     const toggle=page.locator('.v3-menu-toggle:visible');
-    if(await toggle.count() && await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+    if(await toggle.count() && await toggle.getAttribute('aria-expanded')!=='true'){
+        if(keyboard)await toggle.press('Enter');
+        else await toggle.click();
+        await base.expect(toggle).toHaveAttribute('aria-expanded','true');
+    }
     await base.expect(navigation).toBeVisible();
 }
 /** Select a project view through the same sidebar used by people on desktop/mobile. */
 async function projectTab(page,name,{keyboard=false}={}) {
-    await openWorkspaceNavigation(page);
+    await openWorkspaceNavigation(page,{keyboard});
     const target=page.locator('.v3-nav [data-v3-tab="'+name+'"]');
     if(keyboard){await target.focus();await page.keyboard.press('Enter');}else await target.click();
     await base.expect(page.locator('body')).toHaveAttribute('data-v3-tab',name);
