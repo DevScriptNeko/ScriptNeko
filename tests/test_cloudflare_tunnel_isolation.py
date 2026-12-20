@@ -14,7 +14,7 @@ class CloudflareTunnelIsolationTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
-        self.data_dir = Path(self.directory.name) / 'plugin-data'
+        self.data_dir = Path(self.directory.name).resolve() / 'plugin-data'
         self.manager = implementation.TunnelManager(self.data_dir)
         self.addCleanup(self.manager.stop)
 

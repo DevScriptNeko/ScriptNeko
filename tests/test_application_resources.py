@@ -20,7 +20,7 @@ class ApplicationResourceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='ScriptNeko resources ')
         cls.addClassCleanup(cls.temporary.cleanup)
-        cls.root = Path(cls.temporary.name)
+        cls.root = Path(cls.temporary.name).resolve()
         cls.app = cls.root / 'Moved release żółw 日本語/system/app'
         cls.app.mkdir(parents=True)
         # Application-owned code and public presentation/schema files only.

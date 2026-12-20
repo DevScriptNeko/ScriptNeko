@@ -8,6 +8,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      PYTEST_SHARD: ${{ matrix.shard }}
+      PYTEST_SHARDS: 8
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,6 +27,9 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          # Use a canonical path even when Windows exports an 8.3 user directory.
+          "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+          "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
           $archive = Join-Path $env:RUNNER_TEMP 'patcher-cpython.tar.gz'
           $runtime = Join-Path $env:RUNNER_TEMP 'patcher-cpython'
           New-Item -ItemType Directory -Path $runtime | Out-Null
@@ -34,11 +41,15 @@ jobs:
       - run: uv sync --locked --extra mcp --extra game-assets
       - run: pnpm install --frozen-lockfile
       - run: pnpm vendor:check
+        if: matrix.shard == 1
       - run: pnpm test:inventory
+        if: matrix.shard == 1
       - name: Browser driver for Node controller regressions
         run: pnpm exec playwright install --with-deps chromium
       - run: uv run --locked python tools/check_locales.py
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_manual.py
+        if: matrix.shard == 1
       - name: Build optional Crunch helper for Windows tests
         if: runner.os == 'Windows'
         shell: pwsh
@@ -58,23 +69,34 @@ jobs:
           }
           $target = Join-Path $PWD 'plugins/engines/vn_unity_container/native/scriptneko_crunch.dll'
           Copy-Item -LiteralPath $dll -Destination $target
-      - name: All Python tests including Windows patcher notices
+      - name: Python tests including Windows patcher notices
         if: runner.os == 'Windows'
-        run: uv run --locked --extra mcp --extra game-assets --with-requirements tools/game-patcher/requirements.txt python -m pytest -q tests
-      - name: All Python tests on Linux
+        run: uv run --locked --extra mcp --extra game-assets --with-requirements tools/game-patcher/requirements.txt python -m pytest -p tools.pytest_shard -v --tb=short tests
+      - name: Python tests on Linux
         if: runner.os == 'Linux'
-        run: uv run --locked --extra mcp --extra game-assets python -m pytest -q tests
+        run: uv run --locked --extra mcp --extra game-assets python -m pytest -p tools.pytest_shard -v --tb=short tests
       - run: node --run test
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_plugins.py --load
+        if: matrix.shard == 1
       - run: uv run --locked --extra game-assets python tools/build_folder_discovery.py --check
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_native_overlay_themes.py
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_themes.py --require-contract
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_themes.py --root examples/themes --require-contract
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_native_overlay_themes.py --root examples/themes
+        if: matrix.shard == 1
       - run: uv run --locked ruff check tools src plugins *.py
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_architecture.py
+        if: matrix.shard == 1
       - run: uv run --locked python tools/check_http_surface.py
+        if: matrix.shard == 1
       - run: uv run --locked python tools/release_smoke.py .artifacts/ci-release-smoke
+        if: matrix.shard == 1
   release-installation:
     strategy:
       fail-fast: false
@@ -145,6 +167,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -161,38 +187,48 @@ jobs:
       - run: pnpm test:types
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Full V3 regression with fresh fixtures for each browser engine
-        run: pnpm test:ui:matrix --reporter=list,json
+        run: pnpm test:ui:matrix --shard=${{ matrix.shard }}/4 --reporter=list,json
       - name: First installation and project automation
+        if: matrix.shard == 1
         run: |
           pnpm exec playwright test --config playwright.setup.config.cjs
           pnpm exec playwright test --config playwright.automation.config.cjs
       - name: Native folder intake on desktop and mobile
+        if: matrix.shard == 2
         run: pnpm test:native:ui
       - name: Native import cancellation and recovery
+        if: matrix.shard == 2
         run: pnpm test:native:cancel
       - name: Project wizard basics, files, recovery and responsive layouts
+        if: matrix.shard == 3
         run: |
           pnpm test:wizard:redesign
           pnpm test:wizard:draft-identity
           pnpm test:prompt-default:ui
       - name: Verified game-folder application and recovery on synthetic files
+        if: matrix.shard == 4
         run: |
           pnpm test:game:application
           pnpm test:game:application:ui
       - name: Local game-launch controls with synthetic native operations
+        if: matrix.shard == 4
         run: pnpm test:game:launch:ui
       - name: Remembered game directory and native application with synthetic data
+        if: matrix.shard == 4
         run: |
           pnpm test:game:directory:ui
           pnpm test:game:native-application:ui
       - name: Plugin catalog scale, drafts and responsive layouts
+        if: matrix.shard == 1
         run: pnpm test:plugins:catalog
       - name: Cached VNDB panel, real host import and wizard integration
+        if: matrix.shard == 1
         run: |
           pnpm test:vndb:panel
           pnpm test:vndb:ui
           pnpm test:wizard:enrichment
       - name: AI assistant, settings, diagnostic reports and dialogue tags
+        if: matrix.shard == 3
         run: |
           pnpm exec playwright test --config tests/playwright.ai-assistant.config.cjs
           pnpm exec playwright test --config tests/playwright.ai-assistant-settings.config.cjs
@@ -205,7 +241,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-regression
+          name: browser-regression-${{ matrix.shard }}
           path: |
             .artifacts/browser-matrix/
             .artifacts/native-sdk-tests/wizard-*.png

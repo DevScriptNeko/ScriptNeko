@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class BootstrapTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='scriptneko ż ')
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.addCleanup(self.cleanup_directory)
 
     def cleanup_directory(self):
