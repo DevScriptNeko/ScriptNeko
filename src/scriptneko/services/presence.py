@@ -72,6 +72,11 @@ class Presence:
         identity = person['participant_id']
         now = time.monotonic()
         with self.lock:
+            # A page may close during the account lookup. Socket.IO registers
+            # the namespace before calling us and marks it disconnected before
+            # our disconnect callback takes this same lock. Do not resurrect it.
+            if not self.connected(sid):
+                raise EditError('disconnected', 'Socket disconnected')
             active = {connection.participant_id for connection in self.sessions.values()}
             for key, budget in list(self.command_budgets.items()):
                 if key not in active and now - budget.seen >= COMMAND_BUDGET_RETENTION:

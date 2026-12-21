@@ -73,6 +73,36 @@ class EngineIOSecurityTests(fixture.AppTestCase):
         self.assertEqual(other.get(self.url + '&sid=' + sid).status_code, 403)
         self.assertIn(sid, self.runtime.socketio.server.eio.sockets)
 
+    def test_navigation_during_connect_cannot_leave_a_presence_slot_behind(self):
+        # A pagehide CLOSE can finish while the namespace CONNECT is still
+        # reading the account. Make that ordering deterministic without sleeps.
+        presence = self.runtime.presence
+        account = presence.policy.account
+        transport = self.opened()
+        url = self.url + '&sid=' + transport
+
+        def close_after_lookup(credentials):
+            person = account(credentials)
+            self.assertIsNotNone(self.runtime.socketio.server.manager.sid_from_eio_sid(transport, '/'))
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                closed = pool.submit(self.client.post, url, data='1', content_type='text/plain').result(timeout=5)
+            self.assertEqual(closed.status_code, 200)
+            self.assertIsNone(self.runtime.socketio.server.manager.sid_from_eio_sid(transport, '/'))
+            return person
+
+        with patch.object(presence.policy, 'account', side_effect=close_after_lookup) as lookup:
+            response = self.client.post(url, data='40', content_type='text/plain')
+            self.assertEqual(response.status_code, 200)
+            lookup.assert_called_once()
+        self.assertEqual(presence.sessions, {})
+        self.assertEqual(presence.command_budgets, {})
+        with patch('scriptneko.services.presence.MAX_PARTICIPANT_CONNECTIONS', 1):
+            next_url = self.url + '&sid=' + self.opened()
+            self.assertEqual(self.client.post(next_url, data='40', content_type='text/plain').status_code, 200)
+            self.assertIn(b'40', self.client.get(next_url).data)
+            self.subscribe_account(next_url)
+            self.assertEqual(self.client.post(next_url, data='1', content_type='text/plain').status_code, 200)
+
     def test_authenticated_engine_close_frees_namespace_and_capacity_without_handshake_ttl(self):
         # The page owner can use the existing Engine.IO CLOSE independently of
         # a polling XHR whose success/drain callback was detached by pagehide.
