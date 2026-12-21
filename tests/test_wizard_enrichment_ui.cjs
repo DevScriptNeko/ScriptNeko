@@ -1,5 +1,5 @@
 'use strict';
-const {continueWizardCollections,enterWizardFiles}=require('./wizard_context_helpers.cjs');
+const {continueWizardCollections,selectWizardArchive,submitWizardArchive}=require('./wizard_context_helpers.cjs');
 const {test,expect}=require('./editor_ui_public.cjs');
 const {handleDialogs,clearDialogHandlers}=require('./confirmation_ui_helpers.cjs');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN;
@@ -15,9 +15,8 @@ async function start(page,{ai=false,mobile=false}={}) {
     const name='WizardEnrichment-'+Date.now();
     await page.locator('#np-name').fill(name);
     if(ai) await page.locator('#np-mode-ai').check();
-    await enterWizardFiles(page);
-    await page.locator('#np-import-files').setInputFiles({name:'dialogue.zip',mimeType:'application/zip',buffer:zip});
-    await page.locator('#np-btn-next').click();await continueWizardCollections(page);await expect(page.locator('#np-step-2')).toBeVisible();
+    await selectWizardArchive(page,origin,zip,'dialogue.zip');
+    await submitWizardArchive(page,origin);
     await page.locator('#np-template input[value="fixture"]').check();
     return page.evaluate(()=>wizardProjectId);
 }

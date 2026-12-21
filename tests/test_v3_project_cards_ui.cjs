@@ -45,6 +45,15 @@ async function middleClick(page,link,destination,mode){
     }
 }
 
+// A foreground dashboard polls every five seconds, including after a popup
+// closes. Navigate just after a completed poll, not during its response body.
+async function waitForDashboardPoll(page){
+    const response=await page.waitForResponse(r=>r.url()===origin+'/api/v1/dashboard'&&
+        r.request().method()==='GET',{timeout:15000});
+    expect(response.status()).toBe(200);
+    expect(await response.finished()).toBeNull();
+}
+
 async function nativeWebKitMiddleClick(browser){
     // Windows WebKit can open a plain link in the current tab. Qualify the
     // same browser using two isolated documents without contacting a server.
@@ -150,6 +159,7 @@ test('project cards share real progress, preserve filters and layouts, and expos
             };
             page.on('response',observe);
             try {
+                await waitForDashboardPoll(page);
                 await middleClick(page,entry,destination,middleMode);
                 await expect(page.locator('html')).toHaveAttribute('data-editor-ready','true',{timeout:20000});
                 const prepares=await page.evaluate(()=>{
@@ -165,6 +175,7 @@ test('project cards share real progress, preserve filters and layouts, and expos
             await page.goto(origin+'/');
             await expect(entry).toHaveAttribute('href','/editor/StatsFixture/?project_id='+projectId);
         }else await middleClick(page,entry,destination,middleMode);
+        await waitForDashboardPoll(page);
         await entry.click({position:{x:5,y:5}});
         await expect(page).toHaveURL(origin+'/editor/StatsFixture/?project_id='+projectId);
         await expect(page.locator('.v3-nav [data-v3-tab="editor"]')).toHaveAttribute('aria-current','page');

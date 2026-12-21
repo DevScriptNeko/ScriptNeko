@@ -502,18 +502,28 @@ test('two real editors preserve conflicting drafts and require an explicit resol
     await expect(targetB).toHaveValue('Local second draft');
     await second.evaluate(() => scriptNekoTestDOM.flush());
     await expect(dialog).toBeVisible();
+    const entry = await second.evaluate(() => scriptNekoTestHTTP.current());
+    expect(entry).toMatchObject({file_key:'a.json', unit_id:'a0', target_text:'First editor committed'});
+    const endpoint = '/api/v1/projects/' + entry.project_id + '/documents/' + entry.document_id + '/entries/' + entry.id;
+    const saved = second.waitForResponse(response => response.url() === origin + endpoint &&
+      response.request().method() === 'PATCH' && response.request().postDataJSON().changes?.target_text === 'Local second draft');
     await dialog.getByText('Keep my text and retry the save', {
       exact: true
     }).click();
-    await second.waitForFunction(async () => (await scriptNekoTestHTTP.current()) && !scriptNekoTestStorage.editor().records[(await scriptNekoTestHTTP.current()).id]);
+    const response = await saved;
+    expect(response.status()).toBe(200);
+    const command = response.request().postDataJSON();
+    expect(command.expected_revision).toBe(entry.revision);
+    const receipt = await response.json();
+    expect(receipt).toMatchObject({success:true, operation_id:command.operation_id,
+      entries:[{id:entry.id, target_text:'Local second draft', revision:entry.revision + 1}]});
+    await second.waitForFunction(id => !scriptNekoTestStorage.editor().records[id], entry.id);
     // Check the canonical service response independently of the displayed draft.
-    const result = await second.evaluate(async () => {
-      const r = await scriptNekoTestHTTP.readDocument({
-        file_key: 'a.json'
-      });
-      return r.entries || r.dialogues || r;
-    });
-    expect(JSON.stringify(result)).toContain('Local second draft');
+    const result = await second.evaluate(async id => {
+      const r = await scriptNekoTestHTTP.readDocument({file_key:'a.json'});
+      return (r.entries || r.dialogues || r).find(row => row.id === id);
+    }, entry.id);
+    expect(result).toMatchObject({target_text:'Local second draft', revision:entry.revision + 1});
   } finally {
     await context.close();
   }

@@ -530,14 +530,30 @@ noteConcurrencyTest('actual shared lock prevents simultaneous tabs from losing e
   for (const [i, tab] of tabs.entries()) {
     expect(await tab.evaluate(key => JSON.parse(sessionStorage.getItem(key + ':draft'))?.content, key)).toBe(texts[i]);
   }
-  // Queue a reader behind both writers. Releasing the barrier alone says nothing
-  // about when background tabs have actually completed their storage work.
-  const saved = await coordinator.evaluate(async key => {
-    const read = navigator.locks.request(key, () => JSON.parse(localStorage.getItem(key))?.content);
+  // Queue behind both writers. The lock orders their callbacks, but WebKit
+  // can still expose different localStorage snapshots in different tabs.
+  await coordinator.evaluate(async key => {
+    const drained = navigator.locks.request(key, () => {});
     releaseNotesLock();
     await window.notesBarrier;
-    return read;
+    await drained;
   }, key);
+  // Identify the winner only when all three tabs agree and the displaced
+  // writer has recovered its own text in its private journal.
+  let saved;
+  await expect(async () => {
+    const snapshots = await Promise.all([...tabs, coordinator].map(tab => tab.evaluate(key => ({
+      shared: JSON.parse(localStorage.getItem(key))?.content,
+      draft: JSON.parse(sessionStorage.getItem(key + ':draft'))?.content ?? null,
+      text: document.getElementById('sticky-ta').value
+    }), key)));
+    const shared = snapshots[2].shared;
+    expect(texts).toContain(shared);
+    for (const [i, text] of texts.entries()) {
+      expect(snapshots[i]).toEqual({shared, draft: text === shared ? null : text, text});
+    }
+    saved = shared;
+  }).toPass({timeout: 10000});
   expect(texts).toContain(saved);
   const winner = texts.indexOf(saved), loser = 1 - winner;
   const verify = async i => {

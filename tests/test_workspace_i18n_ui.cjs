@@ -57,7 +57,7 @@ test('V3 discovers a partial language in global settings and keeps the accepted 
       set(value){window.__languageCookieWrites.push(String(value));descriptor.set.call(document,value);}});
   });
   await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
-  await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
+  await page.request.get(origin+'/__fixture_login',{maxRedirects:0});
   await page.goto(origin+'/');await page.evaluate(()=>I18N.ready);
   const baseline=await (await page.request.get(origin+'/api/v1/localization?language=en')).json();
   expect(Object.keys(baseline.catalogs)).toEqual(['en']);
