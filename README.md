@@ -174,24 +174,25 @@ speakers and video. Some Partial entries cover artwork alone.
 
 ## <img src="illustrated/readme/i-console.png" width="34" alt="" />Get started
 
-[Download ScriptNeko 1.0.0rc1](https://github.com/DevScriptNeko/ScriptNeko/releases/tag/v1.0.0rc1) for Windows or Linux, or [build from source](#build-from-source).
-Choose the ZIP ending in **online-source-bootstrap.zip**. Extract it to a new, writable folder.
-The first installation needs an internet connection.
+**[Download for Windows x64](https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.0rc1/ScriptNeko-1.0.0rc1-Windows-x64.zip)** · [Download for Linux](https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.0rc1/ScriptNeko-1.0.0rc1-online-source-bootstrap.zip) · [Release notes](https://github.com/DevScriptNeko/ScriptNeko/releases/tag/v1.0.0rc1) · [Build from source](#build-from-source)
 
-**Windows** — Open PowerShell in the extracted folder and run
+**Windows**
 
-```powershell
-.\Install.ps1 -Profile desktop -GameAssets
-.\Start.ps1
-```
+1. Right-click the ZIP and choose **Extract All**.
+2. Open the extracted folder and double-click **ScriptNeko.exe**.
+3. Finish setup in your browser. Keep the ScriptNeko window open while you work.
 
-**Linux** — With uv 0.13.0 installed, run these commands from the extracted folder
+The first launch downloads Python and the game tools. Next time, just double-click **ScriptNeko.exe**.
+
+**Linux**
+
+Extract the ZIP into a new, writable folder. With uv 0.13.0 installed, run the following command from that folder.
 
 ```sh
 (cd system/app && uv sync --locked --no-dev --extra server --extra game-assets --python 3.14.8) && sh Start.sh
 ```
 
-Complete the setup wizard in your browser. This online package starts with the scripts above. The standalone launcher in the offline guide belongs to a different package.
+Open the local address printed by ScriptNeko to finish setup.
 
 - **Have a game installed?** [Translate your first scene](https://scriptneko.com/getting-started/first-translation.html) from Steam or a game folder.
 - **Just exploring?** [Try three lines from Moon Archive](https://scriptneko.com/features/import-json.html) with the sample JSON file.
