@@ -813,12 +813,21 @@ test('translator paginates batches rather than retries and keeps filters, failed
 
 async function openFileTranslationDetails(page,file='dialogue.json') {
     const row=page.locator('#v3-translator-file-rows tr[data-file-key="'+file+'"]');
-    if(!await row.locator('details').evaluate(details=>details.open))await row.locator('summary').click();
-    const scopedRead=page.waitForResponse(response=>{
-        const url=new URL(response.url());return url.pathname.endsWith('/translation-batches')&&url.searchParams.get('file_key')===file&&url.searchParams.get('per_page')==='20'&&response.status()===200;
-    });
-    await row.locator('[data-translation-logs="'+file+'"]').click();await expect(page.locator('#v3-translator-job-dialog')).toBeVisible();
-    expect((await (await scopedRead).json()).file_key).toBe(file);
+    const logs=row.locator('[data-translation-logs="'+file+'"]');
+    // A refresh can replace the row between pointer down and activation.
+    // Retry only opening the disclosure, never the history request itself.
+    await expect(async()=>{
+        if(!await row.locator('details').evaluate(details=>details.open))await row.locator('summary').click({timeout:2000});
+        await expect(logs).toBeVisible({timeout:1000});
+    }).toPass({timeout:5000});
+    const [scopedRead]=await Promise.all([
+        page.waitForResponse(response=>{
+            const url=new URL(response.url());return url.pathname.endsWith('/translation-batches')&&url.searchParams.get('file_key')===file&&url.searchParams.get('per_page')==='20'&&response.status()===200;
+        }),
+        logs.click({timeout:5000}),
+    ]);
+    await expect(page.locator('#v3-translator-job-dialog')).toBeVisible();
+    expect((await scopedRead.json()).file_key).toBe(file);
     await expect(page.locator('#v3-translator-log-entries')).toHaveAttribute('aria-busy','false');
 }
 

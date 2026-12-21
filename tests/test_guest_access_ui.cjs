@@ -349,14 +349,20 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     });
     await chooseEditorExport(guest);
     await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
-    const failed = guest.waitForEvent('requestfailed', {
-      predicate: request => request.url().endsWith('/exports/edited'), timeout: 15000
-    });
-    await guest.route('**/api/v1/projects/*/exports/edited', r => r.abort(), {
-      times: 1
-    });
+    // Hold the retry so the previous HTML error cannot satisfy the network error check.
+    let retry;
+    await guest.route('**/api/v1/projects/*/exports/edited', route => {
+      retry = route;
+    }, {times: 1});
     await chooseEditorExport(guest);
-    await failed;
+    await expect.poll(() => Boolean(retry), {timeout: 15000}).toBe(true);
+    await expect(guest.locator('#editor-download-choice')).toHaveAttribute('aria-busy', 'true');
+    await Promise.all([
+      guest.waitForEvent('requestfailed', {
+        predicate: request => request === retry.request(), timeout: 15000
+      }),
+      retry.abort()
+    ]);
     await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
     await guest.route('**/api/v1/projects/*/exports/edited', async r => {
       requests++;

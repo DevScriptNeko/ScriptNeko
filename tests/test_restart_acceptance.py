@@ -4,14 +4,16 @@ import json
 import os
 from pathlib import Path
 import socket
+import subprocess
 import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from verify_restart import process_tree, verify, verify_port_released
+from verify_restart import process_tree, verify, verify_cleanup, verify_port_released
 
 
 class RestartAcceptanceTests(unittest.TestCase):
@@ -78,6 +80,42 @@ class RestartAcceptanceTests(unittest.TestCase):
             verify(ROOT, self.directory, 'source')
         self.assertEqual(marker.read_bytes(), b'keep existing report')
         self.assertEqual(list(self.directory.iterdir()), [marker])
+
+    def test_cleanup_retries_only_the_busy_lease_then_binds_the_port(self):
+        # The release is owned by this test, so it cannot pass from a slow
+        # first subprocess start or a sleep that happens to outlast the lock.
+        from scriptneko.bootstrap.locking import DataDirectoryLock
+        run = subprocess.run
+        with socket.socket() as available:
+            available.bind(('127.0.0.1', 0))
+            port = available.getsockname()[1]
+        with DataDirectoryLock(self.directory) as lease:
+            def release_after_busy(*args, **kwargs):
+                probe = run(*args, **kwargs)
+                if probe.returncode == 75:
+                    lease.close()
+                return probe
+            with patch('verify_restart.subprocess.run', side_effect=release_after_busy):
+                attempts = verify_cleanup(sys.executable, self.directory, port, cwd=ROOT, env=os.environ.copy())
+        self.assertEqual(attempts, 2)
+
+    def test_cleanup_never_accepts_a_live_lock_or_live_listener(self):
+        from scriptneko.bootstrap.locking import DataDirectoryLock
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen(1)
+            port = listener.getsockname()[1]
+            with DataDirectoryLock(self.directory), self.assertRaisesRegex(TimeoutError, 'data-directory lock'):
+                verify_cleanup(sys.executable, self.directory, port, cwd=ROOT, env=os.environ.copy(), timeout=0)
+            with self.assertRaisesRegex(TimeoutError, 'listener'):
+                verify_cleanup(sys.executable, self.directory, port, cwd=ROOT, env=os.environ.copy(), timeout=0)
+
+    def test_cleanup_does_not_retry_a_broken_probe(self):
+        bad = subprocess.CompletedProcess(['fixture'], 1)
+        with patch('verify_restart.subprocess.run', return_value=bad) as probe:
+            with self.assertRaises(subprocess.CalledProcessError):
+                verify_cleanup(sys.executable, self.directory, 1, cwd=ROOT, env=os.environ.copy())
+        probe.assert_called_once()
 
     def test_port_probe_rejects_a_live_listener(self):
         with socket.socket() as listener:

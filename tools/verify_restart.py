@@ -3,6 +3,7 @@ import argparse
 from contextlib import contextmanager
 import ctypes
 from ctypes import wintypes
+import errno
 import hashlib
 import json
 import os
@@ -135,6 +136,48 @@ def verify_port_released(port):
         address.listen(1)
 
 
+# Use the installed package in a separate interpreter. Only lock contention
+# may be transient. Never print child stderr, credentials or command arguments.
+LEASE_PROBE = """
+import errno, sys
+from scriptneko.bootstrap.locking import DataDirectoryBusy, DataDirectoryLock
+try:
+    with DataDirectoryLock(sys.argv[1]):
+        pass
+except DataDirectoryBusy as exc:
+    if getattr(exc.__cause__, 'errno', None) in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES):
+        sys.exit(75)
+    raise
+"""
+
+
+def verify_cleanup(python, data, port, *, cwd, env, timeout=5):
+    """Wait for both resources after signalling the owned process tree."""
+    # On POSIX wait() reaps the wrapper. Its descendants can still hold the
+    # lease or the listening socket after killpg() has returned.
+    deadline = time.monotonic() + timeout
+    attempts = 0
+    while True:
+        attempts += 1
+        probe = subprocess.run([str(python), '-I', '-c', LEASE_PROBE, str(data)],
+                               cwd=cwd, env=env, capture_output=True, timeout=10)
+        if probe.returncode == 0:
+            try:
+                verify_port_released(port)
+                return attempts
+            except OSError as error:
+                if error.errno != errno.EADDRINUSE:
+                    raise
+                pending = 'listener'
+        elif probe.returncode == 75:
+            pending = 'data-directory lock'
+        else:
+            probe.check_returncode()
+        if time.monotonic() >= deadline:
+            raise TimeoutError('Owned server still holds the ' + pending)
+        time.sleep(.05)
+
+
 def verify(release, output, launcher, profile='local'):
     release, output = Path(release).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -222,15 +265,15 @@ def verify(release, output, launcher, profile='local'):
                     response = client.post(base + '/api/v1/operations/restart', json=command_body, timeout=5)
                     assert response.status_code == 409
                     result['steps'].append('restart_ready_session_and_old_command_fence')
-        probe = ('import sys; from scriptneko.bootstrap.locking import DataDirectoryLock; '
-                 'lease=DataDirectoryLock(sys.argv[1]).acquire(); lease.close()')
-        subprocess.run([str(python), '-I', '-c', probe, str(data)], cwd=release, env=environment,
-            capture_output=True, timeout=10, check=True)
-        verify_port_released(port)
+        result['cleanup_attempts'] = verify_cleanup(python, data, port, cwd=release, env=environment)
         result['steps'].append('process_tree_cleanup_and_lease_release')
         result['status'] = 'passed'
     except Exception as error:
         result['error_type'] = type(error).__name__
+        if isinstance(error, subprocess.CalledProcessError):
+            result['child_exit_code'] = error.returncode
+        if isinstance(error, TimeoutError) and str(error).startswith('Owned server still holds the '):
+            result['cleanup_busy'] = str(error).removeprefix('Owned server still holds the ')
     finally:
         (output / 'receipt.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     return result
