@@ -12,7 +12,7 @@ import sys
 import tempfile
 import tomllib
 
-from build_game_patcher import build_environment, third_party_notices
+from build_game_patcher import build_environment, build_windows_executable, third_party_notices
 from offline_launcher import LAUNCHER_SOURCE_FILES
 from offline_splash import WIDTH, HEIGHT
 
@@ -104,7 +104,7 @@ def build(destination, root=ROOT):
             '--add-data',str(root/'tools/launcher_assets/scriptneko-mascot.png')+';.',
             '--add-data',str(version_path)+';.',
             '--distpath',str(work/'dist'),'--workpath',str(work/'work'),'--specpath',str(work/'spec'),str(entry)]
-        subprocess.run(args,cwd=root,check=True)
+        build_windows_executable(args, root, work)
         built=work/'dist/ScriptNeko.exe'
         if pe_subsystem(built)!=2:raise ValueError('Launcher must use the Windows GUI subsystem')
         from PyInstaller.archive.readers import CArchiveReader

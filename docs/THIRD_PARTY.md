@@ -168,6 +168,6 @@ notice gaps for the exact reviewed DLL. The verified Rtools payload and code
 matches replace earlier candidate-only version evidence. Windows uses the
 evidenced GCC exception for combined independent modules; Linux's separately
 shipped GNU libraries retain their exact source-delivery route. The
-[release review ledger](licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json) and
+[RC1 offline ledger](licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json) and
 offline build guard bind materials, runtime inventories and package versions.
 They do not grant rights to game payloads or imply a legal guarantee for changes.

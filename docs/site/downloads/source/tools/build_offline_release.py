@@ -56,9 +56,13 @@ exit $LASTEXITCODE
 '''
 README = '''ScriptNeko — one offline package for Windows and Linux x64
 
-Extract the entire ZIP before starting. Do not move system/app or runtime files.
-Windows: double-click ScriptNeko.exe. Normal startup has a graphical splash.
-Optional PowerShell automation: system/launcher/Start.ps1.
+Extract the entire ZIP before starting. Keep the system folder beside the launcher.
+On Windows use Extract All and choose a short local path such as C:\\ScriptNeko.
+Both platforms use the same application. Choose the instructions for your OS.
+Windows 10/11 x64: double-click ScriptNeko.exe. A splash appears during startup.
+Before using the Windows components, read and agree to the Microsoft
+Distributable Code terms in THIRD_PARTY_NOTICES.txt. These conditions apply
+only to Microsoft code. ScriptNeko's original code remains GPL-3.0-only.
 Linux: run sh Start.sh. Requires x86-64 Linux with glibc 2.34 or newer.
 Musl-based systems and ARM are not this Linux target. The same application
 source serves both systems. The bundled cryptography extension sets this glibc
@@ -67,9 +71,10 @@ normal operating-system facilities.
 
 No Python, uv, pip or library download occurs on first launch. The default
 system browser opens after the local server becomes ready. Its first-run wizard
-creates your own administrator account, language, display mode and color palette.
-AI provider calls, online research, Cloudflare and repository downloads remain
-optional online features. A bundled library does not supply API credentials.
+lets you choose the interface language and create an administrator account.
+Local editing works without internet. Online translation providers, VNDB,
+Cloudflare and repository downloads require a connection when used.
+Separately installed tools, games and AI models are not part of this ZIP.
 
 Server: sh Start.sh --profile team --host 127.0.0.1 --no-browser
 Setup on a headless machine: use a loopback SSH tunnel or the documented local
@@ -84,7 +89,7 @@ or unauthenticated remote reset. Use your actual administrator account name.
 
 Integrity check: ScriptNeko.exe --verify-package, or sh Start.sh --verify-package
 Runtime check: ScriptNeko.exe --runtime-info, or sh Start.sh --runtime-info
-Hashes detect changed files; they are not a publisher signature.
+This build is unsigned. Hashes detect changed files but do not identify the publisher.
 
 Data remains outside the package in your selected data directory. Back it up;
 upgrading/re-extracting application files does not replace the selected database.
@@ -102,13 +107,14 @@ SOURCE = '''ScriptNeko original code: GPL-3.0-only.
 The exact editable shared application, tests, documentation and launcher/build
 sources accompanying this binary package are in system/app/ScriptNeko-source.zip.
 Extract that archive into a new directory. Its SNAPSHOT_HASHES.json records every
-original source file. Start with LICENSING.md, THIRD_PARTY.md, pyproject.toml,
-uv.lock and tools/build_offline_release.py in the extracted source. The package contains
-no signing key or proprietary ScriptNeko dependency. Third-party packages and
+original source file. Start with LICENSING.md, docs/THIRD_PARTY.md, pyproject.toml,
+uv.lock and tools/build_offline_release.py in the extracted source. See
+docs/licenses/OFFLINE_REVIEW_1.0.0rc1.md for platform-specific inputs.
+No signing key is included. Third-party packages and
 runtimes retain their original terms, metadata and notices.
 
 Build inputs are exported using tools/offline_runtime.py from clean locked
-production environments on actual Windows/Linux. Build the Windows launcher
+production environments on Windows (--windows-portable) and Linux. Build the Windows launcher
 with tools/build_offline_launcher.py and the pinned requirements documented in
 tools/game-patcher/requirements.txt. Supply both runtime ZIPs and the launcher
 directory to tools/build_offline_release.py. No network or package installer is
@@ -117,7 +123,7 @@ called by the release builder or ordinary bundled application launch.
 Runtime fingerprints and complete file inventories are in system/runtime/*/RUNTIME.json.
 Frozen launcher source/build hashes and its exact notice are under system/launcher/.
 Scoped dependency review and exact material/runtime bindings:
-  docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json inside ScriptNeko-source.zip
+  docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json inside ScriptNeko-source.zip
 GNU native-library source, notices and platform-specific build evidence:
   tools/vendor/numpy-gnu-runtime/README.md inside ScriptNeko-source.zip
   tools/vendor/numpy-gnu-runtime/ inside ScriptNeko-source.zip
@@ -195,6 +201,11 @@ def build(destination, windows_runtime, linux_runtime, launcher, *, root=ROOT, i
     review_path=WINDOWS_REVIEW_PATH if windows_only else REVIEW_PATH
     dependency_review=verify_dependency_source(root,hashes,review_path=review_path)
     release_review=review_metadata(dependency_review)
+    if source_material:
+        source_material = dict(source_material, offline_application_runtime='bundled-locked-production')
+        if isinstance(source_material.get('application'), dict):
+            source_material['application'] = dict(source_material['application'],
+                                                  delivery='same-package-source-archive')
     version=tomllib.loads((root/'pyproject.toml').read_text('utf8'))['project']['version']
     for required in ('tools/offline_boot.py','tools/offline_launcher.py','tools/build_offline_launcher.py','tools/offline_runtime.py','tools/build_offline_release.py','tools/offline_distribution.py','tools/offline_dependency_review.py','tools/source_archive.py','tools/user_distribution.py'):
         if required not in hashes:raise ValueError('Missing offline source: '+required)
@@ -289,7 +300,7 @@ def build(destination, windows_runtime, linux_runtime, launcher, *, root=ROOT, i
             write('system/launcher/Start.ps1',START_PS1.encode())
             for name,text in texts.items():write(name,text.encode(),0o755 if name.endswith('.sh')else 0o644)
             write('LICENSE',(root/'LICENSE').read_bytes())
-            notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\nBundled application runtime notices and unmodified dependency license files:\nSee system/runtime/windows-x86_64/RUNTIME.json and system/runtime/linux-x86_64/RUNTIME.json.\nEvery listed runtime notice remains included at its original relative location.\nComplete application/dependency source and original notices: system/app/ScriptNeko-source.zip.\nGNU runtime sources/notices inside that archive: tools/vendor/numpy-gnu-runtime/README.md.\nScoped dependency review inside that archive: docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json.\nThese are exact technical bindings, not a legal or ownership guarantee.\n'
+            notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\nBundled application runtime notices and unmodified dependency license files:\nSee system/runtime/windows-x86_64/RUNTIME.json and system/runtime/linux-x86_64/RUNTIME.json.\nEvery listed runtime notice remains included at its original relative location.\nApplication source, included dependency sources and original notices: system/app/ScriptNeko-source.zip.\nGNU runtime sources/notices inside that archive: tools/vendor/numpy-gnu-runtime/README.md.\nScoped dependency review inside that archive: docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json.\nThese are exact technical bindings, not a legal or ownership guarantee.\n'
             if windows_only:
                 notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\n'+texts['SOURCE.txt'].encode()
             write('THIRD_PARTY_NOTICES.txt',notice)

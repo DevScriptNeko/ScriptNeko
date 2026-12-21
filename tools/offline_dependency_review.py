@@ -16,11 +16,13 @@ import stat
 
 from distribution_layout import safe_name, validate_names
 
-REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json'
+REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json'
+LEGACY_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json'
 WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0rc1.json'
 STATUS = 'scoped-requirements-verified'
 TARGETS = frozenset({'windows-x86_64', 'linux-x86_64'})
-REVIEW_TARGETS = {REVIEW_PATH: TARGETS, WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'})}
+REVIEW_TARGETS = {REVIEW_PATH: TARGETS, LEGACY_REVIEW_PATH: TARGETS,
+                  WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'})}
 MAX_RECORD_BYTES = 1024 * 1024
 MAX_RUNTIME_BYTES = 32 * 1024 * 1024
 FIELDS = {'schema_version', 'status', 'review_id', 'legal_guarantee', 'open_gates',
@@ -243,7 +245,7 @@ def bind_runtime(target, manifest, raw, review):
         versions[name] = row['version']
     reviewed = _versions(expected['package_versions'])
     if (any(versions.get(name) != version for name, version in reviewed.items())
-            or review.path == WINDOWS_REVIEW_PATH and versions != reviewed):
+            or review.path != LEGACY_REVIEW_PATH and versions != reviewed):
         raise ValueError('Runtime package version is not covered by dependency review')
     return dict(target=target, runtime_manifest_sha256=hashlib.sha256(raw).hexdigest(),
                 required_files=len(expected['required_files']), package_versions=expected['package_versions'])

@@ -102,6 +102,17 @@ class DependencyReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'package version'):
             bind_runtime(target, manifest, raw, verify_windows())
 
+    def test_combined_record_rejects_an_extra_package_on_either_platform(self):
+        for target, (initial, _) in self.runtime.items():
+            with self.subTest(target=target):
+                value = deepcopy(initial)
+                value['packages'].append(dict(name='unlisted-package', version='1.0'))
+                raw = json.dumps(value).encode()
+                self.record['targets'][target]['runtime_manifest_sha256'] = sha(raw)
+                self.publish_record()
+                with self.assertRaisesRegex(ValueError, 'package version'):
+                    bind_runtime(target, value, raw, self.verify())
+
     def test_review_and_source_must_both_be_delivered_not_just_named_on_disk(self):
         for missing in (REVIEW_PATH, self.material):
             with self.subTest(missing=missing):

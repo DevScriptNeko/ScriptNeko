@@ -33,6 +33,42 @@ PYINSTALLER_VERSION = '6.22.3'
 EXE_NAME = 'ScriptNekoPatcher.exe'
 
 
+def build_windows_executable(command, root, work):
+    """Build for Windows 10+ using the UCRT provided by Windows Update."""
+    # Do not let a developer's PATH inject UCRT files into a frozen app.
+    # Generate the spec with the pinned PyInstaller, then filter its binary TOC.
+    from PyInstaller.archive.readers import CArchiveReader
+
+    work = Path(work)
+    name = command[command.index('--name') + 1]
+    options = command[3:]
+    for flag in ('--distpath', '--workpath'):
+        start = options.index(flag)
+        del options[start:start + 2]
+    for flag in ('--noconfirm', '--clean'):
+        options.remove(flag)
+    env = dict(os.environ)
+    env.pop('PYTHONPATH', None)
+    env['PATH'] = os.pathsep.join((sys.base_prefix, str(Path(sys.base_prefix) / 'DLLs'),
+                                  str(Path(env['SYSTEMROOT']) / 'System32'), env['SYSTEMROOT']))
+    subprocess.run([sys.executable, '-m', 'PyInstaller.utils.cliutils.makespec', *options],
+                   cwd=root, env=env, check=True)
+    spec = work / 'spec' / (name + '.spec')
+    recipe = spec.read_text(encoding='utf-8')
+    marker = 'pyz = PYZ(a.pure)'
+    if recipe.count(marker) != 1:
+        raise RuntimeError('Review the pinned PyInstaller spec format before rebuilding')
+    system_files = ('api-ms-win-', 'ucrtbase.dll')
+    rule = f'a.binaries = [row for row in a.binaries if not row[0].lower().startswith({system_files!r})]'
+    spec.write_text(recipe.replace(marker, rule + '\n' + marker), encoding='utf-8')
+    subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean',
+                    '--distpath', str(work / 'dist'), '--workpath', str(work / 'work'), str(spec)],
+                   cwd=root, env=env, check=True)
+    archive = CArchiveReader(str(work / 'dist' / (name + '.exe')))
+    if any(Path(item).name.lower().startswith(system_files) for item in archive.toc):
+        raise RuntimeError('The executable must use the system UCRT on Windows 10 or later')
+
+
 def build_environment(root=ROOT):
     dependencies = {}
     for line in (Path(root) / 'tools/game-patcher/requirements.txt').read_text('utf-8').splitlines():
@@ -185,6 +221,17 @@ def third_party_notices(root=ROOT):
                 ('ScriptNeko licensing and source distribution policy',
                  (Path(root) / 'LICENSING.md').read_text(encoding='utf-8')),
                 ('Python ' + sys.version.split()[0], python_notice),
+                ('Microsoft Visual C++ runtime for Windows x64',
+                 'The Microsoft runtime components are copyright Microsoft Corporation. '
+                 'The Windows program uses VCRUNTIME140.dll and may include VCRUNTIME140_1.dll. '
+                 'The offline application also includes separate MSVCP140.dll copies supplied '
+                 'by NumPy and llvmlite, with the original wheel filenames. '
+                 'The Microsoft Distributable Code conditions in the Python notice above '
+                 'also apply to the Microsoft runtime files. Use these files on Windows only. '
+                 'Preserve all notices and require downstream distributors and users to '
+                 'accept the same protections. These conditions apply only to Microsoft '
+                 'components. See https://learn.microsoft.com/visualstudio/releases/2022/redistribution '
+                 'and https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/.'),
                 ('Tcl', raster_notices['Tcl']), ('Tk', raster_notices['Tk']),
                 ('PyInstaller ' + PYINSTALLER_VERSION + ' (including bootloader exception)', pyinstaller_notice)]
     sections.extend(vendor_notices(root))
@@ -270,7 +317,7 @@ def build(destination, root=ROOT):
                    '--paths', str(root / 'src'), '--distpath', str(work / 'dist'),
                    '--workpath', str(work / 'work'), '--specpath', str(work / 'spec'),
                    str(root / 'tools/game_patcher_entry.py')]
-        subprocess.run(command, cwd=root, check=True)
+        build_windows_executable(command, root, work)
         if source_fingerprint(root) != fingerprint:
             raise RuntimeError('Runtime sources changed during compilation; rebuild after edits finish')
         built = work / 'dist' / EXE_NAME

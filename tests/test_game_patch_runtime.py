@@ -189,6 +189,8 @@ class RuntimeTests(unittest.TestCase):
         builder = tool('build_game_patcher')
         notices = builder.third_party_notices().decode('utf-8')
         self.assertIn('ScriptNeko original patcher code — GPL-3.0-only', notices)
+        self.assertIn('Microsoft Visual C++ runtime for Windows x64', notices)
+        self.assertIn('MSVCP140.dll', notices)
         self.assertIn((ROOT / 'LICENSE').read_text('utf-8').strip(), notices)
         self.assertIn((ROOT / 'LICENSING.md').read_text('utf-8').strip(), notices)
         for component, text in builder.vendor_notices():
@@ -205,13 +207,15 @@ class RuntimeTests(unittest.TestCase):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(b'source')
-            def compile_runtime(command, **kwargs):
+            def compile_runtime(command, source_root, work):
+                self.assertEqual(source_root, root)
+                self.assertEqual(Path(command[command.index('--distpath') + 1]), work / 'dist')
                 dist = Path(command[command.index('--distpath') + 1])
                 dist.mkdir(parents=True)
                 (dist / builder.EXE_NAME).write_bytes(b'MZexample-runtime')
                 (root / builder.SOURCE_FILES[0]).write_bytes(b'changed during compilation')
             destination = root / 'output'
-            with patch.object(builder.sys, 'platform', 'win32'), patch.object(builder.importlib.metadata, 'version', return_value='6.22.3'), patch.object(builder.subprocess, 'run', side_effect=compile_runtime), patch.object(builder, 'third_party_notices', return_value=b'Fixture notices'), patch.object(builder, 'build_environment', return_value={'python': '3.14.8'}):
+            with patch.object(builder.sys, 'platform', 'win32'), patch.object(builder.importlib.metadata, 'version', return_value='6.22.3'), patch.object(builder, 'build_windows_executable', side_effect=compile_runtime), patch.object(builder, 'third_party_notices', return_value=b'Fixture notices'), patch.object(builder, 'build_environment', return_value={'python': '3.14.8'}):
                 with self.assertRaisesRegex(RuntimeError, 'changed during compilation'):
                     builder.build(destination, root)
             self.assertFalse((destination / builder.EXE_NAME).exists())
