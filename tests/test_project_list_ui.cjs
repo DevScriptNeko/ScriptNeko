@@ -649,16 +649,27 @@ test('restart confirms a different ready process through Operations/v1', async (
   expect(reads).toBeGreaterThan(2);
   await page.waitForFunction(() => Object.values(window.__projectsCache || {}).some(project => project.folder === 'Fixture'));
 });
+async function translatorFixture(page, errors) {
+  // Read the fixture over HTTP without starting a dashboard socket and
+  // aborting its polling requests during navigation to the translator.
+  await installTransport(page);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({width:390, height:844});
+  await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
+  const login = await page.request.get(origin + '/__fixture_login', {maxRedirects:0});
+  expect(login.status()).toBe(302);
+  const response = await page.request.get(origin + '/api/v1/dashboard');
+  expect(response.status()).toBe(200);
+  return Object.values((await response.json()).projects).find(project => project.folder === 'Fixture');
+}
 test('translator adapter renders literal file names once and passes unchanged keys to actions', async ({
   page
 }, testInfo) => {
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await start(page);
+  const original = await translatorFixture(page, errors);
   const name = `Bob's "<literal>" &.json`,
     key = 'Fixture/' + name;
-  const projectId = await fixtureProjectId(page);
-  const original = await page.evaluate(id=>window.__projectsCache[id],projectId);
+  const projectId = original.id;
   const project = {
     ...original,
     id: projectId,
@@ -743,18 +754,8 @@ test('translator adapter renders literal file names once and passes unchanged ke
 test('translator live events refresh table, counters and active filter, then clear a missing project', async ({
   page
 }) => {
-  // Read the fixture over HTTP without starting a dashboard socket and
-  // aborting its polling requests during navigation to the translator.
-  await installTransport(page);
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.setViewportSize({width:390, height:844});
-  await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
-  const login = await page.request.get(origin + '/__fixture_login', {maxRedirects:0});
-  expect(login.status()).toBe(302);
-  const response = await page.request.get(origin + '/api/v1/dashboard');
-  expect(response.status()).toBe(200);
-  const original = Object.values((await response.json()).projects).find(project => project.folder === 'Fixture');
+  const original = await translatorFixture(page, errors);
   const projectId = original.id;
   const key = 'Fixture/live.json';
   let snapshots = 0,

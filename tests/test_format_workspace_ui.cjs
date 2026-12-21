@@ -51,7 +51,11 @@ async function advanced(page) {
 async function writing(page) {
   await pane(page,'fields');
   const group=page.locator('#recipe-group-writing');
-  if(await group.evaluate(el=>el.tagName==='DETAILS')&&await group.getAttribute('open')===null)await group.locator('summary').click();
+  if(await group.evaluate(el=>el.tagName==='DETAILS')) {
+    if(await group.getAttribute('open')===null)await group.locator('summary').click();
+    await expect(group).toHaveJSProperty('open',true);
+  }
+  await expect(group.locator('.sn-format-group-fields')).toBeVisible();
 }
 async function fits(page) {
   // Independent geometry belongs to one layout snapshot. Repeated protocol
@@ -234,11 +238,17 @@ test('JSON advanced filters, fallbacks and target order survive review and immut
   }finally{release?.();await page.unrouteAll({behavior:'ignoreErrors'});}
 });
 
-test('XML namespace, record XPath and translation writing remain editable and persist',async({page})=>{
+test('XML namespace, record XPath and translation writing remain editable and persist',async({page},info)=>{
   await start(page);
+  const name='Workspace XML '+info.repeatEachIndex;
   const content='<root xmlns="urn:workspace"><unit id="one"><source>Original XML</source><target></target><speaker>Alice</speaker></unit><unit id="two"><source>Second XML</source><target>Existing XML</target></unit></root>';
   await sample(page,'dialogue.xliff',content);
-  await page.locator('#recipe-id_source').fill('@id');await page.locator('#recipe-source_path').fill('x:source');await page.locator('#recipe-speaker_path').fill('x:speaker');
+  await page.locator('#recipe-id_source').fill('@id');await page.locator('#recipe-source_path').fill('x:source');
+  // Preview redraws can move the disclosure between pointer down and up.
+  // Wait for this mapping, not a preview left over from an earlier edit.
+  await previewAfter(page,'xml',content,config=>config.id_source==='@id'&&
+    config.source_path==='x:source'&&config.speaker_path==='x:speaker',
+    ()=>page.locator('#recipe-speaker_path').fill('x:speaker'));
   await writing(page);await page.locator('#recipe-target_path').fill('x:target');await page.locator('#recipe-write_target').check();
   await advanced(page);await page.locator('#recipe-base_unit_xpath').fill('.//x:unit');
   await previewAfter(page,'xml',content,config=>config.namespace_map?.x==='urn:workspace'&&
@@ -247,10 +257,10 @@ test('XML namespace, record XPath and translation writing remain editable and pe
   await expect(page.locator('#preview-dialog')).toHaveText('Original XML');
   await page.locator('#recipe-namespace_map').fill('{');await page.locator('#recipe-validate').click();await expect(page.locator('#template-editor-alert')).not.toBeEmpty();
   await page.locator('#recipe-namespace_map').fill('{"x":"urn:workspace"}');await page.locator('#recipe-review').click();
-  await page.locator('#recipe-name').fill('Workspace XML');page.on('dialog',dialog=>dialog.accept());await page.locator('#recipe-save').click();
+  await page.locator('#recipe-name').fill(name);page.on('dialog',dialog=>dialog.accept());await page.locator('#recipe-save').click();
   await expect(page.locator('#template-editor-modal')).not.toHaveClass(/active/);
-  expect((await saved(page,'Workspace XML')).config).toMatchObject({base_unit_xpath:'.//x:unit',id_source:'@id',source_path:'x:source',speaker_path:'x:speaker',target_path:'x:target',write_target:true,namespace_map:{x:'urn:workspace'}});
-  await page.evaluate(()=>editTemplate('Workspace XML'));await expect(page.locator('#preview-dialog')).toHaveText('Original XML');await advanced(page);
+  expect((await saved(page,name)).config).toMatchObject({base_unit_xpath:'.//x:unit',id_source:'@id',source_path:'x:source',speaker_path:'x:speaker',target_path:'x:target',write_target:true,namespace_map:{x:'urn:workspace'}});
+  await page.evaluate(name=>editTemplate(name),name);await expect(page.locator('#preview-dialog')).toHaveText('Original XML');await advanced(page);
   await expect(page.locator('#recipe-base_unit_xpath')).toHaveValue('.//x:unit');await writing(page);await expect(page.locator('#recipe-write_target')).toBeChecked();
 });
 

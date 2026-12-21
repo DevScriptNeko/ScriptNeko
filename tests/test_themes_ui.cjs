@@ -3,9 +3,7 @@ const {projectTab}=require('./editor_ui_public.cjs');
 const {editorPageErrors}=require('./editor_page_errors.cjs');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20136';
 
-const {
-  selectTheme
-} = require('./appearance_helpers.cjs');
+const {randomUUID} = require('node:crypto');
 const {
   test,
   expect
@@ -31,12 +29,25 @@ for (const theme of [{
   test.setTimeout(120000);
   const errors = editorPageErrors(page,origin);
   await page.context().route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
-  await page.goto(origin+'/__fixture_login');
-  // Navigation must not race document sync and the initial file catalogue.
-  await page.evaluate(() => scriptNekoTestDOM.ready());
-  await selectTheme(page, theme.id);
+  // Configure the fixture before starting an editor. Reloading a temporary
+  // editor interrupts its initial document and presence reads on WebKit.
+  const login = await page.request.get(origin+'/__fixture_login');
+  expect(login.status()).toBe(200);
+  const token = (await login.text()).match(/name="csrf-token" content="([^"]+)"/)[1];
+  const selectTheme = async template => {
+    const url = origin+'/api/v1/settings/appearance';
+    const state = await page.request.get(url);
+    expect(state.status()).toBe(200);
+    const result = await page.request.post(url, {
+      headers:{'X-CSRF-Token':token},
+      data:{revision:(await state.json()).revision,operation_id:randomUUID(),values:{template}}
+    });
+    expect(result.status()).toBe(200);
+    expect((await result.json()).success).toBe(true);
+  };
+  await selectTheme(theme.id);
   try {
-    await page.reload();
+    await page.goto(login.url());
     await page.waitForFunction(async () => typeof document.body !== 'undefined' && (await scriptNekoTestHTTP.current()));
     await page.evaluate(() => scriptNekoTestDOM.ready());
     await expect(page.locator(`link[rel="stylesheet"][href*="/${theme.id}/theme.css"]`)).toHaveCount(1);
@@ -119,6 +130,15 @@ for (const theme of [{
         }
       });
     });
+    // The overlay can display the selected text before its background
+    // document refresh, history, comments and TM reads have settled.
+    const pending = new Set();
+    const context = page.context();
+    context.on('request', request => {
+      if (request.url().startsWith(origin+'/api/v1/')) pending.add(request);
+    });
+    context.on('requestfinished', request => pending.delete(request));
+    context.on('requestfailed', request => pending.delete(request));
     const popupPromise = page.waitForEvent('popup');
     await page.evaluate(() => ScriptNekoEditor.actions.openStandaloneOverlayWindow());
     const popup = await popupPromise;
@@ -132,9 +152,12 @@ for (const theme of [{
       path: info.outputPath(`${theme.id}-browser-overlay.png`),
       animations: 'disabled'
     });
+    await expect(popup.locator('html')).toHaveAttribute('data-editor-ready','true');
+    await expect(popup.locator('#sync-btn')).toHaveAttribute('aria-busy','false');
+    await expect.poll(() => pending.size).toBe(0);
     await popup.close();
     expect(errors).toEqual([]);
   } finally {
-    await selectTheme(page, 'neko');
+    await selectTheme('neko');
   }
 });

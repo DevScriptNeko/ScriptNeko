@@ -178,6 +178,22 @@ test('five real accounts work from GUI project creation and import through confl
     metadata:{chapter,retain:['Zażółć','🐱','<literal>']},
     entries:Array.from({length:20},(_,i)=>({id:`c${chapter}-${i}`,text:`Chapter ${chapter} dialogue ${i}`,speaker:'Alice'}))
   }]));
+  async function openChapter(editor,name){
+    await expect(editor.locator('html')).toHaveAttribute('data-editor-ready','true',{timeout:15000});
+    const row=editor.locator('#file-list').getByRole('button',{name,exact:true,includeHidden:true});
+    await expect(row).toBeAttached();
+    // Startup opens the first or last-used chapter before editor:ready. Do not
+    // click it again and wait for a second selection event during catalogue sync.
+    if(await editor.locator('body').getAttribute('data-v3-tab')!=='editor'||await row.getAttribute('aria-pressed')!=='true'){
+      await test.step('Select '+name+' from the file list',()=>chooseFile(editor,name),{timeout:15000});
+    }
+    // aria-pressed changes before the entries arrive. Verify the loaded chapter
+    // and its rendered dialogue, including on mobile with the drawer closed.
+    await expect(row).toHaveAttribute('aria-pressed','true');
+    await expect(editor.locator('#dialogue-view')).toBeVisible();
+    await expect(editor.locator('#meta-key')).toHaveText(new RegExp('^c'+originals[name].metadata.chapter+'-[0-9]+$'));
+    await expect(editor.locator('#dlg-counter')).toHaveText(/^\d+ \/ 20$/);
+  }
   const zip=Buffer.from(py('import sys,json,io,zipfile,base64\nb=io.BytesIO()\nwith zipfile.ZipFile(b,"w") as z:\n for n,v in json.load(sys.stdin).items():z.writestr(n,json.dumps(v,ensure_ascii=False))\nprint(base64.b64encode(b.getvalue()).decode())',[],JSON.stringify(originals)).trim(),'base64');
   const local=route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.fallback():route.abort();
   await page.route('**/*',local);await handleDialogs(page, d=>d.accept());
@@ -220,8 +236,8 @@ test('five real accounts work from GUI project creation and import through confl
     }
     mark('Five accounts and project roles created through the administrator form');
     await page.keyboard.press('Escape');
-    await page.goto(origin+'/editor/'+folder+'/');await page.evaluate(()=>scriptNekoTestDOM.ready());
-    await chooseFile(page,'chapter-a.json');
+    await page.goto(origin+'/editor/'+folder+'/');
+    await openChapter(page,'chapter-a.json');
     expect((await page.evaluate(()=>scriptNekoTestHTTP.entries())).length).toBe(20);
     // Both composers reload around the saved comment. A realtime list refresh
     // can arrive earlier, so match the ID from the form's own receipt.
@@ -259,7 +275,7 @@ test('five real accounts work from GUI project creation and import through confl
       const editor=await context.newPage();editors.push(editor);await editor.route('**/*',local);
       editor.on('pageerror',error=>errors.push({account:i,message:error.message}));
       await login(editor,accounts[i].username,password,'/editor/'+folder+'/');
-      await editor.evaluate(()=>scriptNekoTestDOM.ready());await chooseFile(editor,'chapter-a.json');
+      await openChapter(editor,'chapter-a.json');
       expect((await(await editor.request.get(origin+'/api/v1/session')).json()).user.id).toBe(accounts[i].id);
       for(let j=0;j<4;j++){
         if(j===0&&i>0)await jumpToEntry(editor,i*4);
@@ -327,7 +343,7 @@ test('five real accounts work from GUI project creation and import through confl
     const competitors=editors.slice(0,3),results=[];let waiting=0,release;
     const barrier=new Promise(resolve=>release=resolve);
     for(const [index,editor] of competitors.entries()){
-      await chooseFile(editor,'chapter-b.json');await jumpToEntry(editor,19);
+      await openChapter(editor,'chapter-b.json');await jumpToEntry(editor,19);
       await editor.route('**/documents/*/entries/*',async route=>{
         if(route.request().method()!=='PATCH')return route.fallback();
         const body=route.request().postDataJSON();if(++waiting===3)release();await barrier;
@@ -361,7 +377,7 @@ test('five real accounts work from GUI project creation and import through confl
     await expect(dialog).toHaveCount(0);
     await expect(competitors[discarded].locator('#tgt-ta')).toHaveValue('Concurrent human draft '+retained);
     mark('Three concurrent GUI drafts: CAS 200/409/409, explicit retain and explicit discard, two history writes');
-    await chooseFile(page,'chapter-b.json');await jumpToEntry(page,19);
+    await openChapter(page,'chapter-b.json');await jumpToEntry(page,19);
     await page.locator('#lock-btn').click();await page.locator('#lock-note-input').fill('Checked through the GUI');
     const lockedAck=page.waitForResponse(r=>/\/entries\/\d+$/.test(r.url())&&r.request().method()==='PATCH'&&r.request().postDataJSON().changes.is_locked===true);
     await page.locator('[onclick="ScriptNekoEditor.actions.confirmLock()"] ').click();
@@ -373,7 +389,7 @@ test('five real accounts work from GUI project creation and import through confl
     await page.locator('#lock-btn').click();expect((await unlockedAck).status()).toBe(200);
     await expect(page.locator('#tgt-ta')).toBeEditable();await expect(competitors[0].locator('#tgt-ta')).toBeEditable();
     for(const [i,status] of [[0,'translated'],[2,'edited'],[4,'approved']]){
-      await chooseFile(editors[i],'chapter-a.json');
+      await openChapter(editors[i],'chapter-a.json');
       let statusAck=editors[i].waitForResponse(r=>r.url().endsWith('/workflow')&&r.request().method()==='PATCH');
       await editors[i].locator('#pipeline-select').selectOption('file:'+status);
       let response=await statusAck;
@@ -402,7 +418,7 @@ test('five real accounts work from GUI project creation and import through confl
       await editor.locator('[data-session-command=logout] button').click();await expect(editor).toHaveURL(/\/login/);
       await login(editor,accounts[i].username,password,'/editor/'+folder+'/');
       expect((await(await editor.request.get(origin+'/api/v1/session')).json()).user.id).toBe(accounts[i].id);
-      await editor.evaluate(()=>scriptNekoTestDOM.ready());await chooseFile(editor,'chapter-a.json');
+      await openChapter(editor,'chapter-a.json');
       await selectSavedDialogue(editor,i*4);
       await expect(editor.locator('#tgt-ta')).toHaveValue(`Użytkownik ${i}: tłumaczenie 0 🐱`);
     }

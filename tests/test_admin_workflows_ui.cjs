@@ -30,6 +30,23 @@ async function settings(page, tab) {
   await page.evaluate(() => openSettings());
   await globalSection(page,tab);
 }
+async function openSampleEditor(page) {
+  // openSettings refreshes labels while the launcher is already visible.
+  // setInputFiles also works on a hidden input, even if a click missed the
+  // launcher during that redraw. Require a fresh, visible first step.
+  const labels = await page.evaluateHandle(() => {
+    const state = {ready:false};
+    document.addEventListener('i18n:changed', () => { state.ready=true; }, {once:true});
+    return state;
+  });
+  try {
+    await settings(page, 'templates');
+    await expect.poll(() => labels.evaluate(state => state.ready)).toBe(true);
+  } finally { await labels.dispose(); }
+  await page.locator('#settings-templates [onclick="openTemplateEditor()"]').click();
+  await expect(page.locator('#template-editor-modal')).toBeVisible();
+  await expect(page.locator('#editor-step-1')).toBeVisible();
+}
 async function fits(locator) {
   expect(await locator.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
 }
@@ -535,18 +552,7 @@ test('recipe samples stay literal and XML/CSV mappings save and reopen with type
     }
   }];
   for (const sample of cases) {
-    // openSettings refreshes labels while the launcher is already visible.
-    const labels = await page.evaluateHandle(() => {
-      const state = {ready:false};
-      document.addEventListener('i18n:changed', () => { state.ready=true; }, {once:true});
-      return state;
-    });
-    try {
-      await settings(page, 'templates');
-      await expect.poll(() => labels.evaluate(state => state.ready)).toBe(true);
-    } finally { await labels.dispose(); }
-    await page.locator('#settings-templates [onclick="openTemplateEditor()"]').click();
-    await expect(page.locator('#template-editor-modal')).toBeVisible();
+    await openSampleEditor(page);
     await page.locator('#sample-file-input').setInputFiles({
       name: 'fixture.' + sample.ext,
       mimeType: 'text/plain',
@@ -958,8 +964,7 @@ test('SC and Unity previews use format adapters and reopen custom extensions', a
     expected: 'Hello\nfriend'
   }];
   for (const sample of cases) {
-    await settings(page, 'templates');
-    await page.locator('#settings-templates [onclick="openTemplateEditor()"]').click();
+    await openSampleEditor(page);
     await page.locator('#sample-file-input').setInputFiles({
       name: 'sample.' + sample.ext,
       mimeType: 'text/plain',
