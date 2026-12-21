@@ -341,30 +341,21 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
     // Keep the guest download in the foreground even when the previous
     // policy update activated the administrator tab.
     await guest.bringToFront();
-    await guest.route('**/api/v1/projects/*/exports/edited', r => r.fulfill({
-      contentType: 'text/html',
-      body: '<html>Sign in</html>'
-    }), {
-      times: 1
-    });
-    await chooseEditorExport(guest);
-    await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
-    // Hold the retry so the previous HTML error cannot satisfy the network error check.
-    let retry;
-    await guest.route('**/api/v1/projects/*/exports/edited', route => {
-      retry = route;
-    }, {times: 1});
-    await chooseEditorExport(guest);
-    await expect.poll(() => Boolean(retry), {timeout: 15000}).toBe(true);
-    await expect(guest.locator('#editor-download-choice')).toHaveAttribute('aria-busy', 'true');
-    await Promise.all([
-      guest.waitForEvent('requestfailed', {
-        predicate: request => request === retry.request(), timeout: 15000
-      }),
-      retry.abort()
-    ]);
-    await expect(guest.locator('#editor-download-choice #editor-download-status:visible')).toContainText('Could not download');
+    // Keep interception active across all three attempts, including the retry.
+    const choice = exportChoice(guest);
+    const dialog = guest.locator('#editor-download-choice');
+    const status = dialog.locator('#editor-download-status:visible');
+    let attempts = 0, retry;
     await guest.route('**/api/v1/projects/*/exports/edited', async r => {
+      attempts++;
+      if (attempts === 1) return r.fulfill({
+        contentType: 'text/html',
+        body: '<html>Sign in</html>'
+      });
+      if (attempts === 2) {
+        retry = r;
+        return;
+      }
       requests++;
       const response = await r.fetch();
       expect(response.status()).toBe(200);
@@ -372,6 +363,26 @@ test('guest download rejects HTML and network failures, blocks duplicates, and c
       await new Promise(resolve => release = resolve);
       await r.fulfill({response});
     });
+    await chooseEditorExport(guest);
+    await expect(status).toContainText('Could not download');
+    await expect(choice).toBeEnabled();
+    await expect(choice).toBeFocused();
+    // Retry from the restored focus. Keep both pointer activations around it.
+    await guest.keyboard.press('Enter');
+    await expect(dialog).toHaveAttribute('aria-busy', 'true');
+    await expect(choice).toBeDisabled();
+    await expect(status).toContainText('Preparing ZIP');
+    await expect.poll(() => Boolean(retry), {timeout: 15000}).toBe(true);
+    await Promise.all([
+      guest.waitForEvent('requestfailed', {
+        predicate: request => request === retry.request(), timeout: 15000
+      }),
+      retry.abort()
+    ]);
+    await expect(status).toContainText('Could not download');
+    await expect(choice).toBeEnabled();
+    await expect(choice).toBeFocused();
+
     await guest.evaluate(() => {
       window.downloadTest = ScriptNekoEditor.actions.downloadEditorFiles();
     });
