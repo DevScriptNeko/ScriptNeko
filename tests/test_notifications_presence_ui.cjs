@@ -336,6 +336,34 @@ test('two sessions share presence and waves, restore entry and notifications aft
     await p.close();
   }
 });
+test('a participant changing files during a mobile click keeps their actions available', async ({browser}) => {
+  const p = await pair(browser);
+  const {admin} = p;
+  try {
+    await admin.locator('#mobile-tools-toggle').click();
+    const avatar = admin.locator('.presence-avatar[title="fixture-member"]');
+    await expect(avatar).toBeVisible();
+    await admin.evaluate(() => {
+      document.addEventListener('mousedown', () => {
+        const probe = scriptNekoTransportProbe;
+        const snapshot = probe.delivered('presence.v1.snapshot').payload || probe.join().snapshot;
+        const users = snapshot.users.map(user => user.name === 'fixture-member'
+          ? {...user, file_key: 'another.json', entry_id: null} : user);
+        probe.inject('presence.v1.snapshot', {...snapshot, revision: snapshot.revision + 100, users});
+      }, {capture: true, once: true});
+    });
+    await avatar.click();
+    const menu = admin.locator('#presence-menu');
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAccessibleName('fixture-member');
+    await expect(menu.locator('#presence-menu-location')).toHaveText('another.json');
+    await expect(menu.locator('[onclick="ScriptNekoEditor.actions.presenceMenuWave()"]')).toBeVisible();
+    await admin.keyboard.press('Escape');
+    await expect(avatar).toBeFocused();
+  } finally {
+    await p.close();
+  }
+});
 test('delayed presence snapshot cannot undo newer selection and reconnect accepts a fresh stream', async ({
   browser
 }) => {

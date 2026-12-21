@@ -27,19 +27,23 @@
             const wrap = document.getElementById('presence-avatars');
             if (!wrap) return;
             const focused = wrap.contains(document.activeElement) ? document.activeElement?.id : null;
-            wrap.replaceChildren();
             const max = 3;
             // The account control already identifies us; this strip represents peers.
             const peers = users.filter(user => user.participant_id !== self);
-            for (const user of peers.slice(0, max)) {
-                const avatar = document.createElement('div');
+            for (const [index, user] of peers.slice(0, max).entries()) {
                 const isSelf = user.participant_id === self;
                 const clickable = ports.loggedIn && !isSelf && user.kind !== 'ai';
+                // A peer can change files between pointer down and click.
+                // Keep that same control attached, but never retarget a press
+                // to a different participant who took the same slot.
+                const current = wrap.children[index];
+                const avatar = clickable && current instanceof window.HTMLElement && current.id === avatarId(user.participant_id)
+                    ? current : document.createElement('div');
                 avatar.className = 'presence-avatar' + (user.kind === 'ai' ? ' presence-avatar-ai' : '') + (isSelf ? ' presence-avatar-self' : '') + (clickable ? ' presence-avatar-clickable' : '');
                 avatar.style.background = user.color;
                 avatar.title = isSelf ? user.name + t('presence.you') : aiName(user);
                 if(user.kind === 'ai'){avatar.setAttribute('role','img');avatar.setAttribute('aria-label',aiName(user));avatar.append(ScriptNekoAiRoleAvatar.create(document,user.role||'coordinator'));}
-                else avatar.textContent = initials(user.name);
+                else if (avatar.textContent !== initials(user.name)) avatar.textContent = initials(user.name);
                 if (clickable) {
                     avatar.id = avatarId(user.participant_id);
                     avatar.setAttribute('role', 'button'); avatar.tabIndex = 0;
@@ -48,8 +52,10 @@
                     avatar.setAttribute('aria-haspopup', 'dialog');
                     avatar.setAttribute('aria-expanded', String(menuTarget?.participant_id === user.participant_id));
                 }
-                wrap.append(avatar);
+                if (!current) wrap.append(avatar);
+                else if (current !== avatar) current.replaceWith(avatar);
             }
+            while (wrap.children.length > Math.min(peers.length, max)) wrap.lastElementChild?.remove();
             if (peers.length > max) {
                 const more = document.createElement('div');
                 more.className = 'presence-avatar presence-avatar-more';
