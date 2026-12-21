@@ -97,6 +97,7 @@ class NativeGameApplicationTests(unittest.TestCase):
         self.engine.run(self.root, self.plan, self.outputs, FIRST)
         result = self.engine.run(self.root, self.plan, self.outputs, SECOND)
         self.assertEqual(result['changed'], 0)
+        self.assertFalse(result['backup'], 'No additional backup was written')
         self.assertFalse(self.operation(SECOND).exists())
         newer = {name: content + b' revised' for name, content in self.after.items()}
         self.engine.run(self.root, self.plan, self.output_files(newer), SECOND)
@@ -125,6 +126,37 @@ class NativeGameApplicationTests(unittest.TestCase):
         (self.root / 'scene.arc').write_bytes(b'modified independently')
         self.expect_code('source_changed', lambda: self.engine.run(self.root, self.plan, self.outputs, SECOND))
         self.assertEqual((self.root / 'scene.arc').read_bytes(), b'modified independently')
+
+    def test_partial_store_repair_and_unknown_same_size_revision_never_overwrite(self):
+        self.engine.run(self.root, self.plan, self.outputs, FIRST)
+        state = self.root / '.scriptneko' / ('state-' + PROJECT + '.json')
+        saved = state.read_bytes()
+        (self.root / 'scene.arc').write_bytes(self.before['scene.arc'])
+        with self.assertRaises(GameApplicationError) as error:
+            self.engine.run(self.root, self.plan, self.outputs, SECOND)
+        self.assertEqual(error.exception.code, 'source_changed')
+        self.assertEqual(error.exception.differences, ('scene.arc',))
+        unknown = b'?' * len(self.before['data/image.arc'])
+        (self.root / 'data/image.arc').write_bytes(unknown)
+        self.expect_code('source_changed', lambda: self.engine.run(self.root, self.plan, self.outputs, SECOND))
+        self.assertEqual(self.bytes(), {'scene.arc': self.before['scene.arc'], 'data/image.arc': unknown})
+        self.assertEqual(state.read_bytes(), saved)
+        self.assertFalse(self.operation(SECOND).exists())
+
+    def test_crash_after_complete_store_repair_rolls_back_to_verified_stock(self):
+        self.engine.run(self.root, self.plan, self.outputs, FIRST, backup=False)
+        for path, content in self.before.items():
+            (self.root / path).write_bytes(content)
+        def fail(event, details):
+            if event == 'after_replace' and details['path'] == 'scene.arc':
+                raise PowerLoss()
+        with self.assertRaises(PowerLoss):
+            NativeGameApplication(fault=fail).run(self.root, self.plan, self.outputs, SECOND)
+        self.assertEqual(self.engine.recover(self.root, self.plan)['status'], 'recovered')
+        self.assertEqual(self.bytes(), self.before)
+        state = json.loads((self.root / '.scriptneko' / ('state-' + PROJECT + '.json')).read_text())
+        self.assertTrue(all(item['applied'] == item['original'] for item in state['files']))
+        self.assertEqual(self.engine.run(self.root, self.plan, self.outputs, SECOND)['changed'], 2)
 
     def test_regular_failure_after_atomic_swap_rolls_back_all_files(self):
         triggered = False
@@ -229,6 +261,72 @@ class NativeGameApplicationTests(unittest.TestCase):
             changed[field] = value
             self.journal().write_text(json.dumps(changed))
             self.expect_code('invalid_journal', lambda: self.engine.recover(self.root, self.plan))
+
+    def test_indexed_intent_rejects_wrong_owner_digest_and_bounds(self):
+        self.crash_after_first_replacement()
+        cursor = self.operation() / 'intent.json'
+        original = json.loads(cursor.read_bytes())
+        self.assertEqual(original['attempted'], 1)
+        for field, value in (('attempted', -1), ('attempted', 3), ('attempted', True),
+                             ('operation_id', SECOND), ('journal_sha256', '0' * 64)):
+            cursor.write_text(json.dumps({**original, field: value}))
+            self.expect_code('invalid_journal', lambda: self.engine.recover(self.root, self.plan))
+            self.assertEqual((self.root / 'scene.arc').read_bytes(), self.after['scene.arc'])
+        cursor.write_text(json.dumps(original))
+        self.engine.recover(self.root, self.plan)
+        self.assertEqual(self.bytes(), self.before)
+
+    def test_old_per_file_journal_remains_recoverable(self):
+        self.crash_after_first_replacement()
+        payload = json.loads(self.journal().read_bytes())
+        payload['phase'] = 'applying'
+        payload['entries'][0]['status'] = 'applying'
+        self.journal().write_text(json.dumps(payload))
+        (self.operation() / 'intent.json').unlink()
+        self.assertEqual(self.engine.recover(self.root, self.plan)['status'], 'recovered')
+        self.assertEqual(self.bytes(), self.before)
+
+    def test_crash_before_commit_and_again_during_rollback_can_resume(self):
+        def fail(event, details):
+            if event == 'after_replace' and details['path'].startswith('.scriptneko/state-'):
+                raise PowerLoss()
+        with self.assertRaises(PowerLoss):
+            NativeGameApplication(fault=fail).run(self.root, self.plan, self.outputs, FIRST)
+        self.assertEqual(self.bytes(), self.after)
+        def interrupt(event, details):
+            if event == 'after_replace' and details['path'] == 'data/image.arc':
+                raise PowerLoss()
+        with self.assertRaises(PowerLoss):
+            NativeGameApplication(fault=interrupt).recover(self.root, self.plan)
+        self.assertEqual(self.engine.recover(self.root, self.plan)['status'], 'recovered')
+        self.assertEqual(self.bytes(), self.before)
+        self.assertFalse(self.journal().exists())
+
+    def test_plan_is_pinned_and_full_journal_writes_are_constant(self):
+        count = 12
+        files = {f'{i}.arc': b'original' for i in range(count)}
+        for path, raw in files.items():
+            (self.root / path).write_bytes(raw)
+        self.plan['files'] = [dict(name=name, path=name, **digest(raw)) for name, raw in files.items()]
+        outputs = self.output_files({path: b'translated' for path in files})
+        full, intents = [], []
+        def record(event, details):
+            if event != 'after_replace':
+                return
+            relative = details['path']
+            if relative == '.scriptneko/application.json':
+                full.append(json.loads(self.journal().read_bytes())['phase'])
+            if relative.endswith('/intent.json'):
+                intents.append((self.root / relative).stat().st_size)
+            if relative in files or relative.endswith('/stage/0.bin'):
+                with self.assertRaises(OSError):
+                    self.journal().write_bytes(b'invalid')
+        result = NativeGameApplication(fault=record).run(self.root, self.plan, outputs, FIRST)
+        self.assertEqual(result['changed'], count)
+        self.assertEqual(full, ['prepared', 'applying_indexed', 'completed'])
+        self.assertEqual(len(intents), count + 1)
+        self.assertLess(max(intents), 256)
+        self.assertFalse((self.operation() / 'intent.json').exists())
 
     def test_revocation_during_apply_rolls_back_ignoring_revoked_progress_on_recovery(self):
         def guard(progress):

@@ -236,6 +236,56 @@ test('metadata CAS preserves local changed fields and does not overwrite unrelat
  const after=await request(page,project.graphics+'/'+asset.id);expect(after.graphic.name).toBe('Name changed by someone else');expect(after.graphic.description).toBe('My local instruction');
 });
 
+test('same-field metadata edits require comparison after reload before a new revision can be saved',async({page})=>{
+ const project=await setup(page);await upload(page,'same-field.png');await page.locator('#graphics-details-tab').click();
+ const asset=(await request(page,project.graphics)).graphics[0],path=project.graphics+'/'+asset.id;
+ const description=page.locator('#graphics-description'),save=page.locator('#graphics-metadata-form button[type="submit"]');
+ await description.fill('LOCAL DRAFT');
+ await request(page,path,'PATCH',{operation_id:op(),expected_revision:asset.revision,description:'REMOTE EDIT'});
+ await save.click();await expect(page.locator('#graphics-message')).toContainText(/changed|zmien/i);
+ const conflict=page.locator('#graphics-conflict-dialog');
+ await page.locator('#graphics-reload').click();
+ await expect(conflict.locator('[data-version=local] pre')).toHaveText('LOCAL DRAFT');
+ await expect(conflict.locator('[data-version=server] pre')).toHaveText('REMOTE EDIT');
+ await page.keyboard.press('Escape');
+ await expect(conflict).toHaveCount(0);await save.click();
+ await expect(page.locator('#graphics-message')).toContainText(/changed|zmien/i);
+ expect((await request(page,path)).graphic.description).toBe('REMOTE EDIT');
+ await page.locator('#graphics-reload').click();
+ await conflict.locator('[data-i18n="review.keepLocal"]').click();
+ await expect(description).toHaveValue('LOCAL DRAFT');
+ await save.click();await expect(page.locator('#graphics-message')).toContainText(/saved|zapisano/i);
+ expect((await request(page,path)).graphic.description).toBe('LOCAL DRAFT');
+ await description.fill('Another draft');
+ const latest=(await request(page,path)).graphic;
+ await request(page,path,'PATCH',{operation_id:op(),expected_revision:latest.revision,description:'Server wins'});
+ await save.click();await expect(page.locator('#graphics-message')).toContainText(/changed|zmien/i);
+ await page.locator('#graphics-reload').click();
+ await conflict.locator('[data-i18n="review.loadRemote"]').click();
+ await expect(description).toHaveValue('Server wins');
+ const changes=[];page.on('request',req=>{if(req.method()==='PATCH'&&req.url()===origin+path)changes.push(req);});
+ await save.click();
+ expect((await request(page,path)).graphic.description).toBe('Server wins');
+ expect(changes).toHaveLength(0);
+});
+
+test('localization conflict can load the server text while retaining edits to notes',async({page})=>{
+ const project=await setup(page);await upload(page,'localization.png');await translationText(page);
+ const asset=(await request(page,project.graphics+'?locale=pl')).graphics[0],path=project.graphics+'/'+asset.id;
+ const target=page.locator('#graphics-target-text'),notes=page.locator('#graphics-localization-notes');
+ const save=page.locator('#graphics-localization-form button[type="submit"]');
+ await target.fill('My text');await notes.fill('My note');
+ await request(page,path+'/localizations/pl','PATCH',{operation_id:op(),expected_revision:asset.localization?.revision??0,
+     expected_source_version_id:asset.current_source_version_id,target_text:'Server text'});
+ await save.click();await expect(page.locator('#graphics-message')).toContainText(/changed|zmien/i);
+ await page.locator('#graphics-reload').click();
+ await page.locator('#graphics-conflict-dialog [data-i18n="review.loadRemote"]').click();
+ await expect(target).toHaveValue('Server text');await expect(notes).toHaveValue('My note');
+ await save.click();await expect(page.locator('#graphics-message')).toContainText(/saved|zapisano/i);
+ const localization=(await request(page,path+'?locale=pl')).graphic.localization;
+ expect(localization.target_text).toBe('Server text');expect(localization.notes).toBe('My note');
+});
+
 test('archiving preserves versions and comments and restores through the archive list',async({page})=>{
  await setup(page);await upload(page,'archive.png');await page.locator('[data-graphics-tab="details"]').click();
  await page.locator('#graphics-archive').click();await page.locator('.sn-confirm-dialog button').last().click();

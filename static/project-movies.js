@@ -25,15 +25,32 @@
     };
     const fail = key => {throw Object.assign(new Error(key),{ui:key});};
     let entries = [], track = null, selected = null, dirty = false, initialized = false;
+    let recoverOnOpen = true, recovered = false, suspended = false;
+    const scope = window.ScriptNekoBrowserScope;
+    const draftKey = scope.key(scope.editor(document,config.PROJECT_ID),'subtitle-reload',1);
     let position = 0, permission = false, busy = false, revoked = false, reconnect = false;
     const folderFiles = new Map();
     // Local FFmpeg previews are available only through the verified installation.
-    const profiles = (window.ScriptNekoMovieProfiles || []).filter(row => !row.preview && !row.container);
+    const profileURL = document.currentScript.dataset.profiles;
+    let profiles = [], profileLoad;
+    function loadProfiles() {
+        if (profileLoad || !('webkitdirectory' in el('directory'))) return;
+        const ready = () => {
+            profiles = (window.ScriptNekoMovieProfiles || []).filter(row => !row.preview && !row.container);
+            el('folder').hidden = revoked || !profiles.length;
+        };
+        if (window.ScriptNekoMovieProfiles) return ready();
+        profileLoad = document.createElement('script');
+        profileLoad.src = profileURL;
+        profileLoad.onload = ready;
+        profileLoad.onerror = () => {profileLoad.remove(); profileLoad = null;};
+        document.head.append(profileLoad);
+    }
     const keyOf = item => item.id || item.url || identity(item);
     let objectURL = '', worker, frame = 0, notice = '', failed = false;
     let starts = [], maxEnd = [], showing = [];
-    const editing = () => !!track && permission && !revoked && !busy;
-    const active = () => !panel.hidden && !revoked;
+    const editing = () => !!track && permission && !revoked && !suspended && !busy;
+    const active = () => !panel.hidden && !revoked && !suspended;
     const detached = () => !!track && !video.hasAttribute('src');
     const motion = window.ScriptNekoMotionEditor.create({
         el,t,read:() => ({track,selected,position,editable:editing(),busy:busy || revoked}),
@@ -385,6 +402,7 @@
         const local = await window.ScriptNekoWizardVideos?.load(config.PROJECT_ID).catch(() => null);
         if (revoked) return;
         permission = data.can_edit;
+        if (!permission && dirty) return revoke();
         const native = local?.enabled === false ? [] : data.videos;
         const remaining = new Map(native.map(item => [identity(item),item]));
         for (const [key,record] of folderFiles) {
@@ -408,7 +426,49 @@
         });
         entries = [...saved,...remaining.values()];
         initialized = true;
+        if (!suspended) {
+            panel.inert = false;
+            panel.style.visibility = '';
+        }
         renderCatalog();
+        if (recoverOnOpen) {
+            recoverOnOpen = false;
+            restoreDraft(saved);
+        }
+    }
+    const snapshot = () => JSON.stringify({track,index:track.cues.indexOf(selected)});
+    function forgetDraft() {
+        recovered = false;
+        try { sessionStorage.removeItem(draftKey); } catch { /* Storage is optional. */ }
+    }
+    // Only hand off subtitle data within this tab. The media and local file
+    // handles never enter storage. Recheck edit access on both sides of reload.
+    function restoreDraft(saved) {
+        let draft;
+        try {
+            const raw = sessionStorage.getItem(draftKey);
+            if (!raw) return;
+            if (!permission || revoked) return forgetDraft();
+            draft = JSON.parse(raw);
+        } catch { return; }
+        const value = draft?.track;
+        if (!value || !Array.isArray(value.cues) || value.cues.length > 10000 || !value.style ||
+            typeof value.name !== 'string' || typeof value.fingerprint !== 'string' ||
+            !Number.isSafeInteger(value.duration_ms) || !Number.isSafeInteger(value.size) ||
+            !Number.isSafeInteger(value.revision) || value.revision < 0 ||
+            !value.cues.every(cue => typeof cue?.text === 'string' &&
+                Number.isSafeInteger(cue.start_ms) && Number.isSafeInteger(cue.end_ms) &&
+                (!cue.motion || window.ScriptNekoMotion.valid(cue.motion)))) return;
+        const remote = saved.find(item => same(value,item));
+        track = value;
+        selected = value.cues[draft.index] || value.cues[0];
+        position = selected?.start_ms || 0;
+        dirty = true;
+        present();
+        recovered = true;
+        // Never attach the remote revision to text the translator hasn't seen.
+        if ((remote?.revision ?? 0) !== value.revision || remote?.id !== value.id)
+            status('graphics.conflict',true);
     }
     const identity = item => JSON.stringify([item.name,item.size,item.fingerprint]);
     function fingerprint(file) {
@@ -482,6 +542,7 @@
             if (revoked || !next) return;
             unload();
             if (!attach) {
+                if (recovered) forgetDraft();
                 track = next;
                 dirty = false;
                 selected = next.cues[0];
@@ -527,6 +588,7 @@
         if (entry.revision === track.revision || (dirty && !await confirmAction('movies.discard'))) return;
         const data = await request('/' + entry.id);
         if (revoked) return;
+        if (recovered) forgetDraft();
         track = data.track;
         dirty = false;
         selected = track.cues[0];
@@ -534,7 +596,7 @@
     });
     // Only sizes and hashes from qualified editions are eligible. No directory
     // paths or file bytes are sent to the server. Keep handles in memory only.
-    el('folder').hidden = !profiles.length || !('webkitdirectory' in el('directory'));
+    el('folder').hidden = true;
     el('folder').onclick = () => el('directory').click();
     el('directory').onchange = () => {
         const files = Array.from(el('directory').files);
@@ -603,6 +665,7 @@
         const data = await request('',{method:'PUT',json});
         if (revoked) return;
         const index = track.cues.indexOf(selected);
+        if (recovered || suspended) forgetDraft();
         track = data.track;
         selected = track.cues[index];
         dirty = false;
@@ -616,6 +679,7 @@
         if (!await confirmAction('movies.remove')) return;
         await request('/' + track.id,{method:'DELETE',json:{expected_revision:track.revision}});
         if (revoked) return;
+        if (recovered || suspended) forgetDraft();
         unload();
         entries = entries.flatMap(item => item.id !== track.id ? [item] :
             item.url || folderFiles.has(identity(item)) ? [{...fileKey(item),url:item.url}] : []);
@@ -631,12 +695,13 @@
         if (!file || !editing()) return;
         run(async () => {
             // A single animated cue may expand into many standard ASS events.
-            const maxBytes = (/\.ass$/i.test(file.name) ? 8 : 4) * 1024*1024;
-            if (file.size > maxBytes) fail('movies.invalid');
+            const format = file.name.split('.').pop().toLowerCase();
+            if (!['srt','vtt','ass'].includes(format) ||
+                file.size > window.ScriptNekoSubtitles.maxBytes(format)) fail('movies.invalid');
             let cues;
             try {
                 const text = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
-                cues = window.ScriptNekoSubtitles.parse(text,file.name.split('.').pop())
+                cues = window.ScriptNekoSubtitles.parse(text,format)
                     .map(({text,...row}) => ({...row,source_text:text,text:''}));
             } catch (error) {
                 if (revoked) return;
@@ -671,10 +736,18 @@
             setTimeout(() => URL.revokeObjectURL(url),30000);
             status('movies.exportStarted');
             el('status').textContent += ' · ' + format.toUpperCase() + (dirty?' · '+t('native.unsavedChanges'):'');
-        } catch { status('movies.invalid',true); }
+        } catch (error) {
+            status('movies.invalid',true);
+            if (error.bytes > error.limit) {
+                el('status').textContent += ' · ' + format.toUpperCase() + ' ≥ ' +
+                    error.bytes.toLocaleString() + ' B > ' + error.limit / 1048576 + ' MiB';
+            }
+        }
     };
     function revoke() {
         revoked = true;
+        forgetDraft();
+        document.getElementById('movies-rescue')?.remove();
         dirty = permission = false;
         worker?.terminate();
         if (dialog.open) dialog.close('cancel');
@@ -690,21 +763,100 @@
     }
     function sync() {
         if (!active()) return video.pause();
+        loadProfiles();
         if (!initialized) run(inventory);
         else {draw();applyStyle();}
     }
+    function offerRecovery(notice,reload) {
+        // A valid track may exceed the remaining storage quota. Provide a
+        // readable backup even for incomplete tracks that cannot be exported.
+        const rescue = document.createElement('button');
+        rescue.id = 'movies-rescue';
+        rescue.type = 'button';
+        rescue.className = 'btn';
+        rescue.textContent = t('gameAssets.download') + ' · ' + t('native.unsavedChanges') + ' (.json)';
+        rescue.onclick = async () => {
+            rescue.disabled = true;
+            try {
+                if (!(await request()).can_edit || revoked) return revoke();
+                if (!track || !dirty) return;
+                const link = document.createElement('a');
+                link.download = 'ScriptNeko-subtitles.json';
+                link.href = URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));
+                notice.append(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(link.href),30000);
+                reload.textContent = t('moduleAccess.refresh');
+                reload.removeEventListener('click',retrySave,true);
+            } catch (error) {
+                if ([401,403,404].includes(error.status)) revoke();
+                else notice.querySelector('p').textContent = t('common.networkError');
+            } finally { rescue.disabled = false; }
+        };
+        notice.append(rescue);
+    }
+    function retrySave(event) {
+        event.stopImmediatePropagation();
+        void prepareReload();
+    }
+    async function prepareReload() {
+        if (!dirty || !track) return revoke();
+        suspended = true;
+        const notice = document.getElementById('module-access-reload-notice');
+        const reload = notice?.querySelector('button');
+        document.getElementById('movies-rescue')?.remove();
+        if (reload) reload.disabled = true;
+        video.pause();
+        if (dialog.open) dialog.close('cancel');
+        panel.inert = true;
+        panel.style.visibility = 'hidden';
+        let authorized = false;
+        try {
+            const access = await request();
+            if (!access.can_edit || revoked) return revoke();
+            if (!dirty || !track) return;
+            authorized = true;
+            sessionStorage.setItem(draftKey,snapshot());
+            dirty = false; // The refresh button may now navigate without dropping the draft.
+            if (reload) reload.textContent = t('moduleAccess.refresh');
+            if (notice) notice.querySelector('p').textContent = t('moduleAccess.changed');
+        } catch (error) {
+            if ([401,403,404].includes(error.status)) return revoke();
+            // A network or quota error is not proof of revocation. Keep the
+            // unsaved-changes guard and give the user a way to retry.
+            if (notice && reload) {
+                notice.querySelector('p').textContent = t(authorized ? 'review.storageUnavailable' : 'common.networkError');
+                reload.textContent = t('common.retry');
+                if (authorized) offerRecovery(notice,reload);
+                reload.addEventListener('click',retrySave,{once:true,capture:true});
+            }
+        } finally {
+            if (reload) reload.disabled = false;
+        }
+    }
     document.addEventListener('module-access:stale',event => {
-        if (event.detail?.project_id === config.PROJECT_ID) revoke();
+        if (event.detail?.project_id === config.PROJECT_ID && !suspended) void prepareReload();
     });
     document.addEventListener('i18n:changed', () => {renderCatalog();status(notice,failed);});
     document.addEventListener('v3:tab-changed',sync);
     window.addEventListener('beforeunload',event => {
-        if (dirty) {event.preventDefault();event.returnValue = true;}
+        if (!dirty) return;
+        if (recovered && !suspended && permission && track) {
+            try { sessionStorage.setItem(draftKey,snapshot()); } catch { /* Preserve the previous copy. */ }
+        }
+        event.preventDefault();
+        event.returnValue = true;
     });
     window.addEventListener('pagehide',event => {
         video.pause();
+        if (event.persisted) {
+            initialized = false;
+            panel.inert = true;
+            panel.style.visibility = 'hidden';
+        }
         if (!event.persisted) {worker?.terminate();unload();}
     });
-    window.addEventListener('pageshow', event => {if (event.persisted && active()) run(inventory);});
+    window.addEventListener('pageshow', event => {if (event.persisted) sync();});
     sync();
 })();

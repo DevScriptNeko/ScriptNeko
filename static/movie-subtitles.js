@@ -14,7 +14,20 @@
 (function (root) {
   'use strict';
 
-  const MAX_SIZE = 8 * 1024 * 1024;
+  const maxBytes = format => (kind(format) === 'ass' ? 8 : 4) * 1024 * 1024;
+  // Count UTF-8 bytes without allocating a second copy of an animated track.
+  function utf8Size(value) {
+    let bytes = 0;
+    for (const char of value) {
+      const code = char.codePointAt(0);
+      bytes += code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;
+    }
+    return bytes;
+  }
+  function checkSize(bytes, limit) {
+    if (bytes > limit) throw Object.assign(new Error('Subtitle file size limit'), {code:'limit', bytes, limit});
+    return bytes;
+  }
   const MAX_CUES = 10000;
   const MAX_TEXT = 4096;
   const MAX_LINES = 300000;
@@ -160,7 +173,9 @@
   function parse(text, format) {
     format = kind(format);
     if (typeof text !== 'string') fail('input');
-    if (text.length > MAX_SIZE) fail('limit');
+    const limit = maxBytes(format);
+    checkSize(text.length, limit);
+    checkSize(utf8Size(text), limit);
     const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/, MAX_LINES + 1);
     if (lines.length > MAX_LINES) fail('limit');
     for (let i = 0; i < lines.length; i++) {
@@ -313,6 +328,7 @@
     format = kind(format);
     if (!Array.isArray(cues)) fail('input');
     if (cues.length > MAX_CUES) fail('limit');
+    const limit = maxBytes(format);
     let budget = 0;
     const rows = [];
     for (const row of cues) {
@@ -322,17 +338,16 @@
         if (!motionAPI()?.valid(row.motion)) fail('motion');
         value.motion = row.motion;
       }
-      budget += value.text.length;
-      if (budget > MAX_SIZE) fail('limit');
+      budget = checkSize(budget + utf8Size(value.text), limit);
       rows.push(value);
     }
     const header = format === 'ass' ? styleHeader(style) : format === 'vtt' ? 'WEBVTT\n\n' : '';
     const out = [header];
-    let size = header.length, lines = header.split('\n').length;
+    let size = utf8Size(header), lines = header.split('\n').length;
     function append(block, count) {
-      size += block.length;
+      size = checkSize(size + utf8Size(block), limit);
       lines += count;
-      if (size > MAX_SIZE || lines > MAX_LINES) fail('limit');
+      if (lines > MAX_LINES) fail('limit');
       out.push(block);
     }
     for (const [index, row] of ordered(rows).entries()) {
@@ -350,7 +365,7 @@
     return out.join('');
   }
 
-  const api = Object.freeze({parse, serialize});
+  const api = Object.freeze({parse, serialize, maxBytes});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.ScriptNekoSubtitles = api;
 })(typeof window !== 'undefined' ? window : null);

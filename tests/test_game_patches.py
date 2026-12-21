@@ -452,6 +452,61 @@ class PackageTests(unittest.TestCase):
         self.assertEqual((game / self.outputs[0]['name']).read_bytes(), self.before[self.outputs[0]['name']])
 
     @unittest.skipUnless(os.name == 'nt', 'Native filesystem engine requires Windows')
+    def test_backup_choice_on_repeat_is_separate_from_verified_restore(self):
+        _, package, _ = self.package()
+        for first in (False, True):
+            for second in (False, True):
+                with self.subTest(first=first, second=second):
+                    game = self.game()
+                    install = install_release(package, game, backup=first)
+                    self.assertIs(install['backupRequested'], first)
+                    self.assertIs(install['backupCreated'], first)
+                    self.assertIs(install['restoreAvailable'], first)
+                    again = install_release(package, game, backup=second)
+                    self.assertEqual(again['changed'], 0)
+                    self.assertIs(again['backupRequested'], second)
+                    self.assertFalse(again['backupCreated'])
+                    self.assertFalse(again['backup'])
+                    self.assertIs(again['restoreAvailable'], first)
+                    receipts = list((game / '.scriptneko/operations').glob('*/receipt.json'))
+                    self.assertEqual(len(receipts), int(first))
+                    if first:
+                        restore_originals(package, game)
+                    else:
+                        with self.assertRaisesRegex(PatchError, 'baseline_unavailable'):
+                            restore_originals(package, game)
+                    for name, raw in (self.before if first else self.after).items():
+                        self.assertEqual((game / name).read_bytes(), raw)
+                    game.rename(self.root / f'game-{first}-{second}')
+
+    @unittest.skipUnless(os.name == 'nt', 'Native filesystem engine requires Windows')
+    def test_repair_to_exact_original_permits_install_then_restore(self):
+        _, package, _ = self.package()
+        game = self.game()
+        install_release(package, game, backup=False)
+        for name, raw in self.before.items():
+            (game / name).write_bytes(raw)
+        self.assertEqual(restore_originals(package, game)['changed'], 0)
+        result = install_release(package, game, backup=True)
+        self.assertTrue(result['restoreAvailable'])
+        self.assertEqual(result['changed'], 1)
+        for name, raw in self.after.items():
+            self.assertEqual((game / name).read_bytes(), raw)
+        restore_originals(package, game)
+        for name, raw in self.before.items():
+            self.assertEqual((game / name).read_bytes(), raw)
+
+    @unittest.skipUnless(os.name == 'nt', 'Native filesystem engine requires Windows')
+    def test_corrupted_backup_is_not_reported_available_after_repeat(self):
+        _, package, _ = self.package()
+        game = self.game()
+        install_release(package, game, backup=True)
+        next((game / '.scriptneko/operations').glob('*/originals/0.bin')).write_bytes(b'bad backup')
+        self.assertFalse(install_release(package, game, backup=True)['restoreAvailable'])
+        with self.assertRaisesRegex(PatchError, 'baseline_unavailable'):
+            restore_originals(package, game)
+
+    @unittest.skipUnless(os.name == 'nt', 'Native filesystem engine requires Windows')
     def test_payload_tamper_wrong_game_and_cancel_make_no_game_changes(self):
         _, extracted, _ = self.package(); game = self.game()
         payload = extracted / 'payload/0000.snd'; raw = payload.read_bytes(); payload.write_bytes(raw[:-1] + b'X')

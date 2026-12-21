@@ -189,7 +189,15 @@ class NativeStartupTests(unittest.TestCase):
              patch.object(tk.Toplevel, 'attributes', invisible), \
              patch.object(tk.Tk, 'focus_force'), \
              patch.object(OverlayController, 'start'):
-            Preferences(identity, root=folder).save({'geometry': '520x300+402+315'})
+            from scriptneko.desktop.windows import _enable_dpi_awareness
+            _enable_dpi_awareness()
+            probe = tk.Tk()
+            probe.withdraw()
+            try:
+                dpi = round(probe.winfo_fpixels('1i'))
+            finally:
+                probe.destroy()
+            Preferences(identity, root=folder).save({'geometry': '520x300+402+315', 'geometry_dpi': dpi})
             view = NativeOverlay('http://127.0.0.1:1', 'fixture', transport=Transport(),
                                  preferences_root=Path(folder))
             try:

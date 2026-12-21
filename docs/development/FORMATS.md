@@ -150,8 +150,8 @@ Current HTTP uses session/project ACL and CSRF through DocumentImports/v1; the f
 
 1. POST /api/v1/projects/{project_id}/import-plans with document_id or project-relative source_key, optional recipe_name. Response includes success, project_id, plan. Explicit preview can reconsider formerly kept differences.
 2. Plans retain ID/document_id/file_key/recipe_name, source/output/recipe hashes, DB revisions, units, and changes new/source_changed/target_changed/missing. Preview may register document identity/plans but changes no dialogues.
-3. POST /api/v1/projects/{project_id}/import-plans/{plan_id}/apply with choices mapping **every** changed key to keep/import. missing permits only keep; history is never deleted.
-4. One transaction rechecks actor, URL project, hashes, complete revisions. New sources are adopted; source/target changes use EditService validators/history/TM/outbox. Source edits require administrators, reject locked entries, reset status to untranslated.
+3. POST /api/v1/projects/{project_id}/import-plans/{plan_id}/apply with choices mapping **every** changed key to keep or import. Missing keys permit only keep. With changes on both sides, source or target imports the chosen side only.
+4. One transaction rechecks actor, URL project, hashes and complete revisions. New sources are adopted. Existing edits use EditService validators, history, translation memory and outbox. Changes to source text, speaker or order require administrator access and an unlocked entry. Changing source text resets the status to untranslated.
 5. Identical approved plan/choices return the same acknowledgement. Different choices, changed files/recipes/revisions conflict without partial writes.
 
 Automatic sync accepts only new units. Existing differences return review plans rather than overwrite DB. Baselines retain observed source/output/choices. Unchanged old output cannot overwrite newer DB edits. Sync does not repropose keep; explicit Import may reconsider it. Unchanged pending plans are reused; no changes create no new plan record. id=null means nothing to apply.

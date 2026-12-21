@@ -14,14 +14,41 @@ test('global settings streams an export and shows the same transfer controls in 
   if(requests.length===1)return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,code:'unavailable',error:'Unconfirmed fixture result'})});
   return fulfill(route,{operation:{...operation(id),kind:'export',status:'queued'}});
  });
- await page.route('**/api/v1/project-packages/operations/*/events',route=>route.fulfill({contentType:'text/event-stream',body:'event: progress\nid: 2\ndata: '+JSON.stringify({...operation(id),kind:'export',status:'completed',revision:2,progress:100})+'\n\n'}));
- await page.route('**/api/v1/project-packages/operations/'+id,route=>{expect(route.request().method()).toBe('DELETE');return fulfill(route,{});});
+ let projectId;
+ await page.route('**/api/v1/project-packages/operations/*/events',route=>route.fulfill({contentType:'text/event-stream',body:'event: progress\nid: 2\ndata: '+JSON.stringify({...operation(id),kind:'export',status:'completed',revision:2,progress:100,
+  result:{project_id:projectId,project_name:'Selected project',created_at:'2026-01-01T10:00:00Z',options:{chat:false,ai_history:false}}})+'\n\n'}));
+ let release,started;
+ const held=new Promise(resolve=>release=resolve),refreshStarted=new Promise(resolve=>started=resolve);
+ await page.route('**/api/v1/project-packages/operations/'+id,async route=>{
+  if(route.request().method()==='DELETE')return fulfill(route,{});
+  started();await held;
+  return fulfill(route,{operation:{...operation(id),kind:'export',status:'completed',revision:3,progress:100,
+   result:{project_id:projectId,project_name:'Selected project',created_at:'2026-01-01T10:00:00Z',options:{chat:false,ai_history:false}}}});
+ });
  await page.goto(origin+'/__fixture_login');await page.goto(origin+'/');await openGlobalSettings(page);await globalSection(page,'project-packages');
  const workspace=page.locator('[data-project-packages]');await expect(workspace.locator('[data-package-export]')).toBeEnabled();
+ projectId=await workspace.locator('[data-package-project]').inputValue();
  await workspace.locator('[data-package-export]').click();await expect(workspace.locator('[data-package-retry]')).toBeVisible();await expect(workspace.locator('[data-package-export]')).toBeDisabled();
  await workspace.locator('[data-package-retry]').click();await expect(workspace.locator('[data-package-download]')).toBeVisible();
  expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);expect(requests[0]).toMatchObject({include_chat:false,include_ai_history:false});
  expect(await workspace.locator('[data-package-download]').getAttribute('href')).toBe(origin+'/api/v1/project-packages/operations/'+id+'/content');
+ await expect(workspace.locator('[data-package-receipt]')).toContainText('Selected project');
+ await expect(workspace.locator('[data-package-receipt]')).toContainText(id);
+ for(const name of ['chat','ai']){
+  const field=workspace.locator('[data-package-'+name+']');await field.check();
+  await expect(workspace.locator('[data-package-download]')).toBeHidden();
+  expect(await workspace.locator('[data-package-download]').getAttribute('href')).toBeNull();
+  await field.uncheck();await expect(workspace.locator('[data-package-download]')).toBeVisible();
+ }
+ const select=workspace.locator('[data-package-project]');
+ await select.evaluate(element=>element.add(new Option('Other project','other-project')));
+ await workspace.locator('[data-package-refresh]').click();await refreshStarted;
+ await select.selectOption('other-project');await expect(workspace.locator('[data-package-download]')).toBeHidden();
+ const refreshed=page.waitForResponse(response=>response.url().endsWith('/operations/'+id));
+ release();await (await refreshed).finished();
+ await expect(workspace.locator('[data-package-operation]')).toBeHidden();
+ expect(await workspace.locator('[data-package-download]').getAttribute('href')).toBeNull();
+ await select.selectOption(projectId);await expect(workspace.locator('[data-package-download]')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await page.screenshot({path:'.artifacts/project-packages-'+info.project.name+'.png',fullPage:true});
  await workspace.locator('[data-package-discard]').click();await expect(workspace.locator('[data-package-download]')).toBeHidden();await expect(workspace.locator('[data-package-export]')).toBeEnabled();

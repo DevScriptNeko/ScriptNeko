@@ -25,7 +25,10 @@ interface PackageOperation {
     summary:PackagePreview|{counts:Record<string,number>}|null;
     result:PackageExportResult|PackageImportResult|null;
 }
-interface PackageExportResult {filename:string;sha256:string;size:number;project_id:string}
+interface PackageExportResult {
+    filename:string;sha256:string;size:number;project_id:string;
+    project_name?:string;created_at?:string;options?:{chat:boolean;ai_history:boolean};
+}
 interface PackageExtensionWarning {code:string;plugin_id:string}
 interface PackageImportResult {project_id:string;folder:string;name:string;url:string;counts:Record<string,number>;warnings:PackageExtensionWarning[]}
 interface PackageOperationResponse {success:true;operation:PackageOperation}

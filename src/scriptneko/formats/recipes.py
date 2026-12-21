@@ -19,6 +19,14 @@ def validate_csv_config(config):
     if 'gender_column' not in config:
         raise FormatError('recipe', 'Specify a column index or null', 'config.gender_column')
     validate_columns(config)
+    if 'target_column' in config:
+        protected = {'speaker_column': config.get('speaker_column'),
+                     'gender_column': config['gender_column']}
+        if config.get('id_mode') != 'row':
+            protected['id_column'] = config.get('id_column', 0)
+        for name, column in protected.items():
+            if column == config['target_column']:
+                raise FormatError('recipe', f'CSV target overlaps {name}', 'config.target_column')
 
 
 def validate_columns(config):

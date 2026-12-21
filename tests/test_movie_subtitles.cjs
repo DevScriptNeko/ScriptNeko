@@ -235,6 +235,24 @@ test('ASS cannot merge modified events or trust malformed animation comments', (
   }
 });
 
+test('import and export share byte limits for Unicode subtitles and expanded ASS events', () => {
+  const m = require('../static/movie-motion.js');
+  const motion = m.preset('fade',m.initial());
+  const text = '明天我們一起去海邊，然後到附近的城市喝杯咖啡，好嗎？';
+  const cues = Array.from({length:1200},(_,i) => ({...row(i*3000,(i+1)*3000,text),motion}));
+  const short = cues.slice(0,1000);
+  const native = serialize(short,'ass');
+  assert.ok(Buffer.byteLength(native) < 8 * 1024 * 1024);
+  assert.deepEqual(parse(native,'ass'),short);
+  assert.throws(() => serialize(cues,'ass'), e => e.code === 'limit' && e.bytes > e.limit);
+  for (const format of ['srt','vtt','ass']) {
+    const limit = (format === 'ass' ? 8 : 4) * 1024 * 1024;
+    const rows = Array.from({length:limit / 16384},(_,i) => row(i*1000,(i+1)*1000,'😀'.repeat(4096)));
+    assert.throws(() => serialize(rows,format), {code:'limit'});
+    assert.throws(() => parse('ż'.repeat(limit/2 + 1),format), {code:'limit'});
+  }
+});
+
 test('ASS enforces output limits after expanding long motion paths', () => {
   const keys = Array.from({length: 64}, (_, i) => key(Math.round(i * 10000 / 63), 100 * i));
   const cue = animated(keys, 'smooth', 0, 60000);

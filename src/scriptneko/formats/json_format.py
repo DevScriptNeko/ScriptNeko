@@ -17,6 +17,35 @@ from .text import Text
 _ENCODING_CHUNK_CHARACTERS = 8192
 
 
+@dataclass(frozen=True, slots=True)
+class _Number:
+    """Only constructed by the JSON decoder from validated numeric literals."""
+    literal: str
+
+
+def _tokens(value, encoder, indent, depth=0):
+    if isinstance(value, _Number):
+        yield value.literal
+    elif isinstance(value, (list, dict)):
+        obj = isinstance(value, dict)
+        yield '{' if obj else '['
+        items = value.items() if obj else enumerate(value)
+        for index, (key, child) in enumerate(items):
+            if index:
+                yield ',' if indent else ', '
+            if indent:
+                yield '\n' + indent * (depth + 1)
+            if obj:
+                yield encoder.encode(key)
+                yield ': '
+            yield from _tokens(child, encoder, indent, depth + 1)
+        if indent and value:
+            yield '\n' + indent * depth
+        yield '}' if obj else ']'
+    else:
+        yield encoder.encode(value)
+
+
 def _encoded_json(data, text, *, indent=None, escape_unicode=False):
     """Stream encoded chunks into a bounded output; never join Unicode JSON."""
     encoder = codecs.getincrementalencoder(text.encoding)(errors='strict')
@@ -37,8 +66,8 @@ def _encoded_json(data, text, *, indent=None, escape_unicode=False):
 
     try:
         append(text.bom)
-        tokens = json.JSONEncoder(ensure_ascii=escape_unicode, indent=indent, allow_nan=False).iterencode(data)
-        for token in tokens:
+        serializer = json.JSONEncoder(ensure_ascii=escape_unicode, allow_nan=False)
+        for token in _tokens(data, serializer, indent):
             write(token)
         if text.content.endswith(('\r', '\n')):
             # write() translates serializer LF into the input newline exactly.
@@ -317,7 +346,12 @@ class JsonFormat:
         configured = validate_json_config(config)
         if configured != document.state.config:
             failure('JSON recipe differs from the parsed snapshot; parse again before export', 'config', 'structure')
-        text, data = document.state.text, deepcopy(document.state.data)
+        text = document.state.text
+        # Rebuild the writable tree from the immutable, preflighted snapshot.
+        # Mapping and previews use normal Python numbers. Writeback must not
+        # convert untouched decimals through binary float, even for new keys.
+        data = json.loads(text.content, parse_float=_Number, parse_int=_Number,
+                          parse_constant=nonfinite, object_pairs_hook=unique_object)
         for key, translation in translations.items():
             destination = document.state.references[key].destination
             if not destination:

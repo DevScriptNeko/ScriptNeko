@@ -12,9 +12,8 @@
 <script src="{{ url_for('static', filename='movie-motion.js') }}" defer></script>
 <script src="{{ url_for('static', filename='movie-motion-editor.js') }}" defer></script>
 <script src="{{ url_for('static', filename='movie-subtitles.js') }}" defer></script>
-<script src="{{ url_for('static', filename='movie-profile-data.js') }}" defer></script>
 <script src="{{ url_for('static', filename='wizard-videos.js') }}" defer></script>
-<script src="{{ url_for('static', filename='project-movies.js') }}" defer></script>
+<script src="{{ url_for('static', filename='project-movies.js') }}" data-profiles="{{ url_for('static', filename='movie-profile-data.js') }}" defer></script>
 {% endif %}
 <script src="{{ url_for('static', filename='ai-team-presets.js') }}" defer></script>
 <script src="{{ url_for('static', filename='ai-team-demo-data.js') }}" defer></script>

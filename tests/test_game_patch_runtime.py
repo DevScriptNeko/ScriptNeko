@@ -12,7 +12,7 @@ import tempfile
 import threading
 import types
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scriptneko.game_patches.errors import PatchError
 from scriptneko.game_patches.runtime_gui import PatchInstaller, error_message
@@ -46,6 +46,22 @@ def stub_install(install=lambda *args, **kwargs: None):
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_gui_distinguishes_no_interruption_cleanup_recovery_and_missing_originals(self):
+        for locale in ('en', 'pl'):
+            for action, result, key in (
+                ('recover', {'status': 'none'}, 'no_interruption'),
+                ('recover', {'status': 'completed'}, 'cleanup_completed'),
+                ('recover', {'status': 'recovered'}, 'recovered'),
+                ('install', {'backupRequested': True, 'backupCreated': False,
+                             'changed': 0, 'restoreAvailable': False}, 'installed_no_restore'),
+                ('install', {'backupRequested': False, 'backupCreated': False,
+                             'changed': 0, 'restoreAvailable': True}, 'installed'),
+            ):
+                ui = Mock(operation=action, events=Queue(), branding={}, copy=catalog(locale))
+                ui.events.put(('done', result))
+                PatchInstaller._drain(ui)
+                ui._show_status.assert_called_once_with(catalog(locale)[key])
+
     def test_cancel_allowed_applying_but_not_commit_or_rollback(self):
         ui = controller()
         ui._on_progress({'phase': 'applying', 'done': 5, 'total': 10})

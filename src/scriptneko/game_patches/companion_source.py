@@ -15,7 +15,7 @@ any receipt, archive, manifest, executable or notice checks.
 # Each value is (size in bytes, SHA-256).
 SOURCE_PINS = {
     'src/scriptneko/game_patches/runtime_gui.py': {
-        'host': (26404, '63bf62977b252662ac4e1fdf8ab68ebc44152dba1c5cbad20c3ad43f120d52e3'),
+        'host': (27287, 'f7c7e7b99feda0f0c21c7572b616df65a5028f615ff054afb92fbbf9e6ae1160'),
         'frozen': (24950, 'f00cefa2528f4d1d841fb670053eee7d5650e556b2fecc9963de4d3ccca00a5a'),
     },
     'src/scriptneko/game_library/paths.py': {

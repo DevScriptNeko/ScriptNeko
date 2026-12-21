@@ -433,6 +433,13 @@
           "speaker": {
             "type": "string"
           },
+          "has_target": {
+            "type": "boolean",
+            "description": "True for an explicitly saved target, including an empty string."
+          },
+          "is_locked": {
+            "type": "boolean"
+          },
           "is_translated": {
             "type": "boolean"
           }
@@ -446,6 +453,8 @@
           "source",
           "target",
           "speaker",
+          "has_target",
+          "is_locked",
           "is_translated"
         ],
         "additionalProperties": false

@@ -38,6 +38,55 @@ test('definitive conflict clears the command, resolution preserves latest local 
  await client.save(row);assert.equal(bodies[1].edits[0].target_text,'typed after dialog');
  assert.equal(bodies[1].edits[0].expected_revision,2);assert.notEqual(bodies[0].operation_id,bodies[1].operation_id);
 });
+test('a stale draft cannot adopt a changed source or speaker without reviewing that change',async()=>{
+ const old={...row,source:'Go left',speaker:'Alice'};
+ const current={...row,id:1,revision:1,source_text:'Go right',speaker:'Bob',target_text:null,entry_status:'untranslated',is_locked:0,lock_note:null};
+ const {client,storage}=setup(async()=>({success:false,code:'conflict',current}));
+ client.observe(old);client.edit(old,'Left');
+ await client.save(old);
+ assert.equal(client.resolve(old,current,'local'),false);
+ assert.equal(client.view(old).revision,0);
+ const restored=setup(async()=>assert.fail('explicit save required'),storage).client;
+ const latest={...old,revision:1,source:'Go right',speaker:'Bob'};
+ restored.observe(latest);
+ const view=restored.view(latest);
+ assert.deepEqual(restored.comparison(view,current),{before:{source:'Go left',speaker:'Alice'},after:{source:'Go right',speaker:'Bob'},changed:true});
+ assert.equal(restored.resolve(view,current,'reviewed'),true);
+ assert.equal(restored.view(old).source,'Go right');
+ assert.equal(restored.view(old).speaker,'Bob');
+ assert.equal(restored.view(old).revision,1);
+ assert.equal(restored.view(old).modified,true);
+});
+test('locks at read time and reverted targets are skipped, intentional blanks are preserved',async()=>{
+ const {client}=setup(async()=>assert.fail('save not expected'));
+ client.observe({...row,is_locked:true});
+ assert.equal(client.edit(row,'blocked'),false);
+ assert.equal(client.view(row).modified,false);
+ client.observe({...row,is_locked:false,has_target:true});
+ client.edit(row,'new');client.edit(row,row.target);
+ assert.equal(client.view(row).modified,false);
+ client.observe({...row,target:'',has_target:false});client.edit(row,'');
+ assert.equal(client.view(row).modified,true);
+});
+test('a newly locked row can be set aside without dropping its draft or resending it with the rest',async()=>{
+ const other={...row,id:'second',entry_id:2};
+ const current={...row,id:2,revision:0,target_text:'old',entry_status:'translated',is_locked:1,lock_note:null};
+ const sends=[];
+ const {client}=setup(async(_,{json})=>{sends.push(json);return sends.length===1 ? {success:false,code:'locked',current} : receipt(json,'ok');});
+ client.observe(other);client.edit(row,'ok');client.edit(other,'later');
+ await client.save(row);
+ assert.equal(client.resolve(other,current,'local'),false);
+ assert.equal(client.resolve(other,current,'defer'),true);
+ assert.equal(sends.length,1);
+ await client.save(row);
+ assert.deepEqual(sends[1].edits,[sends[0].edits[0]]);
+ assert.notEqual(sends[1].operation_id,sends[0].operation_id);
+ assert.equal(client.view(row).modified,false);
+ assert.equal(client.view(other).modified,true);
+ assert.equal(client.view(other).target,'later');
+ assert.equal(client.view(other).is_locked,true);
+ assert.ok((await client.save(row)).empty);
+});
 test('storage failure blocks transport and retains text until persistence becomes available',async()=>{
  let available=false;const calls=[];const storage={value:null,getItem(){return this.value;},setItem(k,v){if(!available)throw Error('quota');this.value=v;}};
  const {client}=setup(async(url,{json})=>{calls.push(json);return receipt(json,'sent');},storage);

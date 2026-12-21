@@ -368,6 +368,19 @@ class JsonTreeMappingTests(unittest.TestCase):
         self.assertEqual(values['rows'][0]['target'], 'Zażółć 猫')
         self.assertEqual(self.registry.parse('json', output, settings).units[0].target, 'Zażółć 猫')
 
+    def test_writeback_keeps_numeric_literals_including_new_target_and_legacy_codec(self):
+        from decimal import Decimal
+        raw = (b'[{"text":"Hello","data":[9007199254740993.0,1e-325,-0,1.2300E+02,'
+               b'{"value":0.1234567890123456789012345,"label":"1e-325"}]}]')
+        for options in ({}, {'targets': ['/target']}):
+            settings = config(**options) | {'encoding': 'ascii'}
+            document = self.registry.parse('json', raw, settings)
+            output = self.registry.render(document, {'json:/0': 'Hej 猫 1e-325'}, settings)
+            decoded = json.loads(output, parse_float=Decimal)
+            self.assertEqual(decoded[0]['data'], json.loads(raw, parse_float=Decimal)[0]['data'])
+            self.assertIn(b'9007199254740993.0, 1e-325, -0, 1.2300E+02', output)
+            self.assertEqual(decoded[0]['target' if options else 'text'], 'Hej 猫 1e-325')
+
     def test_streaming_export_never_joins_json_and_normalizes_excessive_indentation(self):
         settings = config(records=['rows', {'each': True}], targets=['/target'])
         for indentation in ('\t', ' ' * 8, ' ' * 4096):

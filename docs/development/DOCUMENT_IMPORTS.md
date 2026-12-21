@@ -10,9 +10,9 @@ All operations below are POST under `/api/v1/projects/{project_id}`, requiring s
 
 1. Read `/files`. document_id identifies a registered document; a source discovered only on disk may have document_id: null.
 2. Call `/import-plans` with `{"document_id":"..."}` or `{"source_key":"dialogue/file.json"}`. Optional recipe_name selects an assigned recipe; null retains previous selection or detects format. source_key is project-relative, not an arbitrary server path. Use `/`, no `..`, absolute paths or filesystem links.
-3. Response contains success/project_id/plan: id/document_id/file_key/recipe_name/changes. Each change has key/kind/incoming/current; kinds new/source_changed/target_changed/missing. current exposes only id/source_text/target_text/revision, no author IP. Preview may register document identity/plan but never changes entries. No differences and unchanged recipe yields id: null: do not apply.
-4. POST `/import-plans/{plan_id}/apply` with `{"choices":{"key":"import"}}`. Supply exactly every plan key, each import or keep. Missing allows keep only: import never deletes entries/history/attachments. Entire plan is one transaction.
-5. Receipt returns success: true, operation_id equal to plan_id, entries with changed text. New source-only entries may be absent; refetch catalogue/entries through read API.
+3. Each preview change has a key, kind, incoming values and current values. The kinds are `new`, `source_changed`, `target_changed` and `missing`. The current snapshot exposes id, source_text, target_text, speaker, unit_order and revision. A speaker or order change counts as a source change. Preview may register a document and plan without editing dialogue. A null plan ID means there is nothing to apply.
+4. POST `/import-plans/{plan_id}/apply` with `{"choices":{"key":"import"}}`. Supply a decision for every key. Choose `import` to accept the proposed values or `keep` to skip them. Missing keys only allow `keep`. When an existing row has changes on both sides, `source` accepts only the source and its metadata, while `target` accepts only the translation. A blank string is an explicit translation.
+5. The receipt contains success, operation_id equal to plan_id, and entries with changed values. Refetch the catalogue and entries for new source-only rows.
 
 Example for new source:
 
@@ -59,11 +59,13 @@ Keyboard acceptance covers 390/1280, cancellation, recipe selection and lost-res
 
 Original M04aa added no DDL (then SQLite V11), extending plan JSON with project ID/context. Old contextless plans need new preview, never current-language assignment. Entries/baselines remain. Three folder endpoints were removed without aliases; update process/refresh tabs.
 
-Format limits: 64 MiB/file, 100,000 units; EditService transaction: at most 10,000 changed texts. Split over-limit files or reduce selected edits. Hash checks do not lock external editors: subsequent external writes appear at next preview. Tests do not prove power-loss behavior.
+Formats support up to 64 MiB and 100,000 units per document. Import submits edits to EditService in batches of at most 10,000 within one transaction. Source-only inserts do not consume an edit slot. Local and team tests force a veto in the second batch and check rollback of new rows, history, receipts, pending events and the baseline. Retrying the whole plan returns one public receipt and preserves the exact choices.
 
-R02/F18.3 clarifies that new source-only units are not text edits; source replacement/imported target count toward 10,000. Exceeding limit rolls back whole transaction, including earlier new entries, without history/baseline/receipt. After explicit rejection, reduce to 10,000 edits and retry same plan; after uncertain ACK preserve identical intent. A plan is never silently split across commits.
+## Reimporting generated output
 
-Local/team HTTP test rejects 10,001 edits plus new entry, verifies full rollback, then saves 10,000 plus new entry and replays without duplicate history. Real JSON-parser test accepts exactly 64 MiB/100,000 units/1,000,000 source characters and rejects each plus one. Byte fixture pads valid JSON with spaces; it is not a complex-document/process-memory benchmark.
+When the exporter copies source text into an untranslated row, it records a digest for that fallback in the artifact's revision map. Reimport checks the document, recipe, unit, entry ID and projected value before treating it as a placeholder. External edits to other rows remain reviewable. Older receipts can identify unchanged output by file hash, entry revision and source history. After upgrading, refresh unapplied previews. Previously committed receipts remain replayable.
+
+To check a local copy of an earlier database for possible accidental pairs, run `python tools/audit_import_pairs.py path/to/translator.db`. The tool opens SQLite read-only and writes one JSON record per candidate to standard output. It looks for an import that changed the original and replaced a null target with the previous original. A memory ID identifies a pair still present in translation memory. Review each match manually because the same translation may be intentional. The report contains project text, so keep it private.
 
 Arrow keys within a native dialog do not navigate the editor beneath it; navigation resumes after close. Gallery shortcuts without native dialog remain. Evidence: test_document_imports.py local/team, test_document_transfers.py, test_document_transfers_ui.cjs, test_file_catalog_ui.cjs; [results](../implementation/PROGRESS.md). Private data are not fixtures.
 

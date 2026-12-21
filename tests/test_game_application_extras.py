@@ -149,6 +149,25 @@ class ExtraFilesTests(unittest.TestCase):
         self.expect_code('invalid_backup', lambda: self.run_patch(extras=[self.extra('game.exe', b'second')], operation='d'))
         self.assertEqual((self.root / 'game.exe').read_bytes(), b'first')
 
+    def test_partial_store_repair_is_blocked_then_complete_repair_renews_backup(self):
+        executable = self.root / 'game.exe'
+        executable.write_bytes(b'baseline')
+        extras = [self.extra('game.exe', b'first'), self.extra('added.ini', b'new')]
+        self.run_patch(extras=extras)
+        backup = self.root / self.state()['extras'][0]['original_backup']
+        (self.root / 'scene.arc').write_bytes(self.original)
+        self.expect_code('source_changed', lambda: self.run_patch(extras=extras, operation='d'))
+        self.assertEqual((self.root / 'scene.arc').read_bytes(), self.original)
+        self.assertEqual(executable.read_bytes(), b'first')
+        executable.write_bytes(b'baseline')
+        (self.root / 'added.ini').unlink()
+        backup.unlink()
+        self.assertEqual(self.run_patch(extras=extras, operation='d')['changed'], 3)
+        self.run_patch(content=self.original, restore=True, operation='e')
+        self.assertEqual(executable.read_bytes(), b'baseline')
+        self.assertFalse((self.root / 'added.ini').exists())
+        self.assertEqual((self.root / 'scene.arc').read_bytes(), self.original)
+
     def test_unknown_file_that_already_matches_extra_is_not_owned_or_removed(self):
         (self.root / 'existing.dat').write_bytes(b'already there')
         self.run_patch(extras=[self.extra('existing.dat', b'already there')])

@@ -157,6 +157,10 @@ two;Bye;Bob;Goodbye
 3. Enter `3` for the translation column. Leaving it empty replaces the source column in the exported copy. CSV can add a missing mapped target column during export.
 4. Validate and check for two dialogue rows. The first must read *Hello; friend*. Keep **Values from the ID column** to preserve `one` and `two`.
 
+Keep the translation column separate from the ID, speaker and gender
+columns. If a translation exceeds the CSV reader’s field limit, check
+the row and limit shown in the export error before trying again.
+
 **Check the export.** Save the format, import this file and translate the first row as *Hello, my friend*. Download **Corrected in the editor** and open the extracted CSV. The first row should have the same ID, source and speaker, with your new text in the fourth column.
 
 ```csv

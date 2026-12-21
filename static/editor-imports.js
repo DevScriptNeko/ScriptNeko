@@ -216,18 +216,38 @@
                     const row = document.createElement('label'); row.className = 'import-choice';
                     const heading = document.createElement('strong'); heading.textContent = change.key + ' · ';
                     const kind=document.createElement('span');label(kind,({new:'imports.kind.new',source_changed:'imports.kind.sourceChanged',target_changed:'imports.kind.targetChanged',missing:'imports.kind.missing'}[change.kind]));heading.append(kind);row.append(heading);
-                    const texts=/** @type {Array<[string,string|undefined]>} */([['imports.databaseSource',change.current?.source_text],['imports.databaseTarget',change.current?.target_text],['imports.fileSource',change.incoming?.source],['imports.fileTarget',change.incoming?.target]]);
+                    const texts=/** @type {Array<[string,string|null|undefined]>} */([['imports.databaseSource',change.current?.source_text],['imports.databaseTarget',change.current?.target_text],['imports.fileSource',change.incoming?.source],['imports.fileTarget',change.incoming?.target]]);
                     for (const [key, value] of texts) {
                         if (value == null) continue;
                         const caption=document.createElement('span');label(caption,key);
                         const text = document.createElement('pre'); text.textContent = value;const version=document.createElement('div');version.className='sn-import-version';version.dataset.side=key.startsWith('imports.file')?'incoming':'current';version.append(caption,text);row.append(version);
                     }
+                    const {current,incoming}=change;
+                    if (current && incoming) {
+                        for (const [key, before, after] of [
+                            ['editor.statistics.speaker', current.speaker, incoming.speaker],
+                            ['v3.tasks.sortOrder', current.unit_order == null ? null : current.unit_order + 1,
+                                incoming.order == null ? null : incoming.order + 1],
+                        ]) {
+                            if (before === after) continue;
+                            const caption=document.createElement('span'); label(caption,String(key));
+                            const text=document.createElement('pre');
+                            text.textContent=(before ?? '—') + ' → ' + (after ?? '—');
+                            const detail=document.createElement('div');detail.className='sn-import-version';
+                            detail.append(caption,text);row.append(detail);
+                        }
+                    }
                     const select = document.createElement('select'); select.className = 'gls-in';
-                    for (const [value, key] of [['keep','imports.keep'], ...(change.kind === 'missing' ? [] : [['import','imports.useFile']])]) {
+                    const options=[['keep','imports.keep']];
+                    if (change.kind !== 'missing') options.push(['import','imports.useFile']);
+                    if (change.kind === 'source_changed' && incoming?.target != null) {
+                        options.push(['source','imports.fileSource'], ['target','imports.fileTarget']);
+                    }
+                    for (const [value, key] of options) {
                         const option = document.createElement('option'); option.value = value; label(option,key); select.append(option);
                     }
                     select.value = choices[change.key]; select.disabled = session.busy || !!session.attempt;
-                    select.onchange = () => { if (lifetime.current() && importReviewSession === session && !session.busy && !session.attempt && ['keep','import'].includes(select.value)) choices[change.key] = select.value; };
+                    select.onchange = () => { if (lifetime.current() && importReviewSession === session && !session.busy && !session.attempt && options.some(([value]) => value === select.value)) choices[change.key] = select.value; };
                     row.append(select); rows.append(row);
                 }
                 label(count,'imports.page', {page:page+1,pages:Math.max(1,Math.ceil(plan.changes.length/25)),count:plan.changes.length,recipe:plan.recipe_name});

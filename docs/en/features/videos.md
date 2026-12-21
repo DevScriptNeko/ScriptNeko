@@ -118,6 +118,15 @@ size and SHA-256 digest, including its timing, style and keyframes. Use **Refres
 beside the list to check for other edits. If a teammate saved first, copy your local text before
 reloading the newer revision.
 
+If a module setting changes while you edit subtitles, use **Refresh** in the
+access notice. ScriptNeko checks your permission again and recovers your
+unsaved track in the same tab, with its original revision. Reconnect local
+video files if needed. If access to Videos was revoked, the draft is cleared.
+If browser storage is full, download the unsaved subtitles as a JSON backup
+before refreshing. This copy includes timing, both languages and keyframes.
+Keep it for manual recovery. The subtitle file importer accepts SRT, WebVTT
+and ASS files only.
+
 Choose **Save** to keep both languages in the project. For a separate file,
 translate every row, choose the format next to **Export**, then click
 **Export**. Check the confirmation above the subtitle list and your browser's
@@ -209,8 +218,9 @@ The editor accepts up to 10,000 rows per track, 64 keyframes per row and
 4,096 characters per text field. Videos must be under 100 hours. ASS imports
 can be up to 8 MiB. SRT and WebVTT imports and project save requests are
 limited to 4 MiB each, including the JSON structure on save. A project can hold
-up to 1,000 tracks and 64 MiB of subtitle data. Subtitle exports also have an
-8 MiB limit. Complex animation can expand one row into many ASS events.
+up to 1,000 tracks and 64 MiB of subtitle data. The same UTF-8 byte limits
+apply to file export and import (8 MiB for ASS and 4 MiB for SRT or WebVTT).
+Complex animation can expand one row into many ASS events.
 
 The wizard’s standalone movie scan accepts up to 5,000 videos, with a limit of
 16 GiB per video. When adding videos from a ZIP, the wizard checks for at most

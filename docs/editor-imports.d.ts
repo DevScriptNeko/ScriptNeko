@@ -3,8 +3,8 @@ import type {EditorFile} from './editor-files';
 export type ImportSource = Readonly<{document_id?: string; source_key?: string}>;
 export interface ImportChange {
     key: string; kind: 'new' | 'source_changed' | 'target_changed' | 'missing';
-    current?: {source_text?: string; target_text?: string};
-    incoming?: {source?: string; target?: string};
+    current?: {source_text?: string; target_text?: string|null; speaker?: string|null; unit_order?: number|null}|null;
+    incoming?: {source?: string; target?: string|null; speaker?: string|null; order?: number}|null;
 }
 export interface ImportPlan {id: string | null; file_key: string; document_id: string; recipe_name: string; changes: ImportChange[]}
 export type ImportCode = 'format'|'limit'|'encoding'|'configuration'|'storage';

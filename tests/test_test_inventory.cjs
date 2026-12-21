@@ -5,6 +5,21 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {imports,discover,check}=require('../tools/test_inventory.cjs');
+const {plan}=require('../tools/check_browser_suites.cjs');
+
+test('release plan covers omitted files once even with overlapping configs',()=>{
+    const files=['tests/test_main.cjs','tests/test_video.cjs','tests/test_extra.cjs'];
+    const inventory={playwright:files,configs:[
+        {path:'tests/one.cjs',files},
+        {path:'tests/two.cjs',files:[files[2]]},
+        {path:'playwright.config.cjs',files:[files[0]]},
+        {path:'tests/videos.cjs',files:[files[1]]}
+    ]};
+    const workflow='pnpm exec playwright test --shard=1/4\npnpm test:video';
+    const scripts={'test:video':'playwright test --config tests/videos.cjs'};
+    assert.deepEqual(plan(inventory,workflow,scripts).flatMap(item=>item.extra),[files[2]]);
+    assert.throws(()=>plan({...inventory,playwright:[...files,'missing']},workflow,scripts),/Unscheduled/);
+});
 
 function fixture(t,files) {
     // Worktrees and QA checkouts can be under a hidden parent directory.

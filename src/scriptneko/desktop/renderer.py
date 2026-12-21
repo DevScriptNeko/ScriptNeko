@@ -145,6 +145,7 @@ class NativeOverlay:
         self.dictionaries_available = None
         self.dictionary_generation = 0
         self.source_text = ""
+        self.source_scroll = self.source_scroll_limit = 0
         self.translation_photo = None
         self.source_photo = None
         self.edit_mode = False
@@ -682,6 +683,8 @@ class NativeOverlay:
         self.source_container.pack(fill="x", pady=(0, 10))
         self.source_text_body = self._widget(tk.Frame, self.source_container, bg=KEY_COLOR)
         self.source_text_body.pack(fill='x')
+        # Reserve a viewport even if the copy button requests a taller row.
+        self.source_text_body.pack_propagate(False)
         self.source_label = self._widget(tk.Label,
             self.source_text_body,
             text="",
@@ -691,6 +694,7 @@ class NativeOverlay:
             highlightthickness=0,
         )
         self.source_label.pack(side="left", fill="x", expand=True)
+        self.source_scroll_thumb = self._widget(tk.Frame, self.source_text_body, width=3)
         self.source_copy_button = self._widget(RoundedButton,
             self.source_text_body,
             text="",
@@ -831,6 +835,7 @@ class NativeOverlay:
         self.source_shield.bind("<ButtonPress-1>", self._source_shield_button_press)
         self.source_shield.bind("<B1-Motion>", self._source_shield_drag)
         self.source_shield.bind("<ButtonRelease-1>", self._source_shield_button_release)
+        self.source_shield.bind("<MouseWheel>", self._scroll_source)
         self._bind_settings_mousewheel(self.settings_frame)
 
 
@@ -1645,6 +1650,22 @@ class NativeOverlay:
         self.render_after_id = self.root.after(16, self._render_text_layers)
 
 
+    def _scroll_source(self, event) -> str:
+        step = max(1, round((self.font_size_var.get() - 3) * self.root.winfo_fpixels('1p')))
+        position = self.source_scroll + (-step if event.delta > 0 else step)
+        position = min(self.source_scroll_limit, max(0, position))
+        if position != self.source_scroll:
+            self.source_scroll = position
+            self._schedule_text_render()
+        return "break"
+
+    def _source_viewport(self) -> int:
+        # Source divider + its top margin (13), gap (10), target bottom (6).
+        available = max(1, self.body.winfo_height() - 29)
+        line = int(self.root.tk.call('font', 'metrics', self.translation.cget('font'), '-linespace'))
+        reserve = line + 2 * (self.theme['text-padding'] + 1)
+        return max(1, min(available * 3 // 5, available - reserve))
+
     def _render_text_layers(self) -> None:
         self.render_after_id = None
         try:
@@ -1655,22 +1676,38 @@ class NativeOverlay:
 
             if self.show_source_var.get():
                 source_width = max(1, self.source_label.winfo_width())
+                viewport = self._source_viewport()
                 source_result = _render_grayscale_text(
                     self.source_text,
                     source_width,
                     round(max(9, font_size - 3) * points_to_pixels),
                     self.source_color_var.get(),
+                    max_height=viewport,
+                    scroll_y=self.source_scroll,
                     padding=3,
                     font_family=self.font_family_var.get(),
                 )
                 if source_result:
-                    source_ppm, source_height, _source_overflow = source_result
+                    source_ppm, source_height, overflow = source_result
+                    self.source_scroll_limit = max(0, source_height - viewport)
+                    self.source_scroll = min(self.source_scroll, self.source_scroll_limit)
+                    # Limit the copy button's request too, including after a DPI change.
+                    button = self.source_copy_button.winfo_reqheight() if self.show_copy_button_var.get() else 0
+                    self.source_text_body.configure(height=min(viewport, max(source_height, button)))
                     self.source_photo = tk.PhotoImage(data=source_ppm, format="PPM")
                     self._theme_configure(self.source_label,
                         image=self.source_photo,
                         width=source_width,
-                        height=source_height,
+                        height=min(source_height, viewport),
                     )
+                    if overflow:
+                        thumb = min(viewport, max(8, viewport * viewport // source_height))
+                        y = (viewport - thumb) * self.source_scroll // self.source_scroll_limit
+                        self.source_scroll_thumb.configure(bg=self.source_color_var.get())
+                        self.source_scroll_thumb.place(relx=1, anchor='ne', y=y, height=thumb)
+                        self.source_scroll_thumb.lift()
+                    else:
+                        self.source_scroll_thumb.place_forget()
 
             target_width = max(1, self.translation_container.winfo_width())
             target_height = max(1, self.translation_container.winfo_height())
@@ -2088,7 +2125,10 @@ class NativeOverlay:
         self.startup.mark('first_state_received')
         self._speaker_name = str(incoming.get('speaker') or '')
         self._fit_speaker()
-        self.source_text = incoming.get('source_text') or ''
+        source = incoming.get('source_text') or ''
+        if source != self.source_text:
+            self.source_scroll = 0
+        self.source_text = source
         self._theme_configure(self.source_copy_button, state='normal' if self.source_text else 'disabled')
         self._counter = (index + 1, total)
         self._fit_header()

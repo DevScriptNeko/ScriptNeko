@@ -56,6 +56,8 @@ def project_session(service_name):
                     "role_forbidden": 403,
                 }.get(error.code, 400)
                 return jsonify(success=False, code=error.code, error=str(error),
+                               **({'rejected_operation_id': error.rejected_operation_id}
+                                  if error.rejected_operation_id else {}),
                                **({'current':error.current} if error.current is not None else {})), code
             except sqlite3.Error:
                 return jsonify(

@@ -40,9 +40,10 @@ _locks_guard = Lock()
 
 class GameApplicationError(ValueError):
     """Stable public code; deliberately never contains machine paths."""
-    def __init__(self, code):
+    def __init__(self, code, *, differences=()):
         super().__init__(code)
         self.code = code
+        self.differences = tuple(differences)
 
 
 def _require(condition, code):
@@ -145,7 +146,8 @@ def _state(value, plan, code='invalid_state'):
 def _journal(value, plan):
     if type(value) is dict and value.get('schema_version') == 1:
         raise GameApplicationError('foreign_recovery_required')
-    _require(type(value) is dict and value.get('schema_version') in {2, 3} and value.get('engine') == 'native'
+    _require(type(value) is dict and type(value.get('schema_version')) is int
+             and value['schema_version'] in {2, 3} and value.get('engine') == 'native'
              and all(value.get(key) == plan[key] for key in ('project_id', 'source_import_id', 'fingerprint'))
              and _identifier(value.get('operation_id')) and type(value.get('backup')) is bool
              and type(value.get('phase')) is str and value['phase'] in PHASES and type(value.get('entries')) is list
@@ -156,6 +158,7 @@ def _journal(value, plan):
     new_extras = {extra['path']: extra for extra in following.get('extras', [])}
     _require(set(old_extras) <= set(new_extras) and
              (value['schema_version'] == 3 or not old_extras and not new_extras), 'invalid_journal')
+    by_name = {source['name']: index for index, source in enumerate(plan['files'])}
     seen, seen_extras = set(), set()
     for index, entry in enumerate(value['entries']):
         _require(type(entry) is dict and type(entry.get('index')) is int and entry['index'] == index
@@ -182,8 +185,9 @@ def _journal(value, plan):
             seen_extras.add(path)
             continue
         _require('kind' not in entry, 'invalid_journal')
-        source_index = next((i for i, source in enumerate(plan['files']) if source['name'] == entry.get('name')), None)
-        _require(source_index is not None and entry.get('name') not in seen, 'invalid_journal')
+        name = entry.get('name')
+        _require(type(name) is str and name in by_name and name not in seen, 'invalid_journal')
+        source_index = by_name[name]
         source = plan['files'][source_index]
         before = previous['files'][source_index]['applied'] if previous else _digest(source)
         after = following['files'][source_index]['applied']
@@ -270,13 +274,14 @@ class _Filesystem:
         if self.fault:
             self.fault(event, details)
 
-    def hash(self, relative, expected=None, *, checkpoint=None):
+    def hash(self, relative, expected=None, *, checkpoint=None, alternate=None):
         self.path(relative)
         with self.reader.open(relative) as stream:
             identity = dict(file_identity(stream))
             _require(identity['size'] <= MAX_BYTES, 'source_changed')
             if expected is not None:
-                _require(identity['size'] == expected['size'], 'source_changed')
+                _require(identity['size'] == expected['size'] or
+                         alternate is not None and identity['size'] == alternate['size'], 'source_changed')
             digest, size = sha256(), 0
             while chunk := stream.read(CHUNK):
                 if checkpoint:
@@ -296,21 +301,28 @@ class _Filesystem:
                 return None
             raise
 
+    @contextmanager
+    def lease_json(self, relative):
+        """Validate once and deny replacement or modification until the phase ends."""
+        self.path(relative)
+        with self.reader.open(relative) as stream:
+            _require(os.fstat(stream.fileno()).st_size <= MAX_JSON, 'invalid_metadata')
+            content = stream.read(MAX_JSON + 1)
+            _require(len(content) <= MAX_JSON, 'invalid_metadata')
+            try:
+                value = json.loads(content)
+            except (ValueError, UnicodeError, RecursionError) as error:
+                raise GameApplicationError('invalid_metadata') from error
+            yield value
+
     def read_json(self, relative):
         try:
-            self.path(relative)
-            with self.reader.open(relative) as stream:
-                _require(os.fstat(stream.fileno()).st_size <= MAX_JSON, 'invalid_metadata')
-                content = stream.read(MAX_JSON + 1)
+            with self.lease_json(relative) as value:
+                return value
         except GameLibraryPathError as error:
             if error.code == 'missing_path':
                 return None
             raise
-        _require(len(content) <= MAX_JSON, 'invalid_metadata')
-        try:
-            return json.loads(content)
-        except (ValueError, UnicodeError) as error:
-            raise GameApplicationError('invalid_metadata') from error
 
     @staticmethod
     def replace(source, destination, *, overwrite=True):
@@ -494,8 +506,7 @@ class NativeGameApplication:
         return META + '/state-' + plan['project_id'] + '.json'
 
     def _metadata(self, fs, plan):
-        value = fs.read_json(JOURNAL)
-        journal = _journal(value, plan) if value is not None else None
+        journal = self._read_journal(fs, plan)
         value = fs.read_json(self._state_path(plan))
         state = _state(value, plan) if value is not None else None
         return state, journal
@@ -510,9 +521,40 @@ class NativeGameApplication:
                             ('schema_version', 'engine', 'project_id', 'source_import_id', 'fingerprint', 'operation_id')},
                  'invalid_journal')
 
-    def _assert_current(self, fs, plan, journal):
-        actual = fs.read_json(JOURNAL)
-        _require(actual is not None and _journal(actual, plan) == journal, 'recovery_required')
+    @staticmethod
+    def _cursor(journal):
+        # The operation plan stays immutable during application. Bind the small
+        # durable write intent to its exact contents, including both states.
+        data = json.dumps(journal, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
+        return {'operation_id': journal['operation_id'], 'journal_sha256': sha256(data).hexdigest(),
+                'attempted': 0}
+
+    def _read_journal(self, fs, plan):
+        raw = fs.read_json(JOURNAL)
+        if raw is None:
+            return None
+        if not isinstance(raw, dict) or raw.get('phase') != 'applying_indexed':
+            return _journal(raw, plan)  # includes the older per-file journal
+        journal = _journal(dict(raw, phase='applying'), plan)
+        cursor = fs.read_json(self._operation(journal) + '/intent.json')
+        _require(type(cursor) is dict and type(cursor.get('attempted')) is int
+                 and 0 <= cursor['attempted'] <= len(journal['entries'])
+                 and cursor == dict(self._cursor(journal), attempted=cursor['attempted'])
+                 and all(item['status'] == 'pending' for item in journal['entries']), 'invalid_journal')
+        # An interrupted atomic replace may have succeeded. Rollback checks
+        # actual bytes before restoring each attempted entry. Later entries
+        # are still foreign even if someone copied identical bytes there.
+        for entry in journal['entries'][:cursor['attempted']]:
+            entry['status'] = 'applying'
+        return journal
+
+    @contextmanager
+    def _lease_journal(self, fs, journal):
+        # On Windows the scoped reader denies writes and deletion on the
+        # validated file for the entire phase, including between callbacks.
+        with fs.lease_json(JOURNAL) as actual:
+            _require(actual == journal, 'recovery_required')
+            yield
 
     def _matches(self, fs, state, *, checkpoint=None):
         return (all(fs.hash(file['path'], file['applied'], checkpoint=checkpoint) == file['applied']
@@ -520,24 +562,34 @@ class NativeGameApplication:
                 all(fs.probe(extra['path'], checkpoint=checkpoint) == extra['applied']
                     for extra in state.get('extras', [])))
 
-    def _extra_backup(self, fs, plan, extra, *, checkpoint=None):
-        relative = extra['original_backup']
-        _require(relative is not None and extra['original'] is not None, 'invalid_backup')
-        parts = relative.split('/')
+    def _extra_backups(self, fs, plan, extras, *, checkpoint=None):
+        """Read each referenced receipt once, no matter how many extras it owns."""
+        groups = {}
+        for extra in extras:
+            relative = extra['original_backup']
+            if relative is not None:
+                groups.setdefault(relative.split('/')[2], []).append(extra)
+        verified = {}
         try:
-            receipt = _journal(fs.read_json('/'.join(parts[:3]) + '/receipt.json'), plan)
-            self._owner(fs, receipt)
-            index = int(parts[-1][:-4])
-            entry = receipt['entries'][index]
-            _require(receipt['phase'] == 'completed' and receipt['backup'] and
-                     receipt['operation_id'] == parts[2] and entry.get('kind') == 'extra' and
-                     entry['path'] == extra['path'] and entry['before'] == extra['original'] and
-                     fs.hash(relative, checkpoint=checkpoint) == extra['original'], 'invalid_backup')
+            for identity, members in groups.items():
+                receipt = _journal(fs.read_json(META + '/operations/' + identity + '/receipt.json'), plan)
+                self._owner(fs, receipt)
+                _require(receipt['phase'] == 'completed' and receipt['backup']
+                         and receipt['operation_id'] == identity, 'invalid_backup')
+                for extra in members:
+                    relative = extra['original_backup']
+                    index = int(relative.split('/')[-1][:-4])
+                    entry = receipt['entries'][index]
+                    _require(entry.get('kind') == 'extra' and entry['path'] == extra['path']
+                             and entry['before'] == extra['original']
+                             and fs.hash(relative, extra['original'], checkpoint=checkpoint) == extra['original'],
+                             'invalid_backup')
+                    verified[extra['path']] = fs.path(relative)
         except (IndexError, ValueError, OSError, GameLibraryPathError, GameApplicationError) as error:
             if getattr(error, 'code', None) in {'forbidden', 'unavailable', 'aborted'}:
                 raise
             raise GameApplicationError('invalid_backup') from error
-        return fs.path(relative)
+        return verified
 
     def _completed(self, fs, plan, journal):
         if journal['phase'] != 'completed':
@@ -561,6 +613,7 @@ class NativeGameApplication:
         if current is not None:
             _require(_journal(current, plan) == journal, 'recovery_required')
             fs.remove(JOURNAL)
+        fs.remove(operation + '/intent.json')
         for folder in ('stage',) if keep_backup else ('stage', 'originals'):
             for entry in journal['entries']:
                 fs.remove(operation + '/' + folder + '/' + str(entry['index']) + '.bin')
@@ -572,7 +625,7 @@ class NativeGameApplication:
 
     def _rollback(self, fs, plan, journal, on_progress):
         self._owner(fs, journal)
-        self._assert_current(fs, plan, journal)
+        _require(self._read_journal(fs, plan) == journal, 'recovery_required')
         # Revocation is durable before touching any installed file. A published
         # completed decision must never survive a partial restoration.
         operation = self._operation(journal)
@@ -595,17 +648,17 @@ class NativeGameApplication:
                     needs.append(entry)
                 elif current != entry['before']:
                     unknown = True
-            for index, entry in enumerate(reversed(needs)):
-                self._assert_current(fs, plan, journal)
-                if entry['before'] is None:
-                    fs.remove(entry['path'], expected=entry['after'])
-                else:
-                    fs.copy_local(operation + '/originals/' + str(entry['index']) + '.bin', entry['path'],
-                                  entry['before'], before=entry['after'], absent=entry['after'] is None)
-                _require(fs.probe(entry['path']) == entry['before'], 'source_changed')
-                entry['status'] = 'restored'
-                fs.write_json(JOURNAL, journal)
-                _progress(on_progress, 'rolling_back', index + 1, len(needs), entry['path'])
+            # A second crash is idempotent: the pass above skips any entry
+            # already restored to its exact pre-operation contents.
+            with self._lease_journal(fs, journal):
+                for index, entry in enumerate(reversed(needs)):
+                    if entry['before'] is None:
+                        fs.remove(entry['path'], expected=entry['after'])
+                    else:
+                        fs.copy_local(operation + '/originals/' + str(entry['index']) + '.bin', entry['path'],
+                                      entry['before'], before=entry['after'], absent=entry['after'] is None)
+                    _require(fs.probe(entry['path']) == entry['before'], 'source_changed')
+                    _progress(on_progress, 'rolling_back', index + 1, len(needs), entry['path'])
             _require(not unknown, 'source_changed')
             previous = journal['previous_state']
             expected = previous or (_base(plan) | {'files': [
@@ -699,6 +752,7 @@ class NativeGameApplication:
             _require(extra_count <= MAX_EXTRA_FILES and len(plan['files']) + extra_count <= MAX_FILES,
                      'invalid_outputs')
             entries, done = [], 0
+            repaired, has_applied = [], False
             total = sum((state['files'][index]['applied'] if state else file)['size']
                         for index, file in enumerate(plan['files']))
             _progress(on_progress, 'checking', 0, total)
@@ -706,12 +760,17 @@ class NativeGameApplication:
                 _checkpoint(checkpoint, 'checking')
                 expected = state['files'][index]['applied'] if state else _digest(source)
                 try:
-                    actual = fs.hash(source['path'], expected, checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
+                    actual = fs.hash(source['path'], expected, alternate=source,
+                                     checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
                 except (OSError, GameLibraryPathError, GameApplicationError) as error:
                     if getattr(error, 'code', None) in {'forbidden', 'unavailable', 'aborted'}:
                         raise
                     raise GameApplicationError('source_changed' if state else 'wrong_folder') from error
-                _require(actual == expected, 'source_changed' if state else 'wrong_folder')
+                if actual != expected:
+                    _require(state and actual == _digest(source), 'source_changed' if state else 'wrong_folder')
+                    repaired.append(source['path'])
+                elif actual != _digest(source):
+                    has_applied = True
                 output = _digest(exported[source['name']])
                 if actual != output:
                     entries.append({'index': len(entries), 'name': source['name'], 'path': source['path'],
@@ -719,18 +778,40 @@ class NativeGameApplication:
                 done += actual['size']
                 _progress(on_progress, 'checking', done, total, source['path'])
             extra_sources = {}
+            observed = {}
             for path in list(known_extras) + [path for path in extra_inputs if path not in known_extras]:
                 _checkpoint(checkpoint, 'checking')
                 old = known_extras.get(path)
                 actual = fs.probe(path, checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
+                observed[path] = actual
                 if old is not None:
-                    _require(actual == old['applied'], 'source_changed')
-                    if old['original_backup'] is not None:
-                        self._extra_backup(fs, plan, old, checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
+                    if actual != old['applied']:
+                        _require(actual == old['original'], 'source_changed')
+                        repaired.append(path)
+                    elif actual != old['original']:
+                        has_applied = True
+            if repaired:
+                # Only a complete, checksum-proven reset is unambiguous. Make
+                # it the durable rollback target before starting another patch.
+                if has_applied:
+                    raise GameApplicationError('source_changed', differences=repaired)
+                previous = state
+                state = _base(plan) | {'files': [dict(item, applied=item['original']) for item in previous['files']]}
+                if known_extras:
+                    known_extras = {path: dict(item, applied=item['original'], original_backup=None)
+                                    for path, item in known_extras.items()}
+                    state['extras'] = [dict(item) for item in known_extras.values()]
+                _require(self._matches(fs, state, checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
+                         and _state(fs.read_json(self._state_path(plan)), plan) == previous, 'source_changed')
+                fs.write_json(self._state_path(plan), state)
+            verified = self._extra_backups(fs, plan, known_extras.values(),
+                                           checkpoint=lambda: _checkpoint(checkpoint, 'checking'))
+            for path, actual in observed.items():
+                old = known_extras.get(path)
                 if restore_extras:
                     output = old['original']
                     if actual != output and output is not None:
-                        extra_sources[path] = self._extra_backup(fs, plan, old)
+                        extra_sources[path] = verified[path]
                 elif path in extra_inputs:
                     output = _digest(extra_inputs[path], 'invalid_outputs')
                     extra_sources[path] = extra_inputs[path]['source']
@@ -748,7 +829,7 @@ class NativeGameApplication:
             if not entries:
                 _checkpoint(checkpoint, 'committing')
                 _progress(on_progress, 'completed')
-                return {'status': 'completed', 'changed': 0, 'backup': backup, 'operationId': operation_id}
+                return {'status': 'completed', 'changed': 0, 'backup': False, 'operationId': operation_id}
             following = _base(plan) | {'files': [
                 {'name': file['name'], 'path': file['path'], 'original': _digest(file),
                  'applied': _digest(exported[file['name']])} for file in plan['files']]}
@@ -783,56 +864,64 @@ class NativeGameApplication:
                 _require(fs.read_json(JOURNAL) is None, 'recovery_required')
                 journal_attempted = True
                 fs.write_json(JOURNAL, journal)
-                for phase, field in (('staging', 'after'), ('backup', 'before')):
-                    total, copied = sum(entry[field]['size'] for entry in entries if entry[field] is not None), 0
-                    for entry in entries:
-                        if entry[field] is None:
-                            continue
-                        _checkpoint(checkpoint, phase)
-                        def progress(count):
-                            nonlocal copied
+                with self._lease_journal(fs, journal):
+                    for phase, field in (('staging', 'after'), ('backup', 'before')):
+                        total, copied = sum(entry[field]['size'] for entry in entries if entry[field] is not None), 0
+                        for entry in entries:
+                            if entry[field] is None:
+                                continue
                             _checkpoint(checkpoint, phase)
-                            copied += count
-                            _progress(on_progress, phase, copied, total, entry['path'])
-                        self._assert_current(fs, plan, journal)
-                        if phase == 'staging':
-                            target = operation + '/stage/' + str(entry['index']) + '.bin'
-                            source = (extra_sources[entry['path']] if entry.get('kind') == 'extra' else
-                                      exported[entry['name']]['path'])
-                            fs.copy_export(source, target, entry['after'], progress)
-                        else:
-                            target = operation + '/originals/' + str(entry['index']) + '.bin'
-                            fs.copy_local(entry['path'], target, entry['before'], progress=progress)
-                        _require(fs.hash(target, checkpoint=lambda: _checkpoint(checkpoint, phase)) == entry[field], 'output_mismatch' if phase == 'staging' else 'invalid_backup')
-                self._assert_current(fs, plan, journal)
+                            def progress(count):
+                                nonlocal copied
+                                _checkpoint(checkpoint, phase)
+                                copied += count
+                                _progress(on_progress, phase, copied, total, entry['path'])
+                            if phase == 'staging':
+                                target = operation + '/stage/' + str(entry['index']) + '.bin'
+                                source = (extra_sources[entry['path']] if entry.get('kind') == 'extra' else
+                                          exported[entry['name']]['path'])
+                                fs.copy_export(source, target, entry['after'], progress)
+                            else:
+                                target = operation + '/originals/' + str(entry['index']) + '.bin'
+                                fs.copy_local(entry['path'], target, entry['before'], progress=progress)
+                            _require(fs.hash(target, checkpoint=lambda: _checkpoint(checkpoint, phase)) == entry[field], 'output_mismatch' if phase == 'staging' else 'invalid_backup')
+                # Intents advance in order. A crash before publishing the new
+                # phase still has the prepared journal and no installed writes.
+                intent = operation + '/intent.json'
                 journal['phase'] = 'applying'
+                cursor = self._cursor(journal)
+                fs.write_json(intent, cursor)
+                journal['phase'] = 'applying_indexed'
                 fs.write_json(JOURNAL, journal)
-                total, done = sum(entry['after']['size'] for entry in entries if entry['after'] is not None), 0
-                for entry in entries:
-                    _checkpoint(checkpoint, 'applying')
-                    self._assert_current(fs, plan, journal)
-                    entry['status'] = 'applying'
-                    fs.write_json(JOURNAL, journal)
-                    def applying_progress(count):
+                with self._lease_journal(fs, journal):
+                    total, done = sum(entry['after']['size'] for entry in entries if entry['after'] is not None), 0
+                    for entry in entries:
                         _checkpoint(checkpoint, 'applying')
+                        _require(fs.read_json(intent) == cursor, 'recovery_required')
+                        cursor['attempted'] = entry['index'] + 1
+                        fs.write_json(intent, cursor)
+                        def applying_progress(count):
+                            _checkpoint(checkpoint, 'applying')
+                            _progress(on_progress, 'applying', done, total, entry['path'])
+                        with fs.lease_json(intent) as durable:
+                            _require(durable == cursor, 'recovery_required')
+                            if entry['after'] is None:
+                                fs.remove(entry['path'], expected=entry['before'])
+                            else:
+                                fs.copy_local(operation + '/stage/' + str(entry['index']) + '.bin', entry['path'],
+                                              entry['after'], before=entry['before'], absent=entry['before'] is None,
+                                              progress=applying_progress)
+                            _require(fs.probe(entry['path'], checkpoint=lambda: _checkpoint(checkpoint, 'applying')) == entry['after'], 'source_changed')
+                        done += entry['after']['size'] if entry['after'] is not None else 0
                         _progress(on_progress, 'applying', done, total, entry['path'])
-                    if entry['after'] is None:
-                        fs.remove(entry['path'], expected=entry['before'])
-                    else:
-                        fs.copy_local(operation + '/stage/' + str(entry['index']) + '.bin', entry['path'],
-                                      entry['after'], before=entry['before'], absent=entry['before'] is None,
-                                      progress=applying_progress)
-                    _require(fs.probe(entry['path'], checkpoint=lambda: _checkpoint(checkpoint, 'applying')) == entry['after'], 'source_changed')
+                    _require(self._matches(fs, following, checkpoint=lambda: _checkpoint(checkpoint, 'applying')), 'source_changed')
+                    # This is the only irreversible decision. The coordinator
+                    # serializes its durable cancellation flag with this cutoff.
+                    # Rollback/recovery intentionally never invokes checkpoints.
+                    _checkpoint(checkpoint, 'committing')
+                    fs.write_json(self._state_path(plan), following)
+                for entry in entries:
                     entry['status'] = 'applied'
-                    fs.write_json(JOURNAL, journal)
-                    done += entry['after']['size'] if entry['after'] is not None else 0
-                    _progress(on_progress, 'applying', done, total, entry['path'])
-                _require(self._matches(fs, following, checkpoint=lambda: _checkpoint(checkpoint, 'applying')), 'source_changed')
-                # This is the only irreversible decision. The coordinator
-                # serializes its durable cancellation flag with this cutoff.
-                # Rollback/recovery intentionally never invokes checkpoints.
-                _checkpoint(checkpoint, 'committing')
-                fs.write_json(self._state_path(plan), following)
                 journal['phase'] = 'completed'
                 try:
                     fs.write_json(JOURNAL, journal)
@@ -845,14 +934,14 @@ class NativeGameApplication:
                 except Exception:
                     cleanup_pending = True
                 _progress(on_progress, 'completed', total, total)
-                return {'status': 'completed', 'changed': len(entries), 'backup': retained_backup,
+                return {'status': 'completed', 'changed': len(entries), 'backup': retained_backup and not cleanup_pending,
                         'operationId': operation_id, 'cleanupPending': cleanup_pending}
             except Exception as error:
                 if not committed and journal_attempted:
-                    actual = fs.read_json(JOURNAL)
+                    actual = self._read_journal(fs, plan)
                     if actual is not None:
-                        journal = _journal(actual, plan)
-                        self._rollback(fs, plan, journal, on_progress)
+                        _require(actual['operation_id'] == operation_id, 'recovery_required')
+                        self._rollback(fs, plan, actual, on_progress)
                 elif not journal_attempted:
                     try:
                         self._cleanup(fs, plan, journal, keep_backup=False)

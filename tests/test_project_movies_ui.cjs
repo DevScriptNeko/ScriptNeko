@@ -302,8 +302,103 @@ test('a concurrent change cannot overwrite a draft, replace requires confirmatio
   await expect(page.locator('#movies-open')).toBeDisabled();
 });
 
+test('an unrelated access change preserves the dirty subtitle and original revision on reload', async ({page}) => {
+  const project = await setup(page);
+  await page.locator('#movies-media').setInputFiles(movie());
+  await opened(page);
+  await page.locator('#movies-add').click();
+  const field = page.locator('#movies-text');
+  await field.fill('INITIAL');
+  await page.locator('#movies-save').click();
+  await expect(page.locator('#movies-remove')).toBeVisible();
+  await field.fill('UNSAVED SUBTITLE');
+  await page.evaluate(async pid => {
+    const url = '/api/v1/settings/module-access/projects/'+pid;
+    const before = await scriptNekoApi.request(url);
+    await scriptNekoApi.request(url,{method:'PATCH',json:{
+      operation_id:scriptNekoApi.operationId(), revision:before.revision, modules:{...before.modules,statistics:false}
+    }});
+  },project.project_id);
+  await page.locator('#module-access-reload-notice button').click();
+  await expect(field).toBeVisible();
+  await expect(field).toHaveValue('UNSAVED SUBTITLE');
+  await expect(page.locator('#movies-save')).toBeEnabled();
+  await field.fill('SECOND EDIT');
+  page.once('dialog',dialog => dialog.accept());
+  await page.reload();
+  await expect(field).toHaveValue('SECOND EDIT');
+  const [response] = await Promise.all([
+    page.waitForResponse(r => r.url().endsWith('/video-subtitles') && r.request().method()==='PUT'),
+    page.locator('#movies-save').click()
+  ]);
+  expect(response.ok()).toBe(true);
+  expect(response.request().postDataJSON().expected_revision).toBe(1);
+  await expect(page.locator('#movies-status')).toHaveAttribute('data-state','done');
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter(key => key.includes('subtitle-reload')))).toEqual([]);
+});
+
+test('a full tab store offers a local subtitle backup after checking permission', async ({page}) => {
+  const project = await setup(page);
+  await page.locator('#movies-media').setInputFiles(movie());
+  await opened(page);
+  await page.locator('#movies-add').click();
+  await page.locator('#movies-text').fill('MY UNSAVED LINE');
+  await page.evaluate(pid => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key.includes('subtitle-reload')) throw new DOMException('Full','QuotaExceededError');
+      return write.call(this,key,value);
+    };
+    window.dispatchEvent(new CustomEvent('module-access:changed',{detail:{kind:'project',subject_id:pid}}));
+  },project.project_id);
+  const [backup] = await Promise.all([
+    page.waitForEvent('download'), page.locator('#movies-rescue').click()
+  ]);
+  expect(backup.suggestedFilename()).toBe('ScriptNeko-subtitles.json');
+  const data = JSON.parse(await fs.readFile(await backup.path(),'utf8'));
+  expect(data.track.cues[0].text).toBe('MY UNSAVED LINE');
+  expect(data.track.revision).toBe(0);
+});
+
+test('membership loss while a draft is open clears the track and offers no download', async ({page}) => {
+  const project = await setup(page);
+  await page.locator('#movies-media').setInputFiles(movie());
+  await opened(page);
+  await page.locator('#movies-add').click();
+  await page.locator('#movies-text').fill('LOCAL');
+  await page.route('**/video-subtitles',route => route.fulfill({status:403,json:{success:false,code:'forbidden'}}));
+  await page.evaluate(pid => window.dispatchEvent(new CustomEvent('module-access:changed',{
+    detail:{kind:'project',subject_id:pid}
+  })),project.project_id);
+  await expect(page.locator('#movies-text')).toHaveValue('');
+  await expect(page.locator('#movies-rescue')).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter(key => key.includes('subtitle-reload')))).toEqual([]);
+});
+
+test('video profiles are fetched only on first opening Videos', async ({page}) => {
+  const requests = [];
+  page.on('request',req => {
+    if (new URL(req.url()).pathname.endsWith('/movie-profile-data.js')) requests.push(req);
+  });
+  await page.goto(origin+'/__fixture_login');
+  const project = await page.evaluate(() => scriptNekoApi.request('/__fixture_graphics_project',{method:'POST',json:{}}));
+  await page.goto(origin+project.url.replace('#tab=graphics','#tab=editor'));
+  await expect(page.locator('html')).toHaveAttribute('data-editor-ready','true');
+  expect(requests).toHaveLength(0);
+  await page.locator('#v3-sidebar a[data-v3-tab="movies"]').click();
+  await expect.poll(() => requests.length).toBe(1);
+  await page.locator('#v3-sidebar a[data-v3-tab="editor"]').click();
+  await page.locator('#v3-sidebar a[data-v3-tab="movies"]').click();
+  await expect(page.locator('#movies-workspace')).toBeVisible();
+  expect(requests).toHaveLength(1);
+});
+
 test('disabling videos removes the tab, refuses the deep link and denies the API', async ({page}) => {
   const project = await setup(page);
+  await page.locator('#movies-media').setInputFiles(movie());
+  await opened(page);
+  await page.locator('#movies-add').click();
+  await page.locator('#movies-text').fill('Revoke access to this draft');
   await page.evaluate(async pid => {
     const url = '/api/v1/settings/module-access/projects/'+pid;
     const before = await scriptNekoApi.request(url);
@@ -314,6 +409,8 @@ test('disabling videos removes the tab, refuses the deep link and denies the API
   await expect(page.locator('#module-access-reload-notice')).toBeVisible();
   await expect(page.locator('main.v3-main')).toHaveAttribute('inert','');
   await expect(page.locator('#movies-open')).toBeDisabled();
+  await expect(page.locator('#movies-text')).toHaveValue('');
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter(key => key.includes('subtitle-reload')))).toEqual([]);
   // The current URL already points at the video tab. A hash-only navigation
   // would keep the previous page and the stale access notice.
   expect(new URL(page.url()).hash).toContain('tab=movies');

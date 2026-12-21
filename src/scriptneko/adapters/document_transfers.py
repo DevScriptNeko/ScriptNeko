@@ -7,7 +7,7 @@ from uuid import uuid4
 from scriptneko.formats import FormatError
 from scriptneko.formats.selection import select_recipe
 from scriptneko.paths import within, components
-from scriptneko.services.edits import Edit, EditError, EditService
+from scriptneko.services.edits import Edit, EditError, EditService, MAX_EDITS
 from scriptneko.languages import LanguagePair
 from scriptneko.services.imports import import_changes
 
@@ -18,6 +18,74 @@ def digest(raw):
 
 def recipe_digest(recipe):
     return digest(json.dumps(recipe, sort_keys=True, ensure_ascii=False).encode())
+
+
+def projected_rows(connection, document_id, output_hash, recipe, pending):
+    """Resolve sparse row stamps backwards, without duplicating all rows on every save."""
+    exact = connection.execute(
+        "SELECT rowid FROM export_artifacts WHERE document_id=? AND output_hash=? "
+        "ORDER BY rowid DESC LIMIT 1", (document_id, output_hash)
+    ).fetchone()
+    rows = connection.execute(
+        "SELECT revisions,recipe FROM export_artifacts WHERE document_id=? AND rowid<=? "
+        "ORDER BY rowid DESC", (document_id, exact[0] if exact else (1 << 63) - 1)
+    )
+    for row in rows:
+        if json.loads(row["recipe"]) != recipe:
+            break
+        stamps = json.loads(row["revisions"])
+        for key in pending.keys() & stamps.keys():
+            stamp = stamps[key]
+            # Older migrations may have stored a numeric entry ID -> revision
+            # map. Those keys do not identify external dialogue units.
+            if isinstance(stamp, dict) and "id" in stamp and type(stamp.get("revision")) is int:
+                yield key, stamp, bool(exact)
+        if not pending:
+            break
+
+
+def merge_output(connection, document_id, units, candidates, entries, output_hash, recipe):
+    """Only import output values that are not generated source placeholders."""
+    existing = {entry["unit_id"]: entry for entry in entries}
+    pending = {}
+    for index, unit in enumerate(units):
+        candidate = candidates.get(unit.key)
+        if candidate is None:
+            continue
+        target = candidate.target if candidate.target is not None else candidate.source
+        if target == unit.source and candidate.target is None:
+            continue
+        entry = existing.get(unit.key)
+        if entry and entry["target_text"] != target:
+            pending[unit.key] = (index, target)
+        else:
+            units[index] = replace(unit, target=target)
+    if not pending:
+        return
+    legacy = None
+    for key, stamp, exact in projected_rows(connection, document_id, output_hash, recipe, pending):
+        index, target = pending.pop(key)
+        entry = existing[key]
+        if stamp["id"] == entry["id"]:
+            if stamp.get("fallback") == digest(target.encode()):
+                continue
+            # RC1 stored entry revisions only. Recover old source values once
+            # per document when the exact generated output is still present.
+            if exact and "fallback" not in stamp and entry["target_text"] is None:
+                if target == entry["source_text"]:
+                    continue
+                if legacy is None:
+                    legacy = {(r[0], r[1]): r[2] for r in connection.execute(
+                        "SELECT h.entry_id,h.old_source_text,MAX(h.revision) "
+                        "FROM translator_editor_history h JOIN translator_editor_entries e ON e.id=h.entry_id "
+                        "WHERE e.document_id=? AND h.old_text IS NULL AND h.old_source_text!=h.new_source_text "
+                        "GROUP BY h.entry_id,h.old_source_text", (document_id,)
+                    )}
+                if legacy.get((entry["id"], target), 0) > stamp["revision"]:
+                    continue
+        units[index] = replace(units[index], target=target)
+    for index, target in pending.values():
+        units[index] = replace(units[index], target=target)
 
 
 class DocumentTransfers:
@@ -38,7 +106,7 @@ class DocumentTransfers:
         project = work.connection.execute(
             'SELECT folder,metadata FROM projects WHERE id=?', (project_id,)).fetchone()
         metadata = json.loads(project['metadata'])
-        return {'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
+        return {'import_version': 2, 'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
                 'templates': metadata['templates']}
 
     def authorize(self, actor, project_id):
@@ -118,26 +186,14 @@ class DocumentTransfers:
                 output,
                 template.config | ({"id_mode": "row"} if mutable else {}),
             )
-            by_key = {u.key: u for u in translated.units}
             if mutable and len(translated.units) != len(units):
                 raise FormatError(
                     "mutable_id",
                     "Output row count differs; text IDs cannot safely align. Use a stable ID column or an explicit row-ID recipe.",
                 )
-            for index, unit in enumerate(units):
-                candidate = (
-                    translated.units[index]
-                    if mutable and index < len(translated.units)
-                    else by_key.get(unit.key)
-                )
-                if candidate:
-                    target = (
-                        candidate.target
-                        if candidate.target is not None
-                        else candidate.source
-                    )
-                    if target != unit.source or candidate.target is not None:
-                        units[index] = replace(unit, target=target)
+            candidates = ({u.key: row for u, row in zip(units, translated.units)}
+                          if mutable else {u.key: u for u in translated.units})
+        output_hash = digest(output)
         with self.work(write=True) as work:
             if self.context(work, actor, project_id, surface) != context:
                 raise EditError('conflict', 'Project import settings changed; create a new preview')
@@ -159,6 +215,8 @@ class DocumentTransfers:
                     ENTRY_SELECT + " AND d.id=?", (identity,)
                 )
             ]
+            if output is not None:
+                merge_output(work.connection, identity, units, candidates, entries, output_hash, template.recipe)
             baseline = work.connection.execute(
                 "SELECT * FROM document_baselines WHERE document_id=?", (identity,)
             ).fetchone()
@@ -177,13 +235,13 @@ class DocumentTransfers:
                 "file_key": file_key,
                 "document_id": identity,
                 "source_hash": digest(source),
-                "output_hash": digest(output),
+                "output_hash": output_hash,
                 "recipe_hash": recipe_digest(template.recipe),
                 "recipe_name": template.name,
                 "units": [asdict(u) for u in units],
                 "revisions": {str(e["id"]): e["revision"] for e in entries},
                 "changes": import_changes(
-                    units, entries, None if include_reviewed else previous
+                    units, entries, previous, include_reviewed=include_reviewed
                 ),
                 "baseline": dict(baseline) if baseline else None,
                 "diagnostics": [asdict(d) for d in document.diagnostics],
@@ -218,10 +276,10 @@ class DocumentTransfers:
         if not isinstance(plan_id, str) or not plan_id:
             raise EditError("invalid", "plan_id must be a nonempty string")
         if not isinstance(choices, dict) or any(
-            value not in ("keep", "import") for value in choices.values()
+            value not in ("keep", "import", "source", "target") for value in choices.values()
         ):
             raise EditError(
-                "invalid", "Import choices must map unit keys to keep or import"
+                "invalid", "Invalid import choice"
             )
         with self.work(write=True) as work:
             context = self.context(work, actor, project_id, surface)
@@ -243,7 +301,7 @@ class DocumentTransfers:
             if plan.get("surface", "import") != surface:
                 raise EditError("conflict", "Import plan belongs to another surface")
             if not policy['admin'] and any(
-                change['kind'] == 'source_changed' and choices.get(change['key']) == 'import'
+                change['kind'] == 'source_changed' and choices.get(change['key']) in ('import', 'source')
                 for change in plan['changes']
             ):
                 raise EditError('role_forbidden', 'Administrator required to replace source text')
@@ -289,13 +347,18 @@ class DocumentTransfers:
                 )
             edits = []
             for change in plan["changes"]:
-                if choices[change["key"]] == "keep":
+                choice = choices[change["key"]]
+                if choice == "keep":
                     continue
                 if change["kind"] == "missing":
                     raise EditError(
                         "invalid", "Missing source units are retained; choose keep"
                     )
                 unit, entry = change["incoming"], change["current"]
+                if choice in ("source", "target") and (
+                    change["kind"] != "source_changed" or unit["target"] is None
+                ):
+                    raise EditError("invalid", "Separate choices require both source and target changes")
                 if entry is None:
                     cursor = work.connection.execute(
                         "INSERT INTO translator_editor_entries(document_id,unit_id,source_text,speaker,unit_order) VALUES (?,?,?,?,?)",
@@ -309,11 +372,14 @@ class DocumentTransfers:
                     )
                     entry = work.edits.entry(cursor.lastrowid)
                 changes = {}
-                if unit["source"] != entry["source_text"]:
-                    changes.update(
-                        source_text=unit["source"], entry_status="untranslated"
-                    )
-                if unit["target"] is not None:
+                if choice != "target":
+                    if unit["source"] != entry["source_text"]:
+                        changes.update(source_text=unit["source"], entry_status="untranslated")
+                    if unit["speaker"] != entry["speaker"]:
+                        changes["speaker"] = unit["speaker"]
+                    if unit["order"] != entry["unit_order"]:
+                        changes["unit_order"] = unit["order"]
+                if choice != "source" and unit["target"] is not None:
                     changes["target_text"] = unit["target"]
                 if changes:
                     edits.append(
@@ -325,20 +391,23 @@ class DocumentTransfers:
                             changes,
                         )
                     )
-            result = (
-                self.editing.service.apply_in_work(
-                    work, actor, edits, plan_id, surface="import"
+            # Commit once, including all subreceipts and the public plan receipt.
+            # A veto or failed write in a later batch rolls back the entire plan.
+            result = {"success": True, "entries": [], "operation_id": plan_id}
+            for start in range(0, len(edits), MAX_EDITS):
+                batch_id = plan_id if not start else f"{plan_id}_{start}"
+                batch = self.editing.service.apply_in_work(
+                    work, actor, edits[start:start + MAX_EDITS], batch_id, surface="import"
                 )
-                if edits
-                else {"success": True, "entries": [], "operation_id": plan_id}
-            )
+                result["entries"].extend(batch["entries"])
             old_baseline = work.connection.execute(
                 "SELECT snapshot FROM document_baselines WHERE document_id=?",
                 (plan["document_id"],),
             ).fetchone()
             reviewed_choices = (
                 json.loads(old_baseline[0]).get("choices", {}) if old_baseline else {}
-            ) | choices
+            ) | {key: ("keep" if value in ("keep", "target") else "import")
+                 for key, value in choices.items()}
             work.connection.execute(
                 "INSERT INTO document_baselines(document_id,source_hash,output_hash,recipe_hash,snapshot) VALUES (?,?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET source_hash=excluded.source_hash,output_hash=excluded.output_hash,recipe_hash=excluded.recipe_hash,snapshot=excluded.snapshot",
                 (

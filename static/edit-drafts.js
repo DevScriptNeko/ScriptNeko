@@ -110,7 +110,7 @@
                 catch (error) { result = {success: false, error: String(error)}; }
                 const edits = [{...request,changes:{target_text:request.content}}];
                 result = Receipts.check(result,request.operation_id,edits);
-                if (result.success || Receipts.rejected(result,edits)) {
+                if (result.success || Receipts.rejected(result,edits,request.operation_id)) {
                     const next = JSON.parse(JSON.stringify(this.records)), updated = next[entry.id];
                     if (result.success) {
                         const saved = result.entries[0];
@@ -119,7 +119,7 @@
                         delete updated.request;
                         if (updated.content === request.content && !updated.remote) delete next[entry.id];
                     } else {
-                        if (!updated.remote || updated.remote.revision <= result.current.revision) updated.remote = result.current;
+                        if (result.current && (!updated.remote || updated.remote.revision <= result.current.revision)) updated.remote = result.current;
                         delete updated.request;
                     }
                     if (this.store.write(next)) {

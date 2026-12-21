@@ -469,7 +469,9 @@
             "additionalProperties": {
               "enum": [
                 "keep",
-                "import"
+                "import",
+                "source",
+                "target"
               ]
             }
           }
@@ -636,6 +638,12 @@
                                 "null"
                               ]
                             },
+                            "speaker": {
+                              "type": ["string", "null"]
+                            },
+                            "unit_order": {
+                              "type": ["integer", "null"]
+                            },
                             "revision": {
                               "type": "integer",
                               "minimum": 0
@@ -645,6 +653,8 @@
                             "id",
                             "source_text",
                             "target_text",
+                            "speaker",
+                            "unit_order",
                             "revision"
                           ],
                           "additionalProperties": false

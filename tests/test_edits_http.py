@@ -50,6 +50,22 @@ class EditsHttpTests(fixture.AppTestCase):
         self.assertEqual(applied.status_code, 409)
         self.assertEqual(fixture.stored_entry(1)['revision'], 0)
 
+    def test_only_a_validator_veto_after_receipt_lookup_rejects_the_operation(self):
+        body = self.body()
+        committed = self.body(2)
+        saved = fixture.patch_entry(self.client, 'Fixture', committed)
+        with patch.object(self.runtime.edits, 'validate', side_effect=EditError('invalid', 'fixture veto')):
+            failed = fixture.patch_entry(self.client, 'Fixture', body)
+            self.assertEqual(failed.status_code, 400)
+            self.assertEqual(failed.json['rejected_operation_id'], body['operation_id'])
+            malformed = fixture.patch_entry(self.client, 'Fixture', body | {'content': 42})
+            self.assertEqual(malformed.status_code, 400)
+            self.assertNotIn('rejected_operation_id', malformed.json)
+            replay = fixture.patch_entry(self.client, 'Fixture', committed)
+            self.assertEqual(replay.status_code, 200)
+            self.assertEqual(replay.json, saved.json)
+        self.assertEqual(fixture.stored_entry(1)['revision'], 0)
+
     def test_native_review_bulk_and_copy_invoke_the_shared_validator(self):
         token = fixture.application.device_credentials.issue(1, fixture.project_id('Fixture'), 'native')
         bulk = fixture.batch_preview(self.client,'Fixture',find_text='Cześć',replace_with_text='X').json['edits']

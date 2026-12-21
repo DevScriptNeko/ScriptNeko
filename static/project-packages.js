@@ -51,6 +51,32 @@
             element.setAttribute('aria-busy',String(busy));
         }
         function projectId(){return element.dataset.projectId || node('project')?.value || '';}
+        function clearDownload(){
+            node('download').hidden=true;
+            node('download').removeAttribute('href');
+            node('receipt').hidden=true;
+            node('receipt').replaceChildren();
+        }
+        function matchesExport(){
+            const result=operation?.result;
+            return operation?.kind==='export' && operation.status==='completed' && result?.project_id===projectId()
+                && result.options?.chat===node('chat').checked && result.options?.ai_history===node('ai').checked;
+        }
+        function showExport(){
+            clearDownload();
+            if(disposed || revoked)return;
+            node('operation').hidden=!matchesExport();
+            if(node('operation').hidden)return;
+            const {project_name,created_at,options}=operation.result;
+            const answer=value=>t(value?'v3.tasks.historyYes':'v3.tasks.historyNo');
+            const receipt=node('receipt');
+            receipt.append(t('packages.project')+' · '+project_name,document.createElement('br'),
+                t('packages.includeChat')+' · '+answer(options.chat),document.createElement('br'),
+                t('packages.includeAi')+' · '+answer(options.ai_history),document.createElement('br'),
+                new Date(created_at).toLocaleString()+' · '+operation.id);
+            receipt.hidden=false;
+            safeLink(node('download'),endpoint(operation.id)+'/content');
+        }
         function checked(result){
             const value=result?.operation || result;
             if(!value || typeof value.id!=='string' || !/^[A-Za-z0-9_-]{16,128}$/.test(value.id) ||
@@ -76,11 +102,11 @@
             operation=value;node('operation').hidden=false;
             node('progress').value=Math.max(0,Math.min(100,Number(value.progress)||0));
             status('packages.state.'+value.status);
-            node('download').hidden=true;node('open').hidden=true;
+            clearDownload();node('open').hidden=true;
             if(value.status==='preview')void preview(value);
             if(terminal.has(value.status)){
                 closeWatch();retry=null;
-                if(value.status==='completed' && value.kind==='export')safeLink(node('download'),endpoint(value.id)+'/content');
+                if(value.status==='completed' && value.kind==='export')showExport();
                 if(value.status==='completed' && value.kind==='import')safeLink(node('open'),value.result?.url);
                 warnings(value.result?.warnings || value.summary?.warnings);
             }
@@ -88,8 +114,11 @@
         }
         async function refresh(){
             if(!operation || disposed)return;
-            try{accept(await api.request(endpoint(operation.id)));}
-            catch{status('packages.connection');}
+            const id=operation.id;
+            try{
+                const result=await api.request(endpoint(id));
+                if(!disposed && operation?.id===id)accept(result);
+            }catch{if(!disposed && operation?.id===id)status('packages.connection');}
         }
         function watch(){
             closeWatch();if(!operation || terminal.has(operation.status) || operation.status==='preview' || disposed)return;
@@ -97,7 +126,7 @@
             if(window.EventSource){
                 source=new window.EventSource(endpoint(id)+'/events',{withCredentials:true});
                 source.addEventListener('progress',event=>{if(disposed || revoked || operation?.id!==id)return;try{accept(JSON.parse(event.data));}catch{status('packages.connection');}});
-                source.addEventListener('revoked',()=>{revoked=true;busy=false;retry=null;closeWatch();node('download').hidden=true;node('open').hidden=true;status('packages.forbidden');controls();});
+                source.addEventListener('revoked',()=>{if(disposed || operation?.id!==id)return;revoked=true;busy=false;retry=null;closeWatch();clearDownload();node('open').hidden=true;status('packages.forbidden');controls();});
                 source.addEventListener('error',()=>{if(operation?.id===id && !terminal.has(operation.status))status('packages.connection');});
             } else status('packages.manualProgress');
         }
@@ -215,7 +244,7 @@
         async function startExport(){
             if(busy || !projectId())return;
             frozenStart ||= {path:'/api/v1/projects/'+encodeURIComponent(projectId())+'/packages',json:{operation_id:api.operationId(),include_chat:node('chat').checked,include_ai_history:node('ai').checked}};
-            busy=true;retry=null;operation=null;lastPreview=null;closeWatch();node('preview').hidden=true;node('download').hidden=true;node('open').hidden=true;status('packages.state.exporting');controls();
+            busy=true;retry=null;operation=null;lastPreview=null;closeWatch();node('preview').hidden=true;clearDownload();node('open').hidden=true;status('packages.state.exporting');controls();
             try{accept(await api.request(frozenStart.path,{method:'POST',json:frozenStart.json}));frozenStart=null;busy=false;controls();watch();}
             catch(error){failed(startExport,error);}
         }
@@ -256,10 +285,14 @@
             try{
                 await api.request(endpoint(operation.id),{method:'DELETE'});closeWatch();
                 operation=null;file=null;retry=null;frozenStart=null;frozenApply=null;lastPreview=null;previewLoading=false;uploadPosition=0;
-                node('file').value='';node('preview').hidden=true;node('download').hidden=true;node('open').hidden=true;status('packages.discarded');busy=false;controls();
+                node('file').value='';node('preview').hidden=true;clearDownload();node('open').hidden=true;status('packages.discarded');busy=false;controls();
             }catch(error){failed(discard,error);}
         }
-        listen(node('file'),'change',()=>{if(busy || retry)return;closeWatch();operation=null;frozenStart=null;frozenApply=null;lastPreview=null;previewLoading=false;node('preview').hidden=true;file=node('file').files?.[0]||null;if(file && (file.size<1 || !file.name.toLowerCase().endsWith('.zip'))){file=null;status('packages.invalidFile');}controls();});
+        listen(node('file'),'change',()=>{if(busy || retry)return;closeWatch();clearDownload();node('operation').hidden=true;operation=null;frozenStart=null;frozenApply=null;lastPreview=null;previewLoading=false;node('preview').hidden=true;file=node('file').files?.[0]||null;if(file && (file.size<1 || !file.name.toLowerCase().endsWith('.zip'))){file=null;status('packages.invalidFile');}controls();});
+        for(const name of ['project','chat','ai'])listen(node(name),'change',()=>{
+            if(operation?.kind==='export' && operation.status==='completed')showExport();
+        });
+        listen(node('download'),'click',event=>{if(!matchesExport() || revoked){event.preventDefault();clearDownload();}});
         listen(node('export'),'click',()=>void startExport());listen(node('upload'),'click',()=>void startImport());
         listen(node('apply'),'click',()=>void apply());listen(node('retry'),'click',()=>{if(retry)void retry();});
         listen(node('refresh'),'click',()=>void refresh());listen(node('project'),'change',controls);
@@ -267,7 +300,7 @@
         listen(node('discard'),'click',()=>void discard());
         listen(node('ai-previous'),'click',()=>void loadAIHistory(Math.max(0,aiOffset-25)));
         listen(node('ai-next'),'click',()=>void loadAIHistory(aiOffset+25));
-        listen(document,'i18n:changed',()=>{if(messageKey)node('status').textContent=t(messageKey);});
+        listen(document,'i18n:changed',()=>{if(messageKey)node('status').textContent=t(messageKey);if(matchesExport())showExport();});
         listen(window,'beforeunload',event=>{if(busy && file){event.preventDefault();event.returnValue='';}});
         function dispose(){disposed=true;closeWatch();for(const off of listeners.splice(0))off();}
         controls();void loadProjects();if(element.dataset.projectId){void loadExtensions();void loadAIHistory();}return Object.freeze({startExport,startImport,apply,refresh,discard,dispose});

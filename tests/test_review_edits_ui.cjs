@@ -280,6 +280,46 @@ test('conflict resolution keeps newer typing and preserves other row drafts', as
   await expect(page.locator('#target-0')).not.toHaveClass(/modified/);
   await expect(page.locator('#target-1')).not.toHaveClass(/modified/);
 });
+test('a changed source and speaker must be compared before preparing a new save', async ({page}) => {
+  await setup(page);
+  const row = await page.evaluate(() => reviewDataCache[0]);
+  await page.locator('#target-0').fill('Local');
+  await page.route('**/review-edits', route => route.fulfill({status:409,json:{
+    success:false,code:'conflict',error:'Concurrent import',
+    current:{id:row.entry_id,project_id:row.project_id,document_id:row.document_id,
+      source_text:'Go right',speaker:'Bob',target_text:null,is_locked:false,lock_note:null,
+      entry_status:'untranslated',revision:row.revision+1}
+  }}));
+  await saveReviewAndWait(page,409);
+  const dialog=page.locator('#review-conflict-dialog');
+  await expect(dialog.locator('[data-version=local] [data-review-source]')).toContainText(row.source);
+  await expect(dialog.locator('[data-version=server] [data-review-source]')).toContainText('Go right');
+  await expect(dialog.locator('[data-version=server] [data-review-source]')).toContainText('Bob');
+  await dialog.locator('[data-i18n="review.keepLocal"]').click();
+  await expect(page.locator('.rev-source').first()).toContainText('Go right');
+  await expect(page.locator('.rev-source').first()).toContainText('Bob');
+  await expect(page.locator('#target-0')).toHaveValue('Local');
+  expect(await page.evaluate(()=>reviewDataCache[0].revision)).toBe(row.revision+1);
+});
+test('setting aside a newly locked draft requires an explicit save for the other row',async({page})=>{
+  await setup(page);
+  await page.locator('#target-0').fill('Save now');
+  await page.locator('#target-1').fill('Save later');
+  await page.evaluate(async () => {
+    const row=reviewDataCache[1];
+    await scriptNekoApi.request(`/api/v1/projects/${row.project_id}/documents/${row.document_id}/entries/${row.entry_id}`,{
+      method:'PATCH',json:{changes:{is_locked:true},expected_revision:row.revision,operation_id:scriptNekoApi.operationId()}
+    });
+  });
+  await saveReviewAndWait(page,409);
+  await page.locator('#review-conflict-dialog [data-i18n="imports.keep"]').click();
+  await expect(page.locator('#target-1')).toHaveJSProperty('readOnly',true);
+  await expect(page.locator('#target-0')).toHaveClass(/modified/);
+  await saveReviewAndWait(page,200);
+  await expect(page.locator('#target-0')).not.toHaveClass(/modified/);
+  await expect(page.locator('#target-1')).toHaveClass(/modified/);
+  await expect(page.locator('#target-1')).toHaveValue('Save later');
+});
 test('historical review text is never attached automatically and recovery keeps the original evidence', async ({
   page
 }) => {

@@ -516,7 +516,9 @@ class ProjectPackageTransfers:
         name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', project.metadata['name']).strip(' .') or 'project'
         self._update(identity, status='completed', phase='completed', progress=100,
                      result=dict(filename=name[:180] + '_scriptneko.zip', sha256=exported.digest,
-                                 size=exported.path.stat().st_size, project_id=project.id),
+                                 size=exported.path.stat().st_size, project_id=project.id,
+                                 project_name=project.metadata['name'], options=exported.manifest['options'],
+                                 created_at=exported.manifest['created_at']),
                      summary=dict(counts=exported.manifest['counts']))
         self._cleanup_completed(identity, 'export')
 

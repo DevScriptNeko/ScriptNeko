@@ -111,6 +111,33 @@ class CsvResourceLimitTests(unittest.TestCase):
         self.assertEqual(document.units[0].source, 'a;"b;"\r\nc')
         self.assertEqual(len(document.state[1]), 1)
 
+    def test_translation_roundtrip_is_bounded_by_current_reader_limit(self):
+        limit = csv.field_size_limit()
+        document = self.adapter.parse(b'one;Hi\ntwo;Bye', CONFIG)
+        for length in (limit - 1, limit, limit + 1):
+            text = '";\n猫' + 'ą' * (length - 4)
+            if length <= limit:
+                output = self.adapter.render(document, {'two': text}, CONFIG)
+                self.assertEqual(self.adapter.parse(output, CONFIG).units[1].source, text)
+            else:
+                with self.assertRaises(FormatError) as error:
+                    self.adapter.render(document, {'two': text}, CONFIG)
+                self.assertEqual(error.exception.diagnostic.location, 'row 2')
+                self.assertIn(str(limit), str(error.exception))
+        self.assertEqual(csv.field_size_limit(), limit)
+
+    def test_explicit_target_protects_identity_and_metadata(self):
+        raw = b'a;Hello\nb;Bye\n'
+        for column in ('id_column', 'speaker_column', 'gender_column'):
+            with self.assertRaises(FormatError):
+                self.adapter.parse(raw, CONFIG | {column: 0, 'target_column': 0})
+        for mode, target in (('row', 0), ('column', 2)):
+            config = CONFIG | {'target_column': target, 'id_mode': mode}
+            doc = self.adapter.parse(raw, config)
+            output = self.adapter.render(doc, {u.key: 'Hej' for u in doc.units}, config)
+            result = self.adapter.parse(output, config)
+            self.assertEqual([u.key for u in result.units], [u.key for u in doc.units])
+
     def test_malformed_quotes_do_not_change_the_process_field_limit(self):
         original = csv.field_size_limit()
         with self.assertRaises(FormatError) as error:

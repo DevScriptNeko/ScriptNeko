@@ -38,7 +38,8 @@ class ReviewDocumentsWork(EditUnitOfWork):
     def page(self, document, project_id, limit, offset):
         return [dict(row) for row in self.connection.execute('''SELECT unit_id AS id,id AS entry_id,
             ? AS project_id,? AS document_id,revision,COALESCE(speaker,'') AS speaker,
-            COALESCE(source_text,'') AS source,COALESCE(target_text,'') AS target
+            COALESCE(source_text,'') AS source,COALESCE(target_text,'') AS target,
+            target_text IS NOT NULL AS has_target,is_locked
             FROM translator_editor_entries WHERE document_id=?
             ORDER BY unit_order,id LIMIT ? OFFSET ?''',
             (project_id,document['id'],document['id'],limit,offset))]

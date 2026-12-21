@@ -31,8 +31,10 @@
             seen.add(edit.id);return true;
         });
     }
-    function rejected(result,edits) {
-        if(!object(result)||result.success!==false||result.uncertain||!['conflict','locked'].includes(result.code))return false;
+    function rejected(result,edits,operationId) {
+        if(!object(result)||result.success!==false||result.uncertain)return false;
+        if(result.code==='invalid')return operation(operationId)&&result.rejected_operation_id===operationId;
+        if(!['conflict','locked'].includes(result.code))return false;
         const entry=result.current,edit=edits.find(edit=>identity(entry,edit));
         if(!edit||!(entry.target_text===null||typeof entry.target_text==='string')||!locked(entry.is_locked)
             ||!(entry.lock_note===null||typeof entry.lock_note==='string')
@@ -42,7 +44,7 @@
             &&('target_text' in edit.changes||'source_text' in edit.changes);
     }
     function check(result,operationId,edits) {
-        if(confirmed(result,operationId,edits)||rejected(result,edits))return result;
+        if(confirmed(result,operationId,edits)||rejected(result,edits,operationId))return result;
         return {success:false,uncertain:true,code:result?.success===true?'invalid_receipt':result?.code||'invalid_response',
             error:typeof result?.error==='string'?result.error:'The edit outcome is unconfirmed. Retry the original command.'};
     }

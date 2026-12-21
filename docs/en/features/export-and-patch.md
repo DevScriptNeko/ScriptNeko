@@ -99,6 +99,12 @@ You need the Windows version of the game that the patch was made for. A player d
 
 Click **Install** and wait. The installer checks the originals before updating them. If the version does not match, stop and compare editions with the patch author. Keep the installer and the backup for this exact release.
 
+If you installed without a backup, checking the box on a second run cannot
+recreate missing originals. Read any warning about restoring files before
+you continue. If your store has already restored **all** affected files to
+the exact original version, you can install the translation again. A mix
+of patched and restored files needs review first.
+
 Wait for **The translation has been installed.** Start your game normally, load an early scene and check the translated words and line wrapping. In the demonstration, installing the patch changed the test file from *La lanterne est allumée.* to *The lantern is lit.*
 
 ## Remove a player patch

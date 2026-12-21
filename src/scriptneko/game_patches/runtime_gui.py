@@ -32,7 +32,14 @@ _DEFAULT_COLORS = {'background': BACKGROUND, 'surface': SURFACE, 'field': FIELD,
 
 def error_message(error: BaseException, locale='en') -> str:
     """Never display an exception containing paths, plugin output or traceback."""
-    errors = catalog(locale)['errors']
+    copy = catalog(locale)
+    if isinstance(error, PatchError) and error.code == 'source_changed' and error.differences:
+        # Only bounded, validated game-relative names, never a system path.
+        names = [name if len(name) <= 68 else '…' + name[-67:] for name in error.differences[:3]]
+        if len(error.differences) > len(names):
+            names.append('…')
+        return copy['partial_repair'].format(count=len(error.differences)) + '\n' + '\n'.join(names)
+    errors = copy['errors']
     return errors.get(getattr(error, 'code', 'unavailable'), errors['unavailable'])
 
 
@@ -333,7 +340,7 @@ static unsigned char folder_bits[] = {
         # Browse identically, without touching or probing the selected path.
         if self.busy:
             return
-        if self.status.get() == self.copy['installed']:
+        if self.status.get() in (self.copy['installed'], self.copy['installed_no_restore']):
             self._welcome(self.branding.get('welcome', ''))
         self._show_status(self.copy['folder_ready' if self.folder.get().strip() else 'choose_first'], bar=False)
 
@@ -437,8 +444,12 @@ static unsigned char folder_bits[] = {
                     message = self.copy['installed'] if self.operation == 'install' else self.copy['restored']
                     if self.operation == 'install' and self.branding.get('completion'):
                         self._welcome(self.branding['completion'])
-                    if self.operation == 'recover':
-                        message = self.copy['recovered']
+                    if self.operation == 'install' and value.get('restoreAvailable') is False:
+                        message = self.copy['installed_no_restore']
+                    elif self.operation == 'recover':
+                        key = {'none': 'no_interruption', 'completed': 'cleanup_completed',
+                               'recovered': 'recovered'}.get(value.get('status'))
+                        message = self.copy[key] if key else self.copy['errors']['unavailable']
                     self._show_status(message)
                 elif kind == 'error':
                     self._set_busy(False)

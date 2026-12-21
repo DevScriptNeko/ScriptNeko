@@ -4,6 +4,9 @@ from fixture_data import FixtureData
 
 import json
 from unittest.mock import patch
+from uuid import uuid4
+from zipfile import ZipFile
+from audit_import_pairs import suspect_pairs
 from scriptneko.services.edits import Actor, EditError
 from scriptneko.formats import FormatError
 import test_plugin_app as fixture
@@ -86,6 +89,140 @@ class TransferTests(fixture.AppTestCase):
                 "SELECT old_source_text,new_source_text FROM translator_editor_history"
             ).fetchone()
             self.assertEqual(tuple(row), ("Hello", "Changed source"))
+
+    def save_target(self, key, target):
+        entry = next(e for e in self.runtime.editing.entries(self.project) if e["unit_id"] == key)
+        self.runtime.edits.update_entry(self.actor, self.project, entry["document_id"], entry["id"], {
+            "changes": {"target_text": target}, "expected_revision": entry["revision"],
+            "operation_id": uuid4().hex,
+        })
+
+    def rows(self, *rows):
+        self.source.write_text(json.dumps({"entries": list(rows)}), encoding="utf-8")
+
+    def test_projected_original_never_becomes_a_translation_or_memory_pair(self):
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go left"))
+        self.apply(self.preview())
+        self.save_target("a", "Hi")
+        self.save_target("a", "Cześć")  # second incremental export still tracks b
+        with self.runtime.edit_work() as work:
+            latest = work.connection.execute(
+                "SELECT revisions FROM export_artifacts ORDER BY rowid DESC LIMIT 1"
+            ).fetchone()
+            self.assertEqual(list(json.loads(latest[0])), ["a"])
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go right"))
+        plan = self.runtime.document_imports.preview(self.actor, self.project, {"source_key": "a.json"})["plan"]
+        self.assertEqual([c["key"] for c in plan["changes"]], ["b"])
+        self.assertIsNone(plan["changes"][0]["incoming"]["target"])
+        self.apply(plan)
+        second = self.runtime.editing.entries(self.project)[1]
+        self.assertEqual((second["source_text"], second["target_text"], second["entry_status"]),
+                         ("Go right", None, "untranslated"))
+        for kind in ("edited", "output"):
+            stream, _ = self.runtime.project_exports.build(self.actor, self.project, kind)
+            with stream, ZipFile(stream) as archive:
+                body = json.loads(archive.read("a.json"))
+                self.assertEqual([e["text"] for e in body["entries"]], ["Cześć", "Go right"])
+        self.assertEqual(self.runtime.document_imports.preview(
+            self.actor, self.project, {"source_key": "a.json"})["plan"]["changes"], [])
+        with self.runtime.edit_work() as work:
+            self.assertEqual(list(suspect_pairs(work.connection)), [])
+            self.assertIsNone(work.connection.execute(
+                "SELECT 1 FROM translator_translation_memory WHERE source_text='Go right'"
+            ).fetchone())
+
+    def test_rc1_projection_without_row_hash_and_explicit_targets_survive_update(self):
+        self.rows(*(dict(id=k, text="Before") for k in ("empty", "equal", "missing")))
+        self.apply(self.preview())
+        self.save_target("empty", "")
+        self.save_target("equal", "Before")
+        with self.runtime.edit_work(write=True) as work:
+            for record in work.connection.execute("SELECT id,revisions FROM export_artifacts").fetchall():
+                stamps = json.loads(record["revisions"])
+                for stamp in stamps.values():
+                    stamp.pop("fallback", None)
+                work.connection.execute("UPDATE export_artifacts SET revisions=? WHERE id=?",
+                                        (json.dumps(stamps), record["id"]))
+            work.commit()
+        self.rows(*(dict(id=k, text="After") for k in ("empty", "equal", "missing")))
+        self.apply(self.preview())
+        self.assertEqual([e["target_text"] for e in self.runtime.editing.entries(self.project)], ["", "Before", None])
+        self.assertEqual(self.runtime.transfers.preview(
+            self.actor, self.project, {"source_key": "a.json"}, include_reviewed=True)["changes"], [])
+
+    def test_manual_output_preserves_untouched_placeholders_and_allows_separate_decisions(self):
+        keys = ("a", "b", "c", "d", "e")
+        self.rows(*(dict(id=k, text="Old") for k in keys))
+        self.apply(self.preview())
+        self.save_target("a", "Edited")
+        output = self.source.parent / "output/a.json"
+        data = json.loads(output.read_bytes())
+        for row in data["entries"][2:]:
+            row["text"] = "Manual"
+        output.write_text(json.dumps(data), encoding="utf-8")
+        self.rows(*(dict(id=k, text="New") for k in keys))
+        plan = self.preview()
+        self.assertEqual([c["incoming"]["target"] for c in plan["changes"]],
+                         [None, None, "Manual", "Manual", "Manual"])
+        with self.assertRaises(EditError):
+            self.apply(plan, "target")
+        choices = dict(a="import", b="import", c="source", d="target", e="import")
+        self.runtime.transfers.apply(self.actor, self.project, plan["id"], choices)
+        self.assertEqual([(e["source_text"], e["target_text"]) for e in self.runtime.editing.entries(self.project)],
+                         [("New", "Edited"), ("New", None), ("New", None), ("Old", "Manual"), ("New", "Manual")])
+        self.assertEqual(self.preview()["changes"], [])
+
+    def test_old_suspicious_pair_report_is_read_only(self):
+        self.apply(self.preview())
+        self.write("New")
+        output = self.source.parent / "output/a.json"
+        output.parent.mkdir(exist_ok=True)
+        output.write_text(json.dumps({"entries": [dict(id="54.660", text="Hello")]}), encoding="utf-8")
+        self.apply(self.preview())  # intentionally selected external target matching old source
+        with self.runtime.edit_work() as work:
+            before = work.connection.total_changes
+            pair, = suspect_pairs(work.connection)
+            self.assertEqual(work.connection.total_changes, before)
+            self.assertEqual((pair["source_text"], pair["target_text"]), ("New", "Hello"))
+            self.assertIsNotNone(pair["memory_id"])
+            self.assertTrue(pair["still_in_entry"])
+
+    def test_reviewed_order_and_speaker_updates_keep_targets_and_manual_attribution(self):
+        from scriptneko.adapters.format_files import GenericFileTemplate
+        recipe = self.runtime.templates.get_template("fixture").recipe
+        mapping = recipe["config"]["mapping"] | {"speaker": {"pointer": "/name"}}
+        self.runtime.templates.register_template("cast", GenericFileTemplate(
+            recipe | {"name": "cast", "config": {"mapping": mapping}}))
+        FixtureData(self.runtime.paths.database).patch_project_metadata("Fixture", {"templates": ["cast"]})
+        self.rows(dict(id="one", text="Left", name="Alice"), dict(id="two", text="Right", name="Bob"))
+        self.apply(self.preview())
+        self.save_target("one", "Lewo")
+        self.rows(dict(id="two", text="Right", name="Bob"), dict(id="one", text="Left", name="Bob"))
+        selector = {"source_key": "a.json"}
+        sync = self.runtime.document_imports.sync(self.actor, self.project, {"sources": [selector]})
+        self.assertEqual(sync["results"][0]["status"], "review")
+        plan = self.runtime.document_imports.preview(self.actor, self.project, selector)["plan"]
+        self.assertEqual([c["kind"] for c in plan["changes"]], ["source_changed"] * 2)
+        self.assertEqual(plan["changes"][1]["current"]["speaker"], "Alice")
+        self.assertEqual(plan["changes"][1]["incoming"]["speaker"], "Bob")
+        self.apply(plan)
+        entries = self.runtime.editing.entries(self.project)
+        self.assertEqual([(e["unit_id"], e["speaker"], e["target_text"], e["revision"]) for e in entries],
+                         [("two", "Bob", None, 1), ("one", "Bob", "Lewo", 2)])
+        with self.runtime.edit_work(write=True) as work:
+            history = work.connection.execute(
+                "SELECT changes FROM translator_editor_history WHERE entry_id=? AND revision=2",
+                (entries[1]["id"],)).fetchone()
+            self.assertEqual(json.loads(history[0]), {"speaker": "Bob", "unit_order": 1})
+            work.connection.execute("UPDATE translator_editor_entries SET speaker='Local' WHERE id=?",
+                                    (entries[1]["id"],))
+            work.commit()
+        self.rows(dict(id="two", text="Right", name="Bob"), dict(id="mid", text="New", name="Eve"),
+                  dict(id="one", text="Left", name="Alice"))
+        self.apply(self.preview())
+        self.assertEqual([(e["unit_id"], e["speaker"]) for e in self.runtime.editing.entries(self.project)],
+                         [("two", "Bob"), ("mid", "Eve"), ("one", "Local")])
+        self.assertEqual(self.runtime.document_imports.preview(self.actor, self.project, selector)["plan"]["changes"], [])
 
     def test_changed_file_or_database_rejects_old_plan_without_partial_import(self):
         plan = self.preview()

@@ -67,6 +67,8 @@ class ReviewDocuments:
             rows = work.page(document, project_id, limit, offset)
         for row in rows:
             row['is_translated'] = bool(row['target'])
+            row['has_target'] = bool(row['has_target'])
+            row['is_locked'] = bool(row['is_locked'])
         return dict(success=True, project_id=project_id, document_id=document_id,
                     filename=document['file_key'], data=rows, snapshot=version, total=total,
                     next_offset=offset+len(rows) if offset+len(rows)<total else None)

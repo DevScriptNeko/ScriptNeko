@@ -6,10 +6,15 @@ import re
 from typing import Protocol
 
 
+MAX_EDITS = 10_000
+SOURCE_FIELDS = frozenset({'source_text', 'speaker', 'unit_order'})
+
+
 class EditError(ValueError):
-    def __init__(self, code, message, current=None):
+    def __init__(self, code, message, current=None, *, rejected_operation_id=None):
         super().__init__(message)
         self.code, self.current = code, current
+        self.rejected_operation_id = rejected_operation_id
 
 
 @dataclass(frozen=True)
@@ -91,8 +96,8 @@ class EditService:
         if not isinstance(body, dict) or set(body) != {'edits', 'operation_id'}:
             raise EditError('invalid', 'edits and operation_id required')
         rows = body['edits']
-        if not isinstance(rows, list) or not 1 <= len(rows) <= 10000:
-            raise EditError('invalid', 'Supply 1–10000 edits')
+        if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_EDITS:
+            raise EditError('invalid', f'Supply 1–{MAX_EDITS} edits')
         edits = []
         for row in rows:
             if not isinstance(row, dict) or set(row) - {'id', 'expected_revision', 'target_text'}:
@@ -122,8 +127,8 @@ class EditService:
         self.validate_actor(actor)
         if not isinstance(operation_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,128}', operation_id):
             raise EditError('invalid', 'operation_id of 16–128 URL-safe characters required')
-        if not isinstance(edits, (list, tuple)) or not 1 <= len(edits) <= 10000:
-            raise EditError('invalid', 'Supply 1–10000 edits')
+        if not isinstance(edits, (list, tuple)) or not 1 <= len(edits) <= MAX_EDITS:
+            raise EditError('invalid', f'Supply 1–{MAX_EDITS} edits')
         if not isinstance(surface, str) or surface not in {'editor', 'native', 'review', 'bulk', 'copy', 'ai', 'import', 'mcp'}:
             raise EditError('invalid', 'Unknown edit surface')
         if any(not isinstance(e, Edit) or type(e.entry_id) is not int for e in edits):
@@ -138,11 +143,15 @@ class EditService:
             for value in (edit.project_id, edit.document_id):
                 self._unicode(value)
             changes = edit.changes
-            if not isinstance(changes, dict) or not changes or set(changes) - {'target_text', 'entry_status', 'is_locked', 'lock_note', 'source_text'}:
+            if not isinstance(changes, dict) or not changes or changes.keys() - SOURCE_FIELDS - {'target_text', 'entry_status', 'is_locked', 'lock_note'}:
                 raise EditError('invalid', 'Unsupported edit fields')
-            if 'source_text' in changes and surface != 'import':
+            if changes.keys() & SOURCE_FIELDS and surface != 'import':
                 raise EditError('invalid', 'Source changes require a reviewed import')
-            for field in ('target_text', 'lock_note', 'source_text'):
+            if 'unit_order' in changes and (type(changes['unit_order']) is not int or not 0 <= changes['unit_order'] < 1 << 63):
+                raise EditError('invalid', 'Invalid unit order')
+            for field in ('target_text', 'lock_note', 'source_text', 'speaker'):
+                if field == 'speaker' and changes.get(field) is None:
+                    continue
                 if field in changes and (not isinstance(changes[field], str) or len(changes[field]) > 1000000):
                     raise EditError('invalid', f'{field} must be text up to 1000000 characters')
                 if field in changes:
@@ -161,7 +170,7 @@ class EditService:
             policy = policies[edit.project_id]
             if not policy['admin'] and policy['max_status'] < 1:
                 raise EditError('role_forbidden', 'A dialogue editing role is required')
-            if set(edit.changes) & {'is_locked', 'lock_note', 'source_text'} and not policy['admin']:
+            if edit.changes.keys() & (SOURCE_FIELDS | {'is_locked', 'lock_note'}) and not policy['admin']:
                 raise EditError('role_forbidden', 'Administrator required for this change')
             status = edit.changes.get('entry_status')
             if status and ('untranslated', 'translated', 'edited', 'approved').index(status) > policy['max_status']:
@@ -178,7 +187,7 @@ class EditService:
                 raise EditError('not_found', 'Entry not found in document')
             if entry['revision'] != edit.expected_revision:
                 raise EditError('conflict', 'Entry changed since it was loaded; local text has been preserved', entry_snapshot(entry))
-            if entry['is_locked'] and set(edit.changes) & {'target_text','source_text'}:
+            if entry['is_locked'] and edit.changes.keys() & (SOURCE_FIELDS | {'target_text'}):
                 raise EditError('locked', 'Unlock the entry before changing its text', entry_snapshot(entry))
             if surface == 'copy' and edit.changes.get('target_text') != entry['source_text']:
                 raise EditError('invalid', 'Copy target must equal the source at the expected revision')
@@ -187,7 +196,14 @@ class EditService:
                      'source': edit.changes.get('source_text', entry.get('source_text') or ''), 'text': edit.changes.get('target_text', entry.get('target_text') or ''),
                      'changes': dict(edit.changes), 'user_id': actor.user_id, 'surface': surface,
                      'expected_revision': edit.expected_revision, 'operation_id': operation_id}
-            self.validate(event)
+            try:
+                self.validate(event)
+            except EditError as error:
+                # Only this veto follows the receipt lookup and precedes every
+                # write. A general 400 can still mask a committed earlier try.
+                if error.code == 'invalid' and surface in {'editor', 'review'}:
+                    raise EditError(error.code, str(error), rejected_operation_id=operation_id) from error
+                raise
             prepared.append((entry, edit.changes))
         # No writes until every target, permission and validator has passed.
         results = [entry_snapshot(work.edits.save(entry, changes, actor, operation_id, ip, surface))

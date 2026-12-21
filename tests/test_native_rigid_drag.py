@@ -218,6 +218,8 @@ class NativeRigidDragTests(unittest.TestCase):
         overlay.present(incoming, 0, 1)
         self.pump(.10)
         self.assertEqual(self.geometry(overlay.root)[2:], original_root_size)
+        self.assertTrue(overlay.translation.winfo_ismapped())
+        self.assertEqual(overlay.input_shield.state(), 'normal')
         self.assertNotEqual(overlay.input_shield.winfo_y(), original_input_y,
             'The fixture must change source/input offsets without resizing root')
         before = self.snapshot()
@@ -228,6 +230,38 @@ class NativeRigidDragTests(unittest.TestCase):
         overlay._finish_drag()
         self.pump(.055)
         self.assert_translated(before, 20, 15)
+
+    def test_long_source_scrolls_without_displacing_the_editor(self):
+        overlay = self.overlay
+        for dpi in (96, 144, 192, 240, 288):
+            # Tk scaling is private to this invisible test interpreter.
+            overlay.root.tk.call('tk', 'scaling', dpi / 72)
+            for expand in (False, True):
+                with self.subTest(dpi=dpi, auto_expand=expand):
+                    self.check_long_source(expand)
+
+    def check_long_source(self, expand):
+        overlay = self.overlay
+        overlay.auto_expand_height_var.set(expand)
+        overlay.root.geometry('760x480+80+120')
+        overlay.present(dict(overlay.controller.entry, source_text='Wrapped text. ' * 200), 0, 1)
+        self.pump(.16)
+        self.assertTrue(overlay.translation.winfo_ismapped())
+        self.assertEqual(overlay.input_shield.state(), 'normal')
+        line = int(overlay.root.tk.call('font','metrics',overlay.translation.cget('font'),'-linespace'))
+        self.assertGreaterEqual(overlay.translation.winfo_height(), line + 2 * overlay.theme['text-padding'])
+        self.assertGreater(overlay.source_scroll_limit, 0)
+        self.assertLessEqual(overlay.source_photo.height(), overlay._source_viewport())
+        overlay._scroll_source(SimpleNamespace(delta=-120))
+        self.pump(.06)
+        self.assertGreater(overlay.source_scroll, 0)
+        overlay._enter_edit_mode()
+        overlay.translation.insert('end', '!')
+        self.assertTrue(overlay.text().endswith('!'))
+        overlay.present(dict(overlay.controller.entry, source_text='Short'), 0, 1)
+        self.pump(.10)
+        self.assertEqual(overlay.source_scroll, 0)
+        self.assertFalse(overlay.source_scroll_thumb.winfo_ismapped())
 
     def test_negative_coordinates_persist_and_later_tk_resize_keeps_position(self):
         overlay = self.overlay

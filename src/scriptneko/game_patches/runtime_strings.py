@@ -23,6 +23,12 @@ _EN = {
     'cancel_pending': 'Cancelling… Please wait for the operation to finish safely.',
     'close_locked': 'Finishing file operations… Do not close the installer.',
     'installed': 'The translation has been installed.',
+    'installed_no_restore': 'Translation installed. Matching originals are unavailable. To restore the game, '
+                            'verify its files in your game library or use your own backup.',
+    'no_interruption': 'No interrupted installation was found.',
+    'cleanup_completed': 'The installation had already finished. Cleanup is complete.',
+    'partial_repair': 'Only some game files were restored. Verify the entire game in your library before retrying. '
+                      'Files restored to the original version ({count})',
     'restored': 'The original files have been restored.',
     'recovered': 'The interrupted installation has been recovered. You can install the translation again.',
     'processing': 'Processing files…',
@@ -91,6 +97,12 @@ _PL = {
     'cancel_pending': 'Anulowanie… Poczekaj na bezpieczne zakończenie.',
     'close_locked': 'Kończenie operacji na plikach… Nie zamykaj instalatora.',
     'installed': 'Tłumaczenie zostało zainstalowane.',
+    'installed_no_restore': 'Zainstalowano tłumaczenie. Brakuje zgodnych kopii oryginałów. Aby przywrócić grę, '
+                            'sprawdź spójność plików w bibliotece gier lub użyj własnej kopii.',
+    'no_interruption': 'Nie znaleziono przerwanej instalacji.',
+    'cleanup_completed': 'Instalacja była już zakończona. Usunięto pliki tymczasowe.',
+    'partial_repair': 'Przywrócono tylko część plików. Przed kolejną próbą sprawdź spójność całej gry w bibliotece. '
+                      'Pliki przywrócone do oryginału ({count})',
     'restored': 'Oryginalne pliki zostały przywrócone.',
     'recovered': 'Przerwana instalacja została odzyskana. Możesz ponownie zainstalować tłumaczenie.',
     'processing': 'Przetwarzanie plików…',

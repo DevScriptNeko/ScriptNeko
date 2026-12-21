@@ -21,14 +21,20 @@ def _hash(root, relative, checkpoint=None, *, reader=None):
         return hash_stream(source, checkpoint=checkpoint)
 
 
-def _baseline(root, manifest, item, checkpoint=None, *, reader=None):
-    """Locate only checksum-proven original bytes, including retained backups.
-
-    This permits updates after a previous patch with retained originals. An
-    unrelated modification or a missing baseline cannot be guessed/repaired.
-    """
-    if _hash(root, item['path'], checkpoint, reader=reader) == item['original']:
-        return item['path']
+def _originals(root, manifest, items, checkpoint=None, *, reader=None, observed=None):
+    """Match original bytes, reading each completed receipt at most once."""
+    found = {}
+    missing = {}
+    for item in items:
+        if checkpoint:
+            checkpoint()
+        actual = observed[item['name']] if observed is not None else _hash(root, item['path'], checkpoint, reader=reader)
+        if actual == item['original']:
+            found[item['name']] = item['path']
+        else:
+            missing[item['name']] = item
+    if not missing:
+        return found
     operations = root / '.scriptneko' / 'operations'
     try:
         with pinned_directory(operations):
@@ -47,20 +53,35 @@ def _baseline(root, manifest, item, checkpoint=None, *, reader=None):
                         raw = stream.read(MAX_JSON + 1)
                     require(len(raw) <= MAX_JSON, 'invalid_backup')
                     receipt = _journal(strict_json(raw), manifest['plan'])
-                    if receipt['phase'] != 'completed' or not receipt['backup']:
+                    if (receipt['phase'] != 'completed' or not receipt['backup']
+                            or receipt['operation_id'] != identity):
                         continue
-                    for entry in receipt['entries']:
-                        if entry['name'] == item['name'] and entry['before'] == item['original']:
-                            relative = prefix + '/originals/' + str(entry['index']) + '.bin'
-                            if _hash(root, relative, checkpoint, reader=reader) == item['original']:
-                                return relative
-                except (GameApplicationError, GameLibraryPathError, OSError, PatchError) as error:
-                    if getattr(error, 'code', None) == 'aborted':
-                        raise
+                except (GameApplicationError, GameLibraryPathError, OSError, PatchError):
                     continue
+                for entry in receipt['entries']:
+                    item = missing.get(entry['name'])
+                    if not item or 'kind' in entry or entry['before'] != item['original']:
+                        continue
+                    relative = prefix + '/originals/' + str(entry['index']) + '.bin'
+                    try:
+                        actual = _hash(root, relative, checkpoint, reader=reader)
+                    except (GameLibraryPathError, OSError, PatchError) as error:
+                        if getattr(error, 'code', None) == 'aborted':
+                            raise
+                        continue
+                    if actual == item['original']:
+                        found[item['name']] = relative
+                        del missing[item['name']]
+                        if not missing:
+                            return found
     except (GameLibraryPathError, FileNotFoundError):
         pass
     raise PatchError('baseline_unavailable')
+
+
+def _baseline(root, manifest, item, checkpoint=None, *, reader=None):
+    """Single-file interface also used by optional projections."""
+    return _originals(root, manifest, [item], checkpoint, reader=reader)[item['name']]
 
 
 def _safe(action):
@@ -68,7 +89,7 @@ def _safe(action):
         return action()
     except (GameApplicationError, GameLibraryPathError, OSError) as error:
         code = getattr(error, 'code', 'filesystem_error')
-        raise PatchError(code) from error
+        raise PatchError(code, differences=getattr(error, 'differences', ())) from error
 
 
 @contextmanager
@@ -107,9 +128,33 @@ def _apply(root, manifest, outputs, backup, on_progress, checkpoint, *, extras=N
             on_progress(dict(value, cancellable=not committing and value['phase'] not in
                              ('rolling_back', 'recovery_required', 'completed')))
 
-    return _safe(lambda: NativeGameApplication().run(root, manifest['plan'], outputs, uuid4().hex,
-                                                    backup, report, checkpoint=guard,
-                                                    extras=extras, restore_extras=restore_extras))
+    engine = NativeGameApplication()
+    result = _safe(lambda: engine.run(root, manifest['plan'], outputs, uuid4().hex,
+                                     backup, report, checkpoint=guard,
+                                     extras=extras, restore_extras=restore_extras))
+    if restore_extras:
+        return result
+    # A previous install may have retained originals despite the current
+    # checkbox, or the user's first install may have discarded them. Check
+    # through the same receipt and hash path that Restore actually uses.
+    available = False
+    if not result.get('cleanupPending'):
+        try:
+            with engine._locked(root, write=True) as fs:
+                state, pending = engine._metadata(fs, manifest['plan'])
+                require(pending is None, 'recovery_required')
+                observed = None
+                if state:
+                    require(engine._matches(fs, state), 'source_changed')
+                    engine._extra_backups(fs, manifest['plan'], state.get('extras', []))
+                    observed = {item['name']: item['applied'] for item in state['files']}
+                _originals(root, manifest, manifest['files'], reader=fs.reader, observed=observed)
+                available = True
+        except (GameApplicationError, GameLibraryPathError, OSError, PatchError):
+            # Installation already committed. Never report failed installation
+            # or promise a restore when its evidence cannot be verified.
+            pass
+    return dict(result, backupRequested=backup, backupCreated=result['backup'], restoreAvailable=available)
 
 
 def decode(original, payload, output, *, original_size, output_size, algorithm, checkpoint=None, progress=None):
@@ -144,14 +189,23 @@ def install_release(package_dir, game_dir, backup=True, on_progress=None, checkp
             # Pin package and installation roots while all delta sources are read.
             leases.enter_context(package_lease(package_dir))
             reader = leases.enter_context(_safe_read_scope(root))
-            for index, item in enumerate(manifest['files']):
+            observed = {}
+            outstanding = []
+            for item in manifest['files']:
                 if checkpoint:
                     checkpoint()
                 current = _safe(lambda: _hash(root, item['path'], checkpoint, reader=reader))
-                if current == item['output']:
+                observed[item['name']] = current
+                if current != item['output']:
+                    outstanding.append(item)
+            sources = _originals(root, manifest, outstanding, checkpoint, reader=reader, observed=observed)
+            for index, item in enumerate(manifest['files']):
+                if checkpoint:
+                    checkpoint()
+                if item['name'] not in sources:
                     output = root.joinpath(*item['path'].split('/'))
                 else:
-                    baseline = _safe(lambda: _baseline(root, manifest, item, checkpoint, reader=reader))
+                    baseline = sources[item['name']]
                     if item['payload'] is None:
                         output = root.joinpath(*baseline.split('/'))
                     else:
@@ -205,8 +259,9 @@ def restore_originals(package_dir, game_dir, on_progress=None, checkpoint=None):
     root = _safe(lambda: validated_local_root(Path(game_dir)))
     outputs = []
     with _safe_read_scope(root) as reader:
+        sources = _originals(root, manifest, manifest['files'], checkpoint, reader=reader)
         for item in manifest['files']:
-            baseline = _safe(lambda: _baseline(root, manifest, item, checkpoint, reader=reader))
+            baseline = sources[item['name']]
             outputs.append({'name': item['name'], 'path': root.joinpath(*baseline.split('/')), **item['original']})
     # Retain the currently applied patch too; a failed restore has the same
     # rollback guarantees and never consumes the only copy of the originals.

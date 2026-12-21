@@ -11,6 +11,27 @@ function fixture() {
     return {storage, drafts: new Drafts({storage,key:'drafts',scope,id:() => `draft-operation-${++sequence}`})};
 }
 
+test('only the matching validator rejection frees a command, keeping corrected typing across reload',async()=>{
+    const {storage,drafts}=fixture(), entry={id:1,project_id:'project',document_id:'document',revision:2};
+    const requests=[];
+    for (const rejection of [undefined,'a-different-command',true]) {
+        const result=await drafts.save(entry,requests.length?'Hej {name}':'Hej',async request=>{
+            requests.push(request);
+            return {success:false,code:'invalid',rejected_operation_id:rejection===true?request.operation_id:rejection};
+        });
+        assert.equal(!!result.uncertain,rejection!==true);
+        assert.deepEqual(requests.at(-1),requests[0]);
+    }
+    const restored=new Drafts({scope,storage,key:'drafts',id:()=> 'corrected-command'});
+    assert.equal(restored.get(1).content,'Hej {name}');
+    await restored.save(entry,restored.get(1).content,async request=>{
+        assert.notEqual(request.operation_id,requests[0].operation_id);
+        assert.equal(request.content,'Hej {name}');
+        return receipt(request);
+    });
+    assert.equal(restored.get(1),undefined);
+});
+
 test('standalone recovery preserves the exact pending request across popup close without replacing parent drafts',async()=>{
     const parent=fixture().storage, own=fixture().storage;
     const opener={closed:false,location:{origin:'https://fixture.invalid'},sessionStorage:parent};

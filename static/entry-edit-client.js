@@ -41,7 +41,7 @@
                 let result;
                 try { result = await send(entry, JSON.parse(JSON.stringify(attempt))); }
                 catch (error) { result = {success:false, uncertain:true, error:String(error)}; }
-                if (result.success || Receipts.rejected(result,[{...entry,...attempt}])) {
+                if (result.success || Receipts.rejected(result,[{...entry,...attempt}],attempt.operation_id)) {
                     const next = {...attempts}; delete next[slot];
                     if (store.write(next)) delete attempts[slot];
                     else result = {...failure(),uncertain:true};

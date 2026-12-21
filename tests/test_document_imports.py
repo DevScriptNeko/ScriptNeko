@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from unittest.mock import patch
 import test_plugin_app as fixture
-from scriptneko.services.edits import Actor
+from scriptneko.services.edits import Actor, EditError
 
 
 class Scenarios:
@@ -93,37 +93,46 @@ class Scenarios:
         self.assertEqual(self.admin.get(self.base+'/import-plans').status_code,405)
         self.assertEqual(self.runtime.editing.entries(FixtureData(self.runtime.paths.database).project_id('Fixture')),[])
 
-    def test_import_edit_limit_rolls_back_new_units_and_can_retry_at_boundary(self):
+    def test_second_import_batch_veto_rolls_back_new_units_and_retries_once(self):
         rows = [{'id': str(index), 'text': 'Original'} for index in range(10001)]
         self.source.write_text(json.dumps({'entries': rows}), encoding='utf-8')
         self.assertEqual(self.apply(self.preview()).status_code, 200)
         changed = [{'id': 'new', 'text': 'New source'}] + [{**row, 'text': 'Changed'} for row in rows]
+        changed[-1]['text'] = 'Last change'
         self.source.write_text(json.dumps({'entries': changed}), encoding='utf-8')
         plan = self.preview()
         with self.runtime.edit_work() as work:
             baseline = tuple(work.connection.execute('SELECT * FROM document_baselines WHERE document_id=?', (plan['document_id'],)).fetchone())
-        rejected = self.apply(plan)
+        def veto_last(event):
+            if event['source'] == 'Last change':
+                raise EditError('invalid', 'Last edit vetoed')
+
+        with patch.object(self.runtime.edits, 'validate', new=veto_last):
+            rejected = self.apply(plan)
         self.assertEqual(rejected.status_code, 400)
-        self.assertIn('10000', rejected.json['error'])
+        self.assertIn('Last edit vetoed', rejected.json['error'])
         unchanged = self.runtime.editing.entries(*FixtureData(self.runtime.paths.database).document('Fixture', 'a.json'))
         self.assertEqual(len(unchanged), 10001)
         self.assertTrue(all(row['source_text'] == 'Original' and row['revision'] == 0 for row in unchanged))
         with self.runtime.edit_work() as work:
             self.assertEqual(work.connection.execute('SELECT COUNT(*) FROM translator_editor_history').fetchone()[0], 0)
+            for table in ('edit_operations', 'edit_outbox'):
+                self.assertEqual(work.connection.execute('SELECT COUNT(*) FROM ' + table).fetchone()[0], 0)
             self.assertEqual(tuple(work.connection.execute('SELECT * FROM document_baselines WHERE document_id=?', (plan['document_id'],)).fetchone()), baseline)
             self.assertIsNone(work.connection.execute('SELECT applied_result FROM document_import_plans WHERE id=?', (plan['id'],)).fetchone()[0])
-        choices = {change['key']: ('keep' if change['key'] == '10000' else 'import') for change in plan['changes']}
+        choices = {change['key']: 'import' for change in plan['changes']}
         saved = self.admin.post(self.base+'/import-plans/'+plan['id']+'/apply', json={'choices': choices})
         self.assertEqual(saved.status_code, 200)
-        self.assertEqual(len(saved.json['entries']), 10000)
+        self.assertEqual(saved.json['operation_id'], plan['id'])
+        self.assertEqual(len(saved.json['entries']), 10001)
         replay = self.admin.post(self.base+'/import-plans/'+plan['id']+'/apply', json={'choices': choices})
         self.assertEqual(replay.json, saved.json)
         current = self.runtime.editing.entries(*FixtureData(self.runtime.paths.database).document('Fixture', 'a.json'))
         self.assertEqual(len(current), 10002)
         self.assertEqual(sum(row['source_text'] == 'Changed' and row['revision'] == 1 for row in current), 10000)
-        self.assertEqual(sum(row['source_text'] == 'Original' for row in current), 1)
+        self.assertEqual((current[-1]['source_text'], current[-1]['revision']), ('Last change', 1))
         with self.runtime.edit_work() as work:
-            self.assertEqual(work.connection.execute('SELECT COUNT(*) FROM translator_editor_history').fetchone()[0], 10000)
+            self.assertEqual(work.connection.execute('SELECT COUNT(*) FROM translator_editor_history').fetchone()[0], 10001)
 
     def test_current_languages_and_import_decisions_reject_stale_plans(self):
         plan = self.preview()

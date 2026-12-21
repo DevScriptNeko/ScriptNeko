@@ -355,6 +355,11 @@
           "error": {
             "type": "string"
           },
+          "rejected_operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,128}$",
+            "description": "A validator rejected this command after the receipt lookup and before any edit was written."
+          },
           "current": {
             "$ref": "#/components/schemas/Entry"
           }

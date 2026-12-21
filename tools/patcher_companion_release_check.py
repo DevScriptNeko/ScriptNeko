@@ -32,7 +32,7 @@ MAX_NOTICE = 2 * 1024**2
 
 
 COMPANION_PINS = 'src/scriptneko/game_patches/companion_source.py'
-COMPANION_PINS_SHA256 = '85e36773e291994bd785c33a1c367f79c1deda31e8ca6173fee717ba441c0fdc'
+COMPANION_PINS_SHA256 = 'a932e7c3ec0826dd40a546a32a83cafe4c3bfbfeb125b5e4bceab9cf34abec9e'
 
 
 def _reviewed_dependencies(hashes, read, fingerprint):

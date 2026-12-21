@@ -1958,6 +1958,16 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "project_name": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "options": {
+            "$ref": "#/components/schemas/Preview/properties/options"
+          },
           "filename": {
             "type": "string"
           },

@@ -112,7 +112,7 @@ function reviewNotice(message = '', messageKey = '', saving = false) {
             if (!row) {reviewNotice('', 'draftRecovery.chooseEntry');return;}
             const generation=reviewLoadGeneration;
             ScriptNekoDraftRecovery.open({document,storage:reviewStorage,destination:String(row.id),t:window.t,apply:text=>{
-                if (generation!==reviewLoadGeneration || !reviewDataCache.includes(row) || reviewEdits.hasCommand(row)) return false;
+                if (generation!==reviewLoadGeneration || !reviewDataCache.includes(row) || row.is_locked || reviewEdits.hasCommand(row)) return false;
                 reviewEdits.edit(row,text);refreshReviewRows();reviewNotice('', 'draftRecovery.prepared');return true;
             }});
         };notice.after(recover);
@@ -221,6 +221,7 @@ async function readReviewPages(identity, isCurrent = () => true) {
             if (row.project_id !== identity.project_id || row.document_id !== identity.document_id
                 || !Number.isSafeInteger(row.entry_id) || row.entry_id < 1 || ids.has(row.entry_id)
                 || !Number.isSafeInteger(row.revision) || row.revision < 0
+                || !['is_locked','has_target'].every(key=>typeof row[key] === 'boolean')
                 || !['id','source','target','speaker'].every(key=>typeof row[key] === 'string')) throw new Error(window.t('review.invalidEntry'));
             ids.add(row.entry_id);data.push(row);
         }
@@ -272,17 +273,26 @@ function renderReviewTable(data) {
         // Hook extras panel: load per-unit data when translator focuses a row
         const textarea = tr.querySelector('textarea');
         textarea.classList.toggle('modified', !!row.modified);
+        if (row.is_locked) {
+            textarea.readOnly = true;
+            tr.querySelector('.btn-revert').disabled = true;
+            const lock = document.createElement('span');
+            lock.dataset.i18n = 'editing.locked';
+            lock.textContent = window.t('editing.locked');
+            textarea.before(lock);
+        }
         textarea.addEventListener('input', () => markModified(index));
         textarea.addEventListener('focus', function() {
             window._activeReviewTextarea = textarea;
             const ctx = document.getElementById('review-extras-context');
             if (ctx) ctx.textContent = row.id;
             if (typeof loadReviewExtras === 'function') {
-                loadReviewExtras(row);
+                loadReviewExtras(reviewDataCache[index]);
             }
             if (typeof loadGlossary === 'function') loadGlossary(row.project_id);
             if (typeof fetchTMSuggestions === 'function') {
-                fetchTMSuggestions(row.project_id, row.source);
+                if (reviewDataCache[index].is_locked) resetReviewTM();
+                else fetchTMSuggestions(row.project_id, reviewDataCache[index].source);
             }
         });
     });
@@ -293,12 +303,12 @@ function renderReviewTable(data) {
  */
 function markModified(index) {
     const textarea = document.getElementById(`target-${index}`);
-    textarea.classList.add('modified');
+    if (textarea.readOnly) return;
     // Aktualizuj cache lokalny, żeby przy zapisie wziąć nową wartość
     if (reviewDataCache[index]) {
         reviewDataCache[index].target = textarea.value;
-        reviewDataCache[index].modified = true;
-        reviewEdits.edit(reviewDataCache[index], textarea.value);
+        reviewDataCache[index].modified = reviewEdits.edit(reviewDataCache[index], textarea.value);
+        textarea.classList.toggle('modified', reviewDataCache[index].modified);
         reviewNotice();
     }
 }
@@ -347,12 +357,14 @@ async function saveReviewChanges() {
         if (generation !== reviewLoadGeneration || sentKey !== currentReviewKey) return;
         refreshReviewRows(result.success && !result.empty);
         if (result.success) {
-            reviewNotice('', reviewDataCache.some(row => row.modified) ? 'review.remainingDrafts' : 'review.savedReceipt');
+            if (reviewDataCache.some(row => row.modified && row.is_locked)) {
+                reviewNotice(result.empty ? '' : window.t('review.savedReceipt'), 'globalSettings.draftKept');
+            } else reviewNotice('', reviewDataCache.some(row => row.modified) ? 'review.remainingDrafts' : 'review.savedReceipt');
             if (!result.empty) document.getElementById('review-discussion-refresh')?.click();
             if (typeof fetchStatusSnapshot === 'function') fetchStatusSnapshot();
         } else {
             reviewNotice(result.error || '',result.error?'':'common.saveErrorPrefix');
-            if (!result.uncertain && result.code === 'conflict' && result.current) {
+            if (!result.uncertain && ['conflict', 'locked'].includes(result.code) && result.current) {
                 const row = reviewDataCache.find(row => row.entry_id === result.current.id);
                 if (row) showReviewConflict(row, result.current, sentKey);
             }
@@ -377,18 +389,35 @@ function showReviewConflict(row, current, fileKey) {
         document.getElementById('target-' + index)?.focus({preventScroll: true});
     };
     dialog.addEventListener('cancel', event => { event.preventDefault(); closeConflict(); });
+    const {before, after, changed} = reviewEdits.comparison(row, current);
+    if (current.is_locked) {
+        const lock = document.createElement('p'); lock.dataset.i18n = 'editing.locked';
+        lock.textContent = window.t('editing.locked'); dialog.append(lock);
+    }
     const versions=document.createElement('div');versions.className='sn-conflict-versions';dialog.append(versions);
-    for (const [key, value] of [['review.localDraft', row.target], ['review.serverVersion', current.target_text || '']]) {
+    for (const [key, value, context] of [['review.localDraft', row.target, before], ['review.serverVersion', current.target_text || '', after]]) {
         const heading = document.createElement('p');heading.dataset.i18n=key;heading.textContent = window.t(key);
-        const text = document.createElement('pre'); text.textContent = value;const version=document.createElement('section');version.className='sn-conflict-version';version.dataset.version=key==='review.localDraft'?'local':'server';version.append(heading,text);versions.append(version);
+        const version=document.createElement('section');version.className='sn-conflict-version';version.dataset.version=key==='review.localDraft'?'local':'server';version.append(heading);
+        if (changed) {
+            const label = document.createElement('strong'); label.textContent = window.t('review.original');
+            const original = document.createElement('pre'); original.dataset.reviewSource = '';
+            original.textContent = (context.speaker ? context.speaker + '\n' : '') + context.source;
+            const translation = document.createElement('strong'); translation.textContent = window.t('review.translation');
+            version.append(label,original,translation);
+        }
+        const text = document.createElement('pre'); text.textContent = value;version.append(text);versions.append(version);
     }
     const footer=document.createElement('div');footer.className='sn-dialog-actions';dialog.append(footer);
-    for (const [key, choice] of [['review.keepLocal', 'local'], ['review.loadRemote', 'remote'], ['review.returnToEditing', null]]) {
-        const button = document.createElement('button');button.className=choice==='local'?'btn btn-primary':'btn btn-secondary';button.dataset.i18n=key;button.textContent = window.t(key);
+    const keep = current.is_locked ? ['imports.keep', 'defer'] : ['review.keepLocal', changed ? 'reviewed' : 'local'];
+    for (const [key, choice] of [keep, ['review.loadRemote', 'remote'], ['review.returnToEditing', null]]) {
+        const button = document.createElement('button');button.className=choice===keep[1]?'btn btn-primary':'btn btn-secondary';button.dataset.i18n=key;button.textContent = window.t(key);
         button.onclick = () => {
             if (choice && currentReviewKey === fileKey && reviewDataCache.includes(row)) {
-                reviewEdits.resolve(row, current, choice);
-                refreshReviewRows(); reviewNotice();
+                if (reviewEdits.resolve(row, current, choice)) {
+                    refreshReviewRows();
+                    renderReviewTable(reviewDataCache);
+                    reviewNotice('', choice === 'defer' ? 'globalSettings.draftKept' : '');
+                } else reviewNotice('', reviewEdits.durable() ? 'review.reload' : 'review.storageUnavailable');
             }
             closeConflict();
         };

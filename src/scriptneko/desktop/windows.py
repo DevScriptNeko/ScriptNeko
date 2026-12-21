@@ -48,6 +48,8 @@ def _render_grayscale_text(
     color: str,
     *,
     height: int | None = None,
+    max_height: int | None = None,
+    scroll_y: int = 0,
     padding: int = 0,
     font_family: str = "Segoe UI",
 ) -> tuple[bytes, int, bool] | None:
@@ -135,6 +137,10 @@ def _render_grayscale_text(
     user32.DrawTextW(hdc, text or " ", -1, ctypes.byref(measure), flags | DT_CALCRECT)
     rendered_height = max(pixel_height + 3, measure.bottom) + padding * 2
     bitmap_height = max(1, int(height if height is not None else rendered_height))
+    if max_height is not None:
+        # The source can be many screens tall. Rasterize just its viewport.
+        bitmap_height = min(bitmap_height, max(1, max_height))
+        scroll_y = max(0, min(scroll_y, rendered_height - bitmap_height))
 
     info = _BitmapInfo()
     info.bmiHeader.biSize = ctypes.sizeof(_BitmapInfoHeader)
@@ -168,7 +174,8 @@ def _render_grayscale_text(
     gdi32.SetTextColor(hdc, red | (green << 8) | (blue << 16))
     gdi32.SetBkColor(hdc, key_red | (key_green << 8) | (key_blue << 16))
     gdi32.SetBkMode(hdc, 1)  # TRANSPARENT
-    draw_rect = _Rect(padding, padding, width - padding, bitmap_height - padding)
+    bottom = rendered_height if max_height is not None else bitmap_height
+    draw_rect = _Rect(padding, padding - scroll_y, width - padding, bottom - padding - scroll_y)
     user32.DrawTextW(hdc, text or "", -1, ctypes.byref(draw_rect), flags)
 
     raw = ctypes.string_at(bits, width * bitmap_height * 4)

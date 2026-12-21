@@ -71,7 +71,7 @@ class DocumentImports:
                          body.get('recipe_name'), include_reviewed=True)
         public = {key: plan[key] for key in ('id', 'document_id', 'file_key', 'recipe_name')}
         public['changes'] = [change | {'current': (
-            {key: change['current'][key] for key in ('id', 'source_text', 'target_text', 'revision')}
+            {key: change['current'][key] for key in ('id', 'source_text', 'target_text', 'speaker', 'unit_order', 'revision')}
             if change['current'] else None)} for change in plan['changes']]
         return {'success': True, 'project_id': project_id, 'plan': public}
 

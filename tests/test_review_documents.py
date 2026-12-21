@@ -69,7 +69,7 @@ class Scenarios:
         self.assertEqual(first['total'],2);self.assertEqual(first['next_offset'],1)
         self.assertIsNone(second['next_offset']);self.assertEqual(second['snapshot'],first['snapshot'])
         self.assertNotEqual(first['data'][0]['entry_id'],second['data'][0]['entry_id'])
-        self.assertEqual(set(first['data'][0]),{'id','entry_id','project_id','document_id','revision','speaker','source','target','is_translated'})
+        self.assertEqual(set(first['data'][0]),{'id','entry_id','project_id','document_id','revision','speaker','source','target','is_translated','has_target','is_locked'})
         row=self.entries()[0]
         self.runtime.edits.update_review(Actor(1),self.project,self.document,{'operation_id':uuid4().hex,
             'edits':[{'id':row['id'],'expected_revision':0,'target_text':'New'}]})
@@ -77,6 +77,18 @@ class Scenarios:
         self.assertEqual(stale.status_code,409)
         self.assertEqual(self.admin.get(self.url+'?offset=1').status_code,428)
         self.assertEqual(self.admin.get(self.url).json['data'][0]['target'],'New')
+
+    def test_review_distinguishes_blank_from_untranslated_and_reports_locks(self):
+        self.ready()
+        row = self.entries()[0]
+        self.runtime.edits.update_entry(Actor(1), self.project, self.document, row['id'],
+            {'operation_id': uuid4().hex, 'changes': {'target_text': '', 'is_locked': True}, 'expected_revision': 0})
+        locked, untouched = self.member.get(self.url).json['data']
+        self.assertEqual([locked['target'], untouched['target']], ['', ''])
+        self.assertIs(locked['has_target'], True)
+        self.assertIs(locked['is_locked'], True)
+        self.assertIs(untouched['has_target'], False)
+        self.assertIs(untouched['is_locked'], False)
 
     def test_review_requires_current_membership_even_with_guest_grant(self):
         self.ready();fixture.set_guest_policy('Fixture',allow_guest_edit=True)

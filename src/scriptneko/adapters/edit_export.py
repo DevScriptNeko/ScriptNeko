@@ -15,6 +15,15 @@ from .persistence.edits import ENTRY_SELECT
 from .persistence.projects import DocumentsRepository
 from scriptneko.formats import FormatError
 from .export_blobs import ExportBlobs
+from .document_transfers import digest, recipe_digest
+
+
+def _projection(entry):
+    return {
+        "id": entry["id"],
+        "revision": entry["revision"],
+        "fallback": digest(entry["source_text"].encode()) if entry["target_text"] is None else None,
+    }
 
 
 class EditExporter:
@@ -106,8 +115,6 @@ class EditExporter:
                         ),
                         None,
                     )
-                from .document_transfers import recipe_digest
-
                 if (
                     template
                     and recipe_digest(template.recipe) != baseline["recipe_hash"]
@@ -177,10 +184,7 @@ class EditExporter:
                     else entry["source_text"]
                 )
                 translated[entry["unit_id"]] = value
-                revisions[entry["unit_id"]] = {
-                    "id": entry["id"],
-                    "revision": entry["revision"],
-                }
+                revisions[entry["unit_id"]] = _projection(entry)
             if mutable:
                 # Such recipes identify rows by text; source is the only stable key map.
                 base = document
@@ -191,10 +195,7 @@ class EditExporter:
                             if entry["target_text"] is not None
                             else entry["source_text"]
                         )
-                        revisions[entry["unit_id"]] = {
-                            "id": entry["id"],
-                            "revision": entry["revision"],
-                        }
+                        revisions[entry["unit_id"]] = _projection(entry)
             if set(translated) - {unit.key for unit in base.units}:
                 # A reviewed new source key may not yet exist in output. Rebase
                 # onto source, preserving other output translations by stable ID.

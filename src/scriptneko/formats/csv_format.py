@@ -178,8 +178,13 @@ def _render_budget(rows, updates, column, delimiter, text, trailing_newline):
     cells = physical_lines = 0
     encoded = _EncodedBudget(text)
     newline = text.newline
+    # csv.field_size_limit is process-wide. Read it without mutating it.
+    field_limit = min(csv.field_size_limit(), MAX_UNIT_CHARACTERS)
     for index, row in enumerate(rows):
         changed = index in updates
+        if changed and len(updates[index]) > field_limit:
+            raise FormatError('limit', f'CSV translation exceeds {field_limit} characters',
+                              f'row {index + 1}')
         width = max(len(row), column + 1) if changed else len(row)
         cells += width
         if width > MAX_CSV_COLUMNS or cells > MAX_CSV_CELLS:

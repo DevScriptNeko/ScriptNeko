@@ -1,9 +1,11 @@
 """Real factory/session/CSRF boundaries for durable portable package resources."""
 from contextlib import ExitStack
 from hashlib import sha256
+from io import BytesIO
 import json
 import unittest
 from uuid import uuid4
+from zipfile import ZipFile
 
 import test_plugin_app as host_fixture
 import test_project_packages as engine_fixture
@@ -137,7 +139,8 @@ class ProjectPackageHTTPTests(unittest.TestCase):
 
     def test_cross_owner_read_events_download_and_delete_are_denied_without_leaking_receipt(self):
         identity = uuid4().hex
-        response = self.admin.post(f'/api/v1/projects/{self.project}/packages', json={'operation_id': identity})
+        response = self.admin.post(f'/api/v1/projects/{self.project}/packages',
+                                   json={'operation_id': identity, 'include_chat': True})
         self.assertEqual(response.status_code, 202, response.json)
         self.executor.drain()
         for suffix in ('', '/events', '/content'):
@@ -151,6 +154,14 @@ class ProjectPackageHTTPTests(unittest.TestCase):
         self.assertEqual(response.headers['Cache-Control'], 'no-store')
         self.assertEqual(response.headers['X-Content-Type-Options'], 'nosniff')
         self.assertTrue(response.data.startswith(b'PK'))
+        result = self.admin.get(self.operation_url(identity)).json['operation']['result']
+        with ZipFile(BytesIO(response.data)) as archive:
+            manifest = json.loads(archive.read('manifest.json'))
+        self.assertEqual(result['options'], {'chat': True, 'ai_history': False})
+        self.assertEqual(result['options'], manifest['options'])
+        self.assertEqual(result['project_id'], manifest['source']['project_id'])
+        self.assertEqual(result['created_at'], manifest['created_at'])
+        self.assertTrue(result['project_name'])
         response.close()
 
     def test_octet_stream_chunk_checksum_and_replay_are_enforced_then_invalid_zip_is_terminal(self):
