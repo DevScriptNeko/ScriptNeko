@@ -282,8 +282,17 @@ test('conflict resolution keeps newer typing and preserves other row drafts', as
 });
 test('a changed source and speaker must be compared before preparing a new save', async ({page}) => {
   await setup(page);
-  const row = await page.evaluate(() => reviewDataCache[0]);
+  const row = await page.evaluate(() => {
+    // The TM panel is optional in the current theme.
+    const box = document.createElement('div'); box.id = 'tm-suggestions'; document.body.appendChild(box);
+    return reviewDataCache[0];
+  });
+  const sources = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/review/translation-memory/suggestions')) sources.push(request.postDataJSON().source);
+  });
   await page.locator('#target-0').fill('Local');
+  await expect.poll(() => sources.at(-1)).toBe(row.source);
   await page.route('**/review-edits', route => route.fulfill({status:409,json:{
     success:false,code:'conflict',error:'Concurrent import',
     current:{id:row.entry_id,project_id:row.project_id,document_id:row.document_id,
@@ -300,6 +309,12 @@ test('a changed source and speaker must be compared before preparing a new save'
   await expect(page.locator('.rev-source').first()).toContainText('Bob');
   await expect(page.locator('#target-0')).toHaveValue('Local');
   expect(await page.evaluate(()=>reviewDataCache[0].revision)).toBe(row.revision+1);
+  await expect.poll(() => sources.at(-1)).toBe('Go right');
+  await page.locator('#target-1').focus();
+  await expect.poll(() => sources.at(-1)).not.toBe('Go right');
+  await page.locator('#target-0').focus();
+  await expect.poll(() => sources.at(-1)).toBe('Go right');
+  await expect(page.locator('#target-0')).toHaveValue('Local');
 });
 test('setting aside a newly locked draft requires an explicit save for the other row',async({page})=>{
   await setup(page);

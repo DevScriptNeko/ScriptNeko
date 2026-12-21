@@ -241,6 +241,8 @@ async function readReviewPages(identity, isCurrent = () => true) {
  * Rysuje tabelę z danymi do recenzji.
  */
 function renderReviewTable(data) {
+    if (typeof resetReviewTM === 'function') resetReviewTM();
+    window._activeReviewTextarea = null;
     const tbody = document.getElementById('review-content-body');
     tbody.innerHTML = '';
 
@@ -283,16 +285,19 @@ function renderReviewTable(data) {
         }
         textarea.addEventListener('input', () => markModified(index));
         textarea.addEventListener('focus', function() {
+            // A conflict redraws the table. Use the row shown with this field,
+            // never a different document at the same cache index.
+            if (!textarea.isConnected) return;
             window._activeReviewTextarea = textarea;
             const ctx = document.getElementById('review-extras-context');
             if (ctx) ctx.textContent = row.id;
             if (typeof loadReviewExtras === 'function') {
-                loadReviewExtras(reviewDataCache[index]);
+                loadReviewExtras(row);
             }
             if (typeof loadGlossary === 'function') loadGlossary(row.project_id);
             if (typeof fetchTMSuggestions === 'function') {
-                if (reviewDataCache[index].is_locked) resetReviewTM();
-                else fetchTMSuggestions(row.project_id, reviewDataCache[index].source);
+                if (textarea.readOnly || row.is_locked) resetReviewTM();
+                else fetchTMSuggestions(row.project_id, row.source);
             }
         });
     });
@@ -382,9 +387,12 @@ function showReviewConflict(row, current, fileKey) {
     dialog.id = 'review-conflict-dialog'; dialog.className = 'edit-conflict-dialog';
     const title = document.createElement('h3');title.dataset.i18n='review.conflictTitle';title.dataset.i18nValues=JSON.stringify({key:row.id});title.textContent = window.t('review.conflictTitle',{key:row.id}); dialog.append(title);
     title.id = 'review-conflict-title'; dialog.setAttribute('aria-labelledby', title.id);
-    const closeConflict = () => {
+    const closeConflict = (redraw = false) => {
+        // Close before replacing fields so WebKit can return focus to the
+        // original opener, then focus its replacement in the updated row.
         dialog.close(); dialog.remove();
         if (currentReviewKey !== fileKey) return;
+        if (redraw) renderReviewTable(reviewDataCache);
         const index = reviewDataCache.findIndex(item => item.entry_id === row.entry_id);
         document.getElementById('target-' + index)?.focus({preventScroll: true});
     };
@@ -415,8 +423,8 @@ function showReviewConflict(row, current, fileKey) {
             if (choice && currentReviewKey === fileKey && reviewDataCache.includes(row)) {
                 if (reviewEdits.resolve(row, current, choice)) {
                     refreshReviewRows();
-                    renderReviewTable(reviewDataCache);
                     reviewNotice('', choice === 'defer' ? 'globalSettings.draftKept' : '');
+                    return closeConflict(true);
                 } else reviewNotice('', reviewEdits.durable() ? 'review.reload' : 'review.storageUnavailable');
             }
             closeConflict();

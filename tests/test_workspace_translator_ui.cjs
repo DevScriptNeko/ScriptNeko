@@ -61,9 +61,14 @@ const job=(page,id)=>page.evaluate(async id=>(await scriptNekoApi.request('/api/
 const metadata=(page,id)=>page.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id),id);
 
 test('file action menu stays square, centered and keyboard operable in light/dark layouts',async({page},info)=>{
-    await login(page);const project=await importProject(page,'Menu layout regression');
+    // Let the first editor complete its polling handshake before replacing it.
+    // A cancelled join can leave the next editor waiting for a reconnect.
+    await withOverlayPreparation(page,()=>login(page));
+    await translationReady(page);
+    const project=await importProject(page,'Menu layout regression');
     try{
-        await finalize(page,project);await openProject(page,project);
+        await finalize(page,project);
+        await withOverlayPreparation(page,()=>openProject(page,project));
         await translatorStartup(page);
         const menuTrigger=page.locator('#v3-translator-file-rows tr[data-file-key="dialogue.json"] .v3-translator-more>summary');
         await menuTrigger.focus();
@@ -123,10 +128,16 @@ async function translationHints(page,id,{file='scene-00.json',count=1,area='logs
         {json:{project_id:id,file_key:file,count,area}}),{id,file,count,area});
 }
 async function translationReady(page) {
+    // A single join ACK is allowed 5s after the connection is established.
+    // Wait across transport setup and a possible reconnect, and report which
+    // project actually joined if the handshake never completes.
+    const projectId=await page.evaluate(()=>scriptNekoTestHTTP.config().PROJECT_ID);
     await expect.poll(()=>page.evaluate(()=>{
-        let ready=false;const live=window.ScriptNekoTranslationLive;
-        if(live){const remove=live.subscribe(status=>{ready=status.ready;});remove();}return ready;
-    })).toBe(true);
+        const live=window.ScriptNekoTranslationLive,probe=window.scriptNekoTransportProbe;
+        let ready=false;
+        if(live){const remove=live.subscribe(status=>{ready=status.ready;});remove();}
+        return {ready,project:live?.projectId,joined:probe?.join()?.project_id,connected:probe?.socket()?.connected};
+    }),{timeout:15000}).toEqual({ready:true,project:projectId,joined:projectId,connected:true});
 }
 function translationReadCounts(page,id) {
     const counts={logs:0,snapshots:0,private:0};
@@ -683,13 +694,14 @@ test('translator keeps repeated opening lifecycle events idempotent during and a
 });
 
 test('translator uses real cross-session batch hints, coalesces bursts and reconnects once without idle or member reads',async({page,browser},testInfo)=>{
-    await login(page);let selected,producer,member,release;
+    await withOverlayPreparation(page,()=>login(page));let selected,producer,member,release;
     try {
         selected=await importProject(page,'Realtime batch observers');await finalize(page,selected);
         const history=await prepareBatches(page,selected,['sent','sent']);
         await page.evaluate(id=>scriptNekoApi.request('/api/v1/projects/'+id+'/members/2',{method:'PUT',responseType:'empty'}),selected.id);
         const counts=translationReadCounts(page,selected.id);
-        await openProject(page,selected);await translationReady(page);await settledTranslationReads(page);await page.waitForTimeout(350);
+        await withOverlayPreparation(page,()=>openProject(page,selected));
+        await translationReady(page);await settledTranslationReads(page);await page.waitForTimeout(350);
         await page.evaluate(()=>{window.__translationHints=[];scriptNekoTransportProbe.socket().on('translation_changed',hint=>window.__translationHints.push(hint));});
         producer=await browser.newPage();await installTransport(producer);await login(producer);await openProject(producer,selected);await translationReady(producer);await projectTab(producer,'editor');
         member=await browser.newPage();await installTransport(member);await login(member,2,selected);const memberReads=translationReadCounts(member,selected.id);

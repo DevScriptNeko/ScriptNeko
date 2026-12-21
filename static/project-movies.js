@@ -850,7 +850,9 @@
     });
     window.addEventListener('pagehide',event => {
         video.pause();
-        if (event.persisted) {
+        // An unopened tab owns no video state. Leave its visibility and
+        // accessibility untouched when the dialogue editor is suspended.
+        if (event.persisted && (initialized || track || busy)) {
             initialized = false;
             panel.inert = true;
             panel.style.visibility = 'hidden';

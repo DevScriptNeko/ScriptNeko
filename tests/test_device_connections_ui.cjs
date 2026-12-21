@@ -27,8 +27,11 @@ test('real pairing downloads a usable hook client and revoke invalidates its tok
 }) => {
   await start(page);
   const requests = [];
+  const projectId = await page.evaluate(() => scriptNekoTestHTTP.config().PROJECT_ID);
+  const endpoint = origin + '/api/v1/projects/' + projectId + '/local-devices/credentials';
   page.on('request', r => {
-    if (r.url().includes('/local-devices/')) requests.push(r);
+    // The editor can prepare the native overlay in parallel with pairing.
+    if (r.url() === endpoint) requests.push(r);
   });
   const downloaded = page.waitForEvent('download');
   await page.locator('button[onclick="ScriptNekoEditor.actions.downloadSelfbuildSnippet()"]').click();
@@ -69,7 +72,8 @@ test('real pairing downloads a usable hook client and revoke invalidates its tok
     return [before, (await read()).status];
   }, token);
   expect(statuses).toEqual([200, 401]);
-  expect(requests.at(-1).method()).toBe('DELETE');
+  expect(requests.map(request => request.method())).toEqual(['POST','DELETE']);
+  expect(requests[1].headers()['x-csrf-token']).toBeTruthy();
 });
 test('native launcher download uses v1 token in environment and launch blocks duplicate actions', async ({
   page

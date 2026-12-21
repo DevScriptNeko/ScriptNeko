@@ -10,7 +10,7 @@ for (const [width, mode] of [[360, 'light'], [360, 'dark'], [390, 'light'], [390
   test(`TM factory rejects stale results and preserves literal text ${width} ${mode}`, async ({browser}, testInfo) => {
     const page = await browser.newPage({viewport: {width, height: 900}});
     await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
-    await page.goto('http://127.0.0.1:20136/__fixture_login');
+    await page.goto(origin+'/__fixture_login');
     await page.evaluate(() => scriptNekoTestDOM.ready());
     await chooseFile(page, 'dialogue.json');
     await expect(page.locator('#tgt-ta')).toBeVisible();
@@ -72,10 +72,10 @@ for (const [width, mode] of [[360, 'light'], [360, 'dark'], [390, 'light'], [390
 test('TM review rejects stale results and preserves literal text', async ({browser}) => {
   const review = await browser.newPage();
   await review.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
-  await review.goto('http://127.0.0.1:20136/__fixture_login');
+  await review.goto(origin+'/__fixture_login');
   await review.evaluate(() => scriptNekoTestDOM.ready());
   const folder = await review.evaluate(() => scriptNekoTestHTTP.config().FOLDER);
-  await review.goto(`http://127.0.0.1:20136/translator/${folder}/`);
+  await review.goto(`${origin}/translator/${folder}/`);
   const reviewResults = await review.evaluate(async () => {
     // Current Neko review has no extras slot; exercise the optional
     // helper with its documented container without changing the theme.
@@ -133,7 +133,7 @@ test('review/tree treat project content literally and the API client sends the C
 
 test('local client generators carry credentials outside request URLs and Python compiles',async({page})=>{
   await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.fallback():route.abort());
-  await page.goto('http://127.0.0.1:20136/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
+  await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
   const generated=await page.evaluate(()=>scriptNekoTestHTTP.request('/local-devices/credentials','POST',{scope:'hook'}));
   const python=process.env.SCRIPTNEKO_TEST_PYTHON||path.resolve('.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
   execFileSync(python,['-c',"import sys; compile(sys.stdin.read(), 'selfbuild.py', 'exec')"],{input:generated.hook_client});
@@ -152,11 +152,13 @@ test('local client generators carry credentials outside request URLs and Python 
 
 test('canonical saves feed both real TM clients without legacy routes or source in URLs', async ({page}) => {
   await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
-  await page.goto('http://127.0.0.1:20136/__fixture_login');
+  await page.goto(origin+'/__fixture_login');
   await page.evaluate(() => scriptNekoTestDOM.ready());
   const fixture = await page.evaluate(() => scriptNekoApi.result('/__fixture_hook', {method:'POST', json:{}}));
-  await page.goto(`http://127.0.0.1:20136/editor/${fixture.folder}/`);
+  await page.goto(`${origin}/editor/${fixture.folder}/`);
   await page.evaluate(() => scriptNekoTestDOM.ready());
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
   const calls = [];
   page.on('request', request => {
     if (request.url().includes('translation-memory/') || /\/tm\//.test(request.url()) || request.url().includes('/api/tm')) {
@@ -172,19 +174,34 @@ test('canonical saves feed both real TM clients without legacy routes or source 
   // Matching the current target is intentionally hidden; ask from a different draft.
   await page.evaluate(async source => {document.getElementById('tgt-ta').value = ''; await ScriptNekoEditor.actions.refreshTM(source.toUpperCase(), '');}, saved.source);
   assert.equal(await page.locator('#tm-inline .tm-tgt').textContent(), 'Saved memory <literal>');
-  await page.goto(`http://127.0.0.1:20136/translator/${fixture.folder}/`);
+  await page.goto(`${origin}/translator/${fixture.folder}/`);
   await page.evaluate(async saved => {
     const box = document.createElement('div'); box.id = 'tm-suggestions'; document.body.appendChild(box);
     renderReviewTable([{id:saved.id, project_id:saved.projectId, document_id:saved.documentId, entry_id:saved.entryId, source:saved.source, target:''}]);
     document.querySelector('#review-content-body textarea').dispatchEvent(new Event('focus'));
   }, saved);
-  await page.waitForFunction(() => document.querySelector('#tm-suggestions button'));
+  assert.deepEqual(errors, []);
+  await expect(page.locator('#tm-suggestions button').first()).toContainText('Saved memory <literal>');
   assert.match(await page.locator('#tm-suggestions').textContent(), /Saved memory <literal>/);
   const applied = await page.evaluate(() => {
     document.querySelector('#tm-suggestions button').click();
     return window._activeReviewTextarea.value;
   });
   assert.equal(applied, 'Saved memory <literal>');
+  const locked = await page.evaluate(saved => {
+    const previous = window._activeReviewTextarea;
+    const stale = document.querySelector('#tm-suggestions button');
+    renderReviewTable([{id:saved.id, project_id:saved.projectId, document_id:saved.documentId, entry_id:saved.entryId,
+      source:saved.source, target:'Locked text', is_locked:true}]);
+    const field = document.querySelector('#review-content-body textarea');
+    field.dispatchEvent(new Event('focus'));
+    previous.dispatchEvent(new Event('focus'));
+    stale.click();
+    return {readOnly:field.readOnly, active:window._activeReviewTextarea === field, text:field.value,
+      cleared:!document.querySelector('#tm-suggestions button')};
+  }, saved);
+  assert.deepEqual(locked, {readOnly:true,active:true,text:'Locked text',cleared:true});
+  assert.deepEqual(errors, []);
   assert.ok(calls.length >= 3);
   for (const call of calls) {
     assert.ok(call.url.includes(`/api/v1/projects/${saved.projectId}/`));
@@ -198,9 +215,9 @@ test('canonical saves feed both real TM clients without legacy routes or source 
 for (const width of [390,1280]) test(`TM keyboard applies only on request and keeps the draft safe at ${width}px`, async ({page}) => {
   await page.setViewportSize({width,height:844});
   await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.fallback():r.abort());
-  await page.goto('http://127.0.0.1:20136/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
+  await page.goto(origin+'/__fixture_login');await page.evaluate(()=>scriptNekoTestDOM.ready());
   const fixture=await page.evaluate(()=>scriptNekoApi.result('/__fixture_hook',{method:'POST',json:{}}));
-  await page.goto(`http://127.0.0.1:20136/editor/${fixture.folder}/`);await page.evaluate(()=>scriptNekoTestDOM.ready());
+  await page.goto(`${origin}/editor/${fixture.folder}/`);await page.evaluate(()=>scriptNekoTestDOM.ready());
   const text='Pamięć <literal> & znaki';
   await page.evaluate(async text=>{await scriptNekoTestDOM.saveCurrent(text);ScriptNekoEditor.actions.switchV2Tab('tm');},text);
   const entry=await page.evaluate(()=>scriptNekoTestHTTP.current());

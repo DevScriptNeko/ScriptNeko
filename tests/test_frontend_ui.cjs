@@ -811,6 +811,23 @@ async function overlayEditing(page, { live = false } = {}) {
     errors
   };
 }
+async function closeOverlayByButton(popup) {
+  // Firefox can destroy the popup before acknowledging the pointer action.
+  // Verify a real button click in the surviving opener as well as the close.
+  const opener = await popup.opener();
+  const button = popup.locator('#ov-close');
+  await opener.evaluate(() => { delete window.overlayCloseClicked; });
+  await button.evaluate(node => node.addEventListener('click', event => {
+    if (event.isTrusted) window.opener.overlayCloseClicked = true;
+  }, {capture:true,once:true}));
+  await Promise.all([
+    popup.waitForEvent('close', {timeout: 5000}),
+    button.click({noWaitAfter:true}).catch(error => {
+      if (!popup.isClosed() || !error.message.includes('Target page, context or browser has been closed')) throw error;
+    })
+  ]);
+  expect(await opener.evaluate(() => window.overlayCloseClicked)).toBe(true);
+}
 test('overlay editing: standalone offline draft survives closing and reopening without changing parent draft', async ({
   page
 }) => {
@@ -847,11 +864,7 @@ test('overlay editing: standalone offline draft survives closing and reopening w
     await popup.locator('#ov-tgt').press('Control+Enter');
     await expect.poll(async () => (await draftRecords(popup))[entryId]?.request?.operation_id).toMatch(/^[a-f0-9]{32}$/);
     const attempt = (await draftRecords(popup))[entryId].request.operation_id;
-    const closed = popup.waitForEvent('close', {
-      timeout: 2000
-    });
-    await popup.locator('#ov-close').click();
-    await closed;
+    await closeOverlayByButton(popup);
     await expect(page.locator('#tgt-ta')).toHaveValue(parent);
     await page.context().setOffline(false);
     popup = await open();
@@ -875,11 +888,7 @@ test('overlay editing: standalone offline draft survives closing and reopening w
     expect((await saved).status()).toBe(200);
     await expect(target).toHaveAttribute('data-dirty', '0');
     await expect(page.locator('#tgt-ta')).toHaveValue(parent);
-    await test.step('close the acknowledged popup', async () => {
-      const closed = popup.waitForEvent('close');
-      await popup.locator('#ov-close').click();
-      await closed;
-    });
+    await test.step('close the acknowledged popup', () => closeOverlayByButton(popup));
     popup = await test.step('open after acknowledged close', () => open());
     await expect(popup.locator('#ov-tgt')).toHaveValue(draft);
     expect((await draftRecords(popup))[entryId]).toBeUndefined();

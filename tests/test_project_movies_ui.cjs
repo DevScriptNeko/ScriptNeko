@@ -360,6 +360,27 @@ test('a full tab store offers a local subtitle backup after checking permission'
   expect(data.track.revision).toBe(0);
 });
 
+test('a cached video panel stays concealed until the restored page checks access', async ({page}) => {
+  await setup(page);
+  const panel = page.locator('#movies-workspace');
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+  await expect(panel).toBeHidden();
+  await expect(panel).toHaveJSProperty('inert',true);
+  let release;
+  const blocked = new Promise(resolve => { release = resolve; });
+  await page.route('**/video-subtitles',async route => {
+    await blocked;
+    await route.continue();
+  });
+  const checked = page.waitForRequest(req => req.url().endsWith('/video-subtitles'));
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+  await checked;
+  await expect(panel).toBeHidden();
+  release();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveJSProperty('inert',false);
+});
+
 test('membership loss while a draft is open clears the track and offers no download', async ({page}) => {
   const project = await setup(page);
   await page.locator('#movies-media').setInputFiles(movie());
