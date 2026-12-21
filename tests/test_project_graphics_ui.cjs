@@ -410,7 +410,16 @@ test('graphics quick statuses and numeric shortcuts stay synchronized across ful
 test('graphics resource tabs expand comments and details and preserve the selected tab across navigation and refresh',async({page})=>{
  await page.setViewportSize({width:1280,height:720});const errors=[];page.on('pageerror',error=>errors.push(error.message));const project=await setup(page);
  const first=(await seedAsset(page,project,'alpha-tabs.png','ui/alpha-tabs.png')).graphic,second=(await seedAsset(page,project,'bravo-tabs.png','ui/bravo-tabs.png')).graphic;
- await page.reload();await openAdvancedFilters(page);await page.locator('#graphics-sort').selectOption('name');await expect(page.locator('#graphics-list')).toHaveAttribute('aria-busy','false');await page.locator('[data-graphic-id="'+first.id+'"]').click();await expect(page.locator('#graphics-detail-name')).toHaveText(first.name);
+ await page.reload();
+ // The server-rendered filter button precedes the controller and its initial list read.
+ await expect(page.locator('html')).toHaveAttribute('data-editor-ready','true');
+ await expect(page.locator('#graphics-list')).toHaveAttribute('aria-busy','false');
+ await expect(page.locator('#graphics-list .sn-graphics-card')).toHaveCount(2);
+ await openAdvancedFilters(page);
+ await page.locator('#graphics-sort').selectOption('name');
+ await expect(page.locator('#graphics-list')).toHaveAttribute('aria-busy','false');
+ await page.locator('[data-graphic-id="'+first.id+'"]').click();
+ await expect(page.locator('#graphics-detail-name')).toHaveText(first.name);
  const writes=[];page.on('request',request=>{if(request.method()!=='GET'&&new URL(request.url()).pathname.startsWith(project.graphics))writes.push(request.method());});
  async function pane(name){
   await expect(page.locator('#graphics-'+name+'-tab')).toHaveAttribute('aria-selected','true');await expect(page.locator('#graphics-'+name+'-pane')).toBeVisible();

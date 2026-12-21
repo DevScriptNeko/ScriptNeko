@@ -115,7 +115,11 @@
         const name = event.detail.name;
         byId('mobile-current-file').textContent = name.split(/[\\/]/).pop() || '';
         byId('mobile-current-file').title = name;
-        if (mobile.matches && !event.detail.background) setDrawer(null);
+        if (mobile.matches && !event.detail.background) {
+            const picked = drawer === files;
+            setDrawer(null);
+            if (picked) revealTranslation(true);
+        }
     });
     bind(document,'v3:tab-changed', event => {
         if (event.detail?.scope === 'project' && event.detail.tab !== 'editor') closeTransient();
@@ -291,6 +295,26 @@
         observe(new window.MutationObserver(schedule),el, {attributes: true, attributeFilter: ['class', 'style'], childList: true});
     }
     const viewport = window.visualViewport;
+    let revealFrame = 0;
+    // A compact layout moves the translation below the toolbar. Wait for
+    // drawer focus restoration and layout, without refocusing or opening a keyboard.
+    function revealTranslation(picked = false) {
+        if (!mobile.matches || (!picked && document.activeElement !== translationInput)) return;
+        window.cancelAnimationFrame(revealFrame);
+        const current = life.ticket();
+        revealFrame = window.requestAnimationFrame(() => {
+            revealFrame = 0;
+            if (!current() || !mobile.matches || drawer || activeOverlay ||
+                (!picked && document.activeElement !== translationInput) ||
+                !visible(translationInput) || translationInput.closest('[inert]')) return;
+            const box = translationInput.getBoundingClientRect();
+            const top = viewport?.offsetTop || 0;
+            const bottom = top + (viewport?.height || window.innerHeight);
+            if (box.top < top || box.bottom > bottom) {
+                translationInput.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+            }
+        });
+    }
     function resize() {
         arrangeCompactLayout();
         const height = viewport?.height || window.innerHeight;
@@ -298,10 +322,14 @@
         document.documentElement.style.setProperty('--mobile-vv-top', `${viewport?.offsetTop || 0}px`);
         schedule();
     }
-    if(viewport)bind(viewport,'resize',resize,{passive:true});
+    function resizeEditor() {
+        resize();
+        revealTranslation();
+    }
+    if(viewport)bind(viewport,'resize',resizeEditor,{passive:true});
     if(viewport)bind(viewport,'scroll',resize,{passive:true});
-    bind(window,'resize', resize, {passive: true});
-    bind(mobile,'change', resize);
+    bind(window,'resize', resizeEditor, {passive: true});
+    bind(mobile,'change', resizeEditor);
     bind(document,'i18n:changed',translate);
 
     // The desktop glossary uses mouseover; a tap must expose the same information.
@@ -394,6 +422,7 @@
     observe(contentObserver,page,{childList:true,subtree:true});
     function releaseView(){
         if(options?.open)options.close();
+        window.cancelAnimationFrame(revealFrame);revealFrame=0;
         window.cancelAnimationFrame(enhanceFrame);enhanceFrame=0;frame=0;addedRoots.clear();
         releaseInert();restoreDialogAttributes();activeOverlay=null;drawer=null;
         for(const [el,prior] of enhanced){

@@ -1,5 +1,6 @@
 'use strict';
 const {test,expect,projectTab}=require('./editor_ui_public.cjs');
+const {chooseFile}=require('./editor_ui_files.cjs');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN||'http://127.0.0.1:20247';
 async function editor(page,width=1440) {
     await page.setViewportSize({width,height:900});
@@ -91,5 +92,37 @@ test('mobile notes retain their full sheet and the file drawer omits project imp
     await page.locator('#mobile-notes-toggle').click();
     await expect(page.locator('#sticky-ta')).toHaveValue('Mobile right drawer note');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+});
+
+test('scaling a focused translation keeps the field and selection in view on short screens',async({page})=>{
+    const errors=await editor(page);
+    await chooseFile(page,'dialogue.json');
+    const field=page.locator('#tgt-ta');
+    await expect(field).not.toHaveValue('');
+    const original=await field.inputValue();
+    await field.focus();
+    await field.evaluate(input=>input.setSelectionRange(1,3));
+    for(const [width,height] of [[960,412],[768,304],[640,232],[853,480],[1440,900]]){
+        await page.setViewportSize({width,height});
+        await expect(field).toBeInViewport({ratio:0.99});
+        await expect(field).toBeFocused();
+        await expect(field).toHaveValue(original);
+        expect(await field.evaluate(node=>[node.selectionStart,node.selectionEnd])).toEqual([1,3]);
+    }
+    expect(errors).toEqual([]);
+});
+
+test('a short file drawer reveals the selected dialogue without stealing focus from other controls',async({page})=>{
+    const errors=await editor(page,640);
+    await page.setViewportSize({width:640,height:360});
+    await chooseFile(page,'dialogue.json');
+    const field=page.locator('#tgt-ta');
+    await expect(field).toBeInViewport({ratio:0.99});
+    const search=page.locator('#search-input');
+    await search.click();
+    await page.setViewportSize({width:640,height:300});
+    await expect(search).toBeFocused();
+    await expect(search).toBeInViewport();
     expect(errors).toEqual([]);
 });

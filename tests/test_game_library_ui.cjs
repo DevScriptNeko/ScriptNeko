@@ -323,3 +323,30 @@ for(const reducedMotion of ['reduce','no-preference'])test('library scan animate
  } finally {release();}
  await loaded(page);
 });
+
+test('short windows keep wizard actions and both ends of the library reachable',async({page})=>{
+ await page.setViewportSize({width:640,height:232});
+ await start(page);await openLibrary(page);await loaded(page);
+ const body=page.locator('#new-project-wizard .sn-project-wizard-body');
+ const rows=page.locator('#np-library-list .sn-game-library-game');
+ for(const [width,height] of [[640,232],[768,304],[853,352],[960,412],[640,360],[1280,592],[1366,768],[320,480]]){
+  await page.setViewportSize({width,height});
+  await page.evaluate(()=>document.fonts.ready);
+  const metrics=await body.evaluate(el=>({height:el.clientHeight,overflow:el.scrollWidth-el.clientWidth}));
+  expect(metrics.height).toBeGreaterThanOrEqual(Math.min(200,height/2));
+  expect(metrics.overflow).toBeLessThanOrEqual(1);
+  if(width<=680)expect(await page.locator('#np-library-store').evaluate(el=>el.clientWidth)).toBeGreaterThanOrEqual(180);
+  for(const item of [rows.last(),rows.first(),page.locator('#np-library-refresh'),page.locator('#np-source-manual')]){
+   await item.scrollIntoViewIfNeeded();
+   await expect(item).toBeInViewport({ratio:0.98});
+   await item.click({trial:true});
+  }
+  for(const action of ['#np-btn-back','#np-btn-next','#new-project-wizard .sn-wizard-header .modal-close']){
+   await expect(page.locator(action)).toBeInViewport({ratio:0.98});
+  }
+ }
+ await page.setViewportSize({width:640,height:232});
+ await page.locator('#np-btn-back').click();
+ await expect(page.locator('#np-step-1')).toBeVisible();
+ await expect(page.locator('#np-btn-next')).toBeInViewport({ratio:0.98});
+});

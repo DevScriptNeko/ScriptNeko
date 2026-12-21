@@ -118,6 +118,35 @@ class NativeLayoutTests(unittest.TestCase):
         self.pump(.12)
         self.assertEqual(overlay.root.winfo_height(), 150)
 
+    def test_header_and_localized_settings_fit_saved_and_default_widths(self):
+        overlay = self.overlay
+        overlay.collapse_header_var.set(False)
+        overlay._expand_header()
+        overlay.present(dict(speaker='player', source_text='Zdanie.'), 12, 41566)
+        overlay.settings_title.configure(text='Ustawienia nakładki')
+        overlay.settings_done_button.configure(text='Gotowe')
+        for width in (320, 520, round(520 * overlay.dpi / 96)):
+            with self.subTest(width=width):
+                overlay.root.geometry(f'{width}x400+40+180')
+                self.pump(.16)
+                self.assertTrue(overlay.speaker_label.winfo_ismapped())
+                self.assertEqual(overlay.speaker_label.cget('text'), 'player')
+                for button in (overlay.gear_button, overlay.close_button,
+                               overlay.prev_button, overlay.next_button):
+                    self.assertTrue(button.winfo_ismapped())
+                    self.assertGreaterEqual(button.winfo_height(), button.winfo_reqheight())
+                    self.assertGreaterEqual(button.winfo_width(), button.winfo_reqwidth())
+                overlay.toggle_settings()
+                self.pump(.16)
+                for widget in (overlay.settings_done_button, overlay.settings_title):
+                    self.assertTrue(widget.winfo_ismapped())
+                    self.assertGreaterEqual(widget.winfo_height(), widget.winfo_reqheight())
+                    self.assertGreaterEqual(widget.winfo_width(), widget.winfo_reqwidth())
+                overlay.toggle_settings()
+                self.pump(.08)
+        overlay._save_settings()
+        self.assertEqual(overlay.preferences.load({})['geometry_dpi'], overlay.dpi)
+
     def test_theme_action_labels_wrap_and_recover_on_resize(self):
         overlay = self.overlay
         buttons = overlay.theme_refresh, overlay.theme_reset
@@ -457,6 +486,27 @@ class NativeLayoutTests(unittest.TestCase):
 
 
 class GeometryValidationTests(unittest.TestCase):
+    def test_default_and_saved_geometry_scale_once_and_fit_work_area(self):
+        from scriptneko.desktop.windows import _startup_geometry
+        screen = (3840, 2160)
+        areas = [(0, 0, *screen)]
+        for dpi in (96, 144, 192, 216, 240, 288):
+            with self.subTest(dpi=dpi):
+                header = round(48 * dpi / 96) - 6
+                geometry = _startup_geometry('520x300+80+80', screen, work_areas=areas,
+                                             dpi=dpi, header_height=header)
+                self.assertEqual(geometry, f'{round(520*dpi/96)}x{round(300*dpi/96)}+80+{max(80,header)}')
+                self.assertEqual(_startup_geometry(geometry, screen, work_areas=areas, dpi=dpi,
+                                                    saved_dpi=dpi, header_height=header), geometry)
+        custom = '640x420+100+180'
+        self.assertEqual(_startup_geometry(custom, screen, work_areas=areas, dpi=288), custom)
+        self.assertEqual(_startup_geometry(custom, screen, work_areas=areas, dpi=288, saved_dpi=144),
+                         '1280x840+100+180')
+        self.assertEqual(_startup_geometry('520x300+80+80', screen, work_areas=areas,
+                                           dpi=288, saved_dpi=288, header_height=138), '520x300+80+138')
+        self.assertEqual(_startup_geometry('520x300+80+80', (1280, 720), work_areas=[(0, 0, 1280, 680)],
+                                           dpi=288, header_height=138), '1280x542+0+138')
+
     def test_startup_geometry_restores_disconnected_monitor_and_keeps_negative_monitor(self):
         from scriptneko.desktop.windows import _startup_geometry
         areas = [(-1920, -200, 0, 880), (0, 0, 1920, 1040)]

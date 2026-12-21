@@ -233,12 +233,21 @@ def _monitor_work_areas():
     return areas
 
 
-def _startup_geometry(geometry, screen_size, *, work_areas=None):
+def _startup_geometry(geometry, screen_size, *, work_areas=None, dpi=96, saved_dpi=None,
+                      header_height=32):
     """Restore reachable geometry; preserve absolute negative desktop positions."""
     match = re.fullmatch(r'(\d+)x(\d+)([+-]-?\d+)([+-]-?\d+)', geometry)
     if not match:
         raise ValueError('Invalid Tk geometry')
     width, height = map(int, match.group(1, 2))
+    # Legacy custom sizes are physical pixels with no known source DPI.
+    # Only the original default can be safely treated as a 96-DPI template.
+    if type(saved_dpi) is not int or not 48 <= saved_dpi <= 960:
+        saved_dpi = 96 if (width, height) == (520, 300) else dpi
+    resized = dpi != saved_dpi
+    if resized:
+        width = max(300, round(width * dpi / saved_dpi))
+        height = max(150, round(height * dpi / saved_dpi))
     def coordinate(value, screen, extent):
         return screen - extent - int(value[1:]) if value.startswith('-') else int(value[1:])
     x = coordinate(match[3], screen_size[0], width)
@@ -248,15 +257,23 @@ def _startup_geometry(geometry, screen_size, *, work_areas=None):
     def overlap(area):
         left, top, right, bottom = area
         return max(0, min(x + width, right) - max(x, left)) * max(0, min(y + height, bottom) - max(y, top))
-    # Preserve partly off-screen positions (and windows spanning monitors).
-    # A removed monitor must not leave the overlay entirely unreachable.
-    if not any(overlap(area) >= 48 * 32 for area in areas):
+    # Keep absolute positions (including negative monitor coordinates) when
+    # a saved layout still fits. Reserve space above the editor for controls.
+    area = max(areas, key=overlap)
+    disconnected = overlap(area) < 48 * 32
+    if disconnected:
         area = min(areas, key=lambda a: (max(a[0] - x, 0, x - a[2])) ** 2
                    + (max(a[1] - y, 0, y - a[3])) ** 2)
-        left, top, right, bottom = area
-        width, height = min(width, right - left), min(height, bottom - top)
+    left, top, right, bottom = area
+    # A legacy position may have allowed for a much shorter header.
+    # Preserve intentionally negative origins on multi-monitor desktops.
+    if top <= y < top + header_height:
+        y = top + header_height
+    if resized or disconnected or width > right - left or height + header_height > bottom - top:
+        width = min(width, right - left)
+        height = min(height, max(150, bottom - top - header_height))
         x = min(max(x, left), right - width)
-        y = min(max(y, top + 32), max(top, bottom - height))
+        y = min(max(y, top + header_height), max(top, bottom - height))
     return f'{width}x{height}+{x}+{y}'
 
 

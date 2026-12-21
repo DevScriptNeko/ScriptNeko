@@ -51,13 +51,17 @@ class NativeOverlay:
         self.settings['native_theme'] = selected_theme.id
         if requested_theme not in self.theme_registry.themes:
             self.settings.update(self._theme_preferences())
-        self.HEADER_HEIGHT = self.theme['header-height']
         self.startup.mark('theme_preferences_loaded')
 
         _enable_dpi_awareness()
         self._layers_ready = False
         self.root = tk.Tk()
         self.root.withdraw()
+        # Tk rounds physical screen dimensions to whole millimetres. Snap
+        # back to integer DPI so repeated launches cannot grow the window.
+        self.dpi = round(self.root.winfo_fpixels('1i'))
+        self.ui_scale = self.dpi / 96
+        self.HEADER_HEIGHT = self._header_height()
         self.root.attributes('-alpha', 0.0)
         self.startup.mark('tk_created')
         self.root.title(self.title)
@@ -114,7 +118,9 @@ class NativeOverlay:
         # Preferences.load validates geometry through the shared DeviceSettings
         # contract, including Tk's absolute negative coordinates (+-100).
         geometry = _startup_geometry(self.settings["geometry"],
-            (self.root.winfo_screenwidth(), self.root.winfo_screenheight()))
+            (self.root.winfo_screenwidth(), self.root.winfo_screenheight()),
+            dpi=self.dpi, saved_dpi=self.settings.get('geometry_dpi'),
+            header_height=self.HEADER_HEIGHT - self.COLLAPSED_HEADER_HEIGHT)
         self.root.geometry(geometry)
         self.backdrop.geometry(geometry)
 
@@ -222,6 +228,7 @@ class NativeOverlay:
         if self.settings_visible and getattr(self, '_compact_height', None) and self.root.winfo_height() == self.SETTINGS_MIN_HEIGHT:
             geometry = re.sub(r'^([0-9]+x)[0-9]+', lambda m: m[1]+str(self._compact_height), geometry)
         self.settings['geometry'] = geometry
+        self.settings['geometry_dpi'] = self.dpi
         try:
             self.preferences.save(self.settings)
         except OSError:
@@ -261,9 +268,9 @@ class NativeOverlay:
         self.settings['native_theme'] = theme_id
         self.theme_bindings.apply(self.theme)
         self._style_native_controls()
-        self.HEADER_HEIGHT = self.theme['header-height']
-        self.header.configure(height=self.HEADER_HEIGHT)
-        self.settings_toolbar.configure(height=self.HEADER_HEIGHT)
+        self.HEADER_HEIGHT = self._header_height()
+        self.header.configure(height=self.HEADER_HEIGHT - 10)
+        self._fit_settings_title()
         if self.body.winfo_manager():
             self.body.pack_configure(padx=self.theme['content-padding'])
         if self.settings_frame.winfo_manager():
@@ -351,14 +358,38 @@ class NativeOverlay:
             self._status_width = event.width
             self.status_label.configure(wraplength=max(40, event.width - 20), justify='left')
 
+    def _header_height(self):
+        # The panel has a fixed five-pixel inset above and below its buttons.
+        return max(round(self.theme['header-height'] * self.ui_scale),
+                   10 + round(32 * self.ui_scale))
+
     def _fit_header(self, _event=None) -> None:
-        if not hasattr(self, '_counter'):
+        # Keep a deliberately narrow saved window usable without changing
+        # its text preferences. The four actions share space with a counter
+        # and a speaker. Explicit pixel sizes avoid rounding to whole points.
+        width = self.header_content.winfo_width()
+        if width <= 1:
             return
-        current, total = self._counter
-        compact = self.header_main.winfo_width() < 290
-        self._theme_configure(self.counter_label,
-            text=f'{current} /\n{total}' if compact else f'{current} / {total}',
-            font=(self.theme['ui-font-family'], 8 if compact else 10))
+        scale = min(self.ui_scale, max(1, width / 310))
+        compact = width < 360 * self.ui_scale
+        symbol = -round(16 * scale)
+        normal = -round(13 * scale)
+        speaker = -round(15 * scale)
+        counter = -round(10 * scale) if compact else normal
+        style = (symbol, normal, speaker, counter, self.font_family_var.get(), self.theme['ui-font-family'])
+        if style != getattr(self, '_header_style', None):
+            self._header_style = style
+            for button in (self.prev_button, self.next_button):
+                self._theme_configure(button, font=('Segoe UI Symbol', symbol, 'bold'))
+            for button in (self.gear_button, self.close_button):
+                self._theme_configure(button, font=(self.theme['ui-font-family'], normal))
+            self._theme_configure(self.speaker_label, font=(self.font_family_var.get(), speaker, 'bold'))
+            self._theme_configure(self.counter_label, font=(self.theme['ui-font-family'], counter))
+            self._fit_speaker()
+        if hasattr(self, '_counter'):
+            current, total = self._counter
+            self._theme_configure(self.counter_label,
+                text=f'{current} /\n{total}' if compact else f'{current} / {total}')
 
     def _fit_speaker(self, _event=None) -> None:
         if not hasattr(self, '_speaker_name'):
@@ -609,7 +640,7 @@ class NativeOverlay:
         )
         self.settings_done_button.pack(side="right", pady=4)
         self.settings_title.pack(side="left", fill="both", expand=True, padx=(0, 6))
-        self.settings_title.bind('<Configure>', self._fit_settings_title)
+        self.settings_toolbar.bind('<Configure>', self._fit_settings_title)
 
         self.overlay_ttk_style = ttk.Style(self.root)
         try:
@@ -769,7 +800,7 @@ class NativeOverlay:
             'preferencesInvalid', 'readFailed', 'saveFailed', 'settingsSaveFailed', 'dictionaryUnavailable',
         )}
         self.footer.bind('<Configure>', self._fit_status)
-        self.header_main.bind('<Configure>', self._fit_header)
+        self.header_content.bind('<Configure>', self._fit_header)
         self.speaker_label.bind('<Configure>', self._fit_speaker)
         self._set_status(self.tr('native.connecting'))
 
@@ -1143,11 +1174,21 @@ class NativeOverlay:
         self._layout_settings_sections(width)
 
 
-    def _fit_settings_title(self, event) -> None:
-        if event.width != getattr(self, '_settings_title_width', None):
-            self._settings_title_width = event.width
-            self._theme_configure(self.settings_title, wraplength=max(1, event.width - 6),
-                justify='left', font=(self.theme['ui-font-family'], 10 if event.width < 230 else 13, 'bold'))
+    def _fit_settings_title(self, event=None) -> None:
+        width = event.width if event else self.settings_toolbar.winfo_width()
+        if width <= 1:
+            return
+        # Measure the actual localized button first. Keep wrapped headings
+        # above the scrolling settings instead of cropping them to 48 px.
+        scale = min(self.ui_scale, max(1, width / 340))
+        family = self.theme['ui-font-family']
+        self._theme_configure(self.settings_done_button, font=(family, -round(13 * scale), 'bold'))
+        available = max(1, width - self.settings_done_button.winfo_reqwidth() - 12)
+        self._theme_configure(self.settings_title, wraplength=available, justify='left',
+                              font=(family, -round((14 if width < 340 else 17) * scale), 'bold'))
+        height = max(48, self.settings_title.winfo_reqheight(), self.settings_done_button.winfo_reqheight() + 8)
+        if height != self.settings_toolbar.winfo_reqheight():
+            self.settings_toolbar.configure(height=height)
 
     def _layout_settings_sections(self, width: int) -> None:
         if not hasattr(self, "settings_cards"):
@@ -1180,14 +1221,16 @@ class NativeOverlay:
         # The typical overlay is 460–520 px wide. At that size a horizontal
         # label/control pair is cramped, so keep full-width stacked controls
         # until the window is genuinely wide.
-        compact = width < 640
+        compact = width < 640 * self.ui_scale
         for check in self.settings_checkbuttons:
             check.configure(wraplength=max(100, width - 54))
 
         for item in self.settings_control_rows:
             label_widget = item["label"]
             control = item["control"]
-            label_widget.configure(width=0 if compact else 24)
+            reserve = item['value'].winfo_reqwidth() + 8 if item['kind'] == 'scale' else 0
+            label_widget.configure(width=0 if compact else 24,
+                                   wraplength=max(64, width - reserve) if compact else 0)
             if item["kind"] == "scale":
                 value = item["value"]
                 if compact:
@@ -1327,10 +1370,8 @@ class NativeOverlay:
             fg=self.translation_color_var.get(),
             insertbackground=self.translation_color_var.get(),
         )
-        self._theme_configure(self.speaker_label,
-            fg=self.speaker_color_var.get(),
-            font=(self.font_family_var.get(), 11, "bold"),
-        )
+        self._theme_configure(self.speaker_label, fg=self.speaker_color_var.get())
+        self._fit_header()
         if self.spellcheck_var.get():
             self._schedule_spellcheck()
         else:
