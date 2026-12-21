@@ -7850,6 +7850,8 @@ fieldset.sn-team-member-roles { margin: 0; padding: 0 0 0 22px; border: 0; borde
 .v3-app #chat-widget .chatw-users { min-width: 0; overflow-y: auto; padding: 3px; }
 .v3-app #chat-widget .chat-user { display: flex; width: 100%; text-align: left; font: inherit; align-items: center; gap: 8px; padding: 9px 8px; min-height: 58px; border: 0; border-radius: 9px; margin: 0 0 2px; background: transparent; color: var(--text); cursor: pointer; }
 .v3-app #chat-widget .chat-user:is(.active,:hover) { background: var(--primary-soft); }
+/* The contact owns the press even when its preview or unread badge changes. */
+.v3-app #chat-widget .chat-user > * { pointer-events: none; }
 .v3-app #chat-widget .chat-user-left { display: flex; gap: 9px; min-width: 0; flex: 1; align-items: center; }
 .v3-app #chat-widget .chat-user-left>span:last-child { min-width: 0; }
 .v3-app #chat-widget .sn-chat-contact-copy { flex: 1; overflow: hidden; }

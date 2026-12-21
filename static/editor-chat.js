@@ -329,7 +329,25 @@
                 html += chatUsersCache.map(user => `<button type="button" id="chat-contact-user-${user.id}" class="chat-user ${windows.has('user:' + user.id) ? 'active' : ''}" data-chat-kind="user" data-chat-id="${user.id}"><span class="chat-user-left"><span class="sn-chat-avatar" aria-hidden="true">${esc(initials(user.username))}<i class="chat-status-dot ${user.online ? 'online' : ''}"></i></span><span class="sn-chat-contact-copy"><span class="chat-user-name">${esc(user.username)}</span>${previewMarkup(user.last_message) || `<small class="sn-chat-presence">${esc(t(user.online ? 'chat.online' : 'chat.offline'))}</small>`}</span></span>${user.unread ? `<span class="chat-user-unread">${user.unread}</span>` : ''}</button>`).join('');
                 if (!html) html = `<p class="chat-empty">${esc(t('chat.noUsers'))}</p>`;
                 const focused = box.contains(document.activeElement) && document.activeElement instanceof HTMLElement ? document.activeElement.closest('.chat-user')?.id : null;
-                box.innerHTML = html; if (focused) document.getElementById(focused)?.focus({preventScroll: true});
+                // A message or a reconnect can refresh the list between
+                // pointerdown and click. Preserve a matching contact button,
+                // never reuse the press for another user or group.
+                const next = document.createElement('template');
+                next.innerHTML = html;
+                const rows = Array.from(next.content.children);
+                if (!box.childElementCount) box.textContent = '';
+                for (const [index, row] of rows.entries()) {
+                    const current = box.children[index];
+                    if (!current) box.append(row);
+                    else if (row.id && current.id === row.id) {
+                        if (!current.isEqualNode(row)) {
+                            current.className = row.className;
+                            current.replaceChildren(...Array.from(row.childNodes));
+                        }
+                    } else current.replaceWith(row);
+                }
+                while (box.children.length > rows.length) box.lastElementChild?.remove();
+                if (focused && document.activeElement?.id !== focused) document.getElementById(focused)?.focus({preventScroll: true});
                 for (const [key, command] of chatCommands) {
                     if (key !== chatCreateGroupKey() && !key.startsWith('manage-group:')) continue;
                     const button = document.createElement('button'); button.type = 'button'; button.className = 'btn-editor'; button.disabled = command.pending;

@@ -28,6 +28,19 @@ async function start(page,{mobile=false,user=1}={}) {
 }
 const tab=projectTab;
 const current=page=>page.evaluate(()=>scriptNekoTestHTTP.current());
+async function waitForProjectSubscription(page) {
+    // The 5 s join ACK window only starts after the transport connects.
+    // Require both an accepted join for this project and a live editor.
+    const project=await page.evaluate(()=>scriptNekoTestHTTP.config().PROJECT_ID);
+    await expect.poll(()=>page.evaluate(()=>{
+        const probe=window.scriptNekoTransportProbe,joined=probe.join(),live=window.ScriptNekoTranslationLive;
+        let ready=false;
+        if(live){const remove=live.subscribe(status=>{ready=status.ready;});remove();}
+        return {connected:probe.socket()?.connected,ready,project:joined?.project_id,
+            subscription:joined?.subscription_id,accepted:joined?.success,error:joined?.code};
+    }),{timeout:15000}).toMatchObject({connected:true,ready:true,project,accepted:true,
+        subscription:expect.stringMatching(/^[a-f0-9]{32}$/)});
+}
 async function restoreEntry(page,baseline) {
     const result=await page.evaluate(async baseline=>{
         const entries=await scriptNekoTestHTTP.entries(),entry=entries.find(row=>row.id===baseline.id);
@@ -57,7 +70,7 @@ test('mobile file tree, exact dialogue search and expanded row controls save thr
     await expect(page.locator('#meta-key')).toHaveText('54.661');
     await expect(page.locator('#search-panel')).toBeHidden();
     const baseline=await current(page),text='V3 mobile row '+Date.now()+' <literal>';
-    await expect.poll(()=>page.evaluate(()=>scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);
+    await waitForProjectSubscription(page);
     // Hold only the published entry transport event; this keeps the same real
     // connection and lets us replay the actual own receipt after the user types.
     await page.evaluate(()=>{
@@ -178,7 +191,7 @@ test('mobile two-session presence, waves, direct chat, entry notifications and p
         }
         const memberErrors=await start(member,{mobile:true,user:2});
         // A sender may see the new member before that member's join ACK arrives.
-        await expect.poll(()=>member.evaluate(()=>scriptNekoTransportProbe.join()?.subscription_id)).toMatch(/^[a-f0-9]{32}$/);
+        await Promise.all([waitForProjectSubscription(page),waitForProjectSubscription(member)]);
         await expect(member.locator('.presence-avatar[title="fixture-admin"]')).toHaveCount(1);
         await tools(page);const avatar=page.locator('.presence-avatar[title="fixture-member"]');await expect(avatar).toBeVisible();
         await avatar.click();await page.locator('[onclick="ScriptNekoEditor.actions.presenceMenuWave()"]').click();

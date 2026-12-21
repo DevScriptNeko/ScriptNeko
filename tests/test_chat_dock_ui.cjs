@@ -62,6 +62,25 @@ test('independent dock windows retain drafts, real sends and workspace interacti
     await winA.locator('textarea').focus();await page.keyboard.press('Escape');await expect(winA).toHaveCount(0);await expect(winC).toBeVisible();
 });
 
+test('refreshing contacts during a press keeps the intended conversation clickable',async({page})=>{
+    await start(page);
+    await page.setViewportSize({width:390,height:844});
+    const id=await group(page,'Refresh during press');
+    await page.evaluate(()=>ScriptNekoEditor.actions.openChat());
+    const contact=page.locator(`#chat-contact-group-${id}`);
+    await expect(contact).toBeVisible();
+    await contact.hover();
+    await page.mouse.down();
+    try {
+        await page.evaluate(id=>scriptNekoTestHTTP.request(`/chat/groups/${id}/messages`,'POST',{
+            body:'Message during press',operation_id:scriptNekoApi.operationId()
+        }),id);
+        await page.evaluate(()=>ScriptNekoEditor.actions.openChat());
+        await expect(contact).toContainText('Message during press');
+    } finally { await page.mouse.up(); }
+    await expect(windowFor(page,'group',id).locator('.sn-chat-window-name')).toHaveText('Refresh during press');
+});
+
 test('contacts show bounded one-line latest previews and own group sends never become unread',async({page})=>{
     await start(page);const id=await group(page,'Preview group'),win=await openGroup(page,id,'Preview group');
     const body='Latest preview <img src=x> '+ 'Long snippet '.repeat(30);
