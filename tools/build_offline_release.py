@@ -109,7 +109,7 @@ sources accompanying this binary package are in system/app/ScriptNeko-source.zip
 Extract that archive into a new directory. Its SNAPSHOT_HASHES.json records every
 original source file. Start with LICENSING.md, docs/THIRD_PARTY.md, pyproject.toml,
 uv.lock and tools/build_offline_release.py in the extracted source. See
-docs/licenses/OFFLINE_REVIEW_1.0.0rc1.md for platform-specific inputs.
+docs/licenses/OFFLINE_REVIEW_1.0.0.md for platform-specific inputs.
 No signing key is included. Third-party packages and
 runtimes retain their original terms, metadata and notices.
 
@@ -123,7 +123,7 @@ called by the release builder or ordinary bundled application launch.
 Runtime fingerprints and complete file inventories are in system/runtime/*/RUNTIME.json.
 Frozen launcher source/build hashes and its exact notice are under system/launcher/.
 Scoped dependency review and exact material/runtime bindings:
-  docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json inside ScriptNeko-source.zip
+  docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0.json inside ScriptNeko-source.zip
 GNU native-library source, notices and platform-specific build evidence:
   tools/vendor/numpy-gnu-runtime/README.md inside ScriptNeko-source.zip
   tools/vendor/numpy-gnu-runtime/ inside ScriptNeko-source.zip
@@ -300,7 +300,7 @@ def build(destination, windows_runtime, linux_runtime, launcher, *, root=ROOT, i
             write('system/launcher/Start.ps1',START_PS1.encode())
             for name,text in texts.items():write(name,text.encode(),0o755 if name.endswith('.sh')else 0o644)
             write('LICENSE',(root/'LICENSE').read_bytes())
-            notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\nBundled application runtime notices and unmodified dependency license files:\nSee system/runtime/windows-x86_64/RUNTIME.json and system/runtime/linux-x86_64/RUNTIME.json.\nEvery listed runtime notice remains included at its original relative location.\nApplication source, included dependency sources and original notices: system/app/ScriptNeko-source.zip.\nGNU runtime sources/notices inside that archive: tools/vendor/numpy-gnu-runtime/README.md.\nScoped dependency review inside that archive: docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json.\nThese are exact technical bindings, not a legal or ownership guarantee.\n'
+            notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\nBundled application runtime notices and unmodified dependency license files:\nSee system/runtime/windows-x86_64/RUNTIME.json and system/runtime/linux-x86_64/RUNTIME.json.\nEvery listed runtime notice remains included at its original relative location.\nApplication source, included dependency sources and original notices: system/app/ScriptNeko-source.zip.\nGNU runtime sources/notices inside that archive: tools/vendor/numpy-gnu-runtime/README.md.\nScoped dependency review inside that archive: docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0.json.\nThese are exact technical bindings, not a legal or ownership guarantee.\n'
             if windows_only:
                 notice=(launcher/'THIRD_PARTY_NOTICES.txt').read_bytes()+b'\n\n'+texts['SOURCE.txt'].encode()
             write('THIRD_PARTY_NOTICES.txt',notice)

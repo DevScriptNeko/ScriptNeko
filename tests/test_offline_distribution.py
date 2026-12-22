@@ -16,8 +16,9 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import build_offline_release as builder
-from offline_distribution import inventory_hashes, verify
-from offline_dependency_review import REVIEW_PATH, WINDOWS_REVIEW_PATH
+from offline_distribution import combined_review_path, inventory_hashes, verify
+from offline_dependency_review import (LEGACY_REVIEW_PATH, RC1_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH,
+                                       REVIEW_PATH, WINDOWS_REVIEW_PATH)
 from offline_runtime import collect_files, portable_windows_records
 import source_archive
 
@@ -32,6 +33,17 @@ def windows_pe(subsystem=2):
     struct.pack_into('<H',raw,148,240);struct.pack_into('<H',raw,152,0x20b)
     struct.pack_into('<H',raw,220,subsystem)
     return bytes(raw)
+
+
+def test_review_selection_preserves_the_strictest_available_record_for_each_platform():
+    files = {LEGACY_REVIEW_PATH}
+    assert combined_review_path(files) == LEGACY_REVIEW_PATH
+    files.update({RC1_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH})
+    assert combined_review_path(files) == RC1_REVIEW_PATH
+    assert combined_review_path(files, windows_only=True) == RC1_WINDOWS_REVIEW_PATH
+    files.update({REVIEW_PATH, WINDOWS_REVIEW_PATH})
+    assert combined_review_path(files) == REVIEW_PATH
+    assert combined_review_path(files, windows_only=True) == WINDOWS_REVIEW_PATH
 
 
 class OfflineDistributionTests(unittest.TestCase):

@@ -16,12 +16,15 @@ import stat
 
 from distribution_layout import safe_name, validate_names
 
-REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json'
+REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0.json'
+RC1_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json'
 LEGACY_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json'
-WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0rc1.json'
+WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0.json'
+RC1_WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0rc1.json'
 STATUS = 'scoped-requirements-verified'
 TARGETS = frozenset({'windows-x86_64', 'linux-x86_64'})
-REVIEW_TARGETS = {REVIEW_PATH: TARGETS, LEGACY_REVIEW_PATH: TARGETS,
+REVIEW_TARGETS = {REVIEW_PATH: TARGETS, RC1_REVIEW_PATH: TARGETS, LEGACY_REVIEW_PATH: TARGETS,
+                  RC1_WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'}),
                   WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'})}
 MAX_RECORD_BYTES = 1024 * 1024
 MAX_RUNTIME_BYTES = 32 * 1024 * 1024

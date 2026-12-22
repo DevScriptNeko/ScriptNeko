@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 from distribution_layout import safe_name, validate_names
 from offline_dependency_review import (REVIEW_PATH, LEGACY_REVIEW_PATH, WINDOWS_REVIEW_PATH,
+                                       RC1_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH, REVIEW_TARGETS,
                                        verify_source as verify_dependency_source,
                                        verify_source_reader, bind_runtime, metadata as review_metadata)
 from source_archive import ARCHIVE_NAME, SourceArchive, require_additional_patcher_projections, require_patcher_projection
@@ -100,12 +101,12 @@ def manifest_paths(root, names):
     return {name:checked(root.joinpath(*name.split('/')),False)for name in names}
 
 
-def combined_review_path(files):
-    # Older snapshots may contain only the historical dual-platform record.
-    # A new one must never fall back to the less strict package comparison.
-    if REVIEW_PATH not in files and LEGACY_REVIEW_PATH in files:
-        return LEGACY_REVIEW_PATH
-    return REVIEW_PATH
+def combined_review_path(files, *, windows_only=False):
+    # Use the newest record in this snapshot. Only pre-RC1 dual-runtime
+    # packages can use the historical, less strict package comparison.
+    paths = ((WINDOWS_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH) if windows_only
+             else (REVIEW_PATH, RC1_REVIEW_PATH, LEGACY_REVIEW_PATH))
+    return next((path for path in paths if path in files), paths[0])
 
 
 def archived_source(paths, inner, outer, installed):
@@ -135,7 +136,7 @@ def archived_source(paths, inner, outer, installed):
         path = paths[APPLICATION_ROOT + '/source-manifest.json']
         if path.stat().st_size != len(raw) or path.read_bytes() != raw:
             raise ValueError('Installed source manifest differs from the exact projection')
-        path = WINDOWS_REVIEW_PATH if outer['distribution'] == WINDOWS_DISTRIBUTION else combined_review_path(archive.files)
+        path = combined_review_path(archive.files, windows_only=outer['distribution'] == WINDOWS_DISTRIBUTION)
         review = verify_source_reader(archive.files, archive.read, archive.digest, review_path=path)
         return dict(archive.files), review
 
@@ -193,7 +194,7 @@ def verify(root, *, pristine=False):
     else:
         # Original format3 packages are readable as unreviewed checkpoints. A
         # review-bearing source or new metadata cannot silently downgrade to it.
-        if (REVIEW_PATH in source or LEGACY_REVIEW_PATH in source or WINDOWS_REVIEW_PATH in source or 'legal_guarantee' in outer or 'legal_guarantee' in inner
+        if (any(path in source for path in REVIEW_TARGETS) or 'legal_guarantee' in outer or 'legal_guarantee' in inner
                 or type(outer.get('public_redistribution_clearance')) is not bool
                 or 'Start.ps1' not in files):
             raise ValueError('Missing scoped release review metadata')
