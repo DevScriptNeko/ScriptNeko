@@ -218,3 +218,58 @@ def test_restored_projection_never_imports_a_generated_source_or_loses_a_real_ta
                 'SELECT 1 FROM translator_translation_memory WHERE project_id=? AND source_text=?',
                 (project, 'Go right')
             ).fetchone() is None
+
+
+@pytest.mark.parametrize('original', ['', 'Start'], ids=['empty-source', 'explicit-blank-control'])
+def test_empty_target_warns_only_when_it_matches_a_former_source(original):
+    with fixture.application_fixture() as app:
+        runtime = app.extensions['scriptneko']
+        actor = Actor(user_id=1)
+        project = fixture.project_id()
+        source = runtime.paths.projects / 'Fixture' / 'directions.json'
+        output = source.parent / 'output' / source.name
+
+        def preview():
+            return runtime.document_imports.preview(actor, project, {'source_key': source.name})['plan']
+
+        def apply(plan, b='import'):
+            choices = {c['key']: b if c['key'] == 'b' else 'import' for c in plan['changes']}
+            runtime.transfers.apply(actor, project, plan['id'], choices)
+
+        def entry(key):
+            return next(e for e in runtime.editing.entries(project) if e['unit_id'] == key)
+
+        def write_source(text):
+            units = [{'id': 'a', 'text': 'Hello'}, {'id': 'b', 'text': text}]
+            source.write_text(json.dumps({'entries': units}), encoding='utf-8')
+            apply(preview())
+
+        write_source(original)
+        a = entry('a')
+        runtime.edits.update_entry(actor, project, a['document_id'], a['id'], {
+            'changes': {'target_text': 'Cześć'}, 'expected_revision': a['revision'], 'operation_id': uuid4().hex,
+        })
+        write_source('Look down')
+        assert entry('b')['target_text'] is None and not preview()['changes']
+        rows = json.loads(output.read_bytes())
+        assert rows['entries'][1]['text'] == original
+        rows['entries'][0]['text'] = 'Witaj'
+        if original:
+            rows['entries'][1]['text'] = ''  # A deliberate external blank without an empty former source.
+        output.write_text(json.dumps(rows), encoding='utf-8')
+
+        project = _transfer(runtime, project)
+        plan = preview()
+        changes = {c['key']: c for c in plan['changes']}
+        assert set(changes) == {'a', 'b'}
+        assert changes['b']['incoming']['target'] == ''
+        assert not changes['a'].get('possible_previous_source', False)
+        assert changes['b'].get('possible_previous_source', False) == (original == '')
+        apply(plan, b='keep')
+        assert entry('b')['target_text'] is None and entry('a')['target_text'] == 'Witaj'
+        for kind in ('edited', 'output'):
+            stream, _ = runtime.project_exports.build(actor, project, kind)
+            with stream, ZipFile(stream) as archive:
+                assert json.loads(archive.read(source.name))['entries'][1]['text'] == 'Look down'
+        apply(preview())
+        assert entry('b')['target_text'] == ''

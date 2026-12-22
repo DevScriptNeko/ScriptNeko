@@ -114,7 +114,7 @@ def _flag_previous_sources(connection, document_id, changes):
     pending = {}
     for change in changes:
         current, incoming = change["current"], change["incoming"]
-        if not current or current["target_text"] is not None or not incoming or not incoming["target"]:
+        if not current or current["target_text"] is not None or not incoming or incoming["target"] is None:
             continue
         if incoming["target"] == current["source_text"] != incoming["source"]:
             change["possible_previous_source"] = True
