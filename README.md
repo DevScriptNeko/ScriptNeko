@@ -24,8 +24,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.0/ScriptNeko-1.0.0-Offline-x64.zip"><strong>Download · Windows &amp; Linux x64</strong></a> ·
-  <a href="docs/licenses/OFFLINE_REVIEW_1.0.0.md#windows-runtime-terms">Windows terms</a> ·
+  <a href="https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.1/ScriptNeko-1.0.1-Offline-x64.zip"><strong>Download · Windows &amp; Linux x64</strong></a> ·
+  <a href="docs/licenses/OFFLINE_REVIEW_1.0.1.md#windows-runtime-terms">Windows terms</a> ·
   <a href="#features">Features</a> ·
   <a href="#gallery">Gallery</a> ·
   <a href="#find-your-game">Compatibility</a> ·
@@ -176,7 +176,7 @@ speakers and video. Some Partial entries cover artwork alone.
 
 ## <img src="illustrated/readme/i-console.png" width="34" alt="" />Get started
 
-**[Download ScriptNeko for Windows and Linux x64](https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.0/ScriptNeko-1.0.0-Offline-x64.zip)** · [Release notes](https://github.com/DevScriptNeko/ScriptNeko/releases/tag/v1.0.0) · [Build from source](#build-from-source)
+**[Download ScriptNeko for Windows and Linux x64](https://github.com/DevScriptNeko/ScriptNeko/releases/download/v1.0.1/ScriptNeko-1.0.1-Offline-x64.zip)** · [Release notes](https://github.com/DevScriptNeko/ScriptNeko/releases/tag/v1.0.1) · [Build from source](#build-from-source)
 
 One ZIP includes the app, both runtimes and the editable source. You can set up
 ScriptNeko and edit a local project without an internet connection. Allow about
@@ -195,7 +195,7 @@ If your browser stays closed, open the local address printed in the terminal.
 
 The setup page starts in English on a fresh browser profile. Choose another
 language on the first screen. Online services such as VNDB require internet access.
-The native overlay requires Windows. Review the [Windows component terms](docs/licenses/OFFLINE_REVIEW_1.0.0.md#windows-runtime-terms)
+The native overlay requires Windows. Review the [Windows component terms](docs/licenses/OFFLINE_REVIEW_1.0.1.md#windows-runtime-terms)
 before using or redistributing those components.
 
 - **Have a game installed?** [Translate your first scene](https://scriptneko.com/getting-started/first-translation.html) from Steam or a game folder.

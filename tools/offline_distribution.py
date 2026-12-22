@@ -12,8 +12,7 @@ import stat
 from pathlib import Path
 import re
 from distribution_layout import safe_name, validate_names
-from offline_dependency_review import (REVIEW_PATH, LEGACY_REVIEW_PATH, WINDOWS_REVIEW_PATH,
-                                       RC1_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH, REVIEW_TARGETS,
+from offline_dependency_review import (COMBINED_REVIEWS, WINDOWS_REVIEWS, REVIEW_TARGETS,
                                        verify_source as verify_dependency_source,
                                        verify_source_reader, bind_runtime, metadata as review_metadata)
 from source_archive import ARCHIVE_NAME, SourceArchive, require_additional_patcher_projections, require_patcher_projection
@@ -104,8 +103,7 @@ def manifest_paths(root, names):
 def combined_review_path(files, *, windows_only=False):
     # Use the newest record in this snapshot. Only pre-RC1 dual-runtime
     # packages can use the historical, less strict package comparison.
-    paths = ((WINDOWS_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH) if windows_only
-             else (REVIEW_PATH, RC1_REVIEW_PATH, LEGACY_REVIEW_PATH))
+    paths = WINDOWS_REVIEWS if windows_only else COMBINED_REVIEWS
     return next((path for path in paths if path in files), paths[0])
 
 

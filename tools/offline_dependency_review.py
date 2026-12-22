@@ -16,16 +16,19 @@ import stat
 
 from distribution_layout import safe_name, validate_names
 
-REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0.json'
+REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.1.json'
+V1_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0.json'
 RC1_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.0rc1.json'
 LEGACY_REVIEW_PATH = 'docs/licenses/OFFLINE_DEPENDENCY_REVIEW_2026-10-26.json'
-WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0.json'
+WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.1.json'
+V1_WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0.json'
 RC1_WINDOWS_REVIEW_PATH = 'docs/licenses/WINDOWS_DEPENDENCY_REVIEW_1.0.0rc1.json'
 STATUS = 'scoped-requirements-verified'
 TARGETS = frozenset({'windows-x86_64', 'linux-x86_64'})
-REVIEW_TARGETS = {REVIEW_PATH: TARGETS, RC1_REVIEW_PATH: TARGETS, LEGACY_REVIEW_PATH: TARGETS,
-                  RC1_WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'}),
-                  WINDOWS_REVIEW_PATH: frozenset({'windows-x86_64'})}
+COMBINED_REVIEWS = (REVIEW_PATH, V1_REVIEW_PATH, RC1_REVIEW_PATH, LEGACY_REVIEW_PATH)
+WINDOWS_REVIEWS = (WINDOWS_REVIEW_PATH, V1_WINDOWS_REVIEW_PATH, RC1_WINDOWS_REVIEW_PATH)
+REVIEW_TARGETS = {path: TARGETS for path in COMBINED_REVIEWS}
+REVIEW_TARGETS.update({path: frozenset({'windows-x86_64'}) for path in WINDOWS_REVIEWS})
 MAX_RECORD_BYTES = 1024 * 1024
 MAX_RUNTIME_BYTES = 32 * 1024 * 1024
 FIELDS = {'schema_version', 'status', 'review_id', 'legal_guarantee', 'open_gates',
