@@ -1358,7 +1358,12 @@
                         panel.showPopover();
                         listenWhileOpen(document,'pointerdown',event=>{if(event.target instanceof window.Node&&!popup.contains(event.target))close();},true);
                         listenWhileOpen(document,'keydown',event=>{if(event instanceof window.KeyboardEvent&&event.key==='Escape'){event.preventDefault();event.stopPropagation();close();summary.focus({preventScroll:true});}},true);
-                        listenWhileOpen(document,'scroll',event=>{if(!(event.target instanceof window.Node)||!panel.contains(event.target))close();},true);
+                        // A scroll that brought the trigger into view may be delivered after opening.
+                        const {scrollX,scrollY}=window;
+                        listenWhileOpen(document,'scroll',event=>{
+                            if(event.target===document&&window.scrollX===scrollX&&window.scrollY===scrollY)return;
+                            if(!(event.target instanceof window.Node)||!panel.contains(event.target))close();
+                        },true);
                         listenWhileOpen(window,'resize',close);
                         if(window.visualViewport){listenWhileOpen(window.visualViewport,'resize',close);listenWhileOpen(window.visualViewport,'scroll',close);}
                     }

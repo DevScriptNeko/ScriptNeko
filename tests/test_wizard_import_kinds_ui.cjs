@@ -147,9 +147,11 @@ test('Escape cannot close the wizard while the import scope is being persisted',
  expect(commands.filter(value=>/\/game-assets\/imports(?:\/|$)|\/projects\/imports$/.test(value))).toEqual([]);expect(errors).toEqual([]);
 });
 
-test('the files step including all three content checkboxes fits desktop and mobile light and dark',async({page},info)=>{
+for(const source of ['library','manual'])test('the files step including all three content checkboxes fits desktop and mobile light and dark: '+source,async({page},info)=>{
  const {errors}=await start(page,{language:'pl'});await page.locator('#np-name').fill('Przykładowy projekt');
  await enterWizardFiles(page);
+ await page.locator('#np-source-'+source).click();
+ await expect(page.locator(source==='manual'?'#np-manual-source':'#np-game-library')).toBeVisible();
  await expect(page.locator('#np-import-kinds input[type=checkbox]')).toHaveCount(3);
  await expect(page.locator('#np-import-video')).toBeVisible();
  await expect(page.locator('#np-import-video')).toBeDisabled();

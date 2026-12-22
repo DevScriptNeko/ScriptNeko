@@ -7193,7 +7193,10 @@ fieldset.sn-team-member-roles { margin: 0; padding: 0 0 0 22px; border: 0; borde
     .sn-project-wizard #np-step-10.active { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     #np-step-10 > :is(.sn-wizard-source-grid,.sn-wizard-intake-summary) { grid-column: 1 / -1; }
     .sn-game-library-inline .sn-game-library-list { max-height: clamp(120px, calc(100dvh - 556px), 250px); }
-    .sn-wizard-manual-panel .sn-wizard-source-heading p { display: none; }
+}
+@media (max-width: 900px), (max-height: 850px) {
+    /* The selected source and the drop area already show this title and hint. */
+    .sn-wizard-manual-panel .sn-wizard-source-heading { display: none; }
 }
 @media (max-width: 900px) {
     .sn-wizard-source-grid { grid-template-columns: minmax(0,1fr); }

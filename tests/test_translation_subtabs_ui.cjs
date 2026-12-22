@@ -14,10 +14,19 @@ test('Translation visibly distinguishes the selected inner tab in both themes an
             await translationSection(page,name);
             const selected=page.locator('#settings-translation [data-global-translation-tab="'+name+'"]');
             await selected.hover();
-            const tabs=await page.locator('#settings-translation [data-global-translation-tab]').evaluateAll(nodes=>nodes.map(node=>({
-                selected:node.getAttribute('aria-selected')==='true',background:getComputedStyle(node).backgroundColor,color:getComputedStyle(node).color,
-            })));
+            // Both the old and new selection transition their background on hover.
+            // At the midpoint WebKit can paint the two tabs the same colour.
+            const tabs=await page.locator('#settings-translation [data-global-translation-tab]').evaluateAll(async nodes=>{
+                const transitions=nodes.flatMap(node=>node.getAnimations())
+                    .filter(animation=>animation.transitionProperty==='background-color');
+                await Promise.allSettled(transitions.map(animation=>animation.finished));
+                return nodes.map(node=>({
+                    name:node.dataset.globalTranslationTab,selected:node.getAttribute('aria-selected')==='true',
+                    background:getComputedStyle(node).backgroundColor,color:getComputedStyle(node).color,
+                }));
+            });
             const active=tabs.find(node=>node.selected);expect(tabs.filter(node=>node.selected)).toHaveLength(1);
+            expect(active.name).toBe(name);
             expect(active.color).toBe('rgb(255, 255, 255)');
             for(const other of tabs.filter(node=>!node.selected))expect(active.background).not.toBe(other.background);
         }

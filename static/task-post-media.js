@@ -260,7 +260,12 @@
                         listenWhileOpen(document,'keydown',event=>{if(event instanceof window.KeyboardEvent&&event.key==='Escape'){event.preventDefault();event.stopPropagation();anchor.focus({preventScroll:true});close();}},true);
                         // A paged names list owns its own scrolling; the post scroller moves
                         // the trigger and deliberately dismisses either top-layer panel.
-                        listenWhileOpen(document,'scroll',event=>{if(!(event.target instanceof window.Node)||!panel.contains(event.target))close();},true);
+                        // A scroll that brought the trigger into view may be delivered after opening.
+                        const {scrollX,scrollY}=window;
+                        listenWhileOpen(document,'scroll',event=>{
+                            if(event.target===document&&window.scrollX===scrollX&&window.scrollY===scrollY)return;
+                            if(!(event.target instanceof window.Node)||!panel.contains(event.target))close();
+                        },true);
                         listenWhileOpen(window,'resize',close);
                         if(window.visualViewport){listenWhileOpen(window.visualViewport,'resize',close);listenWhileOpen(window.visualViewport,'scroll',close);}
                     }

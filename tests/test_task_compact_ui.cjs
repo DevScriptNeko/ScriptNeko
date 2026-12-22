@@ -139,6 +139,21 @@ async function scrollWholePage(page){
     await page.evaluate(before=>scrollBy(0,before>0?-40:40),before);
     await expect.poll(()=>page.evaluate(()=>scrollY)).not.toBe(before);
 }
+async function checkPendingScroll(page,trigger,panel){
+    // Scrolling into view changes the page position immediately, but the
+    // browser can deliver the scroll event after the click opens the panel.
+    await trigger.evaluate(async node=>{
+        const before=scrollY;
+        const delivered=new Promise(resolve=>document.addEventListener('scroll',resolve,{once:true}));
+        scrollBy({top:before>0?-12:12,behavior:'instant'});
+        if(scrollY===before)throw new Error('Expected the task page to scroll');
+        node.click();
+        await delivered;
+    });
+    await expect(panel).toBeVisible();
+    await scrollWholePage(page);
+    await expect(panel).toBeHidden();
+}
 async function centeredIcon(button){
     await button.scrollIntoViewIfNeeded();
     const {bounds,icon,content}=await button.evaluate(node=>{
@@ -264,6 +279,7 @@ test('reference task layout has a primary post and discussion beside separate su
         await olderChange.locator('summary').click();await expect(change.locator('.v3-task-history-change-panel')).toBeHidden();
         await expect(olderChange.locator('.v3-task-history-change-panel')).toBeVisible();
         await page.keyboard.press('Escape');await expect(olderChange.locator('.v3-task-history-change-panel')).toBeHidden();
+        await checkPendingScroll(page,olderChange.locator('summary'),olderChange.locator('.v3-task-history-change-panel'));
         await page.locator('#tasks-activity-dates>summary').click();
         await contained(page.locator('.v3-task-history-date-panel'),{width:1280,height:720},'date filter menu');
         await page.locator('#tasks-activity-from').focus();await page.setViewportSize({width:1366,height:768});
@@ -343,6 +359,7 @@ test('long posts and replies retain natural height and share one page scroll on 
         await names.dispatchEvent('scroll');await expect(names).toBeVisible();
         await scrollWholePage(page);
         await expect(names).toBeHidden();
+        await checkPendingScroll(page,toggle,names);
         await toggle.click();await expect(names).toBeVisible();await page.keyboard.press('Escape');
         await expect(names).toBeHidden();
         await toggle.click();await expect(names).toBeVisible();await page.locator('#tasks-detail-title').click();
