@@ -14,15 +14,13 @@ from scriptneko.game_patches import (
     nightshade_shrink_runtime, norco_midblock_runtime, oxenfree_map_stock_resource,
     oxenfree_reflection_resource, package_build, short_resize_runtime_resource,
 )
-from scriptneko.game_patches.companion_source import COMPANION_ASSETS, source_matches
+from scriptneko.game_patches.companion_source import COMPANION_ASSETS, SOURCE_PINS, source_matches
 from scriptneko.game_patches.errors import PatchError
 from scriptneko.game_patches.source_delivery import SOURCE_NAME, evidence
 from tools.source_snapshot import OPTIONAL_PATCHERS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIME_GUI = 'src/scriptneko/game_patches/runtime_gui.py'
-PATHS = 'src/scriptneko/game_library/paths.py'
 ASSETS = 'docs/licenses/assets.json'
 PINNED = (
     bustafellows_runtime_resource, chrono_runtime_resource, clockwork_runtime_resource,
@@ -34,6 +32,34 @@ OTHER = (large_texture_shrink_runtime, oxenfree_map_stock_resource, oxenfree_ref
 
 def receipt(directory):
     return json.loads((directory / 'runtime.json').read_bytes())
+
+
+class CompanionDependencyTests(unittest.TestCase):
+    def test_application_matches_all_reviewed_dependency_pairs_without_optional_installers(self):
+        # A standard checkout can catch changed host bytes before a developer
+        # adds any of the independently distributed installers.
+        import sys
+
+        with patch.object(sys, 'path', [str(ROOT / 'tools'), *sys.path]):
+            import patcher_companion_release_check as gate
+
+            def read(name, limit):
+                raw = (ROOT / name).read_bytes()
+                self.assertLessEqual(len(raw), limit)
+                return raw
+
+            hosts = {name: evidence((ROOT / name).read_bytes()) for name in SOURCE_PINS}
+            for fingerprint in COMPANION_ASSETS:
+                pairs = gate._reviewed_dependencies({gate.COMPANION_PINS: None}, read, fingerprint)
+                self.assertEqual(pairs.keys(), hosts.keys())
+                for name, ((size, digest), host) in pairs.items():
+                    with self.subTest(fingerprint=fingerprint, name=name):
+                        actual = hosts[name]
+                        self.assertEqual(host, (actual['size'], actual['sha256']), name)
+                        embedded = {'size': size, 'sha256': digest}
+                        self.assertTrue(source_matches(name, embedded, actual, fingerprint))
+                        self.assertFalse(source_matches(name, embedded, dict(actual, size=0), fingerprint))
+                        self.assertFalse(source_matches(name, embedded, actual, '0' * 64))
 
 
 # Standard source packages omit the optional bindings and installers together.
@@ -99,7 +125,7 @@ class CompanionSourceTests(unittest.TestCase):
         self.assertEqual(receipt(first)['runtime_version'], receipt(second)['runtime_version'])
         fingerprint = receipt(first)['source_fingerprint']
         with ZipFile(first / SOURCE_NAME) as archive, ZipFile(second / SOURCE_NAME) as other:
-            for name in (RUNTIME_GUI, PATHS, ASSETS):
+            for name in SOURCE_PINS:
                 frozen = evidence(archive.read(name))
                 host = evidence((ROOT / name).read_bytes())
                 self.assertTrue(source_matches(name, frozen, host, fingerprint))
@@ -115,13 +141,17 @@ class CompanionSourceTests(unittest.TestCase):
 
     def test_all_eight_reject_host_drift_including_an_ordinary_dependency(self):
         read = Path.read_bytes
-        for name in (RUNTIME_GUI, PATHS, ASSETS, 'LICENSE'):
+        for name in (*SOURCE_PINS, 'LICENSE'):
             def changed(path):
                 data = read(path)
                 return data[:-1] + bytes([data[-1] ^ 1]) if path == ROOT / name else data
 
             with patch.object(Path, 'read_bytes', changed):
                 for module in PINNED:
+                    # The LMRR-specific native implementation is checked
+                    # against its own binding, independent of the host copy.
+                    if module is game_patch_lmrr_resource and name in module.REPLACED:
+                        continue
                     with self.subTest(module=module.__name__, name=name):
                         with self.assertRaisesRegex(PatchError, '^runtime_unavailable$'):
                             module.resource(ROOT)

@@ -3,17 +3,35 @@
 
 The reviewed installers predate the application's extra directory
 lease helper (unused by their source) and the last one or four loading GIF
-records in the application's asset inventory. They also retain the earlier patch progress and folder UI.
-The desktop application ships its updated UI in the primary installer.
-None of their existing path
-operations or asset records changed. Keep both sides pinned, including the
-precise older inventory shipped with each build. These pins do not replace
+records in the application's asset inventory. The optional builds retain
+the previous progress UI, strings and code-only PatchError. The primary
+installer also carries repair details and the matching restore messages.
+The older bundles also embed the previous journal implementation and build
+script. LMRR has its own native module verified by its binding instead.
+Keep both sides pinned, including each build's precise inventory.
+These comparisons concern source identity only. They do not replace
 any receipt, archive, manifest, executable or notice checks.
 """
 
 # Literal data so offline verification need not import code from a release.
 # Each value is (size in bytes, SHA-256).
 SOURCE_PINS = {
+    'src/scriptneko/game_application/native.py': {
+        'host': (50650, 'caf56f85b32217895ad10b57803b790a941bd1f43bb669c9d017eac450acee0d'),
+        'frozen': (45361, '20dd2536fd1c47b31de5b7adfbec8dc75ef56b76509868f4769dfca50e7fb2b7'),
+    },
+    'tools/build_game_patcher.py': {
+        'host': (21066, 'fdbeeeee13c76f3d43684c2bcee91ab72968ab39cff872e137936a7614d26415'),
+        'frozen': (18086, '32d50bbeb4c281520b24000fdb2000dcf1d5baf978283ed7af5825ac67141d39'),
+    },
+    'src/scriptneko/game_patches/errors.py': {
+        'host': (254, '7b2e594481425d9956a03b788f2b360664c1a6b64ea08961a126b44fe9010c54'),
+        'frozen': (189, 'bebf546c7e9e2e49868c269cb5798e7ff5c302264e67757ee4782e01d93b48c2'),
+    },
+    'src/scriptneko/game_patches/runtime_strings.py': {
+        'host': (11864, '687f18495bbbb7a65783b9a0c7554fe5b5522d32aee43f4f5e800648b139cec1'),
+        'frozen': (10739, '4fdd8b9723503b367f9547f2855584d4dae4af8f9eb3cac0fc0314a7c7164cd4'),
+    },
     'src/scriptneko/game_patches/runtime_gui.py': {
         'host': (27287, 'f7c7e7b99feda0f0c21c7572b616df65a5028f615ff054afb92fbbf9e6ae1160'),
         'frozen': (24950, 'f00cefa2528f4d1d841fb670053eee7d5650e556b2fecc9963de4d3ccca00a5a'),

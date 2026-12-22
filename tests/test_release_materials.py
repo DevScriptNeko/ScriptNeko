@@ -238,11 +238,16 @@ class LiteralDeclarationTests(unittest.TestCase):
         fingerprint = 'c1e2ee8fe34930955fe13c8d675f22154c6c04d2d3ed99995939866519ac0674'
         pairs = companion._reviewed_dependencies(hashes, read, fingerprint)
         gui = 'src/scriptneko/game_patches/runtime_gui.py'
-        self.assertEqual(set(pairs), {'src/scriptneko/game_library/paths.py', 'docs/licenses/assets.json', gui})
-        frozen_gui, host_gui = pairs[gui]
-        current = (ROOT / gui).read_bytes()
-        self.assertEqual(host_gui, (len(current), gate.digest(current)))
-        self.assertNotEqual(frozen_gui, host_gui)
+        self.assertEqual(set(pairs), {
+            'src/scriptneko/game_library/paths.py', 'docs/licenses/assets.json', gui,
+            'src/scriptneko/game_application/native.py', 'tools/build_game_patcher.py',
+            'src/scriptneko/game_patches/errors.py', 'src/scriptneko/game_patches/runtime_strings.py',
+        })
+        for path, (frozen, host) in pairs.items():
+            with self.subTest(path=path):
+                current = (ROOT / path).read_bytes()
+                self.assertEqual(host, (len(current), gate.digest(current)))
+                self.assertNotEqual(frozen, host)
         self.assertEqual(companion._reviewed_dependencies(hashes, read, '0' * 64), {})
         self.assertEqual(companion._reviewed_dependencies({}, read, fingerprint), {})
         with self.assertRaisesRegex(ValueError, 'Unreviewed'):
