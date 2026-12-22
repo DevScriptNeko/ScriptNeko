@@ -242,7 +242,26 @@ test('translator owns project start and pause receipts across lost ACK, reload a
         await page.route('**/api/v1/jobs?**',stopping);await page.locator('#v3-translator-refresh').click();
         await expect(page.locator('#v3-translator-primary')).toHaveText('Pausing…');await expect(page.locator('#v3-translator-primary')).toBeDisabled();
         await page.unroute('**/api/v1/jobs?**',stopping);await page.locator('#v3-translator-refresh').click();
-        await expect(page.locator('#v3-translator-primary')).toHaveText('Resume translation');await clickProjectControl(page);
+        const resume=page.locator('#v3-translator-primary');
+        await expect(resume).toHaveText('Resume translation');await expect(resume).toBeEnabled();
+        await settledTranslationReads(page);
+        // Reconcile the same snapshot between press and release. A replaced
+        // SVG can swallow a real click even though the label did not change.
+        const glyph=resume.locator('svg');
+        await glyph.scrollIntoViewIfNeeded();
+        const position=await glyph.boundingBox();expect(position).not.toBeNull();
+        await page.mouse.move(position.x+position.width/2,position.y+position.height/2);
+        await page.mouse.down();
+        try {
+            const refreshed=page.waitForResponse(r=>r.request().method()==='GET'&&new URL(r.url()).pathname==='/api/v1/projects/'+selected.id+'/translation-batches');
+            await page.locator('#v3-translator-refresh').evaluate(button=>button.click());
+            expect((await refreshed).status()).toBe(200);
+            await settledTranslationReads(page);
+        } finally {await page.mouse.up();}
+        await expect(page.locator('#v3-translator-start-dialog')).toBeVisible();
+        const resumed=page.waitForResponse(r=>r.request().method()==='PATCH'&&r.url()===origin+'/api/v1/projects/'+selected.id+'/status');
+        await page.locator('#v3-translator-start-confirm').click();
+        expect((await resumed).status()).toBe(200);
         await expect.poll(async()=>(await job(page,selected.id)).state).toBe('queued');expect((await job(page,other.id)).state).toBe('queued');
         expect((await metadata(page,selected.id)).status).toBe('active');
         await expect(page.locator('#v3-translator-files')).toContainText('AI: 0 / 1 units');

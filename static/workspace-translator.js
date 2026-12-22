@@ -243,8 +243,14 @@
             primary.hidden=!isAdmin;
             pause.hidden=!isAdmin||!ownedStart;
             projectControls?.toggleAttribute('hidden',!isAdmin);
-            primary.dataset.translationAction=ownedPause?'pause':ownedStart?'start':active?'pause':'start';
-            primary.replaceChildren(icon(primary.dataset.translationAction),document.createTextNode(text(ownedPause?'confirmPause':ownedStart?'continue':stopping?'pausing':active?'pause':paused?'resume':'start')));
+            const action=ownedPause?'pause':ownedStart?'start':active?'pause':'start';
+            const label=text(ownedPause?'confirmPause':ownedStart?'continue':stopping?'pausing':active?'pause':paused?'resume':'start');
+            // Replacing an unchanged icon between pointerdown and pointerup
+            // can cancel the click when a background read finishes in WebKit.
+            if(primary.dataset.translationAction!==action||primary.textContent!==label) {
+                primary.dataset.translationAction=action;
+                primary.replaceChildren(icon(action),document.createTextNode(label));
+            }
             primary.disabled=busy||storageProblem||elsewhere||filePending.length>0||!replay&&(!ready||stopping||snapshot?.project?.status==='draft');
             pause.disabled=commands.has('pause')||!!pauses?.busy()||!ready||storageProblem||elsewhere||stopping;
             pendingBox.replaceChildren();pendingBox.hidden=!storageProblem&&!held.start&&!held.pause&&!filePending.length;
