@@ -134,6 +134,11 @@ test('recent projects follow real visits and stay separate between accounts',asy
     await page.locator('[data-project-filter="all"]').click();
     await expect(page.locator('#v3-project-sort')).toHaveValue('name');
     const card=page.locator('.project-section[data-folder="Fixture"]'),id=await card.getAttribute('data-project-id');
+    // The visit is recorded before the editor finishes subscribing and refreshing.
+    // Wait for this project's startup work before tearing down the document in WebKit.
+    await require('./editor_ui_transport.cjs').installTransport(page);
+    const prepared=page.waitForResponse(response=>response.request().method()==='POST' &&
+        response.url()===origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
     await card.locator('.v3-project-open').click();
     // History belongs to the new editor. Give its startup a separate budget
     // before checking that the visit is actually recorded.
@@ -149,6 +154,14 @@ test('recent projects follow real visits and stay separate between accounts',asy
         }),id),null,2)});
         throw error;
     });
+    await page.waitForFunction(id=>{
+        const probe=window.scriptNekoTransportProbe;
+        return probe?.socket()?.connected && probe.join()?.success && probe.join().project_id===id;
+    },id,{timeout:15000});
+    const response=await prepared;
+    // The native helper is unavailable on Linux.
+    expect([200,503]).toContain(response.status());
+    expect(await response.finished()).toBeNull();
     await page.goto(origin+'/');await dashboardReady(page);
     await page.locator('[data-project-filter="recent"]').click();
     await expect(page.locator('.project-section:visible')).toHaveCount(1);
