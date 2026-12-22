@@ -112,6 +112,19 @@ test('actual matched polling releases an errored connection before pagehide with
     assert.equal(proof.xhrOpens, 0);
 });
 
+for (const scenario of ['body-error', 'late-body-error']) {
+    test('polling handles a rejected response body without a leaked promise: ' + scenario, () => {
+        const {spawnSync} = require('node:child_process'), path = require('node:path');
+        const result = spawnSync(process.execPath, ['--unhandled-rejections=strict', '--experimental-vm-modules',
+            path.join(__dirname, 'editor_fetch_transport_vm.cjs'), scenario], {encoding: 'utf8', timeout: 15000});
+        assert.equal(result.status, 0, result.stderr || result.stdout);
+        const proof = JSON.parse(result.stdout);
+        assert.equal(proof.engineState, 'closed');
+        assert.equal(proof.timers, 0);
+        assert.equal(proof.independentKeepaliveRequests, 1);
+    });
+}
+
 test('polling release sends only an authenticated same-origin keepalive CLOSE for the captured SID', async () => {
     const {releasePollingTransport} = require('../static/editor-realtime.js');
     const calls = [], client = pollingSocket(); let reject;

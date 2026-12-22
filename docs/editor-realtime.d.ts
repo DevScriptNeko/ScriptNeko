@@ -24,13 +24,21 @@ export interface PollingReleasePorts {
     origin: string;
     fetch(url: string, options: RequestInit): Promise<unknown>;
 }
-export type PollingTransportConstructor = new (options: unknown) => object;
+export interface PollingTransport {
+    readonly opts: {extraHeaders?: HeadersInit; withCredentials?: boolean};
+    readonly readyState: string;
+    uri(): string;
+    onData(body: string): void;
+    onError(message: string, reason: unknown): void;
+}
+export type PollingTransportConstructor = new (options: unknown) => PollingTransport;
 export interface PollingModule {
     io(options?: Record<string, unknown>): Socket;
     Fetch: PollingTransportConstructor;
 }
 export type PollingEngine = NonNullable<NonNullable<Socket['io']>['engine']>;
 export interface PollingLoaderPorts extends PollingReleasePorts {
+    fetch(url: string, options: RequestInit): Promise<Response>;
     scriptUrl: string;
     importModule(url: string): Promise<unknown>;
     installIo(factory: PollingModule['io']): void;

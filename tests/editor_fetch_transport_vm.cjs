@@ -6,7 +6,8 @@ const {releasePollingTransport, loadPollingTransport} = require('../static/edito
 async function flush() { for (let i = 0; i < 12; ++i) await Promise.resolve(); }
 async function main() {
     const requests = [], owned = [], listeners = new Map(), timers = new Map(); let sequence = 0, xhrOpens = 0, ownedReject;
-    const earlyError = process.argv[2] === 'early-error';
+    const scenario = process.argv[2];
+    const earlyError = scenario === 'early-error' || scenario === 'body-error';
     const sendOwned = (...args) => { owned.push(args); return new Promise((resolve, reject) => { ownedReject = reject; }); };
     const sandbox = {Headers, onpagehide: null, document: {}, navigator: {},
         location: {protocol: 'http:', hostname: 'localhost', port: '20300', host: 'localhost:20300'},
@@ -14,7 +15,9 @@ async function main() {
             open() { ++xhrOpens; throw new Error('Unexpected XHR transport'); } },
         fetch(url, options) { let resolve, reject;
             const promise = new Promise((success, failure) => { resolve = success; reject = failure; });
-            requests.push({url, options, reject, complete(body) {
+            requests.push({url, options, reject, headersOnly(text) {
+                resolve({ok: true, status: 200, text, headers: {}});
+            }, complete(body) {
                 resolve({ok: true, status: 200, text: () => Promise.resolve(body), headers: {}});
             }}); return promise; },
         setTimeout(callback, delay) { const id = ++sequence; timers.set(id, {callback, delay}); return id; },
@@ -33,7 +36,8 @@ async function main() {
     let io;
     const Fetch = await loadPollingTransport({origin: 'http://localhost:20300',
         scriptUrl: 'http://localhost:20300/static/dialogue-editor.js', importModule: async () => module.namespace,
-        installIo: factory => { io = factory; }, fetch: sendOwned});
+        installIo: factory => { io = factory; },
+        fetch: (url, options) => options.method === 'GET' ? sandbox.fetch(url, options) : sendOwned(url, options)});
     const client = io('http://localhost:20300', {autoConnect: false,
         transports: [Fetch], withCredentials: true, upgrade: false, reconnection: false, forceNew: true});
     client.connect(); await flush();
@@ -47,7 +51,21 @@ async function main() {
     const engine = client.io.engine; client.emit('presence.v1.select', {project_id: 'a'.repeat(32)}); await flush();
     const pending = requests.filter(row => row.options.method === 'POST').at(-1);
     assert.match(pending.options.body, /^42/); assert.equal(engine.transport.writable, false);
-    if (earlyError) {
+    let abortBody;
+    if (scenario === 'body-error' || scenario === 'late-body-error') {
+        // The headers are available, but page navigation can still interrupt
+        // the stream. Exercise the real transport on either side of close.
+        const poll = requests.filter(row => row.options.method === 'GET').at(-1);
+        poll.headersOnly(() => new Promise((resolve, reject) => {
+            abortBody = () => reject(new DOMException('The operation was aborted.', 'AbortError'));
+        }));
+        await flush();
+        assert.equal(typeof abortBody, 'function');
+        if (earlyError) {
+            abortBody(); await flush();
+            assert.equal(engine.readyState, 'closed');
+        }
+    } else if (earlyError) {
         requests.filter(row => row.options.method === 'GET').at(-1).reject(new TypeError('Synthetic navigation read failure'));
         await flush();
     }
@@ -55,6 +73,11 @@ async function main() {
     const releaseResult = releasePollingTransport(client, {origin: 'http://localhost:20300', fetch: sendOwned});
     assert.equal(releaseResult, !earlyError);
     client.disconnect(); await flush();
+    if (scenario === 'late-body-error') {
+        const count = requests.length;
+        abortBody(); await flush();
+        assert.equal(requests.length, count);
+    }
     assert.equal(engine.readyState, 'closed'); assert.equal(engine.writeBuffer.length, 0); assert.equal(timers.size, 0);
     assert.equal(owned.length, 1); assert.equal(owned[0][1].body, '1'); assert.equal(owned[0][1].keepalive, true);
     assert.equal(owned[0][1].credentials, 'same-origin'); assert.equal(owned[0][1].mode, 'same-origin');

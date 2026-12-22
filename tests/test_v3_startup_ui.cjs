@@ -1,7 +1,6 @@
 'use strict';
 const {projectTab,projectSettingsSection}=require('./editor_ui_public.cjs');
 const {test,expect}=require('./editor_ui_public.cjs');
-const {editorPageErrors}=require('./editor_page_errors.cjs');
 const {chooseFile}=require('./editor_ui_files.cjs');
 const {createDialogueProject,removeDialogueProject,request}=require('./editor_ui_dialogue_project.cjs');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN||'http://127.0.0.1:20237';
@@ -38,15 +37,9 @@ async function prepareProject(editorPage,errors) {
         return project;
     } finally {page.off('request',track);}
 }
-async function install(page,{mobile=false,checkPollingNavigation=false,openEditor=true}={}) {
+async function observeEditor(page,errors,mobile) {
     await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:1000});
-    const navigationErrors=checkPollingNavigation?editorPageErrors(page,origin):null;
-    const errors=[];
-    page.on('pageerror',error=>{
-        // Only polling may be classified by the navigation helper. Keep every
-        // other error, including interrupted catalogue and entry reads.
-        if(!navigationErrors||!error.message.includes('/socket.io/?EIO=4&transport=polling&'))errors.push(error.message);
-    });
+    page.on('pageerror',error=>errors.push(error.message));
     await page.addInitScript(()=>{
         window.v3StartupObservation={ready:0,tabs:[],backgroundFiles:0,foregroundFiles:0};
         document.addEventListener('editor:ready',()=>window.v3StartupObservation.ready++);
@@ -56,21 +49,36 @@ async function install(page,{mobile=false,checkPollingNavigation=false,openEdito
     // Keep interception on the editor page while one-shot routes expire.
     // Firefox can otherwise release the held PATCH when the sync route finishes.
     await page.route('**/*',sameOrigin);
+}
+async function install(page,{mobile=false}={}) {
+    const errors=[];
+    await observeEditor(page,errors,mobile);
     await page.context().route(/\/(local-devices|local-overlay-windows|tunnel)(\/|$)/,route=>route.abort());
-    const {id,editor}=await prepareProject(page,errors);
+    const {id,editor,documentId}=await prepareProject(page,errors);
     await page.bringToFront();
-    if(!openEditor)return {errors,id,editor,navigationErrors};
-    // The fixture blocks local device access. Finish that startup POST before navigating away.
+    return {errors,id,editor,documentId,home:fixturePages.get(page)};
+}
+
+// Keep the default-start assertions in their own test. Opening a throwaway
+// editor before each deep link also starts polling, localization and catalogue
+// reads in a document unrelated to the startup under test.
+test('ordinary editor startup settles one background selection and opens the first dialogue',async({page})=>{
+    const {errors,id,editor}=await install(page);
     const prepared=page.waitForEvent('requestfailed',r=>r.method()==='POST'&&r.url()===origin+'/api/v1/projects/'+id+'/local-devices/native-prepare');
     await page.goto(editor);await ready(page);await prepared;
     expect(await projectId(page)).toBe(id);
-    // Each scenario starts from a settled fixture. Its next navigation owns
-    // the held request; an older document's background refresh must not join it.
     await expect.poll(()=>page.evaluate(()=>window.v3StartupObservation.backgroundFiles)).toBe(1);
     await chooseFile(page,'dialogue.json');
     await page.evaluate(()=>scriptNekoTestDOM.selectIndex(0));
     await expect(page.locator('#meta-key')).toHaveText('54.660');
-    return {errors,id,editor,navigationErrors};
+    expect(errors).toEqual([]);
+});
+async function linkTarget(home,id,documentId) {
+    const {dialogues}=await request(home,'/projects/'+id+'/documents/'+documentId+'/entries');
+    expect(dialogues.map(row=>row.unit_id)).toEqual(['54.660','54.661']);
+    const entry=dialogues[1];
+    expect(entry).toMatchObject({document_id:documentId,file_key:'dialogue.json'});
+    return entry;
 }
 async function ready(page) {
     await expect(page.locator('html')).toHaveAttribute('data-editor-ready','true');
@@ -92,7 +100,8 @@ const location=page=>page.evaluate(()=>({query:Object.fromEntries(new URL(locati
 // Hold the real registry response; the production catalog and readiness promise remain intact.
 async function holdStartupLanguage(page) {
     await page.context().addCookies([{name:'scriptneko_ui_language',value:'en',url:origin}]);
-    await page.evaluate(()=>localStorage.setItem('gtr_lang','pl'));
+    // Both pages share storage. The new editor may still be about:blank.
+    await fixturePages.get(page).evaluate(()=>localStorage.setItem('gtr_lang','pl'));
     let release,reached=0,finished=0;
     const held=new Promise(resolve=>release=resolve),pending=[],pattern='**/api/v1/localization?language=pl';
     const handler=route=>{
@@ -120,9 +129,11 @@ async function renderedTurn(page) {
 }
 
 test('an actual empty project initializes and saves Settings, opens a task deep link and preserves Back navigation',async({page})=>{
-    const {errors}=await install(page,{mobile:true}),folder='V3EmptyStartup-'+Date.now();let id,language;
+    // Create the empty project on the fixture owner. The first page opened
+    // in the test tab must be the one whose startup we are measuring.
+    const {errors,home}=await install(page,{mobile:true}),folder='V3EmptyStartup-'+Date.now();let id,language;
     try {
-        const created=await request(page,'/projects','POST',{folder,name:'V3 empty startup',templates:['fixture'],engine:'workbench'});
+        const created=await request(home,'/projects','POST',{folder,name:'V3 empty startup',templates:['fixture'],engine:'workbench'});
         expect(created.id).toMatch(/^[a-f0-9]{32}$/);id=created.id;
         language=await holdStartupLanguage(page);
         await page.goto(origin+'/editor/'+folder+'/?startup=empty#tab=settings');await language.wait();
@@ -140,25 +151,29 @@ test('an actual empty project initializes and saves Settings, opens a task deep 
         const saved=page.waitForResponse(response=>response.request().method()==='PATCH'&&response.url().endsWith('/projects/'+id+'/configuration'));
         await page.locator('#v3-config-save').click();expect((await saved).status()).toBe(200);
         expect((await request(page,'/projects/'+id+'/configuration')).prompt).toBe('Empty project is configurable <literal>');
-        const taskId=await createTask(page,id,'V3 empty project deep link');
-        await page.goto(origin+'/editor/'+folder+'/?task='+taskId+'&startup=empty-task#tab=tasks&task='+taskId);await ready(page);
-        await expect(page.locator('#tasks-detail-title')).toHaveText('V3 empty project deep link');
-        await expect(page.locator('body')).toHaveAttribute('data-v3-tab','tasks');
-        expect((await location(page)).query.startup).toBe('empty-task');
-        await tab(page,'settings');await expect(page.locator('#v3-config-prompt')).toHaveValue('Empty project is configurable <literal>');
-        await page.goBack();await expect(page.locator('body')).toHaveAttribute('data-v3-tab','tasks');
-        await expect(page.locator('#tasks-detail-title')).toHaveText('V3 empty project deep link');await ready(page);
+        const taskId=await createTask(home,id,'V3 empty project deep link');
+        // A shared task URL must work in a fresh tab without state inherited
+        // from Settings. Keep both tabs observed through the Back transition.
+        const taskPage=await page.context().newPage();
+        await observeEditor(taskPage,errors,true);
+        await taskPage.goto(origin+'/editor/'+folder+'/?task='+taskId+'&startup=empty-task#tab=tasks&task='+taskId);await ready(taskPage);
+        await expect(taskPage.locator('#tasks-detail-title')).toHaveText('V3 empty project deep link');
+        await expect(taskPage.locator('body')).toHaveAttribute('data-v3-tab','tasks');
+        expect((await location(taskPage)).query.startup).toBe('empty-task');
+        await tab(taskPage,'settings');await expect(taskPage.locator('#v3-config-prompt')).toHaveValue('Empty project is configurable <literal>');
+        await taskPage.goBack();await expect(taskPage.locator('body')).toHaveAttribute('data-v3-tab','tasks');
+        await expect(taskPage.locator('#tasks-detail-title')).toHaveText('V3 empty project deep link');await ready(taskPage);
         expect(errors).toEqual([]);
+        await taskPage.close();
     } finally {
         if(language)await language.dispose();
-        if(id)expect(await request(page,'/projects/'+id,'DELETE',{delete_folder:true},'empty')).toBeNull();
+        if(id)expect(await request(home,'/projects/'+id,'DELETE',{delete_folder:true},'empty')).toBeNull();
     }
 });
 
 test('a delayed file deep link consumes only its parameters and retains the latest tab, hash and unrelated query',async({page})=>{
-    const {errors,id,editor,navigationErrors}=await install(page,{checkPollingNavigation:true});
-    const entries=await page.evaluate(()=>scriptNekoTestHTTP.entries());
-    const entry=entries.find(row=>row.unit_id==='54.661');expect(entry).toBeTruthy();
+    const {errors,id,documentId,editor,home}=await install(page);
+    const entry=await linkTarget(home,id,documentId);
     let release,heldCount=0;const held=new Promise(resolve=>release=resolve),pattern='**/api/v1/projects/'+id+'/files';
     const handler=async route=>{const response=await route.fetch();expect(response.status()).toBe(200);heldCount++;await held;await route.fulfill({response});};
     let releaseOld,releaseRestored,entryReads=0,entryReplies=0;
@@ -191,7 +206,7 @@ test('a delayed file deep link consumes only its parameters and retains the late
         await expect(page.locator('body')).toHaveAttribute('data-v3-tab','editor');await expect(page.locator('#meta-key')).toHaveText('54.661');
         await page.goBack();await expect(page.locator('body')).toHaveAttribute('data-v3-tab','settings');
         expect((await location(page)).query).toEqual({keep:'latest',added:'literal & value',project_id:id});await ready(page);expect(errors).toEqual([]);
-        expect(navigationErrors).toEqual([]);
+        expect(await projectId(page)).toBe(id);
     } finally {release();releaseOld();releaseRestored();await Promise.allSettled(entryPending);
         await page.unroute(pattern,handler);await page.unroute(entryPattern,entryHandler);}
 });
@@ -199,19 +214,14 @@ test('a delayed file deep link consumes only its parameters and retains the late
 test('catalogue failure publishes readiness once and a late successful retry cannot reopen an old task or replace a newer tab',async({page})=>{
     // Seed on the fixture owner. Opening an editor to create the task would
     // interrupt its live task refresh when navigating to the deep link.
-    const {errors,id,editor,navigationErrors}=await install(page,{openEditor:false,checkPollingNavigation:true});
-    const taskId=await createTask(fixturePages.get(page),id,'V3 delayed startup task');
-    let releaseFailure,releaseSuccess,releaseCancelled,requests=0,successes=0,cancelledReads=0,heldResponses=0,cancelledReplies=0,mode='failure';
-    const failure=new Promise(resolve=>releaseFailure=resolve),success=new Promise(resolve=>releaseSuccess=resolve),cancelled=new Promise(resolve=>releaseCancelled=resolve);
+    const {errors,id,editor,home}=await install(page);
+    const taskId=await createTask(home,id,'V3 delayed startup task');
+    let releaseFailure,releaseSuccess,requests=0,successes=0,mode='failure';
+    const failure=new Promise(resolve=>releaseFailure=resolve),success=new Promise(resolve=>releaseSuccess=resolve);
     const pattern='**/api/v1/projects/'+id+'/files';
     const handler=async route=>{
         if(mode==='failure'){requests++;await failure;return route.fulfill({status:503,json:{success:false,code:'unavailable',error:'V3 synthetic catalogue unavailable'}});}
-        // Count requests at interception, even while the server is still
-        // preparing another response for the departing document.
-        const departing=mode==='cancelled';
-        if(departing)cancelledReads++;
         const response=await route.fetch();expect(response.status()).toBe(200);
-        if(departing){heldResponses++;await cancelled;await route.fulfill({response});cancelledReplies++;return;}
         successes++;await success;await route.fulfill({response});
     };
     await page.route(pattern,handler);
@@ -230,9 +240,26 @@ test('catalogue failure publishes readiness once and a late successful retry can
         await expect(page.locator('body')).toHaveAttribute('data-v3-tab','glossary');expect((await location(page)).hash).toBe('#tab=glossary');
         expect((await location(page)).query.keep).toBe('retry-latest');await ready(page);
         await page.goBack();await expect(page.locator('body')).toHaveAttribute('data-v3-tab','editor');await ready(page);expect(errors).toEqual([]);
-        // Only the catalogue read of the next page is meant to be interrupted.
         await prepared;
-        mode='cancelled';await page.goto(editor+'?keep=departing#tab=editor');
+        expect(errors).toEqual([]);
+    } finally {releaseFailure();releaseSuccess();await page.unroute(pattern,handler);await removeTask(home,id,taskId);}
+});
+
+test('a late successful catalogue read after pagehide cannot publish readiness',async({page})=>{
+    const {errors,id,editor}=await install(page);
+    let releaseCancelled,cancelledReads=0,heldResponses=0,cancelledReplies=0;
+    const cancelled=new Promise(resolve=>releaseCancelled=resolve);
+    const pattern='**/api/v1/projects/'+id+'/files';
+    const handler=async route=>{
+        // Count requests at interception, even while the server is still
+        // preparing another response for the departing document.
+        cancelledReads++;
+        const response=await route.fetch();expect(response.status()).toBe(200);
+        heldResponses++;await cancelled;await route.fulfill({response});cancelledReplies++;
+    };
+    await page.route(pattern,handler);
+    try {
+        await page.goto(editor+'?keep=departing#tab=editor');
         await expect.poll(()=>heldResponses).toBeGreaterThan(0);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);
         await pageTransition(page,false);releaseCancelled();
@@ -241,16 +268,14 @@ test('catalogue failure publishes readiness once and a late successful retry can
         expect(cancelledReplies).toBe(cancelledReads);
         expect(await page.evaluate(()=>window.v3StartupObservation.ready)).toBe(0);
         await expect(page.locator('html')).not.toHaveAttribute('data-editor-ready','true');expect(errors).toEqual([]);
-        expect(navigationErrors).toEqual([]);
-    } finally {releaseFailure();releaseSuccess();releaseCancelled();await page.unroute(pattern,handler);await removeTask(page,id,taskId);}
+    } finally {releaseCancelled();await page.unroute(pattern,handler);}
 });
 
 for(const mode of ['desktop default','mobile deep link']) {
     test(mode+' becomes ready before a held sync receipt and its late refresh retains the newer dialog, draft and navigation',async({page})=>{
-        const mobile=mode.startsWith('mobile'),{errors,id,editor}=await install(page,{mobile});
-        const entries=await page.evaluate(()=>scriptNekoTestHTTP.entries()),linked=entries.find(row=>row.unit_id==='54.661');
-        const configuration=await request(page,'/projects/'+id+'/configuration');
-        expect(linked).toBeTruthy();
+        const mobile=mode.startsWith('mobile'),{errors,id,editor,documentId,home}=await install(page,{mobile});
+        const linked=await linkTarget(home,id,documentId);
+        const configuration=await request(home,'/projects/'+id+'/configuration');
         let releaseSync,releaseSave,syncRequests=0,heldSave=null,baseline;
         const syncHeld=new Promise(resolve=>releaseSync=resolve),saveHeld=new Promise(resolve=>releaseSave=resolve);
         const handlers=[],syncPattern='**/api/v1/projects/'+id+'/document-sync',savePattern='**/api/v1/projects/'+id+'/documents/*/entries/*';
@@ -326,8 +351,8 @@ for(const mode of ['desktop default','mobile deep link']) {
 }
 
 test('a fast sync cannot interrupt an unfinished deep link or replace the newer manually selected dialog',async({page})=>{
-    const {errors,id,editor}=await install(page),entries=await page.evaluate(()=>scriptNekoTestHTTP.entries()),linked=entries.find(row=>row.unit_id==='54.661');
-    expect(linked).toBeTruthy();
+    const {errors,id,editor,documentId,home}=await install(page);
+    const linked=await linkTarget(home,id,documentId);
     let release,reads=0,syncResponses=0,releaseManual=()=>{},manualHandler=null,manualPattern=null;
     const manualPending=[];
     const held=new Promise(resolve=>release=resolve),pattern='**/api/v1/projects/'+id+'/documents/'+linked.document_id+'/entries*';

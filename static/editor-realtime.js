@@ -26,9 +26,8 @@ async function loadPollingTransport(ports) {
         throw new Error('Invalid polling module exports');
     }
     const paired = /** @type {import('../docs/editor-realtime.d.ts').PollingModule} */(/** @type {unknown} */(loaded));
-    // Polling.doClose is the supported transport extension point. During native
-    // navigation, a new ordinary request can be rejected even with a JS catch.
-    // Only CLOSE uses keepalive; ordinary application POSTs retain Fetch's path.
+    // Keep the paired transport's URI, packet decoder and ordinary POSTs.
+    // Only CLOSE uses keepalive.
     class OwnedFetch extends paired.Fetch {
         /** @type {import('../docs/editor-realtime.d.ts').PollingEngine | undefined} */
         #ownedEngine;
@@ -37,6 +36,25 @@ async function loadPollingTransport(ports) {
             super(options);
             this.#ownedEngine = record(options) && record(options.socket)
                 ? /** @type {import('../docs/editor-realtime.d.ts').PollingEngine} */(options.socket) : undefined;
+        }
+        async doPoll() {
+            // Fetch in the pinned browser bundle catches a rejected request,
+            // but leaves response.text() detached. The stream can still fail
+            // after HTTP 200, including when a page closes during a long poll.
+            let body;
+            try {
+                const response = await ports.fetch(this.uri(), {
+                    method: 'GET', headers: new Headers(this.opts.extraHeaders),
+                    credentials: this.opts.withCredentials ? 'include' : 'omit',
+                    mode: 'same-origin'
+                });
+                if (!response.ok) throw response.status;
+                body = await response.text();
+            } catch (error) {
+                if (this.readyState !== 'closed') this.onError('fetch read error', error);
+                return;
+            }
+            if (this.readyState !== 'closed') this.onData(body);
         }
         doClose() {
             try { sendPollingClose(this.#ownedEngine, ports); } catch { /* Local close must still finish. */ }
