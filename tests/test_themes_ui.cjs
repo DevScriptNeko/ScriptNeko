@@ -130,15 +130,6 @@ for (const theme of [{
         }
       });
     });
-    // The overlay can display the selected text before its background
-    // document refresh, history, comments and TM reads have settled.
-    const pending = new Set();
-    const context = page.context();
-    context.on('request', request => {
-      if (request.url().startsWith(origin+'/api/v1/')) pending.add(request);
-    });
-    context.on('requestfinished', request => pending.delete(request));
-    context.on('requestfailed', request => pending.delete(request));
     const popupPromise = page.waitForEvent('popup');
     await page.evaluate(() => ScriptNekoEditor.actions.openStandaloneOverlayWindow());
     const popup = await popupPromise;
@@ -154,7 +145,13 @@ for (const theme of [{
     });
     await expect(popup.locator('html')).toHaveAttribute('data-editor-ready','true');
     await expect(popup.locator('#sync-btn')).toHaveAttribute('aria-busy','false');
-    await expect.poll(() => pending.size).toBe(0);
+    // The source window keeps reading notifications. Check the actual results
+    // for the active overlay entry instead of waiting for both windows to idle.
+    await expect(popup.locator('#history-list .hist-body').filter({hasText:value}).first()).toHaveText(value);
+    await expect(popup.locator('#comments-list')).toHaveAttribute('aria-busy','false');
+    await expect(popup.locator('.comments-pagination .tasks-result-count')).toBeAttached();
+    await expect(popup.locator('#tm-inline')).toHaveAttribute('aria-busy','false');
+    await expect(popup.locator('#tm-inline .tm-card, #tm-inline [data-i18n="editor.memoryEmpty"]').first()).toBeAttached();
     await popup.close();
     expect(errors).toEqual([]);
   } finally {
