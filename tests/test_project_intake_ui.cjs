@@ -117,8 +117,7 @@ async function assertSources(page,receipt,entries) {
 }
 
 test('loose JSON and CSV sources advance the wizard with unchanged source content',async({page})=>{
-    const dialogs=[],imports=[];
-    page.on('dialog',dialog=>dialogs.push(dialog.message()));
+    const imports=[];
     page.on('request',request=>{
         const pathname=new URL(request.url()).pathname;
         if(request.method()==='POST' && ['/api/v1/projects/imports','/api/v1/game-assets/imports'].includes(pathname))imports.push(pathname);
@@ -129,16 +128,19 @@ test('loose JSON and CSV sources advance the wizard with unchanged source conten
     const sources=Object.entries(entries).map(([name,content])=>({name,mimeType:'application/octet-stream',buffer:Buffer.from(content)}));
     await chooseFiles(page,[{name:'empty.json',mimeType:'application/json',buffer:Buffer.alloc(0)},...sources]);
     await page.locator('#np-btn-next').click();
-    await expect.poll(()=>dialogs).toEqual(['Error: "empty.json" is empty or the browser could not read it. No files were imported. Try a shorter local folder path, or import the original files in a valid ZIP.']);
+    const feedback=page.locator('#np-feedback[role=alert]');
+    await expect(feedback).toBeVisible();
+    await expect(feedback).toHaveText('Error: "empty.json" is empty or the browser could not read it. No files were imported. Try a shorter local folder path, or import the original files in a valid ZIP.');
     await expect(page.locator('#np-step-10')).toBeVisible();
     await expect(page.locator('#np-step-2')).toBeHidden();
     await expect(page.locator('#np-upload-retry')).toBeHidden();
     await expect(page.locator('#np-import-files')).toBeEnabled();
     await expect(page.locator('#np-btn-next')).toBeEnabled();
     expect(imports).toEqual([]);
-    expect(dialogs[0]).not.toContain('gameAssets.');
+    await expect(feedback).not.toContainText('gameAssets.');
     await chooseFiles(page,sources);
     await assertSources(page,await advance(page,'loose'),entries);
+    await expect(feedback).toBeHidden();
     expect(imports).toEqual(['/api/v1/projects/imports']);
 });
 

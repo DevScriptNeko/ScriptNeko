@@ -131,7 +131,6 @@
 #v3-editor-panel.sn-editor-workspace .v2-tab-bar .v2-tab {font-size: 13px; padding: 6px; gap: 4px; min-height: 37px;}
 #v3-editor-panel.sn-editor-workspace .sn-resources-content :is(.sn-resource-empty,.sn-resource-hint,.sn-ai-toolbar,.sn-ai-toolbar label,.sn-ai-toolbar button,small,.comment-form button,.comment-ta,.v2-tab-pane p) { font-size: 14px; line-height: 1.45; }
 #v3-editor-panel.sn-editor-workspace .sn-resources-content .v2-tab-pane {font-size: 14px;}
-#v3-editor-panel.sn-editor-workspace .v2-tab-panel { min-height: 212px; }
 #v3-editor-panel.sn-editor-workspace .dlg-body-scroll { grid-template-rows: minmax(min-content,1fr) minmax(212px, 30%); }
 #v3-editor-panel.sn-editor-workspace .comment-form { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 6px; align-items: start; }
 #v3-editor-panel.sn-editor-workspace .comment-form .comment-ta { min-height: 48px; height: 58px; }
@@ -144,9 +143,25 @@
 @media (min-width: 901px) {
   #ai-team-workspace, #ai-team-files-section, #v3-characters-workspace { padding-inline-end: 22px; }
 }
+@media (min-width: 1025px) {
+  /* When folded, give the dialogue space back before sizing any plugin rows. */
+  #v3-editor-panel.sn-editor-workspace.sn-resources-collapsed {--sn-card-min-height: calc(500 * var(--sn-unit,1px));}
+  /* Keep the scaled glossary height unless wrapped tabs need another row. */
+  #v3-editor-panel.sn-editor-workspace .dlg-body-scroll:where(:has(#v2-pane-glossary.active)) {grid-template-rows: minmax(min-content,1fr) max-content;}
+  #v3-editor-panel.sn-editor-workspace .v2-tab-panel:where(:has(#v2-pane-glossary.active)) {min-height: calc(225 * var(--sn-unit,1px));}
+  #v3-editor-panel.sn-editor-workspace .sn-resources-content:has(#v2-pane-glossary.active) {flex-basis: auto;}
+  #v3-editor-panel.sn-editor-workspace #v2-pane-glossary.active {height: 124px;}
+}
+@media (max-width: 1024px) {
+  /* Let wrapped tabs add rows without taking space from the scrollable pane.
+     Its contents must not grow the card when more comments or matches arrive. */
+  #v3-editor-panel.sn-editor-workspace .v2-tab-panel {height: auto; min-height: 250px; max-height: 400px;}
+  #v3-editor-panel.sn-editor-workspace .sn-resources-content {flex-basis: auto;}
+  #v3-editor-panel.sn-editor-workspace .v2-tab-pane.active {flex-basis: 160px;}
+  #v3-editor-panel.sn-editor-workspace .v2-tab-bar {overflow: auto; margin-inline-end: 60px; max-height: 147px;}
+}
 @media (max-width: 900px) {
   #v3-editor-panel.sn-editor-workspace .dlg-body-scroll {grid-template-rows: auto auto;}
-  #v3-editor-panel.sn-editor-workspace .v2-tab-bar {overflow: auto; margin-inline-end: 0;}
   #v3-editor-panel.sn-editor-workspace .sn-dialogue-footer :is(.sn-editor-tool,.hook-badge,.hook-overlay-icon,.sn-editor-task) {min-height:44px;}
 }
 @media (max-width: 600px) {
@@ -252,8 +267,18 @@
  font-size: 13px !important; line-height: 1.45; overflow-wrap: anywhere;
 }
 #v3-editor-panel.sn-editor-workspace #editor-resources-content .igls-browser:has(#inline-glossary-empty:not([hidden])) #inline-glossary-list:empty {display:none;}
-#v3-editor-panel.sn-editor-workspace .igls-browser .igls-toolbar {flex-wrap:wrap;}
-#v3-editor-panel.sn-editor-workspace .igls-browser .igls-search-wrap {min-width:min(180px,100%);}
+#v3-editor-panel.sn-editor-workspace .igls-item[aria-pressed=true] .igls-item-copy {grid-template-columns: fit-content(55%) minmax(0,1fr); gap: 8px;}
+@media (min-width: 1025px) {
+  #v3-editor-panel.sn-editor-workspace .igls-workspace {grid-template-columns: minmax(0,.68fr) minmax(0,1fr);}
+  #v3-editor-panel.sn-editor-workspace .igls-item[aria-pressed=true] {min-height: 28px; padding-block: 3px;}
+}
+@media (max-width: 1024px) {
+  #v3-editor-panel.sn-editor-workspace:not(.sn-resources-collapsed) .v2-tab-panel:has(#v2-pane-glossary.active) {height:400px;}
+  #v3-editor-panel.sn-editor-workspace #v2-pane-glossary {padding: 4px 8px;}
+  #v3-editor-panel.sn-editor-workspace .igls-workspace {grid-template-rows: minmax(0,1fr) 25%; gap: 4px;}
+  #v3-editor-panel.sn-editor-workspace .igls-pagination {padding-top: 0;}
+  #v3-editor-panel.sn-editor-workspace .igls-browser {gap: 2px;}
+}
 @media (max-width: 720px) {
   #v3-editor-panel.sn-editor-workspace #v2-pane-comments .comment-form {grid-template-columns: auto minmax(0,1fr);}
   #v3-editor-panel.sn-editor-workspace #v2-pane-comments .comment-form #comment-input {grid-column: 1/-1;}

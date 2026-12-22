@@ -5,7 +5,28 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {imports,discover,check}=require('../tools/test_inventory.cjs');
-const {plan}=require('../tools/check_browser_suites.cjs');
+const {plan,withSuiteTemp}=require('../tools/check_browser_suites.cjs');
+
+test('supplemental suite cleanup owns only its temporary files, even on failure',()=>{
+    const parent=[process.env.TMPDIR,process.env.TMP,process.env.TEMP];
+    let child;
+    withSuiteTemp(outer=>{
+        const sentinel=path.join(outer.TMP,'sentinel');
+        fs.writeFileSync(sentinel,'keep');
+        assert.throws(()=>withSuiteTemp(env=>{
+            child=env.TMP;
+            assert.equal(child,env.TMPDIR);
+            assert.equal(child,env.TEMP);
+            assert.notEqual(child,outer.TMP);
+            fs.mkdirSync(path.join(child,'plugins'));
+            fs.writeFileSync(path.join(child,'plugins','fixture'),'test');
+            throw Error('server failed');
+        }),/server failed/);
+        assert.equal(fs.existsSync(child),false);
+        assert.equal(fs.readFileSync(sentinel,'utf8'),'keep');
+    });
+    assert.deepEqual([process.env.TMPDIR,process.env.TMP,process.env.TEMP],parent);
+});
 
 test('release plan covers omitted files once even with overlapping configs',()=>{
     const files=['tests/test_main.cjs','tests/test_video.cjs','tests/test_extra.cjs'];

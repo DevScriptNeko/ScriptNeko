@@ -2,6 +2,7 @@
  * On release tags and manual builds execute each additional file once. */
 'use strict';
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {check} = require('./test_inventory.cjs');
@@ -20,6 +21,18 @@ function plan(inventory, workflow, scripts) {
     const missing = inventory.playwright.filter(file => !covered.has(file));
     if (missing.length) throw Error('Unscheduled browser files: ' + missing.join(', '));
     return suites;
+}
+
+// Playwright can terminate the Python fixture before TemporaryDirectory
+// exits on Windows. Own the child temp root for exactly one suite so copies
+// of the plugin collection do not accumulate across dozens of servers.
+function withSuiteTemp(action) {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'scriptneko-suite-'));
+    try {
+        return action({...process.env, TMPDIR:directory, TMP:directory, TEMP:directory});
+    } finally {
+        fs.rmSync(directory, {recursive:true, force:true, maxRetries:5, retryDelay:200});
+    }
 }
 
 function main(shard, count) {
@@ -48,13 +61,13 @@ function main(shard, count) {
         // This step runs on the Chromium worker. Some fixture configs also
         // declare Firefox and WebKit, which have their own V3 matrix jobs.
         const projects = names.includes('[chromium] ›') ? ['--project=chromium'] : [];
-        const run = spawnSync(process.execPath,[...args,...projects,'--output',output,'--reporter=list',
+        const run = withSuiteTemp(env => spawnSync(process.execPath,[...args,...projects,'--output',output,'--reporter=list',
             ...suite.extra.map(file => path.basename(file).replaceAll('.', '\\.')+'$')],
-            {cwd:root,stdio:'inherit'});
+            {cwd:root,stdio:'inherit',env}));
         if (run.signal) throw Error('Browser check interrupted: '+run.signal);
         if (run.status !== 0) failed.push(suite.path);
     }
     if (failed.length) throw Error('Failed browser suites: '+failed.join(', '));
 }
-module.exports = {plan};
+module.exports = {plan,withSuiteTemp};
 if (require.main === module) main(Number(process.argv[2] || 1),Number(process.argv[3] || 1));

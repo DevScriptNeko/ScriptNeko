@@ -1,6 +1,4 @@
 'use strict';
-const path=require('node:path');
-const fs=require('node:fs');
 const {test,expect,projectTab,projectCharactersSection}=require('./editor_ui_public.cjs');
 const {handleDialogs}=require('./confirmation_ui_helpers.cjs');
 const {chooseFile}=require('./editor_ui_files.cjs');
@@ -107,7 +105,14 @@ for(const width of [1440,390])test('manual characters, story and explicit thread
     expect(saved.story_context).toBe('Our manual project <setting> & tone');expect(saved.glossary).toEqual(baseline.glossary);
     await page.reload();await page.evaluate(()=>scriptNekoTestDOM.ready());await open(page,'list');
     await expect(page.locator('#v3-config-characters [data-character="speakers"]')).toHaveValue('Alice\nALICE_CODE');
-    await open(page,'mapping');await visibleThreads(page.locator('#v3-character-mapping'),2);
+    await open(page,'mapping');
+    // Reload resets the speaker list's scroll position. Threads are drawn
+    // only when both endpoints are inside their respective list viewports.
+    const linked=board.locator('.sn-cm-speaker.sn-cm-linked');
+    await expect(linked.locator('strong')).toHaveText(['Alice','ALICE_CODE']);
+    await expect(linked.locator('.sn-cm-assignment')).toHaveText(['Alice','Alice']);
+    await linked.last().scrollIntoViewIfNeeded();
+    await visibleThreads(board,2);
     expect((await read(page,id)).characters).toEqual(saved.characters);await noNetwork(page,external,errors);
 });
 
@@ -201,7 +206,7 @@ test('a source speaker stays undefined until explicit creation, then receives a 
     expect(await read(page,id)).toEqual(saved);await noNetwork(page,external,errors);
 });
 
-for(const width of [1440,390])test('dialogue speakers and the character database have independent lists, searches and explicit identities at '+width+'px',async({page})=>{
+for(const width of [1440,390])test('dialogue speakers and the character database have independent lists, searches and explicit identities at '+width+'px',async({page},info)=>{
     const {project,errors,external}=await start(page,{width}),id=project.project_id,baseline=await read(page,id);
     const characters=[
         {id:'1'.repeat(32),name:'Alice <literal> & voice',gender:'F',desc:'The same canonical context for two source labels.',aliases:['アリス'],speakers:['Alice','ALICE_CODE'],external_refs:[]},
@@ -214,7 +219,7 @@ for(const width of [1440,390])test('dialogue speakers and the character database
     await open(page);const source=page.locator('#v3-dialogue-character-list'),database=page.locator('#v3-config-character-list');
     await expect(source.locator('button')).toHaveCount(5);await expect(database.locator('button')).toHaveCount(4);
     await expect(page.locator('#v3-dialogue-character-title')).toHaveText('Postacie w dialogach');await expect(page.locator('#v3-database-character-title')).toHaveText('Baza postaci');
-    await expect(page.locator('#v3-dialogue-character-count')).toHaveText('5 mówców w dialogach');await expect(page.locator('#v3-config-character-count')).toHaveText('4 postaci w bazie');
+    await expect(page.locator('#v3-dialogue-character-count')).toHaveText('5 mówców w dialogach');await expect(page.locator('#v3-config-character-count')).toHaveText('Postacie w bazie · 4');
     expect(await source.locator('strong').evaluateAll(nodes=>nodes.map(node=>node.textContent))).toEqual(expect.arrayContaining(['Alice','ALICE_CODE',' 日本語 ','Narrator']));
     expect(await database.locator('strong').allTextContents()).toEqual(expect.arrayContaining(['Alice <literal> & voice','Manual only','Postać bez nazwy','Narrator']));
 
@@ -238,15 +243,14 @@ for(const width of [1440,390])test('dialogue speakers and the character database
     await database.locator('[data-character-choice="'+characters[2].id+'"]').click();await expect(page.locator('#v3-config-character-title')).toHaveText('Postać bez nazwy');
     await expect(page.locator('#v3-config-characters [data-character-id="'+characters[2].id+'"] [data-character-narrator]')).not.toBeChecked();
 
-    const directory=path.resolve('.artifacts/characters-lists-acceptance');fs.mkdirSync(directory,{recursive:true});
     for(const theme of ['light','dark']){
         await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await contained(page);
-        await page.screenshot({path:path.join(directory,'characters-lists-'+width+'-'+theme+'.png'),fullPage:true,animations:'disabled'});
+        await page.screenshot({path:info.outputPath('characters-lists-'+width+'-'+theme+'.png'),fullPage:true,animations:'disabled'});
     }
     expect(writes).toBe(0);expect(scans).toBe(0);expect(await read(page,id)).toEqual(saved);await noNetwork(page,external,errors);
 });
 
-for(const width of [1440,390])test('cached avatar descriptions and character origins are accessible to members at '+width+'px',async({page,browser})=>{
+for(const width of [1440,390])test('cached avatar descriptions and character origins are accessible to members at '+width+'px',async({page,browser},info)=>{
     const {project,errors,external}=await start(page,{width}),id=project.project_id,baseline=await read(page,id);
     const character={id:'5'.repeat(32),name:'Alice <literal>',gender:'F',desc:'Description: literal <img src=x onerror=alert(1)> & context.\nSpeech style: calm and precise.',aliases:['ALICE_CODE'],speakers:['Alice','ALICE_CODE'],external_refs:[{namespace:'vndb',id:'c42'}]};
     const withoutPortrait={id:'6'.repeat(32),name:'Bob',gender:'M',desc:'A manually defined character without a portrait.',aliases:[],speakers:['Bob'],external_refs:[]};
@@ -281,8 +285,7 @@ for(const width of [1440,390])test('cached avatar descriptions and character ori
         expect(Math.abs(portraitBounds.y-copyBounds.y)).toBeLessThanOrEqual(1);
         const bounds=await tooltip.boundingBox();expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
         expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.y+bounds.height).toBeLessThanOrEqual(950);
-        const directory=path.resolve('.artifacts/character-profile-acceptance');fs.mkdirSync(directory,{recursive:true});
-        for(const theme of ['light','dark']){await member.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await member.screenshot({path:path.join(directory,'character-profile-'+width+'-'+theme+'.png'),fullPage:true,animations:'disabled'});}
+        for(const theme of ['light','dark']){await member.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await member.screenshot({path:info.outputPath('character-profile-'+width+'-'+theme+'.png'),fullPage:true,animations:'disabled'});}
         if(!await tooltip.isVisible()) {
             if(width===390)await avatar.click();
             else {await member.mouse.move(0,0);await avatar.hover();}
