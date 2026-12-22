@@ -20,28 +20,93 @@ def recipe_digest(recipe):
     return digest(json.dumps(recipe, sort_keys=True, ensure_ascii=False).encode())
 
 
-def projected_rows(connection, document_id, output_hash, recipe, pending):
-    """Resolve sparse row stamps backwards, without duplicating all rows on every save."""
-    exact = connection.execute(
-        "SELECT rowid FROM export_artifacts WHERE document_id=? AND output_hash=? "
-        "ORDER BY rowid DESC LIMIT 1", (document_id, output_hash)
-    ).fetchone()
-    rows = connection.execute(
-        "SELECT revisions,recipe FROM export_artifacts WHERE document_id=? AND rowid<=? "
-        "ORDER BY rowid DESC", (document_id, exact[0] if exact else (1 << 63) - 1)
-    )
-    for row in rows:
-        if json.loads(row["recipe"]) != recipe:
-            break
+def output_value(unit, recipe):
+    """A missing separate translation field does not turn its source into a target."""
+    if unit.target is not None:
+        return unit.target
+    config = recipe["config"]
+    kind = recipe["template_type"]
+    if kind == "json":
+        mapping = config["mapping"]
+        if mapping.get("targets") and mapping.get("target_mode") != "overwrite":
+            return None
+    elif kind == "xml" and config.get("write_target"):
+        return None
+    elif kind in ("csv", "xlsx", "xls", "ods") and config.get("target_column") not in (
+        None, config.get("text_column", 0)
+    ):
+        return None
+    return unit.source
+
+
+def _layout(recipe):
+    # Only the parser and mapping affect what an output row means. Preview
+    # approval and export still bind the entire recipe via recipe_digest.
+    return recipe.get("template_type"), recipe.get("config")
+
+
+def _projections(connection, document_id, output_hash, recipe):
+    """Follow the physical base of each sparse write, newest to oldest."""
+    parent = output_hash
+    before = (1 << 63) - 1
+    exact = True
+    while True:
+        # Walk disjoint rowid ranges. A missing parent means an external
+        # edit. Its unchanged rows may still match the last local output.
+        query = ("SELECT rowid,source_hash,recipe,revisions FROM export_artifacts "
+                 "WHERE document_id=? AND rowid<=? ")
+        args = (document_id, before)
+        if parent:
+            query += "AND output_hash=? "
+            args += (parent,)
+        row = connection.execute(query + "ORDER BY rowid DESC LIMIT 1", args).fetchone()
+        if row is None:
+            if not parent:
+                return
+            parent = None
+            exact = False
+            continue
+        before = row["rowid"] - 1
         stamps = json.loads(row["revisions"])
-        for key in pending.keys() & stamps.keys():
-            stamp = stamps[key]
-            # Older migrations may have stored a numeric entry ID -> revision
-            # map. Those keys do not identify external dialogue units.
-            if isinstance(stamp, dict) and "id" in stamp and type(stamp.get("revision")) is int:
-                yield key, stamp, bool(exact)
-        if not pending:
+        header = next(iter(stamps.values()), None)
+        if not isinstance(header, dict):
+            return  # historical numeric entry ID -> revision map
+        if not parent and header.get("local") is False:
+            continue
+        if _layout(json.loads(row["recipe"])) != _layout(recipe):
             break
+        yield row, stamps, exact, bool(parent)
+        if "local" in header and "base" not in header:
+            break  # full reconstruction with no inherited rows
+        parent = header.get("base")
+
+
+def _mutable_candidates(connection, document_id, document, translated, output_hash, recipe, baseline):
+    # Text-as-ID exports are always full renders. An exact older projection
+    # belongs to its own source order, even after additions or replacements.
+    projection = next(_projections(connection, document_id, output_hash, recipe), None)
+    if projection and projection[0]["source_hash"] != document.digest and projection[2]:
+        return {}
+    if len(translated.units) != len(document.units):
+        raise FormatError(
+            "mutable_id", "Output row count differs; text IDs cannot safely align. "
+            "Use a stable ID column or an explicit row-ID recipe.",
+        )
+    if projection and not projection[2] and projection[0]["source_hash"] != document.digest:
+        raise FormatError("mutable_id", "Source and output both changed. Review text IDs before importing.")
+    if not projection and baseline:
+        old_keys = [u["key"] for u in json.loads(baseline["snapshot"])["units"]]
+        if old_keys != [u.key for u in document.units]:
+            raise FormatError("mutable_id", "Source text IDs changed. Review output before importing.")
+    return {u.key: row for u, row in zip(document.units, translated.units)}
+
+
+def _legacy_sources(connection, document_id):
+    return {(r[0], r[1] - 1): r[2] for r in connection.execute(
+        "SELECT h.entry_id,h.revision,h.old_source_text "
+        "FROM translator_editor_history h JOIN translator_editor_entries e ON e.id=h.entry_id "
+        "WHERE e.document_id=? AND h.old_text IS NULL AND h.revision IS NOT NULL", (document_id,)
+    )}
 
 
 def merge_output(connection, document_id, units, candidates, entries, output_hash, recipe):
@@ -52,8 +117,8 @@ def merge_output(connection, document_id, units, candidates, entries, output_has
         candidate = candidates.get(unit.key)
         if candidate is None:
             continue
-        target = candidate.target if candidate.target is not None else candidate.source
-        if target == unit.source and candidate.target is None:
+        target = output_value(candidate, recipe)
+        if target is None or (target == unit.source and candidate.target is None):
             continue
         entry = existing.get(unit.key)
         if entry and entry["target_text"] != target:
@@ -63,27 +128,33 @@ def merge_output(connection, document_id, units, candidates, entries, output_has
     if not pending:
         return
     legacy = None
-    for key, stamp, exact in projected_rows(connection, document_id, output_hash, recipe, pending):
-        index, target = pending.pop(key)
-        entry = existing[key]
-        if stamp["id"] == entry["id"]:
-            if stamp.get("fallback") == digest(target.encode()):
-                continue
-            # RC1 stored entry revisions only. Recover old source values once
-            # per document when the exact generated output is still present.
-            if exact and "fallback" not in stamp and entry["target_text"] is None:
-                if target == entry["source_text"]:
+    for _, stamps, exact, linked in _projections(connection, document_id, output_hash, recipe):
+        for key in pending.keys() & stamps.keys():
+            index, target = pending[key]
+            stamp = stamps[key]
+            entry = existing[key]
+            if isinstance(stamp, dict) and stamp.get("id") == entry["id"]:
+                fallback = stamp.get("fallback")
+                if exact and "fallback" not in stamp and entry["target_text"] is None:
+                    # In RC1 the state at revision r is the before-image of r+1.
+                    if legacy is None:
+                        legacy = _legacy_sources(connection, document_id)
+                    rev = stamp.get("revision")
+                    old = (entry["source_text"] if rev == entry["revision"]
+                           else legacy.get((entry["id"], rev)))
+                    fallback = digest(old.encode()) if old is not None else None
+                if fallback == digest(target.encode()):
+                    del pending[key]
                     continue
-                if legacy is None:
-                    legacy = {(r[0], r[1]): r[2] for r in connection.execute(
-                        "SELECT h.entry_id,h.old_source_text,MAX(h.revision) "
-                        "FROM translator_editor_history h JOIN translator_editor_entries e ON e.id=h.entry_id "
-                        "WHERE e.document_id=? AND h.old_text IS NULL AND h.old_source_text!=h.new_source_text "
-                        "GROUP BY h.entry_id,h.old_source_text", (document_id,)
-                    )}
-                if legacy.get((entry["id"], target), 0) > stamp["revision"]:
+                if fallback and "local" not in stamp and not linked:
+                    # Pre-fix ZIPs and local writes shared the same ledger.
+                    # An unrelated generated value cannot supersede the
+                    # actual placeholder inherited by a sparse local save.
                     continue
-        units[index] = replace(units[index], target=target)
+            del pending[key]
+            units[index] = replace(units[index], target=target)
+        if not pending:
+            break
     for index, target in pending.values():
         units[index] = replace(units[index], target=target)
 
@@ -106,7 +177,7 @@ class DocumentTransfers:
         project = work.connection.execute(
             'SELECT folder,metadata FROM projects WHERE id=?', (project_id,)).fetchone()
         metadata = json.loads(project['metadata'])
-        return {'import_version': 2, 'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
+        return {'import_version': 3, 'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
                 'templates': metadata['templates']}
 
     def authorize(self, actor, project_id):
@@ -186,13 +257,8 @@ class DocumentTransfers:
                 output,
                 template.config | ({"id_mode": "row"} if mutable else {}),
             )
-            if mutable and len(translated.units) != len(units):
-                raise FormatError(
-                    "mutable_id",
-                    "Output row count differs; text IDs cannot safely align. Use a stable ID column or an explicit row-ID recipe.",
-                )
-            candidates = ({u.key: row for u, row in zip(units, translated.units)}
-                          if mutable else {u.key: u for u in translated.units})
+            if not mutable:
+                candidates = {u.key: u for u in translated.units}
         output_hash = digest(output)
         with self.work(write=True) as work:
             if self.context(work, actor, project_id, surface) != context:
@@ -215,11 +281,14 @@ class DocumentTransfers:
                     ENTRY_SELECT + " AND d.id=?", (identity,)
                 )
             ]
-            if output is not None:
-                merge_output(work.connection, identity, units, candidates, entries, output_hash, template.recipe)
             baseline = work.connection.execute(
                 "SELECT * FROM document_baselines WHERE document_id=?", (identity,)
             ).fetchone()
+            if output is not None:
+                if mutable:
+                    candidates = _mutable_candidates(work.connection, identity, document, translated,
+                                                     output_hash, template.recipe, baseline)
+                merge_output(work.connection, identity, units, candidates, entries, output_hash, template.recipe)
             previous = (
                 json.loads(baseline["snapshot"])
                 if baseline

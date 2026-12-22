@@ -1,9 +1,13 @@
 """Presentation packages; controllers and libraries belong to the host."""
+from functools import lru_cache
+import gzip
+from hashlib import sha256
 import json
 import logging
 from io import BytesIO
 from pathlib import Path
 import re
+from threading import Lock
 from flask import Blueprint, abort, jsonify, request, send_file, send_from_directory, url_for, has_request_context, session
 from flask.templating import Environment
 from jinja2 import BaseLoader, TemplateNotFound, TemplateError
@@ -147,6 +151,64 @@ class PackageEnvironment(Environment):
         return super().get_template(name, parent, globals)
 
 
+_SAKURA = frozenset({"neko-sidebar-sakura.png", "neko-topbar-sakura.png"})
+_ENCODE_LOCKS = {name: Lock() for name in (*_SAKURA, "theme.css")}
+
+
+@lru_cache(maxsize=3)
+def _bundled_variant(path, mtime_ns, size):
+    """Cache the three lossless variants by file identity and modification time."""
+    data = path.read_bytes()
+    if path.suffix == ".css":
+        encoded = gzip.compress(data, compresslevel=5, mtime=0)
+    else:
+        from PIL import Image, features
+        if not features.check("webp"):
+            return None
+        with Image.open(BytesIO(data), formats=["PNG"]) as image, BytesIO() as output:
+            if image.width * image.height > 4_000_000 or image.is_animated:
+                return None
+            # With lossless encoding, quality controls CPU effort. Keep
+            # the original alpha, RGB under transparent pixels and profile.
+            image.save(output, "WEBP", lossless=True, exact=True, method=1, quality=5,
+                       icc_profile=image.info.get("icc_profile", b""))
+            encoded = output.getvalue()
+    if len(encoded) >= len(data):
+        return None
+    return encoded, sha256(encoded).hexdigest()
+
+
+def _bundled_asset(path):
+    # Negotiate only the shipped files. Leave theme imports, uploads and
+    # other public assets on the normal send_file path.
+    css = path.name == "theme.css"
+    vary = "Accept-Encoding" if css else "Accept"
+    if css:
+        accepted = request.accept_encodings.best_match(["gzip", "identity"]) == "gzip"
+    else:
+        accepted = (any(mime.lower() == "image/webp" for mime, _ in request.accept_mimetypes)
+                    and request.accept_mimetypes.best_match(["image/webp", "image/png"]) == "image/webp")
+    response = None
+    if accepted:
+        stat = path.stat()
+        if stat.st_size <= 4 * 1024 * 1024:
+            try:
+                with _ENCODE_LOCKS[path.name]:
+                    variant = _bundled_variant(path, stat.st_mtime_ns, stat.st_size)
+            except (OSError, ValueError, ImportError):
+                variant = None
+            if variant:
+                data, etag = variant
+                response = send_file(BytesIO(data), mimetype="text/css" if css else "image/webp",
+                                     etag=etag)
+                if css:
+                    response.headers["Content-Encoding"] = "gzip"
+    if response is None:
+        response = send_file(path)
+    response.vary.add(vary)
+    return response
+
+
 class WebAppearance:
     """Presentation state owned by one app; no runtime or module-level proxy."""
     def __init__(self, registry, config, administration, images=None, transfer=None):
@@ -212,7 +274,11 @@ class WebAppearance:
 
     def asset(self, tid, name):
         try:
-            return send_file(self.registry.asset(tid, name))
+            path = self.registry.asset(tid, name)
+            if (tid == "neko" and (name in _SAKURA or name == "theme.css")
+                    and path == application_root() / "appearance" / "neko" / name):
+                return _bundled_asset(path)
+            return send_file(path)
         except ValueError:
             abort(404)
 

@@ -26,6 +26,7 @@ from . import dialogue_tags as tag_portability
 from . import graphics as graphic_portability
 from . import graphic_ai_workflow as graphic_workflow_portability
 from . import native_game_assets as native_portability
+from .output_provenance import restore_output_stamps
 from .zip_index import preflight_zip
 
 
@@ -1139,6 +1140,7 @@ class PackageEngine:
                                 people.attribute(conn, spec.table, row[people.ROW_KEYS[spec.table]], field, people_map[original[field]])
                     count += 1
                 counts[spec.table] = count
+            restore_output_stamps(conn, archive, package, maps, recipe_map, self.limits)
         if package.ai_history:
             if not table_exists(conn, 'package_ai_history'):
                 raise PackageError('unavailable', 'Inert AI history storage requires package migration')

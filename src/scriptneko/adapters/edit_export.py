@@ -15,13 +15,14 @@ from .persistence.edits import ENTRY_SELECT
 from .persistence.projects import DocumentsRepository
 from scriptneko.formats import FormatError
 from .export_blobs import ExportBlobs
-from .document_transfers import digest, recipe_digest
+from .document_transfers import digest, recipe_digest, output_value
 
 
-def _projection(entry):
+def _projection(entry, publish):
     return {
         "id": entry["id"],
         "revision": entry["revision"],
+        "local": publish,
         "fallback": digest(entry["source_text"].encode()) if entry["target_text"] is None else None,
     }
 
@@ -133,12 +134,12 @@ class EditExporter:
             # Without an existing projection there is nothing to preserve for
             # the other rows. Reconstruct every saved target, including blanks,
             # rather than silently replacing them with source text.
-            projection_ids = only_ids if original_output is not None else None
+            projection_ids = only_ids if original_output is not None and not mutable else None
             base = (
                 template.registry.parse(
                     template.template_type, original_output, template.config
                 )
-                if original_output is not None and only_ids is not None and not mutable
+                if projection_ids is not None
                 else document
             )
             with self.work() as work:
@@ -152,12 +153,20 @@ class EditExporter:
             if not entries:
                 raise FormatError("entries", "Import the document before exporting")
             by_key = {u.key: u for u in document.units}
-            if projection_ids is None and set(by_key) - {
-                entry["unit_id"] for entry in entries
-            }:
+            known = {e["unit_id"]: e for e in entries}
+            missing = set(by_key) - {unit.key for unit in base.units}
+            rebase = projection_ids is not None and any(
+                key in known and known[key]["id"] in projection_ids for key in missing
+            )
+            # Rebasing adds *all* missing source rows, even when only one
+            # triggered the save. Validate and stamp each one before writing.
+            required = by_key.keys() if projection_ids is None else missing if rebase else set()
+            if required - known.keys():
                 raise FormatError(
                     "new_source", "Source has new keys; review import before exporting"
                 )
+            if rebase:
+                projection_ids = projection_ids | {known[key]["id"] for key in missing}
             translated = {}
             revisions = {}
             for entry in entries:
@@ -184,25 +193,15 @@ class EditExporter:
                     else entry["source_text"]
                 )
                 translated[entry["unit_id"]] = value
-                revisions[entry["unit_id"]] = _projection(entry)
-            if mutable:
-                # Such recipes identify rows by text; source is the only stable key map.
-                base = document
-                for entry in entries:
-                    if entry["unit_id"] in by_key:
-                        translated[entry["unit_id"]] = (
-                            entry["target_text"]
-                            if entry["target_text"] is not None
-                            else entry["source_text"]
-                        )
-                        revisions[entry["unit_id"]] = _projection(entry)
-            if set(translated) - {unit.key for unit in base.units}:
+                revisions[entry["unit_id"]] = _projection(entry, publish)
+            if rebase:
                 # A reviewed new source key may not yet exist in output. Rebase
                 # onto source, preserving other output translations by stable ID.
                 retained = {
-                    unit.key: (unit.target if unit.target is not None else unit.source)
+                    unit.key: value
                     for unit in base.units
                     if unit.key in by_key
+                    and (value := output_value(unit, template.recipe)) is not None
                 }
                 translated = retained | translated
                 base = document
@@ -216,6 +215,26 @@ class EditExporter:
                     "file_changed",
                     "File changed while rendering; retry from a new snapshot",
                 )
+            # Save the physical base once per sparse map. A downloaded ZIP
+            # can sit between two local saves without being their parent.
+            original_hash = digest(original_output)
+            if projection_ids is not None and revisions:
+                next(iter(revisions.values()))["base"] = original_hash
+            if publish and rendered == original_output:
+                # After an interrupted acknowledgement the base is now the
+                # completed projection. Reuse its original stamps on retry.
+                with self.work() as work:
+                    prior = work.connection.execute(
+                        "SELECT revisions FROM export_artifacts WHERE document_id=? AND output_hash=? "
+                        "AND source_hash=? AND recipe=? ORDER BY rowid DESC LIMIT 1",
+                        (document_id, original_hash, document.digest, json.dumps(template.recipe)),
+                    ).fetchone()
+                if prior:
+                    previous = json.loads(prior[0])
+                    if all(isinstance(previous.get(key), dict) and
+                           all(previous[key].get(k) == v for k, v in stamp.items() if k != "base")
+                           for key, stamp in revisions.items()):
+                        revisions = previous
             # The same projection retried after an interrupted acknowledgement
             # reuses its artifact instead of creating another full file copy.
             identity = sha256(json.dumps([entries[0]['document_id'], document.digest,
@@ -229,7 +248,7 @@ class EditExporter:
             artifact_path = self.blobs.store(
                 document_id, source.suffix, rendered,
                 project_documents=project_documents, committed_hashes=committed_hashes,
-                current_hash=sha256(original_output).hexdigest() if original_output is not None else None,
+                current_hash=original_hash,
                 publishing=publish,
             )
             with self.work(write=True) as work:

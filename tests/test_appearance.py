@@ -251,6 +251,66 @@ class AppearanceTests(unittest.TestCase):
             self.assertEqual(presentation.template_context()['appearance_default_images'], {
                 mode: {'sidebar': None, 'topbar': None} for mode in ('light', 'dark')})
 
+    def test_sakura_transport_preserves_pixels_alpha_profiles_and_originals(self):
+        from io import BytesIO
+        from PIL import Image, features
+
+        for name in ("neko-sidebar-sakura.png", "neko-topbar-sakura.png"):
+            path = self.registry.asset("neko", name)
+            original = path.read_bytes()
+            url = "/appearance/assets/neko/" + name
+            for accept in ("*/*", "image/png", "image/webp;q=0,image/*", "image/webp;q=0.2,image/png"):
+                with self.client.get(url, headers={"Accept": accept}) as response:
+                    self.assertIn("Accept", response.vary)
+                    self.assertEqual(response.mimetype, "image/png")
+                    self.assertEqual(response.data, original)
+                    png_tag = response.headers["ETag"]
+            headers = {"Accept": "image/webp,image/*,*/*;q=0.8"}
+            with self.client.get(url, headers=headers | {"If-None-Match": png_tag}) as response:
+                if not features.check("webp"):
+                    self.assertEqual(response.status_code, 304)
+                    continue
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("Accept", response.vary)
+                self.assertEqual(response.mimetype, "image/webp")
+                self.assertLess(len(response.data), len(original))
+                webp_tag = response.headers["ETag"]
+                self.assertNotEqual(png_tag, webp_tag)
+                with Image.open(BytesIO(original)) as png, Image.open(BytesIO(response.data)) as webp:
+                    self.assertEqual(webp.size, png.size)
+                    self.assertEqual(webp.info.get("icc_profile"), png.info.get("icc_profile"))
+                    self.assertTrue(webp.convert("RGBA").tobytes() == png.convert("RGBA").tobytes())
+            with self.client.get(url, headers=headers | {"If-None-Match": webp_tag}) as response:
+                self.assertEqual(response.status_code, 304)
+                self.assertIn("Accept", response.vary)
+            self.assertEqual(path.read_bytes(), original)
+
+    def test_theme_stylesheet_gzip_negotiation_and_fallback(self):
+        import gzip
+        url = "/appearance/assets/neko/theme.css"
+        original = self.registry.asset("neko", "theme.css").read_bytes()
+        headers = {"Accept-Encoding": "gzip, deflate, br"}
+        with self.client.get(url, headers=headers) as response:
+            self.assertEqual(response.mimetype, "text/css")
+            self.assertEqual(response.content_encoding, "gzip")
+            self.assertIn("Accept-Encoding", response.vary)
+            self.assertLess(len(response.data), len(original))
+            self.assertEqual(gzip.decompress(response.data), original)
+            tag = response.headers["ETag"]
+        with self.client.get(url, headers=headers | {"If-None-Match": tag}) as response:
+            self.assertEqual(response.status_code, 304)
+            self.assertIn("Accept-Encoding", response.vary)
+        with self.client.get(url, headers={"Accept-Encoding": "gzip;q=0", "If-None-Match": tag}) as response:
+            self.assertIsNone(response.content_encoding)
+            self.assertEqual(response.data, original)
+            self.assertIn("Accept-Encoding", response.vary)
+        with self.client.get("/appearance/assets/fixture/theme.css", headers=headers) as response:
+            self.assertIsNone(response.content_encoding)
+        with patch.object(appearance, "_bundled_variant", side_effect=OSError("unavailable")):
+            with self.client.get(url, headers=headers) as response:
+                self.assertEqual(response.data, original)
+                self.assertIsNone(response.content_encoding)
+
     def test_package_decoration_rejects_unknown_slots_modes_and_undeclared_assets(self):
         package = Path(self.tmp.name) / 'fixture'
         manifest = json.loads((package / 'template.json').read_text())

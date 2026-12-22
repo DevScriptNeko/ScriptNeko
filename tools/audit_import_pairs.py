@@ -1,44 +1,108 @@
-"""List old source text saved as translation during import. Read-only, JSON lines."""
+"""Report imported translations that match a former source. Read-only, JSON lines."""
 import argparse
 from contextlib import closing
 import json
 from pathlib import Path
+import re
 import sqlite3
 
 
+# DocumentTransfers.apply uses a UUID hex plan ID, then appends the batch
+# offset for edits after the first 10,000. Do not accept arbitrary prefixes.
+_LATER_BATCH = re.compile(r"[0-9a-f]{32}_[1-9][0-9]*0000")
+
+
+def _candidates(connection):
+    # No (entry_id, revision) index in RC1. Walk the history in order once
+    # and keep only the current entry's former sources while untranslated.
+    cursor = connection.cursor()
+    cursor.row_factory = sqlite3.Row
+    rows = cursor.execute("""
+        SELECT d.project_id, d.file_key, e.unit_id, h.entry_id, h.revision, h.edited_at,
+               h.new_source_text AS source_text, h.new_text AS target_text,
+               e.source_text = h.new_source_text AND e.target_text IS h.new_text AS still_in_entry,
+               h.old_source_text, h.old_text, h.operation_id, p.id AS plan_id
+          FROM translator_editor_history h
+          JOIN translator_editor_entries e ON e.id = h.entry_id
+          JOIN documents d ON d.id = e.document_id
+          LEFT JOIN document_import_plans p ON p.document_id = d.id
+               AND p.id = substr(h.operation_id, 1, 32) AND p.applied_result IS NOT NULL
+         WHERE h.old_text IS NULL OR h.new_text IS NULL
+         ORDER BY d.project_id, d.file_key, e.id, h.revision
+    """)
+    entry_id = None
+    former = {}
+    for row in rows:
+        if entry_id != row["entry_id"] or row["old_text"] is not None:
+            former.clear()
+            entry_id = row["entry_id"]
+        operation = row["operation_id"]
+        imported = row["plan_id"] and (operation == row["plan_id"] or _LATER_BATCH.fullmatch(operation))
+        source, target = row["source_text"], row["target_text"]
+        if imported and row["old_text"] is None and source is not None:
+            if row["old_source_text"] is not None and source != row["old_source_text"]:
+                former[row["old_source_text"]] = row["revision"]
+            if target is not None and target != source and target in former:
+                pair = dict(row)
+                for key in ("old_source_text", "old_text", "operation_id", "plan_id"):
+                    del pair[key]
+                # Legacy history permits a NULL revision. A direct change
+                # still has a known span, but do not guess a missing distance.
+                first, last = former[target], row["revision"]
+                if target == row["old_source_text"]:
+                    pair["steps"] = 1
+                elif isinstance(first, int) and isinstance(last, int):
+                    pair["steps"] = last - first + 1
+                else:
+                    pair["steps"] = None
+                yield pair
+        if target is not None:  # an empty translation is also an explicit edit
+            former.clear()
+
+
 def suspect_pairs(connection):
-    """Return possible RC1 collisions, including pairs still in translation memory.
+    """Return possible collisions, including pairs still in translation memory.
 
     An intentional translation can match an earlier source. No row is repaired
     or deleted automatically, even if the suspect pair is still in use.
     """
-    rows = connection.execute("""
-        SELECT d.project_id, d.file_key, e.unit_id, h.entry_id, h.revision, h.edited_at,
-               h.new_source_text AS source_text, h.new_text AS target_text,
-               e.source_text = h.new_source_text AND e.target_text IS h.new_text AS still_in_entry,
-               m.id AS memory_id, m.source_locale, m.target_locale
-          FROM translator_editor_history h
-          JOIN translator_editor_entries e ON e.id = h.entry_id
-          JOIN documents d ON d.id = e.document_id
-          JOIN document_import_plans p ON p.document_id = d.id AND p.id = h.operation_id
-          LEFT JOIN translator_translation_memory m ON m.project_id = d.project_id
-               AND m.source_text = h.new_source_text AND m.target_text = h.new_text
-         WHERE h.old_text IS NULL AND h.new_text = h.old_source_text
-               AND h.new_source_text != h.old_source_text AND p.applied_result IS NOT NULL
-         ORDER BY d.project_id, d.file_key, e.id, h.revision, m.id
-    """)
-    for row in rows:
-        yield dict(row)
+    memory = connection.cursor()
+    memory.row_factory = None
+    project = None
+    locales = []
+    for pair in _candidates(connection):
+        # Use the complete unique memory key instead of scanning the whole
+        # project's memory once per suspect entry. An old pair can survive in
+        # more than one language combination.
+        if project != pair["project_id"]:
+            project = pair["project_id"]
+            locales = memory.execute("""
+                SELECT DISTINCT source_locale, target_locale
+                  FROM translator_translation_memory WHERE project_id=?
+            """, (project,)).fetchall()
+        matches = []
+        for source_locale, target_locale in locales:
+            result = memory.execute("""
+                SELECT id FROM translator_translation_memory
+                 WHERE project_id=? AND source_locale=? AND target_locale=? AND source_text=? AND target_text=?
+            """, (project, source_locale, target_locale, pair["source_text"], pair["target_text"])).fetchone()
+            if result:
+                matches.append((result[0], source_locale, target_locale))
+        for memory_id, source_locale, target_locale in sorted(matches) or [(None, None, None)]:
+            yield dict(pair, memory_id=memory_id, source_locale=source_locale, target_locale=target_locale)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path, help="Local copy of translator.db")
+    parser.add_argument("--include-text", action="store_true", help="Include private source and translation text")
     args = parser.parse_args(argv)
     try:
         with closing(sqlite3.connect(args.database.resolve(strict=True).as_uri() + "?mode=ro", uri=True)) as connection:
-            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA query_only=ON")
             for pair in suspect_pairs(connection):
+                if not args.include_text:
+                    del pair["source_text"], pair["target_text"]
                 print(json.dumps(pair))
     except (OSError, sqlite3.Error):
         parser.exit(1, "Could not read the selected ScriptNeko database.\n")

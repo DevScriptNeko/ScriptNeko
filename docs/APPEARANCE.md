@@ -341,9 +341,17 @@ Neko aligns uploaded header images and their previews to the top edge while
 keeping proportional cover scaling. This keeps hanging artwork visible when
 the uploaded PNG has a transparent center; the original alpha is preserved.
 
-Neko supplies `neko-sidebar.png` and `neko-topbar.png`, preserving alpha in
+Neko supplies `neko-sidebar-sakura.png` and `neko-topbar-sakura.png`, preserving alpha in
 both light and dark modes. Their transparency reveals the mode's real surface;
 these package assets are never passed through the user upload processor.
+The host can serve a smaller lossless WebP representation to browsers that
+explicitly accept it. The original PNG files stay in the package. The single
+bundled `theme.css` can use gzip. Each representation has its own ETag and
+the responses vary by the corresponding request header. The first request
+can incur encoding work. Three in-memory cache slots cover these assets, and
+unsupported clients continue to receive the original files. Custom packages
+and user uploads keep their original delivery paths.
+
 The Sakura topbar raster contains a shallow lower ornament. Neko renders its
 two ends in separate pointer-inert pseudo-elements aligned to the header edges,
 using uniform scaling rather than stretching the image across the header.

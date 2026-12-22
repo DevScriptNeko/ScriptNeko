@@ -125,11 +125,121 @@ class TransferTests(fixture.AppTestCase):
                 self.assertEqual([e["text"] for e in body["entries"]], ["Cześć", "Go right"])
         self.assertEqual(self.runtime.document_imports.preview(
             self.actor, self.project, {"source_key": "a.json"})["plan"]["changes"], [])
+        # A ZIP refreshes B from the database, but the next edit to A still
+        # inherits the older local B. Do not mix the two projection chains.
+        self.save_target("a", "Witaj")
+        self.assertEqual(self.preview()["changes"], [])
+        for kind in ("edited", "output"):
+            stream, _ = self.runtime.project_exports.build(self.actor, self.project, kind)
+            with stream, ZipFile(stream) as archive:
+                body = json.loads(archive.read("a.json"))
+                self.assertEqual([e["text"] for e in body["entries"]], ["Witaj", "Go right"])
         with self.runtime.edit_work() as work:
             self.assertEqual(list(suspect_pairs(work.connection)), [])
             self.assertIsNone(work.connection.execute(
                 "SELECT 1 FROM translator_translation_memory WHERE source_text='Go right'"
             ).fetchone())
+
+    def test_pre_upgrade_sparse_output_inherits_the_local_fallback_across_a_zip(self):
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go left"))
+        self.apply(self.preview())
+        self.save_target("a", "Hi")
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go right"))
+        self.apply(self.preview())
+        stream, _ = self.runtime.project_exports.build(self.actor, self.project, "output")
+        stream.close()
+        self.save_target("a", "Hi again")
+        for rc1 in (False, True):
+            with self.runtime.edit_work(write=True) as work:
+                for row in work.connection.execute("SELECT id,revisions FROM export_artifacts").fetchall():
+                    stamps = json.loads(row["revisions"])
+                    for stamp in stamps.values():
+                        stamp.pop("base", None)
+                        stamp.pop("local", None)
+                        if rc1:
+                            stamp.pop("fallback", None)
+                    work.connection.execute("UPDATE export_artifacts SET revisions=? WHERE id=?",
+                                            (json.dumps(stamps), row["id"]))
+                work.commit()
+            self.assertEqual(self.preview()["changes"], [])
+
+    def test_label_change_retains_projection_but_invalidates_preview(self):
+        from scriptneko.adapters.format_files import GenericFileTemplate
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go left"))
+        self.apply(self.preview())
+        self.save_target("a", "Hi")
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go right"))
+        stale = self.preview()
+        recipe = self.runtime.templates.get_template("fixture").recipe
+        self.runtime.templates.register_template("fixture", GenericFileTemplate(recipe | {"description": "Revised"}))
+        with self.assertRaises(EditError):
+            self.apply(stale)
+        plan = self.preview()
+        self.assertEqual([c["incoming"]["target"] for c in plan["changes"]], [None])
+        self.apply(plan)
+        self.assertIsNone(self.runtime.editing.entries(self.project)[1]["target_text"])
+        self.assertEqual(self.preview()["changes"], [])
+
+    def test_version_two_preview_must_be_refreshed_but_its_receipt_can_replay(self):
+        def downgrade(plan):
+            payload = plan | {"context": plan["context"] | {"import_version": 2}}
+            with self.runtime.edit_work(write=True) as work:
+                work.connection.execute("UPDATE document_import_plans SET payload=? WHERE id=?",
+                                        (json.dumps(payload), plan["id"]))
+                work.commit()
+        plan = self.preview()
+        downgrade(plan)
+        with self.assertRaises(EditError) as error:
+            self.apply(plan)
+        self.assertEqual(error.exception.code, "conflict")
+        fresh = self.preview()
+        receipt = self.apply(fresh)
+        downgrade(fresh)
+        self.assertEqual(self.apply(fresh), receipt)
+
+    def test_separate_destination_without_a_translation_cannot_import_the_old_source(self):
+        from scriptneko.adapters.format_files import GenericFileTemplate
+        recipe = self.runtime.templates.get_template("fixture").recipe
+        mapping = recipe["config"]["mapping"] | {"targets": ["/tr"], "target_mode": "separate"}
+        self.runtime.templates.register_template("fixture", GenericFileTemplate(
+            recipe | {"config": {"mapping": mapping}}))
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go left"), dict(id="c", text="Stay"))
+        self.apply(self.preview())
+        output = self.source.parent / "output/a.json"
+        output.parent.mkdir(exist_ok=True)
+        data = json.loads(self.source.read_bytes())
+        data["entries"][2]["tr"] = ""
+        output.write_text(json.dumps(data), encoding="utf-8")
+        self.save_target("a", "Hi")
+        self.rows(dict(id="a", text="Hello"), dict(id="b", text="Go right"), dict(id="c", text="Stay"))
+        plan = self.preview()
+        self.assertEqual([(c["key"], c["incoming"]["target"]) for c in plan["changes"]],
+                         [("b", None), ("c", "")])
+        self.apply(plan)
+        self.assertEqual([e["target_text"] for e in self.runtime.editing.entries(self.project)], ["Hi", None, ""])
+
+    def test_rebase_stamps_other_new_units_and_blocks_unreviewed_additions(self):
+        a = dict(id="a", text="Hello")
+        b = dict(id="b", text="Stay")
+        self.rows(a)
+        self.apply(self.preview())
+        self.save_target("a", "Hi")
+        self.rows(a, b, dict(id="c", text="Go left"))
+        plan = self.preview()
+        self.runtime.transfers.apply(self.actor, self.project, plan["id"], {"b": "import", "c": "keep"})
+        output = self.source.parent / "output/a.json"
+        old = output.read_bytes()
+        self.save_target("b", "Wait")
+        self.assertEqual(output.read_bytes(), old)
+        plan = self.runtime.transfers.preview(
+            self.actor, self.project, {"source_key": "a.json"}, include_reviewed=True)
+        self.apply(plan)
+        self.runtime.editing.deliver()
+        self.assertEqual([r["text"] for r in json.loads(output.read_bytes())["entries"]],
+                         ["Hi", "Wait", "Go left"])
+        self.rows(a, b, dict(id="c", text="Go right"))
+        plan = self.preview()
+        self.assertEqual([(c["key"], c["incoming"]["target"]) for c in plan["changes"]], [("c", None)])
 
     def test_rc1_projection_without_row_hash_and_explicit_targets_survive_update(self):
         self.rows(*(dict(id=k, text="Before") for k in ("empty", "equal", "missing")))
@@ -558,6 +668,14 @@ class TransferTests(fixture.AppTestCase):
             self.runtime.edit_exporter.artifact(*FixtureData(self.runtime.paths.database).document("Fixture", "a.csv"))["bytes"],
             b";m\r\nOther;f\r\n",
         )
+        source.write_bytes(b"Hello;m\r\nChanged;f\r\n")
+        plan = self.runtime.transfers.preview(self.actor, self.project, {"source_key": "a.csv"})
+        change = next(c for c in plan["changes"] if c["kind"] == "new")
+        self.assertIsNone(change["incoming"]["target"])
+        (self.source.parent / "output/a.csv").write_bytes(b"Manual;m\r\nOther;f\r\n")
+        with self.assertRaises(FormatError) as error:
+            self.runtime.transfers.preview(self.actor, self.project, {"source_key": "a.csv"})
+        self.assertEqual(error.exception.diagnostic.code, "mutable_id")
 
     def test_explicit_review_can_reconsider_an_earlier_keep(self):
         self.apply(self.preview())
