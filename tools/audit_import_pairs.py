@@ -10,6 +10,7 @@ import sqlite3
 # DocumentTransfers.apply uses a UUID hex plan ID, then appends the batch
 # offset for edits after the first 10,000. Do not accept arbitrary prefixes.
 _LATER_BATCH = re.compile(r"[0-9a-f]{32}_[1-9][0-9]*0000")
+_PLAN_ID = re.compile(r"[0-9a-f]{32}")
 
 
 def _candidates(connection):
@@ -21,35 +22,57 @@ def _candidates(connection):
         SELECT d.project_id, d.file_key, e.unit_id, h.entry_id, h.revision, h.edited_at,
                h.new_source_text AS source_text, h.new_text AS target_text,
                e.source_text = h.new_source_text AND e.target_text IS h.new_text AS still_in_entry,
-               h.old_source_text, h.old_text, h.operation_id, p.id AS plan_id
+               h.old_source_text, h.old_text, h.operation_id, p.id AS plan_id,
+               p.applied_result IS NOT NULL AS applied
           FROM translator_editor_history h
           JOIN translator_editor_entries e ON e.id = h.entry_id
           JOIN documents d ON d.id = e.document_id
           LEFT JOIN document_import_plans p ON p.document_id = d.id
-               AND p.id = substr(h.operation_id, 1, 32) AND p.applied_result IS NOT NULL
+               AND p.id = substr(h.operation_id, 1, 32)
          WHERE h.old_text IS NULL OR h.new_text IS NULL
          ORDER BY d.project_id, d.file_key, e.id, h.revision
     """)
     entry_id = None
     former = {}
+    unverified = {}
+    previous_revision = previous_source = None
     for row in rows:
         if entry_id != row["entry_id"] or row["old_text"] is not None:
             former.clear()
+            unverified.clear()
+            previous_revision = previous_source = None
             entry_id = row["entry_id"]
         operation = row["operation_id"]
-        imported = row["plan_id"] and (operation == row["plan_id"] or _LATER_BATCH.fullmatch(operation))
+        imported = row["applied"] and (operation == row["plan_id"] or _LATER_BATCH.fullmatch(operation))
         source, target = row["source_text"], row["target_text"]
+        old_source, revision = row["old_source_text"], row["revision"]
+        # A format-4 transfer retains history but leaves plans on the
+        # originating document. Only follow a continuous, untranslated
+        # chain. An unapplied plan is not evidence of a transferred edit.
+        if (not isinstance(previous_revision, int) or revision != previous_revision + 1
+                or old_source is None or old_source != previous_source):
+            unverified.clear()
+        previous_revision, previous_source = revision, source
+        if old_source != source and not imported:
+            if (row["plan_id"] is None and isinstance(revision, int) and revision > 0
+                    and old_source is not None and source is not None
+                    and row["old_text"] is None and target is None
+                    and (operation is None or _PLAN_ID.fullmatch(operation) or _LATER_BATCH.fullmatch(operation))):
+                unverified[old_source] = revision
+            else:
+                unverified.clear()
         if imported and row["old_text"] is None and source is not None:
-            if row["old_source_text"] is not None and source != row["old_source_text"]:
-                former[row["old_source_text"]] = row["revision"]
-            if target is not None and target != source and target in former:
+            if old_source is not None and source != old_source:
+                former[old_source] = revision
+            if target and target != source and (target in former or target in unverified):
                 pair = dict(row)
-                for key in ("old_source_text", "old_text", "operation_id", "plan_id"):
+                for key in ("old_source_text", "old_text", "operation_id", "plan_id", "applied"):
                     del pair[key]
+                pair["category"] = "applied_plans" if target in former else "missing_source_plans"
                 # Legacy history permits a NULL revision. A direct change
                 # still has a known span, but do not guess a missing distance.
-                first, last = former[target], row["revision"]
-                if target == row["old_source_text"]:
+                first, last = former.get(target, unverified.get(target)), revision
+                if target == old_source:
                     pair["steps"] = 1
                 elif isinstance(first, int) and isinstance(last, int):
                     pair["steps"] = last - first + 1
@@ -58,13 +81,16 @@ def _candidates(connection):
                 yield pair
         if target is not None:  # an empty translation is also an explicit edit
             former.clear()
+            unverified.clear()
 
 
 def suspect_pairs(connection):
     """Return possible collisions, including pairs still in translation memory.
 
-    An intentional translation can match an earlier source. No row is repaired
-    or deleted automatically, even if the suspect pair is still in use.
+    Both categories require an applied import on the receiving document for
+    the target write. A missing source plan can follow a project transfer
+    but does not prove one. Review matches manually, since an intentional
+    translation can match an earlier source. No row is repaired or deleted.
     """
     memory = connection.cursor()
     memory.row_factory = None

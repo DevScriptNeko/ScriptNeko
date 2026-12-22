@@ -64,6 +64,40 @@ class Scenarios:
         self.assertEqual(self.apply(plan,'keep').status_code,409)
         self.assertEqual(len(self.runtime.editing.entries(FixtureData(self.runtime.paths.database).project_id('Fixture'))),1)
 
+    def test_uncertain_previous_source_warns_without_hiding_external_edits(self):
+        from jsonschema import Draft202012Validator
+        for text in ('Hello', 'Second', 'Third'):
+            self.write(text)
+            self.assertEqual(self.apply(self.preview()).status_code, 200)
+        output = self.source.parent / 'output' / self.source.name
+        output.parent.mkdir(exist_ok=True)
+
+        def external(value):
+            output.write_text(json.dumps({'entries': [{'id': 'one', 'text': value}]}), encoding='utf-8')
+            plan = self.preview()
+            change, = plan['changes']
+            self.assertEqual(change['kind'], 'target_changed')
+            self.assertEqual(change['incoming']['target'], value)
+            return plan
+
+        for value in ('Manual edit', ''):
+            self.assertNotIn('possible_previous_source', external(value)['changes'][0])
+        plan = external('Hello')
+        schema = json.loads((fixture.ROOT/'schemas/document-imports.openapi.json').read_text(encoding='utf-8'))
+        Draft202012Validator(schema['components']['schemas']['PreviewResponse']).validate(
+            {'success': True, 'project_id': self.project, 'plan': plan})
+        self.assertTrue(plan['changes'][0]['possible_previous_source'])
+        self.assertEqual(self.apply(plan, 'keep').status_code, 200)
+        entry, = self.runtime.editing.entries(self.project)
+        self.assertIsNone(entry['target_text'])
+        with self.runtime.edit_work() as work:
+            self.assertIsNone(work.connection.execute(
+                'SELECT 1 FROM translator_translation_memory WHERE project_id=?', (self.project,)).fetchone())
+        # A translator can deliberately accept this value after a second review.
+        self.assertEqual(self.apply(self.preview()).status_code, 200)
+        entry, = self.runtime.editing.entries(self.project)
+        self.assertEqual(entry['target_text'], 'Hello')
+
     def test_synchronization_keeps_conflicts_and_reports_each_file(self):
         self.assertEqual(self.apply(self.preview()).status_code,200)
         self.write('Changed')

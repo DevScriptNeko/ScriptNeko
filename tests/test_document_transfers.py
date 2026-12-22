@@ -180,22 +180,24 @@ class TransferTests(fixture.AppTestCase):
         self.assertIsNone(self.runtime.editing.entries(self.project)[1]["target_text"])
         self.assertEqual(self.preview()["changes"], [])
 
-    def test_version_two_preview_must_be_refreshed_but_its_receipt_can_replay(self):
-        def downgrade(plan):
-            payload = plan | {"context": plan["context"] | {"import_version": 2}}
+    def test_previous_previews_must_be_refreshed_but_receipts_can_replay(self):
+        def downgrade(plan, version):
+            payload = plan | {"context": plan["context"] | {"import_version": version}}
             with self.runtime.edit_work(write=True) as work:
                 work.connection.execute("UPDATE document_import_plans SET payload=? WHERE id=?",
                                         (json.dumps(payload), plan["id"]))
                 work.commit()
         plan = self.preview()
-        downgrade(plan)
-        with self.assertRaises(EditError) as error:
-            self.apply(plan)
-        self.assertEqual(error.exception.code, "conflict")
+        for version in (2, 3):
+            downgrade(plan, version)
+            with self.assertRaises(EditError) as error:
+                self.apply(plan)
+            self.assertEqual(error.exception.code, "conflict")
         fresh = self.preview()
         receipt = self.apply(fresh)
-        downgrade(fresh)
-        self.assertEqual(self.apply(fresh), receipt)
+        for version in (2, 3):
+            downgrade(fresh, version)
+            self.assertEqual(self.apply(fresh), receipt)
 
     def test_separate_destination_without_a_translation_cannot_import_the_old_source(self):
         from scriptneko.adapters.format_files import GenericFileTemplate
@@ -288,7 +290,9 @@ class TransferTests(fixture.AppTestCase):
         output = self.source.parent / "output/a.json"
         output.parent.mkdir(exist_ok=True)
         output.write_text(json.dumps({"entries": [dict(id="54.660", text="Hello")]}), encoding="utf-8")
-        self.apply(self.preview())  # intentionally selected external target matching old source
+        plan = self.preview()
+        self.assertTrue(plan["changes"][0]["possible_previous_source"])
+        self.apply(plan)  # intentionally selected external target matching old source
         with self.runtime.edit_work() as work:
             before = work.connection.total_changes
             pair, = suspect_pairs(work.connection)

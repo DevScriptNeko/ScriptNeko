@@ -109,6 +109,35 @@ def _legacy_sources(connection, document_id):
     )}
 
 
+def _flag_previous_sources(connection, document_id, changes):
+    """Warn about unverified matches. Never decide on the user's behalf."""
+    pending = {}
+    for change in changes:
+        current, incoming = change["current"], change["incoming"]
+        if not current or current["target_text"] is not None or not incoming or not incoming["target"]:
+            continue
+        if incoming["target"] == current["source_text"] != incoming["source"]:
+            change["possible_previous_source"] = True
+        elif current["revision"] and incoming["target"] != incoming["source"]:
+            pending[current["id"]] = change
+    if not pending:
+        return
+    # One streaming query per affected document, independent of the number
+    # of candidates. Keep the existing review choices even for exact matches.
+    for entry_id, source in connection.execute(
+        "SELECT h.entry_id,h.old_source_text FROM translator_editor_history h "
+        "JOIN translator_editor_entries e ON e.id=h.entry_id "
+        "WHERE e.document_id=? AND h.old_text IS NULL AND h.new_text IS NULL "
+        "AND h.old_source_text<>h.new_source_text", (document_id,)
+    ):
+        change = pending.get(entry_id)
+        if change and change["incoming"]["target"] == source:
+            change["possible_previous_source"] = True
+            del pending[entry_id]
+            if not pending:
+                break
+
+
 def merge_output(connection, document_id, units, candidates, entries, output_hash, recipe):
     """Only import output values that are not generated source placeholders."""
     existing = {entry["unit_id"]: entry for entry in entries}
@@ -177,7 +206,7 @@ class DocumentTransfers:
         project = work.connection.execute(
             'SELECT folder,metadata FROM projects WHERE id=?', (project_id,)).fetchone()
         metadata = json.loads(project['metadata'])
-        return {'import_version': 3, 'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
+        return {'import_version': 4, 'folder': project['folder'], 'languages': asdict(LanguagePair.from_metadata(metadata)),
                 'templates': metadata['templates']}
 
     def authorize(self, actor, project_id):
@@ -315,6 +344,7 @@ class DocumentTransfers:
                 "baseline": dict(baseline) if baseline else None,
                 "diagnostics": [asdict(d) for d in document.diagnostics],
             }
+            _flag_previous_sources(work.connection, identity, payload["changes"])
             # A changed recipe still needs an explicit review, even when its
             # units are identical. Otherwise export stays blocked forever with
             # no applicable preview to refresh the baseline.

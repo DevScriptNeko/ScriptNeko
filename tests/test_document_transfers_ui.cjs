@@ -70,6 +70,26 @@ async function importKeyboard(page, width, count = 1) {
   await projectTools(page);
   return page.locator('#import-review-btn');
 }
+test('a possible former source stays visible for manual review and defaults to keep', async ({page}) => {
+  const trigger = await importKeyboard(page, 390);
+  await page.route('**/import-plans', async route => {
+    const response = await route.fetch();
+    const result = await response.json();
+    const [change] = result.plan.changes;
+    change.incoming.target = change.current.source_text;
+    change.possible_previous_source = true;
+    await route.fulfill({response, json: result});
+  }, {times: 1});
+  await trigger.click();
+  const dialog = page.locator('#import-review-dialog');
+  await expect(dialog).toContainText('identyczne z wcześniejszym oryginałem');
+  await expect(dialog.locator('select')).toHaveValue('keep');
+  await expect(dialog.locator('[data-side="incoming"]')).toContainText(['Changed source', 'Original source']);
+  await dialog.locator('select').selectOption('import');
+  await expect(dialog.locator('select')).toHaveValue('import');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
 test('recipe change can be reviewed when dialogue text has no changes', async ({
   page
 }) => {

@@ -12,11 +12,34 @@ from scriptneko.formats.builtins import default_registry
 from scriptneko.formats.contracts import MAX_DOCUMENT_BYTES
 from scriptneko.services.recipe_previews import MAX_RECIPE_BYTES, json_size
 
-from .archive import read_checked
+from .archive import PackageError, read_checked
 from .recipe_mappings import recipe_hash
 
 
-def _verified_rows(registry, raw, recipe, baseline, output_hash, entries, history):
+def _review_value(entry, history, previous, fallback):
+    """Rewind to the review, then follow only uninterrupted NULL targets.
+
+    A stale placeholder may predate several source reviews. The transferred
+    output picks one value to prove; no combinations of revisions are tried.
+    """
+    revision = entry['revision']
+    if previous is None or previous > revision:
+        return None
+    source, target = entry['source_text'], entry['target_text']
+    while revision > previous or (fallback is not None and source != fallback):
+        if not revision:
+            return None
+        revision -= 1
+        change = history.get((entry['id'], revision))
+        if not change or (change['new_source_text'], change['new_text']) != (source, target):
+            return None
+        source, target = change['old_source_text'], change['old_text']
+        if source is None or (fallback is not None and target is not None):
+            return None
+    return (source if target is None else target), revision
+
+
+def _verified_rows(registry, raw, recipe, baseline, output_hash, entries, history, read_output=None):
     """Return generated values only if rendering the *whole* document agrees."""
     config = recipe['config']
     document = registry.parse(recipe['template_type'], raw, config)
@@ -36,35 +59,34 @@ def _verified_rows(registry, raw, recipe, baseline, output_hash, entries, histor
     def matches(projection, expected):
         return sha256(registry.render(document, projection, config)).hexdigest() == expected
 
-    if not fallbacks or not any(values[u.key] != u.source for u in document.units):
+    if not fallbacks or not any(entries[key]['target_text'] is not None for key in values):
         return {}
     if matches(values, output_hash):
         return fallbacks
-    if not baseline['output_hash']:
+    if not baseline['output_hash'] or read_output is None:
         return {}
 
     # A source review updates SQLite, not the physical file. Its baseline
     # records the output hash and each revision *before* that import. Check
     # both the reviewed file and the later file after unrelated edits.
-    before = values.copy()
+    output = registry.parse(recipe['template_type'], read_output(), config)
+    observed = {u.key: u.source if u.target is None else u.target for u in output.units}
+    if observed.keys() != values.keys():
+        return {}
+    before = {}
     changed = False
     for key in values:
         entry = entries[key]
         previous = snapshot['revisions'].get(str(entry['id']))
-        if previous == entry['revision']:
-            continue
-        change = history.get((entry['id'], previous))
-        if not change or previous >= entry['revision']:
+        fallback = observed[key] if key in fallbacks else None
+        state = _review_value(entry, history, previous, fallback)
+        if state is None:
             return {}
-        old = change['old_source_text']
-        before[key] = old if change['old_text'] is None else change['old_text']
-        if key in fallbacks and old != entry['source_text']:
-            if (entry['revision'] != previous + 1 or change['old_text'] is not None or change['new_text'] is not None
-                    or change['new_source_text'] != entry['source_text'] or old is None):
-                return {}
+        before[key] = state[0]
+        if fallback is not None and fallback != values[key]:
             changed = True
-            values[key] = old
-            fallbacks[key] = (old, previous)
+            values[key] = fallback
+            fallbacks[key] = state
     if changed and matches(before, baseline['output_hash']) and matches(values, output_hash):
         return fallbacks
     return {}
@@ -82,8 +104,11 @@ def restore_output_stamps(conn, archive, package, maps, recipe_map, limits):
     entries = defaultdict(dict)
     for entry in package.sections['translator_editor_entries']:
         entries[entry['document_id']][entry['unit_id']] = entry
-    history = {(h['entry_id'], h['revision'] - 1): h for h in package.sections['translator_editor_history']
-               if h['revision'] is not None}
+    history = {}
+    for row in package.sections['translator_editor_history']:
+        if row['revision'] is not None:
+            key = row['entry_id'], row['revision'] - 1
+            history[key] = row if key not in history else None  # ambiguous before-image
     registry = default_registry()
     remaining = limits.max_data_bytes
     for baseline in package.sections['document_baselines']:
@@ -96,14 +121,20 @@ def restore_output_stamps(conn, archive, package, maps, recipe_map, limits):
         # Restrict automatic parsing to built-in bounded text adapters. No
         # nested archives, external selectors or runtime-supplied formats.
         if (not source or not output or max(source['size'], output['size']) > MAX_DOCUMENT_BYTES
-                or source['sha256'] != baseline['source_hash'] or output['sha256'] == source['sha256']
+                or source['sha256'] != baseline['source_hash']
                 or name not in layouts or layouts[name] != baseline['recipe_hash']
                 or not any(e['target_text'] is None for e in entries[original].values())
                 or not any(e['target_text'] is not None for e in entries[original].values())):
             continue
         raw = read_checked(archive, archive.getinfo('project/' + key), source, maximum=MAX_DOCUMENT_BYTES)
+
+        def read_output():
+            return read_checked(archive, archive.getinfo('project/output/' + key), output, maximum=MAX_DOCUMENT_BYTES)
+
         try:
-            rows = _verified_rows(registry, raw, recipe, baseline, output['sha256'], entries[original], history)
+            rows = _verified_rows(registry, raw, recipe, baseline, output['sha256'], entries[original], history, read_output)
+        except PackageError:
+            raise
         except (ValueError, LookupError, TypeError, RecursionError, OverflowError):
             # An opaque/unreadable file is still portable. Never infer a
             # fallback from a matching source string alone.

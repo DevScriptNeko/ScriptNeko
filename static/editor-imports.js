@@ -237,6 +237,11 @@
                             detail.append(caption,text);row.append(detail);
                         }
                     }
+                    if (change.possible_previous_source) {
+                        const warning = document.createElement('strong');
+                        label(warning,'imports.possiblePreviousSource');
+                        row.append(warning);
+                    }
                     const select = document.createElement('select'); select.className = 'gls-in';
                     const options=[['keep','imports.keep']];
                     if (change.kind !== 'missing') options.push(['import','imports.useFile']);
