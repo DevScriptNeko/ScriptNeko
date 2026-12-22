@@ -3,7 +3,8 @@ const {handleDialogs}=require('./confirmation_ui_helpers.cjs');
 
 const {projectTab}=require('./editor_ui_public.cjs');
 const {globalSection,translationSection}=require('./settings_ui_public.cjs');
-const {test,expect}=require('./editor_ui_public.cjs');
+const {test,expect,leaveWorkspace}=require('./editor_ui_public.cjs');
+test.afterEach(leaveWorkspace);
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20237';
 
 async function start(page,{mobile=false}={}) {

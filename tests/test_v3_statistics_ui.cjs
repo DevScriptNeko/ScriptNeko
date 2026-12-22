@@ -2,7 +2,8 @@
 const {captureStatistics,refreshStatistics}=require('./statistics_ui_controller.cjs');
 const {editorPageErrors}=require('./editor_page_errors.cjs');
 const {projectTab}=require('./editor_ui_public.cjs');
-const {test,expect}=require('./editor_ui_public.cjs');
+const {test,expect,leaveWorkspace}=require('./editor_ui_public.cjs');
+test.afterEach(leaveWorkspace);
 const fs=require('node:fs');
 const path=require('node:path');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN || 'http://127.0.0.1:20237';

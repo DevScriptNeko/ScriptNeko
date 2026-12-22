@@ -143,4 +143,12 @@ async function projectTools(page) {
     await projectSettingsSection(page,'tools');
     await base.expect(page.locator('#v3-settings-tools')).toBeVisible();
 }
-module.exports={test,expect:base.expect,installPublic,openWorkspaceNavigation,projectTab,projectSettingsSection,projectCharactersSection,projectTools};
+// Firefox can discard the fixture cookies before the final Socket.IO CLOSE
+// when Playwright destroys a context. Navigate while still authenticated so
+// pagehide can release the connection before the next test reuses the account.
+async function leaveWorkspace({page,browserName}) {
+    if(browserName!=='firefox'||page.isClosed()||!page.url().startsWith('http://127.0.0.1:'))return;
+    const response=await page.goto(new URL('/__fixture_health',page.url()).href);
+    base.expect(response.status()).toBe(200);
+}
+module.exports={test,expect:base.expect,installPublic,leaveWorkspace,openWorkspaceNavigation,projectTab,projectSettingsSection,projectCharactersSection,projectTools};

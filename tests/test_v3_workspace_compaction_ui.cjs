@@ -1,5 +1,6 @@
 'use strict';
-const {test,expect,projectTab}=require('./editor_ui_public.cjs');
+const {test,expect,leaveWorkspace,projectTab}=require('./editor_ui_public.cjs');
+test.afterEach(leaveWorkspace);
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN||'http://127.0.0.1:20237';
 
 async function start(page,width=1440,height=900) {
