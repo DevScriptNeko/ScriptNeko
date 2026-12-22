@@ -204,8 +204,25 @@ test('literal project name and quoted folder keep settings and editor actions wo
   await expect(row.locator('.v3-project-actions,.project-files-grid,.project-filters')).toHaveCount(0);
   const projectId = await row.getAttribute('data-project-id');
   const editorUrl = origin + '/editor/' + encodeURIComponent(folder) + '/?project_id=' + encodeURIComponent(projectId);
-  await row.locator('.v3-project-open').click();
-  await page.waitForFunction(() => document.documentElement.dataset.editorReady === 'true');
+  // An empty catalogue is ready before the server acknowledges the project
+  // subscription. Exercise both entry points through that acknowledgement
+  // before navigating away from their respective editors.
+  const openProject = async action => {
+    const prepared = page.waitForResponse(response => response.request().method() === 'POST' &&
+      response.url() === origin + '/api/v1/projects/' + projectId + '/local-devices/native-prepare');
+    await action.click();
+    await expect(page).toHaveURL(editorUrl);
+    await expect(page.locator('html')).toHaveAttribute('data-editor-ready', 'true');
+    await page.waitForFunction(id => {
+      const probe = window.scriptNekoTransportProbe;
+      return probe?.socket()?.connected && probe.join()?.success && probe.join().project_id === id;
+    }, projectId, {timeout: 15000});
+    const response = await prepared;
+    // The local Windows service is unavailable on the Linux runner.
+    expect([200,503]).toContain(response.status());
+    expect(await response.finished()).toBeNull();
+  };
+  await openProject(row.locator('.v3-project-open'));
   await projectTab(page,'settings');
   await expect(page).toHaveURL(editorUrl + '#tab=settings');
   await expect(page.locator('#v3-config-fields')).toHaveJSProperty('disabled', false);
@@ -213,11 +230,9 @@ test('literal project name and quoted folder keep settings and editor actions wo
   await expect(page.locator('#file-list')).toContainText('No project files found.');
   await page.goto(origin + '/');
   await expect(row).toBeVisible();
-  await row.locator('[data-project-action="editor"]').click();
-  await expect(page).toHaveURL(editorUrl);
+  await openProject(row.locator('[data-project-action="editor"]'));
   await expect(page.locator('#scriptneko-editor-bootstrap')).toBeAttached();
   expect(await page.evaluate(() => JSON.parse(document.getElementById('scriptneko-editor-bootstrap').textContent).FOLDER)).toBe(folder);
-  await page.waitForFunction(() => document.documentElement.dataset.editorReady === 'true');
   await expect(page.locator('#file-list')).toContainText('No project files found.');
   await page.goto(origin + '/');
   await expect(row).toBeVisible();
