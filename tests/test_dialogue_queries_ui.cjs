@@ -20,8 +20,23 @@ async function start(page) {
     method: 'POST',
     json: {}
   }))).fixture).toBe(true);
+  // The initial paint and the startup catalogue refresh are independent.
+  // Observe both before interacting with the narrow, initially closed drawer.
+  await page.addInitScript(() => {
+    window.queryCatalogueRefreshed = new Promise(resolve => {
+      document.addEventListener('editor:file-selected', event => {
+        if (event.detail.background) resolve(true);
+      });
+    });
+  });
   await page.goto(origin + '/editor/QueryFixture/');
   await page.evaluate(() => scriptNekoTestDOM.ready());
+  await page.evaluate(() => window.queryCatalogueRefreshed);
+  const files = page.locator('#mobile-files-toggle');
+  await expect(files).toBeVisible();
+  await files.click();
+  await expect(files).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#file-list .file-item')).toHaveCount(3);
   await chooseFile(page, 'a.json');
 }
 async function drawer(page) {

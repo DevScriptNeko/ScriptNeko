@@ -142,6 +142,14 @@ test('manual creation keeps private access and retries selected collaborator rol
     expect(pending.finalization).toMatchObject({stage:'access',members:[{id:accountId,roles:['proofreader','editor']}],configuration:{engine:'',prompt:''}});
     expect(writes.filter(write=>write.path===teamBase+'/configuration')).toHaveLength(1);
     expect(writes.filter(write=>write.path===teamBase+'/finalize')).toHaveLength(0);
+    // Home polls every five seconds. Reloading during the response can make
+    // WebKit report a failed fetch even though the server accepted the GET.
+    // Verify the draft in a complete dashboard snapshot before leaving it.
+    const snapshot=await page.waitForResponse(response=>response.url()===origin+'/api/v1/dashboard'&&
+      response.request().method()==='GET',{timeout:15000});
+    expect(snapshot.status()).toBe(200);
+    expect(await snapshot.finished()).toBeNull();
+    expect((await snapshot.json()).projects[teamProject.id]).toMatchObject({status:'draft'});
     await reloadAndResumeDraft(page,page.locator('#v3-projects-panel .btn-new-project'));
     await expect(page.locator('#np-step-4')).toBeVisible();
     await expect(page.locator('#np-access-team')).toBeChecked();await expect(page.locator('#np-access-team')).toBeDisabled();
