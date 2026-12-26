@@ -108,7 +108,9 @@ async function selectedWizard(rejection,probe){
         sources:[{name:'scene.int',sha256:'f'.repeat(64)}],availability:{read:true,write:true}};
     const document={getElementById:name=>nodes.get(name)||null,createElement:()=>new Element(),createComment:()=>new Element(),addEventListener(){},
         documentElement:{lang:'en'},dispatchEvent(){}};
-    const wizard=Assets.mount({document,translate:key=>key,bridge:{write:async(_owner,value)=>{saved.push(structuredClone(value));return true;},onReady(){}},
+    let checkReady;
+    const wizard=Assets.mount({document,translate:key=>key,bridge:{write:async(_owner,value)=>{saved.push(structuredClone(value));return true;},
+        read:()=>structuredClone(saved.at(-1)),onReady(_owner,callback){checkReady=callback;}},
         api:{operationId:()=>id,request:async(path,options)=>{
             calls.push({path,options});if(path.endsWith('/profiles'))return {items:[profile]};
             if(path==='/api/v1/local-game-library/imports')throw rejection;
@@ -117,9 +119,54 @@ async function selectedWizard(rejection,probe){
         }}});
     await wizard.load();await wizard.selectLibrarySelection({selection_id:selection,installation_id:'d'.repeat(32),name:'Library',
         profile_id:profile.profile_id,profile_version:profile.version,status:'confirmed',files:[{name:'scene.int',size:5,last_modified:0}]});
-    return {wizard,saved,calls};
+    return {wizard,saved,calls,checkReady};
 }
 const apiError=(status,code,uncertain=false)=>Object.assign(new Error(code),{status,code,uncertain});
+test('completed VN drafts require the same server inspection and a local transport receipt',async()=>{
+    const proof=receipt();
+    const {saved,checkReady}=await selectedWizard(null,proof);
+    const draft=saved.at(-1);
+    Object.assign(draft,{...plan(),state:'ready',import_id:id,profile_id:'vn_auto:local-test'});
+    delete draft.selection_id;
+    await assert.rejects(checkReady(plan()),{code:'gameAssets.invalidReceipt'});
+    proof.inspection={dialogue:1,image:1,import_kinds:plan().import_kinds,
+        profile_id:draft.profile_id,profile_version:draft.profile_version};
+    assert.equal(await checkReady(plan()),true);
+    proof.source_transport='browser';
+    await assert.rejects(checkReady(plan()),{code:'gameAssets.invalidReceipt'});
+    proof.source_transport='library';proof.inspection.profile_id='vn_auto:another';
+    await assert.rejects(checkReady(plan()),{code:'gameAssets.invalidReceipt'});
+});
+test('a detected profile stays in its library selection and does not become a verified option or a persisted grant',async()=>{
+    const {wizard,saved,calls}=await selectedWizard(apiError(404,'not_found'),apiError(404,'not_found'));
+    const profile={profile_id:'vn_auto:local-test',version:'1.0.0',name:'Local example',engine:'KiriKiri',edition:'Experimental',
+        sources:[{name:'data.xp3',rules:[{kind:'dialogue'}]}],availability:{read:true,write:true}};
+    const grant={selection_id:selection,installation_id:'d'.repeat(32),name:profile.name,profile_id:profile.profile_id,
+        profile_version:profile.version,status:'unverified',files:[{name:'data.xp3',size:5,last_modified:0}],vn_profile:profile,vn_target_locale:'pl'};
+    const before=calls.length;
+    for(const changed of [{status:'confirmed'},{status:'ambiguous'},{vn_profile:undefined},{profile_id:'fixture:library'},
+        {vn_target_locale:undefined},{vn_target_locale:'../../en'},{vn_target_locale:'zh-hant'},
+        {vn_profile:{...profile,version:'2.0.0'}},{vn_profile:{...profile,auto_enable:true}},{files:[{name:'other.xp3',size:5,last_modified:0}]}])
+        await assert.rejects(wizard.selectLibrarySelection({...grant,...changed}),{code:'gameAssets.invalidReceipt'});
+    await wizard.selectLibrarySelection(grant);
+    profile.name='Changed later';
+    assert.equal(wizard.selectedProfileName(),'Local example');
+    assert.equal(wizard.getDetection().matched,false);
+    assert.equal(wizard.getDetection().candidates[0].confirmed,false);
+    assert.deepEqual(wizard.sourceCounts(),{dialogue:1,image:0});
+    assert.equal(JSON.stringify(saved).includes('vn_profile'),false);
+    assert.equal(JSON.stringify(saved).includes('vn_target_locale'),false);
+    assert.equal(wizard.needsVNRescan('pl'),false);
+    assert.equal(wizard.needsVNRescan('fr'),true);
+    await assert.rejects(wizard.importFiles({...plan(),target_locale:'fr'}),{code:'gameAssets.vnRescan'});
+    assert.equal(wizard.hasPending(),false);
+    assert.equal(wizard.selectedProfileName(),'Local example');
+    assert.equal(JSON.stringify(saved).includes(selection),false);
+    assert.equal(calls.length,before);
+    await assert.rejects(wizard.importFiles(plan()),{code:'gameLibrary.selectionExpired'});
+    assert.deepEqual(calls[before].options.json,plan());
+    assert.equal(wizard.selectedProfile(),null);
+});
 test('a rejected local selection unlocks choosing again only after canonical proof that no operation exists',async()=>{
     for(const [status,code] of [[404,'not_found'],[409,'source_changed'],[429,'limit'],[507,'disk_space']]){
         const {wizard,saved,calls}=await selectedWizard(apiError(status,code),apiError(404,'not_found'));

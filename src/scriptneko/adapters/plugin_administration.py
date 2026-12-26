@@ -324,7 +324,13 @@ class PluginAdministrationAdapter:
                     assets.register_image_codec(codec)
                 for adapter in context.formats.values():
                     formats.register(adapter)
-            registered = context.game_profiles.get(profile.profile_id)
+            if profile.profile_id.startswith('vn_auto:'):
+                from scriptneko.vn_auto.scan import validate_plan
+                if tuple(resources) != validate_plan(profile):
+                    raise ProjectError('plugin_unavailable', 'Detected engine changed during activation')
+                registered = profile
+            else:
+                registered = context.game_profiles.get(profile.profile_id)
             if not registered or profile_to_dict(registered) != profile_to_dict(profile):
                 raise ProjectError('plugin_unavailable', 'Bundled profile changed during activation')
             with invocation_scope(Invocation(surface='game_asset', readonly=True)):

@@ -167,6 +167,10 @@ def build():
                       'plugins': [*ordered, pid]})
         if read_only:
             items[-1]['read_only'] = True
+    # Local-only VN readers can be needed before any profile refers to
+    # them. Pin their files without registering a game or enabling a plugin.
+    for pid in ('vn_hunex', 'vn_rugp'):
+        include(pid, {})
     return {'schema_version': 1, 'plugins': dict(sorted(pins.items())), 'items': items}
 
 

@@ -8,6 +8,16 @@ import re
 
 from scriptneko.sdk import Document, FormatError, Unit
 
+from . import hashihime, kag_collage, kag_labels, kag_unicode, kag_wrap, marco, marco_ruby, morgana, nora, nora_single
+from . import nora_labels, nora_matched, seven_days_ui_literals
+
+_LOCAL = {impl.VARIANT: impl for impl in (
+    hashihime, kag_collage, kag_labels, kag_unicode, kag_wrap, marco, marco_ruby, morgana, nora, nora_single,
+    nora_labels, nora_matched, seven_days_ui_literals)}
+_LOCAL[kag_unicode.LOCAL] = kag_unicode
+_LOCAL[kag_unicode.LOCAL_PAIR] = kag_unicode
+_LOCAL[kag_unicode.AUTO] = kag_unicode
+
 MAX_BYTES = 64 * 1024**2
 MAX_UNITS = 100000
 MAX_TEXT = 1000000
@@ -15,6 +25,15 @@ MAX_CONTROLS = 250000
 MAX_BLOCK_DEPTH = 128
 ENCODINGS = {'utf-8', 'utf-8-sig', 'utf-16-le', 'utf-16-be', 'cp932'}
 BLOCKS = {'iscript': 'endscript', 'ignore': 'endignore', 'macro': 'endmacro'}
+_DISPLAY_COMMANDS = frozenset(('p', 'r', 'l', 'cm', 'ct', 'er', 'jump', 'call', 'link',
+                               'font', 'image', 'locate', 'wait'))
+_NAMED = 'kag-nm-literal-v1'
+# A conservative subset of a game-specific macro. Only the literal t
+# attribute supplies a name. The optional voice ID is never a speaker.
+_NM = re.compile(
+    r'\[nm[ \t]+t=(?:"([\w .・ー々ヶ〜\-]{1,96})"|([\w・ー々ヶ\-]{1,96}))'
+    r'(?:[ \t]+s=(?:"[A-Za-z0-9_-]{1,100}"|[A-Za-z0-9_-]{1,100}))?[ \t]*\]'
+)
 
 
 @dataclass(frozen=True)
@@ -33,24 +52,33 @@ class KagScenario:
     version = '1.0.0'
 
     def validate_config(self, config):
+        if (isinstance(config, Mapping) and type(config.get('variant')) is str
+                and config.get('variant') in _LOCAL):
+            return _LOCAL[config['variant']].validate_config(config)
         if (not isinstance(config, Mapping) or any(type(key) is not str for key in config)
                 or set(config) != {'variant', 'encoding'}
-                or type(config['variant']) is not str or config['variant'] != 'kag-text-v1'
+                or type(config['variant']) is not str or config['variant'] not in ('kag-text-v1', _NAMED)
                 or type(config['encoding']) is not str or config['encoding'] not in ENCODINGS):
-            raise FormatError('config', 'Select kag-text-v1 and an explicit supported encoding')
+            raise FormatError('config', 'Select a supported KAG variant and an explicit encoding')
 
     def _capture_config(self, config):
         if not isinstance(config, Mapping):
             raise FormatError('config', 'KAG configuration must be a mapping')
         captured = {}
         for key in config:
-            if (type(key) is not str or len(key) > 8 or key not in {'variant', 'encoding'}
-                    or key in captured or len(captured) >= 2):
-                raise FormatError('config', 'KAG configuration requires two unique known keys')
+            if (type(key) is not str or len(key) > 8 or key not in {'variant', 'encoding', 'speakers', 'locale', 'dialect'}
+                    or key in captured or len(captured) >= 4):
+                raise FormatError('config', 'KAG configuration requires unique known keys')
             value = config[key]
+            if key == 'speakers' and type(value) in (list, tuple) and len(value) <= 256:
+                captured[key] = tuple(value)
+                continue
             if type(value) is not str or len(value) > 32:
                 raise FormatError('config', 'KAG configuration values must be bounded strings')
             captured[key] = value
+        if len(captured) > 3 and (captured.get('variant') != morgana.VARIANT
+                                  or captured.keys() != {'variant', 'encoding', 'speakers', 'dialect'}):
+            raise FormatError('config', 'Only a pinned Morgana caption dialect may include speaker IDs')
         self.validate_config(captured)
         return captured
 
@@ -120,17 +148,27 @@ class KagScenario:
         raise FormatError('syntax', 'Unterminated KAG tag')
 
     def parse(self, raw, config):
+        return self._parse_scenario(raw, config, require_display=False)
+
+    def _parse_scenario(self, raw, config, *, require_display):
         # Capture the caller mapping before any of its subsequent lookups can
         # change the pinned encoding/variant during parsing.
         config = self._capture_config(config)
+        if config['variant'] in _LOCAL:
+            return _LOCAL[config['variant']].parse(raw, config)
         if type(raw) is not bytes or len(raw) > MAX_BYTES:
             raise FormatError('limit', 'Scenario exceeds 64 MiB')
         text, encoding, bom = self._decode(raw, config['encoding'])
         if any(char in text for char in '\v\f\x85\u2028\u2029'):
             raise FormatError('syntax', 'Unsupported line delimiter')
         units, spans, stack = [], [], []
+        named = config['variant'] == _NAMED
+        display = False
         offset, line, controls, control_count = 0, 1, 0, 0
         for physical in text.splitlines(keepends=True):
+            # Only bind a directly adjacent span on the same physical line.
+            # Stop at every control, including np, wvl, l and wveh.
+            speaker = None
             content = physical.rstrip('\r\n')
             stripped = content.lstrip(' \t')
             if stack and stack[-1] == 'endscript':
@@ -148,6 +186,8 @@ class KagScenario:
                 if command is None:
                     raise FormatError('syntax', 'Invalid command line')
                 name = command[1].lower()
+                if require_display and not stack and name in _DISPLAY_COMMANDS:
+                    display |= stripped[command.end():command.end() + 1] in ('', ' ', '\t')
                 if stack and name == stack[-1]:
                     stack.pop()
                 elif name in BLOCKS:
@@ -172,6 +212,15 @@ class KagScenario:
                     if control_count > MAX_CONTROLS:
                         raise FormatError('limit', 'Scenario exceeds its control-token budget')
                     end, name = self._tag(content, pos)
+                    if named:
+                        speaker = None
+                        if name == 'nm' and not stack and end - pos <= 256:
+                            literal = _NM.fullmatch(content, pos, end)
+                            if literal:
+                                speaker = (literal[1] or literal[2]).strip() or None
+                    if require_display and not stack and name in _DISPLAY_COMMANDS:
+                        body = content[pos + 1:end - 1].lstrip()
+                        display |= body[len(name):len(name) + 1] in ('', ' ', '\t')
                     if stack and name == stack[-1]:
                         stack.pop()
                     elif name in BLOCKS:
@@ -203,7 +252,7 @@ class KagScenario:
                     if len(original) > MAX_TEXT:
                         raise FormatError('limit', 'Scenario text span exceeds 1000000 characters')
                     key = f'line-{line}-span-{controls}'
-                    units.append(Unit(key=key, source=original, order=len(units)))
+                    units.append(Unit(key=key, source=original, order=len(units), speaker=speaker))
                     spans.append((key, offset + start + left, offset + start + right, not content[:start + left].strip(' \t')))
                     if len(units) > MAX_UNITS:
                         raise FormatError('limit', 'Scenario exceeds 100000 text spans')
@@ -212,6 +261,10 @@ class KagScenario:
             controls = 0
         if stack:
             raise FormatError('syntax', 'Unterminated code, macro or ignored block')
+        if named and not any(unit.speaker for unit in units):
+            raise FormatError('syntax', 'No supported literal nm speaker in visible dialogue')
+        if require_display and not display:
+            raise FormatError('syntax', 'Expected a KAG display command outside excluded spans')
         state = Snapshot(sha256(raw).hexdigest(), tuple(sorted(config.items())), encoding, bom, text, tuple(spans))
         return Document(self.format_id, raw, tuple(units), state)
 
@@ -223,6 +276,11 @@ class KagScenario:
         identity = (document.format_id, document.units, document.state,
                     document.diagnostics, document.api_version)
         config = self._capture_config(config)
+        if config['variant'] in _LOCAL:
+            if document.raw != raw or identity != (document.format_id, document.units, document.state,
+                                                    document.diagnostics, document.api_version):
+                raise FormatError('snapshot', 'Scenario changed while capturing its settings')
+            return _LOCAL[config['variant']].render(document, translations, config)
         # Reparse original bytes instead of trusting a caller-supplied private snapshot.
         checked = self.parse(raw, config)
         if (document.raw != raw or document.format_id != self.format_id or document.units != checked.units

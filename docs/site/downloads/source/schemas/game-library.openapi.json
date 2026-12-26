@@ -48,6 +48,246 @@
         }
       }
     },
+    "/api/v1/local-game-library/luna-overlay": {
+      "post": {
+        "operationId": "startLocalLunaOverlay",
+        "description": "Open the native overlay for the signed-in administrator on the local profile. No project or device grant is issued.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Installed interface language code."
+                  }
+                },
+                "required": [
+                  "language"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Launcher accepted the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unsupported input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Local access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting operation or changed source",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local resource unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/local-game-library/projects/{project_id}/exports/{operation_id}/renpy-language": {
+      "post": {
+        "operationId": "downloadLocalRenpyLanguage",
+        "description": "Build an additional language for a current native export owned by the caller. Requires eligible loose base scripts in a locally detected Ren’Py game. Send an empty body.",
+        "parameters": [
+          {
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          },
+          {
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Language archive for the selected project and export",
+            "headers": {
+              "X-ScriptNeko-Language": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-ScriptNeko-Strings": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unsupported input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Local access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting operation or changed source",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local resource unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/local-game-library/scan": {
       "post": {
         "requestBody": {
@@ -220,6 +460,38 @@
           }
         },
         "operationId": "detectLocalGameInstallation"
+      }
+    },
+    "/api/v1/local-game-library/vn-detections": {
+      "post": {
+        "operationId": "detectLocalVnFormats",
+        "description": "Start an opt-in experimental format check. Supply an installation ID from the local library scan or omit it to open the host's native folder picker. Follow the returned detection_id through the ordinary detection status, events and cancellation routes. A ready snapshot includes vn and at most one unverified candidate. This operation never launches a game, creates a project or activates a selection.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/StartVnDetection"}
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Local compatibility check queued",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Detection"}
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, unavailable installation or folder picker, expired access or local scan limit",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Failure"}
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/local-game-library/detections/{detection_id}": {
@@ -396,6 +668,38 @@
           },
           "default": {
             "description": "Invalid, expired or changed selection, or unavailable support",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Failure"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/local-game-library/vn-activate": {
+      "post": {
+        "operationId": "activateLocalVnSelection",
+        "description": "Accept the experimental selection returned by vn-detections. The host checks ownership, source identities and engine metadata before enabling the required bundled codecs. The returned plan stays private to this selection. Reuse its original selection_id for content preview and library import. Activation does not register a game profile or create a project.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Activation"}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Experimental local selection ready for import",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/VnActivated"}
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid, expired or changed selection, or unavailable bundled codecs",
             "content": {
               "application/json": {
                 "schema": {"$ref": "#/components/schemas/Failure"}
@@ -746,6 +1050,91 @@
         ],
         "additionalProperties": false
       },
+      "StartVnDetection": {
+        "type": "object",
+        "additionalProperties": false,
+        "not": {
+          "required": ["amaterasu_latin", "renpy_base"],
+          "properties": {"amaterasu_latin": {"const": true}, "renpy_base": {"const": true}}
+        },
+        "properties": {
+          "installation_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "description": "Owner-bound installation ID. Omit for a native folder selection on a supported local host."
+          },
+          "target_locale": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+            "default": "en",
+            "description": "Canonical project language tag for the edit probe, such as pl, ja-JP or zh-Hant. The server rejects noncanonical casing. Import requires the same target language. This check cannot establish in-game font coverage."
+          },
+          "source_locale": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+            "description": "Original language selected in the wizard. Required to probe language-specific native packages."
+          },
+          "renpy_base": {
+            "type": "boolean",
+            "default": false,
+            "description": "Explicitly rescan the Ren'Py base script without selecting a language pack. Keep the wizard language pair and check the actual source language manually."
+          },
+          "amaterasu_latin": {
+            "type": "boolean",
+            "default": false,
+            "description": "Explicitly select Neko Latin Bridge v1 for an original Amaterasu data.ami with a Polish or Turkish target. Requires a matching font. The scanner rejects pre-existing use of the reserved glyphs. RIO files remain outside the project."
+          }
+        }
+      },
+      "VnSummary": {
+        "type": "object",
+        "description": "Local static file and codec checks only. The counts cover accepted data and do not establish complete game coverage or in-game behavior.",
+        "additionalProperties": false,
+        "required": ["engine", "lines", "speaker_lines", "images", "skipped", "issues"],
+        "properties": {
+          "engine": {"type": "string", "description": "Engine name, or an empty string when no single engine was selected."},
+          "lines": {"type": "integer", "minimum": 0, "description": "Editable text units."},
+          "speaker_lines": {"type": "integer", "minimum": 0, "description": "Text units with a speaker supplied by the codec."},
+          "images": {"type": "integer", "minimum": 0, "description": "Accepted native image members."},
+          "skipped": {"type": "integer", "minimum": 0, "description": "Total issue occurrences, including repeated issue codes."},
+          "issue_counts": {
+            "type": "object",
+            "description": "One positive count per issue in issues. Counts sum to skipped.",
+            "maxProperties": 100,
+            "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,63}$"},
+            "additionalProperties": {"type": "integer", "minimum": 1}
+          },
+          "languages": {
+            "type": "array", "uniqueItems": true, "maxItems": 64,
+            "description": "Candidate source languages inferred from static evidence. Rescan to verify a track.",
+            "items": {"type": "string", "maxLength": 128, "pattern": "^[a-z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$"}
+          },
+          "fonts": {
+            "type": "object", "additionalProperties": false,
+            "description": "Loose font names, readable maps and maps covering the whole target sample. Actual in-game use is unknown.",
+            "required": ["found", "checked", "covered"],
+            "properties": {
+              "found": {"type": "integer", "minimum": 0},
+              "checked": {"type": "integer", "minimum": 0},
+              "covered": {"type": "integer", "minimum": 0}
+            }
+          },
+          "nested": {"type": "boolean", "description": "A unique nested installation was detected."},
+          "conflicts": {"type": "integer", "minimum": 0, "description": "Distinct colliding member names in archives."},
+          "candidates_engines": {
+            "type": "array", "uniqueItems": true, "maxItems": 128,
+            "description": "Public engine labels when several engines match. No filesystem paths.",
+            "items": {"type": "string", "minLength": 1, "maxLength": 100}
+          },
+          "issues": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"enum": ["ambiguous", "character_conflict", "codec_unavailable", "encoding", "language_variant", "limit", "muvluv_dvd", "muvluv_patch", "muvluv_rio", "nested_roots", "no_dialogue", "profile_hint", "rio_unsupported", "roundtrip", "source_language", "track_unavailable", "ui_only", "unrecognized", "unsupported", "xp3_protected"]}
+          }
+        }
+      },
       "Candidate": {
         "type": "object",
         "properties": {
@@ -890,6 +1279,9 @@
           "matched": {
             "type": "boolean"
           },
+          "vn": {
+            "$ref": "#/components/schemas/VnSummary"
+          },
           "candidates": {
             "type": "array",
             "maxItems": 512,
@@ -954,6 +1346,66 @@
           "selection_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"}
         }
       },
+      "VnActivated": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["success", "items"],
+        "properties": {
+          "success": {"const": true},
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {"$ref": "#/components/schemas/VnSelection"}
+          }
+        }
+      },
+      "VnSelection": {
+        "type": "object",
+        "description": "Private import plan summary for one local selection. Its identifier cannot be used to upload files through the public profile catalog.",
+        "additionalProperties": false,
+        "required": ["profile_id", "version", "name", "engine", "edition", "description", "sources", "import_kinds", "availability"],
+        "properties": {
+          "profile_id": {"type": "string", "pattern": "^vn_auto:local-[a-f0-9]{48}$"},
+          "version": {"type": "string"},
+          "name": {"type": "string"},
+          "engine": {"type": "string"},
+          "edition": {"type": "string"},
+          "description": {"type": "string"},
+          "source_locales": {
+            "type": "array",
+            "description": "Canonical source language when all detected dialogue rules declare the same language.",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {"type": "string", "minLength": 2, "maxLength": 128}
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8192,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "sha256"],
+              "properties": {
+                "name": {"type": "string", "description": "Relative source filename."},
+                "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+              }
+            }
+          },
+          "import_kinds": {"enum": [["dialogue"], ["dialogue", "image"]]},
+          "availability": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["read", "write", "reason"],
+            "properties": {
+              "read": {"const": true},
+              "write": {"const": true},
+              "reason": {"type": "null"}
+            }
+          }
+        }
+      },
       "ContentSelection": {
         "type": "object",
         "additionalProperties": false,
@@ -1015,6 +1467,7 @@
           },
           "target_locale": {
             "type": "string",
+            "description": "For a VN selection, use the exact target_locale supplied to vn-detections, or en if omitted. A different target requires a new scan.",
             "minLength": 1,
             "maxLength": 500
           },

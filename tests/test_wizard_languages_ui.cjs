@@ -1,7 +1,7 @@
 'use strict';
 const {test,expect}=require('@playwright/test');
 const {handleDialogs}=require('./confirmation_ui_helpers.cjs');
-const {continueWizardCollections,selectWizardArchive}=require('./wizard_context_helpers.cjs');
+const {continueWizardCollections,selectWizardArchive,reloadAndResumeDraft}=require('./wizard_context_helpers.cjs');
 const origin=process.env.SCRIPTNEKO_V3_UI_ORIGIN;
 const zip=Buffer.from('UEsDBBQAAAAAAJhyNl2fF+wwKQAAACkAAAANAAAAZGlhbG9ndWUuanNvbnsiZW50cmllcyI6W3siaWQiOiJvbmUiLCJ0ZXh0IjoiSGVsbG8ifV19UEsBAhQAFAAAAAAAmHI2XZ8X7DApAAAAKQAAAA0AAAAAAAAAAAAAAIABAAAAAGRpYWxvZ3VlLmpzb25QSwUGAAAAAAEAAQA7AAAAVAAAAAAA','base64');
 let sequence=0;
@@ -72,7 +72,7 @@ async function review(page,prompt='') {
 async function closeAndResume(page) {
     await page.locator('#new-project-wizard > .sn-project-wizard .modal-close').click();
     await expect(page.locator('#new-project-wizard')).not.toHaveClass(/active/);
-    await page.reload();await page.locator('.btn-new-project').first().click();
+    await reloadAndResumeDraft(page,page.locator('.btn-new-project').first());
 }
 async function cleanup(page,id) {
     await page.unrouteAll({behavior:'wait'});
@@ -159,7 +159,7 @@ test('recovering a version seven pending command keeps local text and reviews sa
             localStorage.setItem(key,JSON.stringify(record));
         });
         page.on('request',request=>{if(request.method()==='PATCH'&&request.url().endsWith('/configuration'))writes++;});
-        await page.reload();await page.locator('.btn-new-project').first().click();
+        await reloadAndResumeDraft(page,page.locator('.btn-new-project').first());
         await expect(page.locator('#np-migration-review')).toBeVisible();
         expect((await durableDraft(page)).prompt).toBe('Retain these local instructions');expect(writes).toBe(0);
         await page.locator('#np-review-migration').click();await expect(page.locator('#np-migration-review')).toBeHidden();
@@ -247,7 +247,7 @@ test('an editable version seven browser draft keeps the saved project pair and l
             }
             record.draft.configurationRevision=saved.revision;localStorage.setItem(key,JSON.stringify(record));
         },id);
-        await page.reload();await page.locator('.btn-new-project').first().click();
+        await reloadAndResumeDraft(page,page.locator('.btn-new-project').first());
         await expect(page.locator('#np-step-4')).toBeVisible();await expect(page.locator('#np-migration-review')).toBeHidden();
         await expect(page.locator('#np-source-locale')).toHaveValue('sr-Latn');await expect(page.locator('#np-target-locale')).toHaveValue('haw');
         await expect(page.locator('#np-prompt')).toHaveValue('Keep legacy local instructions');

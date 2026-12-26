@@ -14,6 +14,9 @@ ID = 'vn_kirikiri:tlg5-rgba'
 VARIANT = 'tlg5-four-channel-straight-alpha-v1'
 ADDITIVE_ID = 'vn_kirikiri:tlg5-opaque-additive'
 ADDITIVE_VARIANT = 'tlg5-sds-rgb-addalpha-opaque-v1'
+OPAQUE_VARIANT = 'tlg5-sds-rgb-opaque-v1'
+OPAQUE = b'tags' + struct.pack('<I', 16) + b'4:mode=6:opaque,'
+NORA_VARIANT = 'nora-tlg6-local-rgba-v1'
 RAW = b'TLG5.0\x00raw\x1a'
 WRAPPED = b'TLG0.0\x00sds\x1a'
 ALPHA = b'tags' + struct.pack('<I', 15) + b'4:mode=5:alpha,'
@@ -61,44 +64,101 @@ class Reader:
 
 class Slide:
     def __init__(self):
-        self.dictionary = bytearray(4096)
-        self.offset = 0
+        # A linear history avoids per-byte ring updates. Trim whole rings
+        # between channels so every buffer position keeps its native index.
+        self.history = bytearray(4096)
 
     def expand(self, raw, expected):
-        source = Reader(raw)
-        result = bytearray()
-        while not source.done:
-            control = source.byte()
-            if source.done:
+        buf = self.history
+        start = len(buf)
+        limit = start + expected
+        size = len(raw)
+        pos = 0
+        while pos < size:
+            control = raw[pos]
+            pos += 1
+            if pos == size:
                 fail('slide', 'TLG channel ends before its first token')
+            if control == 0:
+                literals = min(8, size - pos)
+                if len(buf) + literals > limit:
+                    fail('slide', 'TLG channel expands beyond its declared geometry')
+                buf.extend(raw[pos:pos + literals])
+                pos += literals
+                continue
             for mask in (1, 2, 4, 8, 16, 32, 64, 128):
-                if source.done:
+                if pos == size:
                     break
                 if control & mask:
-                    lo, hi = source.take(2)
+                    if pos + 2 > size:
+                        fail('bounds', 'Truncated TLG image or block')
+                    lo, hi = raw[pos], raw[pos + 1]
+                    pos += 2
                     index = lo | ((hi & 15) << 8)
                     count = (hi >> 4) + 3
                     if count == 18:
-                        count += source.byte()
-                else:
-                    index, count = None, 1
-                if len(result) + count > expected:
-                    fail('slide', 'TLG channel expands beyond its declared geometry')
-                for _ in range(count):
-                    if index is None:
-                        value = source.byte()
+                        if pos == size:
+                            fail('bounds', 'Truncated TLG image or block')
+                        count += raw[pos]
+                        pos += 1
+                    if len(buf) + count > limit:
+                        fail('slide', 'TLG channel expands beyond its declared geometry')
+                    distance = ((len(buf) - index) & 4095) or 4096
+                    if count <= distance:
+                        src = len(buf) - distance
+                        buf.extend(buf[src:src + count])
                     else:
-                        value = self.dictionary[index]
-                        index = (index + 1) & 4095
-                    result.append(value)
-                    self.dictionary[self.offset] = value
-                    self.offset = (self.offset + 1) & 4095
-        if len(result) != expected:
+                        # Overlap repeats the already available prefix.
+                        buf.extend((buf[-distance:] * ((count + distance - 1) // distance))[:count])
+                else:
+                    if len(buf) >= limit:
+                        fail('slide', 'TLG channel expands beyond its declared geometry')
+                    buf.append(raw[pos])
+                    pos += 1
+        if len(buf) != limit:
             fail('slide', 'TLG channel did not fill its declared geometry')
+        result = buf[start:]
+        if len(buf) > 65536:
+            del buf[:(len(buf) // 4096 - 1) * 4096]
         return result
 
 
-def decode(raw, *, additive=False):
+def _array_backend():
+    try:
+        import numpy as np
+    except ImportError:
+        return None
+    return np
+
+
+def _restore_deltas(np, rgba, width, height, additive):
+    # Modulo-256 additions commute. Undo colour decorrelation in place,
+    # then integrate horizontal deltas and finally the row deltas.
+    values = np.frombuffer(rgba, dtype=np.uint8).reshape(height, width, 4)
+    values[:, :, 0] += values[:, :, 1]
+    values[:, :, 2] += values[:, :, 1]
+    np.add.accumulate(values, axis=1, dtype=np.uint8, out=values)
+    np.add.accumulate(values, axis=0, dtype=np.uint8, out=values)
+    if additive:
+        values[:, :, 3] = 255
+
+
+def pimg_shape(width, height):
+    # One reviewed Nora layer exceeds the generic limit. The enclosing PIMG
+    # reader still checks its aggregate 16 MP ceiling before decoding any slot.
+    return width * height <= MAX_PIXELS or (width, height) == (2090, 2127)
+
+
+def decode(raw, *, additive=False, pimg=False, opaque=False, marco=False):
+    if marco:
+        from . import marco_tlg
+        if additive or pimg or opaque or not marco_tlg.candidate(raw):
+            fail('variant', 'Expected the reviewed large Marco TLG5 layout')
+    if opaque and (additive or pimg):
+        fail('variant', 'Expected one TLG layout')
+    # Both RGB modes have three planes and an implicit opaque alpha channel.
+    # They must retain their own SDS mode markers on disk.
+    additive = additive or opaque
     if type(raw) is not bytes or not 28 <= len(raw) <= MAX_BYTES:
         fail('limit', 'TLG image exceeds its native byte budget')
     wrapped = raw.startswith(WRAPPED)
@@ -108,7 +168,7 @@ def decode(raw, *, additive=False):
     if wrapped:
         source.take(len(WRAPPED))
         inner = source.take(source.integer())
-        metadata = ADDALPHA if additive else ALPHA
+        metadata = OPAQUE if opaque else ADDALPHA if additive else ALPHA
         if source.take(len(metadata)) != metadata or not source.done:
             fail('variant', 'Unexpected TLG0 compositing metadata')
         source = Reader(inner)
@@ -116,13 +176,16 @@ def decode(raw, *, additive=False):
     if source.take(len(RAW)) != RAW or source.byte() != channels_count:
         fail('variant', 'Unexpected TLG5 channel count')
     width, height, rows_per_block = (source.integer() for _ in range(3))
-    if not (1 <= width <= 8192 and 1 <= height <= 8192 and width * height <= MAX_PIXELS
+    bounded = (pimg_shape(width, height) if pimg and not wrapped and not additive and rows_per_block == 4
+               else marco or width * height <= MAX_PIXELS)
+    if not (1 <= width <= 8192 and 1 <= height <= 8192 and bounded
             and 1 <= rows_per_block <= 8192):
         fail('limit', 'TLG image exceeds its geometry budget')
     blocks = [source.integer() for _ in range(0, height, rows_per_block)]
     rgba = bytearray(width * height * 4)
     slide = Slide()
     stride = width * 4
+    np = _array_backend() if width * height >= 1024 else None
     for y0, block_size in zip(range(0, height, rows_per_block), blocks, strict=True):
         rows = min(rows_per_block, height - y0)
         block = Reader(source.take(block_size))
@@ -138,6 +201,15 @@ def decode(raw, *, additive=False):
         if not block.done:
             fail('bounds', 'TLG block framing did not close')
         blue, green, red = channels[:3]
+        if np is not None:
+            start = y0 * stride
+            end = start + rows * stride
+            rgba[start:end:4] = red
+            rgba[start + 1:end:4] = green
+            rgba[start + 2:end:4] = blue
+            if not additive:
+                rgba[start + 3:end:4] = channels[3]
+            continue
         alpha = channels[3] if channels_count == 4 else bytes(rows * width)
         for row in range(rows):
             y = y0 + row
@@ -160,10 +232,12 @@ def decode(raw, *, additive=False):
                     rgba[base:base + 4] = bytes((r, g, b, a if not additive else 255))
     if not source.done:
         fail('bounds', 'Unexpected bytes after TLG5 blocks')
+    if np is not None:
+        _restore_deltas(np, rgba, width, height, additive)
     return Native(width, height, rows_per_block, wrapped, bytes(rgba), channels_count)
 
 
-def encode(native, pixels):
+def encode(native, pixels, *, pimg=False, opaque=False):
     width, height, rows_per_block = native.width, native.height, native.rows_per_block
     if type(pixels) is not bytes or len(pixels) != width * height * 4:
         fail('image', 'Edited TLG5 pixels do not fit the original geometry')
@@ -196,10 +270,10 @@ def encode(native, pixels):
         block_lengths.append(struct.pack('<I', len(block)))
         encoded.append(block)
     raw = RAW + bytes([native.channels]) + struct.pack('<III', width, height, rows_per_block) + b''.join(block_lengths + encoded)
-    metadata = ADDALPHA if additive else ALPHA
+    metadata = OPAQUE if opaque else ADDALPHA if additive else ALPHA
     result = WRAPPED + struct.pack('<I', len(raw)) + raw + metadata if native.wrapped else raw
     expected = Native(width, height, rows_per_block, native.wrapped, pixels, native.channels)
-    if decode(result, additive=additive) != expected:
+    if decode(result, additive=additive and not opaque, pimg=pimg, opaque=opaque) != expected:
         fail('integrity', 'TLG5 edit failed its native reparse')
     return result
 
@@ -213,12 +287,33 @@ class Tlg5Rgba:
     additive = False
 
     def validate_config(self, config):
+        if not self.additive and isinstance(config, Mapping) and dict(config) in (
+                {'variant': NORA_VARIANT}, {'variant': OPAQUE_VARIANT}, {'variant': 'marco-foreground-tlg5-v1'},
+                {'variant': 'natsusemi-tlg6-v1'}):
+            return
         if not isinstance(config, Mapping) or dict(config) != {'variant': self.variant}:
             fail('config', 'Select the explicit TLG5 straight-alpha variant')
 
+    def _native(self, raw, config):
+        self.validate_config(config)
+        if not self.additive and dict(config) == {'variant': NORA_VARIANT}:
+            from . import nora_tlg
+            return nora_tlg.decode(raw), lambda pixels: nora_tlg.encode(raw, pixels)
+        if not self.additive and dict(config) == {'variant': OPAQUE_VARIANT}:
+            native = decode(raw, opaque=True)
+            return native, lambda pixels: encode(native, pixels, opaque=True)
+        if not self.additive and dict(config) == {'variant': 'natsusemi-tlg6-v1'}:
+            from . import natsu_tlg
+            return natsu_tlg.decode(raw), lambda pixels: natsu_tlg.encode(raw, pixels)
+        native = decode(raw, additive=self.additive)
+        return native, lambda pixels: encode(native, pixels)
+
     def decode(self, raw, config):
         self.validate_config(config)
-        native = decode(raw, additive=self.additive)
+        if not self.additive and dict(config) == {'variant': 'marco-foreground-tlg5-v1'}:
+            from . import marco_tlg
+            return marco_tlg.decode(raw)
+        native, _ = self._native(raw, config)
         png = encode_rgba_png(native.width, native.height, native.pixels)
         return ImageDocument(self.codec_id, raw, (ImageFrame('image', png, native.width, native.height),))
 
@@ -226,8 +321,11 @@ class Tlg5Rgba:
         self.validate_config(config)
         if type(document) is not ImageDocument or not isinstance(replacements, Mapping):
             fail('image', 'Expected an inspected TLG5 image and replacement mapping')
+        if not self.additive and dict(config) == {'variant': 'marco-foreground-tlg5-v1'}:
+            from . import marco_tlg
+            return marco_tlg.encode(document, replacements)
         raw = document.raw
-        native = decode(raw, additive=self.additive)
+        native, write = self._native(raw, config)
         frame = ImageFrame('image', encode_rgba_png(native.width, native.height, native.pixels), native.width, native.height)
         current = ImageDocument(self.codec_id, raw, (frame,))
         if document != current or document.state is not None or any(frame.state is not None for frame in document.frames):
@@ -242,7 +340,7 @@ class Tlg5Rgba:
         width, height, pixels = decode_png_rgba(values['image'])
         if (width, height) != (native.width, native.height):
             fail('image', 'TLG5 replacement dimensions must stay unchanged')
-        return raw if pixels == native.pixels else encode(native, pixels)
+        return raw if pixels == native.pixels else write(pixels)
 
 
 class Tlg5OpaqueAdditive(Tlg5Rgba):

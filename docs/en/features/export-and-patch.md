@@ -5,7 +5,9 @@
 | Goal | Start here | What happens |
 | --- | --- | --- |
 | Play my translation on this PC | [Apply translation](#apply-translation-to-your-game) | Update the matching game folder and optionally start the game. |
+| Let players choose a language in Ren’Py | [Add a language](#add-a-language-in-renpy) | Add a selector to Preferences on supported editions and keep the original script. |
 | Make a patch for other players | [Create patch](#create-a-patch-for-players) | Build a ZIP with a Windows installer from your saved edits. |
+| Share screen or Luna translations | [OCR player patch](screen-ocr.md#translate-and-export) | Export saved translations from the recording with a standalone Windows subtitle player. |
 | I received a player ZIP | [Install](#install-a-player-patch) · [Remove](#remove-a-player-patch) | Use the installer supplied with that release. You do not need ScriptNeko. |
 | Export text, AI output or rebuilt archives | [Download files](#download-files) | Save a copy without changing the installed game. |
 | Move the editable project | [Project packages](#portable-project-packages) | Take translations, history and project work to another installation. |
@@ -216,15 +218,56 @@ Available choices depend on the project and your download permission.
 - **AI-translated** downloads the latest file translation output when available.
   Later manual corrections belong to the editor export.
 - **Game files (original format)** lets administrators rebuild supported native
-  archives using current dialogue translations and approved graphics. It
-  requires the matching engine codec and game recipe. After processing, use
+  files using current dialogue translations and approved graphics. Keep the
+  engine that handled the import available. After processing, use
   **Download all files (.zip)** or download individual files.
+- **Add a language in Ren’Py (.zip)** can appear after a native export.
+  [Check eligibility](#add-a-language-in-renpy) before choosing this separate add-on.
+- **OCR player patch** packages the saved translations from an imported
+  [Screen OCR or Luna recording](screen-ocr.md#translate-and-export) with a Windows player.
 
 ### Check a download
 
 Extract the ZIP into a new folder. For a loose source document, open the translated copy beside the original. Check one recently edited line, its identifier and the field containing the translation. A [three-line example](import-json.md#download-and-verify) shows what to expect. For a native export, keep the folder structure intact.
 
 If a native export loses its connection, reopen **Download files** to check progress. If you have no download button, ask the administrator to check **Downloading files** in the project access settings. For missing AI output, inspect the [translation job](translation.md) and its logs.
+
+## Add a language in Ren’Py
+
+This experimental download lets players choose your translation or **Original** in **Preferences**. It adds two files to the game. The original scripts stay in place.
+
+### Check the game before importing
+
+You need a supported installation of **Ren’Py 7.4.1.1270** or **8.0.3.22090809** with loose `.rpy` base scripts and the standard `screen preferences()` in `game/screens.rpy`. The add-on excludes packed games, dedicated compiled profiles and projects translating a secondary language folder. The normal scan can support more games than this export.
+
+1. As an administrator on the Windows host, start a project and select the language of the base script as your source. [Scan the original game folder](game-detection.md#scan-your-game). If your Steam entry leads to a compiled profile, choose **Scan VN folder · Experimental**.
+2. If the scanner finds language folders, choose **Rescan the base script** when offered. Click **Use detected files**, review the selected resources and choose **Next**. Check the original text after import.
+3. Translate at least one dialogue line or choice. Start with a unique line you can easily find in the game. Keep control codes and context tags such as `{#door}`. Keep artwork and other edits out of this export.
+
+### Download and test the add-on
+
+1. Wait for **Saved!**. In the editor, click **Download files → Game files (original format)**. Keep the original installation available.
+2. When preparation finishes, choose **Add a language in Ren’Py (.zip)**. Download only this ZIP. The nearby **Download all files (.zip)** button exports replacement files.
+3. Close the game and use a clean test copy of the same edition. Extract the ZIP beside the executable, keeping the folder structure. Stop if asked to replace a file.
+4. Open **Preferences** and choose the added language. Find your line, test a choice and switch back to **Original**. Check fonts, wrapping and button positions. Some games have custom menus that can overlap the selector.
+
+For example, the Polish add-on contains `game/scriptneko_language.rpy` and `game/tl/scriptneko_pl/scriptneko_strings.rpy`. The ZIP includes the original and translated text of each changed string. Review what you have permission to share. Fonts and artwork are excluded.
+
+### If the language download stops
+
+The button appears for possible matches. ScriptNeko checks the files again when you click it.
+
+| What happened? | What to do |
+| --- | --- |
+| Missing button or unsupported game | Check the engine version and the original source folder. The selector needs a standard Preferences screen and locally detected loose base scripts. |
+| A repeated line blocks the download | Search the whole project for the exact text. If you translate **Go left** once, translate every identical occurrence the same way, including choices. Leaving one copy untranslated also causes a conflict. |
+| Mixed edits | Prepare a translation containing only dialogue and choices from the base scripts. Use a separate regular export if you intend to replace artwork or other files. |
+| The source or export changed | Check the original installation, save your work and prepare the native export again. |
+| An add-on already exists | Only one ScriptNeko language add-on can be present at a time. Test on a clean copy. |
+
+Ren’Py looks up these strings across the game. Identical menu labels can change along with dialogue. Test repeated lines in context. Text that never matches a translation usually stays in the original language.
+
+To remove the add-on, choose **Original**, close the game and remove only the two files from the language ZIP and their matching `.rpyc` caches if generated. Leave every other file in place.
 
 ## Portable project packages
 

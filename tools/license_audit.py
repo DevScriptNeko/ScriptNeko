@@ -88,6 +88,15 @@ def nearest_license(root, relative):
 
 def classify(root, relative):
     name = relative.as_posix()
+    if name.startswith("static/runtime/ocr-player/tessdata/"):
+        return ("Tesseract Japanese model data and notices", "Apache-2.0",
+                "static/runtime/ocr-player/tessdata/NOTICE", "preserve model license and provenance")
+    if name == "static/runtime/ocr-player/ScriptNekoOCR.exe":
+        return ("bundled executable", "GPL-3.0-only", "static/runtime/ocr-player/ScriptNekoOCR-source.zip",
+                "ship paired source, build instructions and license")
+    if name == "static/runtime/ocr-player/ScriptNekoOCR.zip":
+        return ("OCR recorder package", "GPL-3.0-only AND Apache-2.0", "tools/ocr-player/README.md",
+                "includes corresponding source and unmodified Japanese model data with notices")
     if name in VENDORS:
         license_id, evidence = VENDORS[name]
         return "vendored component", license_id, evidence, "preserve original notice; version/hash verification required"

@@ -20,6 +20,16 @@ AI examples use a test provider. The installer example uses a synthetic game
 profile. The manual contains no game installation, service credentials or
 project database. Visible controls depend on permissions and configuration.
 
+The experimental scan uses a fictional Moon Archive installation with three
+Ren’Py dialogue lines and a test Preferences screen. ScriptNeko scanned the
+files and exported the language add-on without running a game. The folder
+picker and library used controlled inputs. The English overlay and player
+captures show the Windows controls with sample reader lists and fictional
+OCR and Luna events. The sample recording comes from the recorder. Its three
+French originals match the JSON exercise. The separate Japanese editor
+example demonstrates an import with two translations and one empty line.
+The exported player ZIP was checked for the two translated lines.
+
 ## Build from source
 
 In a Python environment with the pinned documentation dependencies in

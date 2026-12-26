@@ -13,6 +13,8 @@ from scriptneko.sdk import (ArchiveIndex,ArchiveMember,GameAssetError,NativeFile
                             RasterImageCodec,decode_png_rgba,native_context_to_dict)
 from .archive import XP3ArchiveCodec,CHAIN_VARIANT,MAX_MEMBER,MAX_MEMBERS,_aliases,_empty_output,_size,_write
 from .kunado_dictionary import StaticDictionary,VARIANT as DICTIONARY,MAX_BYTES as MAX_DICTIONARY
+from . import kunado_language_picker as picker
+from . import kunado_revision as revision
 
 CID='vn_kirikiri:kunado-en-package'
 VARIANT='kunado-en-unprotected-xp3-v1'
@@ -55,6 +57,8 @@ class Snapshot:
     marker_size:int
     marker_digest:bytes
     locale_pair:tuple
+    variant:str=VARIANT
+    revision:str=''
 
 class KunadoEnglishPackage:
     api_version=2
@@ -64,16 +68,22 @@ class KunadoEnglishPackage:
     can_write=True
     dictionary_type=StaticDictionary
     text_config=TEXT
+    supports_picker=False
     def __init__(self,cancellation=None):
         self.native=XP3ArchiveCodec(cancellation);self.text=self.dictionary_type()
         self.image=RasterImageCodec('vn_kirikiri:png')
-    @staticmethod
-    def config(value):
-        config=mapping(value,3)
-        if (set(config)!={'variant','archive_file','marker_file'} or type(config['variant']) is not str or config['variant']!=VARIANT
+    @classmethod
+    def config(cls,value):
+        config=mapping(value,4)
+        if 'revision' in config:
+            revision.validate_config(cls.supports_picker,config)
+        allowed=(VARIANT,picker.VARIANT) if cls.supports_picker else (VARIANT,)
+        if (set(config)-{'revision'}!={'variant','archive_file','marker_file'} or type(config['variant']) is not str or config['variant'] not in allowed
                 or type(config['archive_file']) is not str or type(config['marker_file']) is not str
                 or config['archive_file'].casefold()==config['marker_file'].casefold()):
             fail('config','Select the exact Kunado English archive and marker')
+        if config['variant']==picker.VARIANT and (config['archive_file'],config['marker_file'])!=('data.xp3','plugin/addFont.dll'):
+            fail('config','The shared picker requires the exact stock Kunado archive and edition marker')
         NativeFile(config['archive_file']);NativeFile(config['marker_file'])
         return config
     @classmethod
@@ -98,6 +108,8 @@ class KunadoEnglishPackage:
         if (type(index) is not ArchiveIndex or type(index.codec_id) is not str or index.codec_id!=CID
                 or type(index.api_version) is not int or index.api_version!=1 or type(index.members) is not tuple
                 or type(index.state) is not Snapshot or type(index.state.native) is not ArchiveIndex
+                or type(index.state.variant) is not str or index.state.variant!=config['variant']
+                or type(index.state.revision) is not str or index.state.revision!=config.get('revision','')
                 or type(index.state.source_name) is not str or index.state.source_name!=config['archive_file']
                 or type(index.state.marker_name) is not str or index.state.marker_name!=config['marker_file']
                 or type(index.state.marker_size) is not int or not 0<index.state.marker_size<=MAX_MARKER
@@ -130,13 +142,26 @@ class KunadoEnglishPackage:
         original_config=config;config=self.config(config);items=self.inputs(sources,config,context);initial=self.pair(context)
         marker=items[config['marker_file']];marker_proof=self.marker(marker)
         native=self.native.inspect(items[config['archive_file']],NATIVE)
+        if 'revision' in config:
+            revision.verify(self,items[config['archive_file']],native,marker_proof)
         if not any(kind(m.name)=='text' for m in native.members):fail('variant','English dictionary members are absent')
+        if config['variant']==picker.VARIANT:
+            from .kunado_display_tables import DisplayTable
+            from scriptneko.sdk import FormatError
+            matches=[m for m in native.members if m.name.casefold()==picker.PATH.casefold()]
+            if len(matches)!=1 or matches[0].name!=picker.PATH or matches[0].size>96*1024:
+                fail('variant','Expected one bounded Kunado picker')
+            raw=self.original(items[config['archive_file']],native,matches[0].key)
+            try:
+                DisplayTable().parse(raw,{'table':picker.TABLE})
+            except FormatError as error:
+                raise GameAssetError('variant','The selected Kunado language picker differs') from error
         if self.marker(marker)!=marker_proof:fail('conflict','Edition marker changed during inspection')
         unchanged_mapping(sources,items,2)
         if self.config(original_config)!=config:fail('conflict','Package configuration changed')
         self.validate_context(config,context=context)
         if self.pair(context)!=initial:fail('context','Language context changed')
-        return ArchiveIndex(CID,native.members,Snapshot(native,config['archive_file'],config['marker_file'],*marker_proof,initial))
+        return ArchiveIndex(CID,native.members,Snapshot(native,config['archive_file'],config['marker_file'],*marker_proof,initial,config['variant'],config.get('revision','')))
     def read_member(self,sources,index,member_key,output,config,*,context):
         original_config=config;config=self.config(config);items=self.inputs(sources,config,context);source=items[config['archive_file']];marker=items[config['marker_file']]
         seal=self.shape(index,config,context)
@@ -218,19 +243,29 @@ class KunadoEnglishPackage:
         _empty_output(source,output);_empty_output(marker,marker_out)
         if _aliases(source,marker_out) or _aliases(marker,output) or _aliases(output,marker_out):fail('stream','Package streams must be distinct')
         seal=self.checked(source,marker,index,config,context);total=0
+        replay = revision.verify(self,source,seal[3],self.marker(marker)) if 'revision' in config else None
         with ExitStack() as stack:
             pinned={};proofs=[]
             for key,incoming in changes.items():
                 if any(_aliases(incoming,s) for s in (source,marker,output,marker_out)):fail('stream','Replacement aliases native input or output')
                 member=index.member(key);text=self.text_format(member.name)
+                if config['variant']==picker.VARIANT and member.name==picker.PATH:
+                    from .kunado_display_tables import DisplayTable
+                    text=DisplayTable(),{'table':picker.TABLE}
                 image=self.image_format(member.name)
                 if text is None and image is None:fail('unknown_member','Replacement is outside this profile')
                 limit=MAX_DICTIONARY if text is not None else MAX_MEMBER
                 candidate=self.stable_bytes(incoming,limit);total+=len(candidate)
                 if total>MAX_TOTAL:fail('limit','Replacement data exceeds the package bound')
-                original=self.original(source,seal[3],key)
-                if text is not None:self.text_edit(original,candidate,*text)
-                else:self.image_edit(original,candidate,*image)
+                # The canonical stock spelling may differ from equivalent
+                # user bytes. The stability proof always binds the latter.
+                proof = (incoming,len(candidate),sha256(candidate).digest())
+                if replay is not None:
+                    candidate = revision.canonical(self,replay,key,candidate,text,image)
+                else:
+                    original=self.original(source,seal[3],key)
+                    if text is not None:self.text_edit(original,candidate,*text)
+                    else:self.image_edit(original,candidate,*image)
                 try:
                     temp=stack.enter_context(TemporaryFile())
                     if temp.write(candidate)!=len(candidate) or temp.tell()!=len(candidate):fail('stream','Short staged replacement write')
@@ -238,10 +273,13 @@ class KunadoEnglishPackage:
                     if temp.read()!=candidate:fail('integrity','Staged replacement differs')
                     temp.seek(0)
                 except OSError as error:raise GameAssetError('storage','Cannot stage verified replacement') from error
-                pinned[key]=temp;proofs.append((incoming,len(candidate),sha256(candidate).digest()))
+                pinned[key]=temp;proofs.append(proof)
             self.unchanged(index,config,context,seal)
             self.verify_inputs(proofs)
-            self.native.rebuild(source,seal[3],pinned,output,NATIVE)
+            if replay is not None:
+                revision.rebuild(self,source,seal[3],pinned,output,replay)
+            else:
+                self.native.rebuild(source,seal[3],pinned,output,NATIVE)
             written=0;copied=sha256()
             for block in self.native._blocks(marker,0,index.state.marker_size):
                 copied.update(block);written=_write(marker_out,block,written)

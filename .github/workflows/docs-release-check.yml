@@ -21,6 +21,8 @@ jobs:
           python-version: '3.14.8'
       - name: Install pinned documentation renderer
         run: python -m pip install --require-hashes -r tools/manual-site/requirements.txt
+      - name: Verify the OCR player, models and matching documentation
+        run: python -B tools/build_ocr_player.py --check
       - name: Build user guide
         run: python -B tools/build_manual_site.py --profile user --output .site-build
       - name: Check deterministic build

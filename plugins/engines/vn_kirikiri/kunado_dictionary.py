@@ -87,6 +87,8 @@ class StaticDictionary:
         cls._config(config)
     def project_value(self, original, escaped):
         return original if not escaped and plain(original) else None
+    def project_row(self, scenario, key, original, escaped):
+        return self.project_value(original, escaped)
     def validate_target(self, value, source):
         if not plain(value):
             fail('unsafe_text','Target contains unknown controls or edge whitespace')
@@ -111,7 +113,7 @@ class StaticDictionary:
             key,escaped,_,_,_=scan.quoted()
             if escaped or not key or not key.isascii() or key in keys:fail('syntax','Unsupported or duplicate dictionary key')
             keys.add(key);scan.token('=>');original,escaped,start,end,quote=scan.quoted()
-            value=self.project_value(original,escaped)
+            value=self.project_row(name,key,original,escaped)
             if value is not None:
                 identity=f'pair-{rows:06d}'
                 units.append(Unit(identity,value,order=len(units)))

@@ -1330,6 +1330,7 @@ const activity = ScriptNekoEditorActivity.create({
 if(moduleAllowed('dialogues'))activity.start();
 
 const downloads = ScriptNekoEditorDownload.create({document,window,projectId:editorConfig.PROJECT_ID,folder:FOLDER,
+    hasOcrFiles:()=>fileCatalogue.snapshot().some(file=>/\.ocr\.json$/i.test(file.file_key)),
     createLifetime:createEditorLifetime,request:(path,options)=>scriptNekoApi.raw(path,options),t,toast});
 
 const media = ScriptNekoEditorMedia.create({

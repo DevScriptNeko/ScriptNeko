@@ -15,7 +15,7 @@ from .persistence.edits import ENTRY_SELECT
 from .persistence.projects import DocumentsRepository
 from scriptneko.formats import FormatError
 from .export_blobs import ExportBlobs
-from .document_transfers import digest, recipe_digest, output_value
+from .document_transfers import digest, recipe_digest, output_value, separate_plugin_target, direct_ocr_recording
 
 
 def _projection(entry, publish):
@@ -169,6 +169,7 @@ class EditExporter:
                 projection_ids = projection_ids | {known[key]["id"] for key in missing}
             translated = {}
             revisions = {}
+            separate = separate_plugin_target(template.recipe) or direct_ocr_recording(file_key, template.recipe)
             for entry in entries:
                 if projection_ids is not None and entry["id"] not in projection_ids:
                     continue
@@ -187,6 +188,11 @@ class EditExporter:
                         "Source differs from imported text; review import before export",
                         entry["unit_id"],
                     )
+                # The adapter writes a separate target slot. Do not invent a
+                # translation, even when other rows force a complete rebuild.
+                # An explicit target equal to the source is still an edit.
+                if separate and entry["target_text"] is None:
+                    continue
                 value = (
                     entry["target_text"]
                     if entry["target_text"] is not None

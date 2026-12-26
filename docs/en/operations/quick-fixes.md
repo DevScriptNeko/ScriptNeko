@@ -12,6 +12,8 @@ Start with the symptom you can see. Keep any unsaved text, the original game fil
 | --- | --- |
 | Edited an imported game or used **Run** | Close the game. As an administrator, [apply your translation](../features/export-and-patch.md#apply-translation-to-your-game) to the matching installation. Keep the backup. On local Windows, choose the EXE under **Game executable**, check **Run game** and click **Apply**. |
 | Downloaded a player ZIP containing `ScriptNekoPatcher.exe` and `README.txt` | [Install the patch](../features/export-and-patch.md#install-a-player-patch) on the supported edition. Extracting the ZIP alone leaves the game unchanged. |
+| Opened a ZIP containing `ScriptNekoOCR.exe` | [Start the player](../features/screen-ocr.md#play-a-translation) beside `translation.snocr`. The original game text remains visible under the subtitles. |
+| Added a language to a Ren’Py game | In **Preferences**, select the added language. If it is missing, [check the installation and game version](../features/export-and-patch.md#check-the-game-before-importing). |
 | Downloaded rebuilt archives | This is a separate export. Return to the game project to apply the translation or [create an installer](../features/export-and-patch.md#create-a-patch-for-players). |
 | Worked on loose documents or a shared project | [Export the edited document](../features/export-and-patch.md#download-files) or ask the project administrator to test the game. A standalone JSON exercise has no game installation. |
 
@@ -29,7 +31,20 @@ Start with the symptom you can see. Keep any unsaved text, the original game fil
 | The wizard closed after an upload | Open **Projects → Drafts** and look for the same project. | [Resume the draft](../getting-started/first-project.md#resume-a-draft) before starting a duplicate import. |
 | The installed game list is empty | Choose **Scan again** or **Game folder or files**. | [Select the folder that contains the game](../getting-started/first-project.md#choose-a-game-folder). |
 | The game appears but its files do not match | Check the edition, store, game language and required resources. | [Check the game profile](../administration/plugins.md#check-a-game-edition). Keep your current translation before changing any game files. |
+| No profile matches this visual novel | On the local Windows PC, [try the experimental scan](../features/game-detection.md#scan-your-game). | Review the **Lines** count and [what the scanner skipped](../features/game-detection.md#when-the-story-is-missing). |
 | The project opens but one file is missing | Clear the file search and status filters. | Ask an administrator to [review source changes](../administration/settings.md#review-source-changes). |
+
+## Screen OCR or Luna is missing a line
+
+| What you see | What to try |
+| --- | --- |
+| No **Open native overlay** button | Sign in as a ScriptNeko administrator on the Windows PC hosting the app. Older builds may lack **Screen OCR** or **Luna** in **Game files**. |
+| My game language is missing | Stop continuous OCR. Choose [**+ Add language**](../features/screen-ocr.md#install-tesseract-and-add-a-language) and refresh the readers after installation. |
+| The reader picked up names or cut off a sentence | Use windowed mode, bring the game to the front and select only the completed dialogue. After resizing, [preview the saved layout](../features/screen-ocr.md#remember-a-dialogue-area-for-a-game). |
+| The overlay is still reading the dialogue behind a choice | Choose [**OCR → Next area**](../features/screen-ocr.md#add-a-choice-area). For one option, choose **Read one choice from the screen**. |
+| Luna shows text but the recording stays empty | Confirm Luna’s local API is enabled. Check the port and [connect to Luna](../features/luna-and-overlay.md#record-directly-from-luna). For an imported project, [check the last received text](../features/luna-and-overlay.md#if-the-line-does-not-appear). |
+| I cannot edit the subtitle | Player clicks pass through to the game. Open your editable `.ocr.json` recording through **Resume** or [import it](../features/screen-ocr.md#continue-in-scriptneko-and-share-a-zip). |
+| A translated line disappears during playback | Pause and check [**View & history**](../features/screen-ocr.md#check-a-missing-subtitle). Compare punctuation, names and the reader settings with the original recording. |
 
 ## The wizard asks for a format
 

@@ -154,6 +154,56 @@ _SEVEN_DAYS_JPEG_PROFILE = ('profile_seven_days_en:local-exact-english-with-seve
 _SEVEN_DAYS_JPEG_CODEC = 'vn_kirikiri:seven-days-jpeg-metadata'
 
 
+def qualified_auto_xp3_jpeg_pin(runtime, workspace, reference):
+    """Offer explicit lossy previews only for the JPEG rule in a sealed XP3 plan."""
+    if (reference.get('codec_id') != _SEVEN_DAYS_JPEG_CODEC or reference.get('version') != '1.0.0'
+            or set(reference) != {'codec_id', 'version', 'config'}
+            or not workspace.manifest['profile']['profile_id'].startswith('vn_auto:local-')):
+        return None
+    from PIL import Image, features
+    from scriptneko.game_assets.contracts import GameSource, configuration, profile_from_dict
+    from scriptneko.vn_auto import kiri_kag, kirikiri
+    from scriptneko.vn_auto.scan import validate_plan
+
+    try:
+        profile = profile_from_dict(workspace.manifest['profile'])
+        if (profile.engine != kirikiri.ENGINE or profile.version != '1.0.0'
+                or (profile.source_locales and workspace.native_context.source_locale not in profile.source_locales)
+                or validate_plan(profile) != ('vn_kirikiri',)):
+            return None
+        # Exact and reopened projections have already passed the additional
+        # title, source order and layout checks inside validate_plan.
+        variants = (kirikiri._SINGLE, kirikiri._CHAIN, *kirikiri.ADDITIONAL_VARIANTS,
+                    *(item.variant for item in kiri_kag._ARCHIVES if item.variant))
+        if not all(type(s) is GameSource and s.sha256 and s.archive.codec_id == 'vn_kirikiri:xp3'
+                   and s.archive.version == '1.0.0' and set(s.archive.config) == {'variant'}
+                   and s.archive.config['variant'] in variants for s in profile.sources):
+            return None
+        if not any(r.kind == 'image' and r.codec.codec_id == reference['codec_id']
+                   and r.codec.version == reference['version'] and configuration(r.codec.config) == reference['config']
+                   for s in profile.sources for r in s.rules):
+            return None
+        provider = 'vn_kirikiri'
+        record = runtime.plugins.records.get(provider)
+        if not record or not runtime.plugins.enabled(provider):
+            return None
+        codec = runtime.game_assets.get_image_codec(reference['codec_id'], reference['version'])
+        if not codec.can_write:
+            return None
+        codec.validate_config(reference['config'])
+        fingerprint = sha256(b'xp3-auto-jpeg-preview-v1\0')
+        for component in (Image.__version__, features.version_codec('jpg'), features.version_feature('libjpeg_turbo')):
+            fingerprint.update(str(component).encode() + b'\0')
+        for name in ('plugin.json', 'plugin.py', 'seven_days_jpeg.py', 'nora_atlas.py', 'marco_ui.py'):
+            path = within(record['path'], name)
+            if not path.is_file() or path.stat().st_size > 1024**2:
+                return None
+            fingerprint.update(name.encode() + b'\0' + sha256(path.read_bytes()).digest())
+        return fingerprint.hexdigest()
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+
 def qualified_seven_days_jpeg_pin(runtime, workspace, reference):
     from scriptneko.game_assets.native_preview_receipts import valid_hash
 
@@ -281,5 +331,6 @@ def qualified_native_preview_pin(runtime, workspace, reference):
             or qualified_wonderful_bgra_rgb_pin(runtime, workspace, reference)
             or qualified_analogue_jpeg_pin(runtime, workspace, reference)
             or qualified_seven_days_jpeg_pin(runtime, workspace, reference)
+            or qualified_auto_xp3_jpeg_pin(runtime, workspace, reference)
             or qualified_tokyo_short_png_pin(runtime, workspace, reference)
             or qualified_oxenfree_platform_jpeg(runtime, workspace, reference))

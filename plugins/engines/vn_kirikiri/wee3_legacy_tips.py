@@ -10,6 +10,8 @@ import re
 
 from scriptneko.sdk import Document, FormatError, Unit
 
+from . import wee3_menu, wee3_music
+
 
 ID='vn_kirikiri:wee3-legacy-tips'
 CONFIG={'variant':'wee3-tjs-tips-literals-v1'}
@@ -38,11 +40,15 @@ class LegacyWee3Tips:
 
     @staticmethod
     def validate_config(config):
-        if not isinstance(config,Mapping) or dict(config)!=CONFIG:
+        if not isinstance(config,Mapping) or dict(config) not in (CONFIG, wee3_menu.CONFIG, wee3_music.CONFIG):
             raise FormatError('config','Select the exact WEE3 legacy Tips source variant')
 
     def parse(self,raw,config):
         self.validate_config(config)
+        if dict(config) == wee3_menu.CONFIG:
+            return wee3_menu.parse(raw, ID)
+        if dict(config) == wee3_music.CONFIG:
+            return wee3_music.parse(raw, ID)
         if type(raw) is not bytes or not raw.startswith(b'\xff\xfe') or len(raw)>128*1024:
             raise FormatError('variant','Expected a bounded UTF-16LE WEE3 Tips document')
         try:
@@ -88,6 +94,10 @@ class LegacyWee3Tips:
 
     def render(self,document,translations,config):
         self.validate_config(config)
+        if dict(config) == wee3_menu.CONFIG:
+            return wee3_menu.render(document, translations, ID)
+        if dict(config) == wee3_music.CONFIG:
+            return wee3_music.render(document, translations, ID)
         if type(document) is not Document or not isinstance(translations,Mapping):
             raise FormatError('contract','Expected a WEE3 Tips source document and text mapping')
         canonical=self.parse(document.raw,config)

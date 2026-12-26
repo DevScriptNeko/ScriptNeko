@@ -27,16 +27,19 @@ class NativeOverlay:
     HEADER_REVEAL_ABOVE = 30
     HEADER_REVEAL_INSIDE = 22
     WARM_IDLE_MS = 15 * 60 * 1000
-    def __init__(self, base_url: str, project_id: str, token: str = '', *, transport=None, preferences_root=None, language='en', identity=None, localizations=None, startup=None, warm_reopen=False, start_hidden=False):
+    def __init__(self, base_url: str, project_id: str, token: str = '', *, transport=None, preferences_root=None, language='en', identity=None, localizations=None, startup=None, warm_reopen=False, start_hidden=False, luna=False):
         self.startup = startup or StartupTimings()
         self.warm_reopen = bool(warm_reopen)
         self.hidden = bool(start_hidden and warm_reopen)
         self.hide_timer = None
         self.localizations = localizations or Localizations()
         self.language = language
-        self.transport = transport or NativeTransport(base_url, project_id, token)
+        if luna and (transport is not None or identity is None or token or warm_reopen or start_hidden):
+            raise ValueError('Local Luna recording requires a separate visible window')
+        self.luna = luna
+        self.transport = None if luna else (transport or NativeTransport(base_url, project_id, token))
         identity = identity if identity is not None else self.transport.handshake()
-        self.startup.mark('authenticated')
+        self.startup.mark('local_recorder' if luna else 'authenticated')
         self.preferences = Preferences(identity, root=preferences_root)
         self.config_path = self.preferences.path
         self.title = f"GTR Native Overlay [{identity['server_id']}:{identity['project_id']}:{identity['actor_id']}]"
@@ -124,8 +127,12 @@ class NativeOverlay:
         self.root.geometry(geometry)
         self.backdrop.geometry(geometry)
 
-        self.controller = OverlayController(self, self.transport,
-            DraftStore(self.config_path.with_suffix('.drafts.json')), self.root, translate=self.tr)
+        if luna:
+            from .luna_controller import LunaController
+            self.controller = LunaController(self, self.root)
+        else:
+            self.controller = OverlayController(self, self.transport,
+                DraftStore(self.config_path.with_suffix('.drafts.json')), self.root, translate=self.tr)
         self.loading_text = False
         self.config_after_id = None
         self.render_after_id = None
@@ -164,6 +171,10 @@ class NativeOverlay:
         self.header_pointer_left_at: float | None = None
 
         self._build_ui()
+        if self.luna:
+            from .luna_inline import LunaInline
+            self.luna_inline = LunaInline(self)
+            self._theme_configure(self.gear_button, command=self.luna_inline.gear)
         self._apply_settings(save=False)
         self.startup.mark('controls_built')
         self._make_backdrop_click_through()
@@ -366,12 +377,12 @@ class NativeOverlay:
 
     def _fit_header(self, _event=None) -> None:
         # Keep a deliberately narrow saved window usable without changing
-        # its text preferences. The four actions share space with a counter
+        # its text preferences. The actions share space with a counter
         # and a speaker. Explicit pixel sizes avoid rounding to whole points.
         width = self.header_content.winfo_width()
         if width <= 1:
             return
-        scale = min(self.ui_scale, max(1, width / 310))
+        scale = min(self.ui_scale, max(1, width / (360 if self.luna else 310)))
         compact = width < 360 * self.ui_scale
         symbol = -round(16 * scale)
         normal = -round(13 * scale)
@@ -384,6 +395,9 @@ class NativeOverlay:
                 self._theme_configure(button, font=('Segoe UI Symbol', symbol, 'bold'))
             for button in (self.gear_button, self.close_button):
                 self._theme_configure(button, font=(self.theme['ui-font-family'], normal))
+            if self.luna:
+                self._theme_configure(self.ocr_button, font=(self.theme['ui-font-family'], normal, 'bold'),
+                                      fg=self.theme['speaker'], padx=5)
             self._theme_configure(self.speaker_label, font=(self.font_family_var.get(), speaker, 'bold'))
             self._theme_configure(self.counter_label, font=(self.theme['ui-font-family'], counter))
             self._fit_speaker()
@@ -577,6 +591,9 @@ class NativeOverlay:
         # Tk never clips the gear or close button when the window is narrow.
         self.header_actions = self._widget(tk.Frame, self.header_content, bg=self.theme["button"])
         self.header_actions.pack(side="right", fill="y")
+        if self.luna:
+            self.ocr_button = self._button(self.header_actions, "OCR", lambda: self.luna_panel.ocr.open(), 4)
+            self.ocr_button.pack(side="left", padx=(0, 3))
         self.gear_button = self._button(self.header_actions, "⚙", self.toggle_settings, 2)
         self.gear_button.pack(side="left", padx=(0, 3))
         self.close_button = self._button(self.header_actions, "✕", self.hide if self.warm_reopen else self.close, 2)
@@ -585,10 +602,10 @@ class NativeOverlay:
 
         self.header_main = self._widget(tk.Frame, self.header_content, bg=self.theme["button"])
         self.header_main.pack(side="left", fill="both", expand=True)
-        self.prev_button = self._button(self.header_main, "❮", lambda: self.navigate(-1), 2)
+        self.prev_button = self._button(self.header_main, "❮", lambda: self._header_step(-1), 2)
         self._theme_configure(self.prev_button, font=("Segoe UI Symbol", 12, "bold"), padx=7, pady=3)
         self.prev_button.pack(side="left", padx=(0, 2))
-        self.next_button = self._button(self.header_main, "▶", lambda: self.navigate(1), 2)
+        self.next_button = self._button(self.header_main, "▶", lambda: self._header_step(1), 2)
         self._theme_configure(self.next_button, fg=self.theme['speaker'])
         self._theme_configure(self.next_button, font=("Segoe UI Symbol", 12, "bold"), padx=7, pady=3)
         self.next_button.pack(side="left", padx=(0, 6))
@@ -678,6 +695,10 @@ class NativeOverlay:
         self._build_settings()
 
         self.body = self._widget(tk.Frame, self.root, bg=KEY_COLOR)
+        if self.luna:
+            # A previously scheduled paint can run while the settings panel
+            # still owns the viewport. Resuming a file may be the last event.
+            self.body.bind('<Map>', lambda _event: self._schedule_text_render())
         self.body.pack(fill="both", expand=True, padx=self.theme["content-padding"], pady=(14, 0))
         self.source_container = self._widget(tk.Frame, self.body, bg=KEY_COLOR)
         self.source_container.pack(fill="x", pady=(0, 10))
@@ -779,10 +800,17 @@ class NativeOverlay:
         )
         self.more_text_indicator.bind("<ButtonPress-1>", self._show_more_text)
         self.translation.bind("<<Modified>>", self._text_modified)
-        self.translation.bind("<Control-Return>", lambda _event: self.save_now())
+        self.translation.bind("<Control-Return>", self._commit_translation)
+        if self.luna:
+            self.translation.bind('<Control-Down>', lambda _event: self.luna_panel.jump())
+            self.translation.bind('<Alt-Left>', lambda _event: self.luna_panel.jump(-1))
+            self.translation.bind('<Alt-Right>', lambda _event: self.luna_panel.jump(1))
         self.translation.bind("<FocusIn>", self._enter_edit_mode)
         self.translation.bind("<FocusOut>", self._leave_edit_mode)
         self.translation_display.bind("<ButtonPress-1>", self._display_button_press)
+        if self.luna:
+            self.translation_display.bind('<B1-Motion>', self._shield_drag)
+            self.translation_display.bind('<ButtonRelease-1>', self._shield_button_release)
         self.translation_display.bind("<MouseWheel>", self._shield_mousewheel)
         self.translation_container.bind("<Configure>", self._translation_container_resized)
         self.translation.tag_configure("spell_error", underline=True, foreground=self.theme["spell-error"])
@@ -803,6 +831,9 @@ class NativeOverlay:
             'compareConflict', 'conflictRetained', 'connectionLost', 'invalidDraftIdentity',
             'preferencesInvalid', 'readFailed', 'saveFailed', 'settingsSaveFailed', 'dictionaryUnavailable',
         )}
+        if self.luna:
+            self._warning_messages.update(self.tr(key) for key in (
+                'native.lunaSaveError', 'native.lunaCaptureError', 'native.lunaInvalid', 'native.lunaPortError'))
         self.footer.bind('<Configure>', self._fit_status)
         self.header_content.bind('<Configure>', self._fit_header)
         self.speaker_label.bind('<Configure>', self._fit_speaker)
@@ -1308,6 +1339,9 @@ class NativeOverlay:
             value=bool(self.settings.get("auto_expand_height", True))
         )
 
+        if self.luna:
+            from .luna_panel import LunaPanel
+            self.luna_panel = LunaPanel(self)
         self.settings_cards_grid = self._widget(tk.Frame, self.settings_content, bg=self.theme["settings"])
         self.settings_cards_grid.pack(fill="x", pady=(8, 4))
         self.settings_cards = []
@@ -1587,6 +1621,9 @@ class NativeOverlay:
 
 
     def _shield_button_press(self, event) -> str:
+        if self.luna and self.luna_inline.begin():
+            if not self.edit_mode or self.controller.screen is None:
+                return "break"
         self._enter_edit_mode()
         index = self._shield_text_index(event)
         self.shield_selection_anchor = index
@@ -1598,6 +1635,8 @@ class NativeOverlay:
 
 
     def _display_button_press(self, event) -> str:
+        if self.luna:
+            return self._shield_button_press(event)
         self._enter_edit_mode()
         index = self.translation.index(f"@{max(0, event.x)},{max(0, event.y)}")
         self.translation.tag_remove("sel", "1.0", "end")
@@ -1607,6 +1646,8 @@ class NativeOverlay:
 
 
     def _show_more_text(self, _event=None) -> str:
+        if self.luna and self.luna_inline.begin():
+            return "break"
         self._enter_edit_mode()
         self.translation.focus_force()
         self.translation.see("end")
@@ -1617,6 +1658,8 @@ class NativeOverlay:
         if self.settings_visible:
             return
         self.edit_mode = True
+        if self.luna:
+            self.luna_inline.editing(True)
         self.translation_display.place_forget()
         self.more_text_indicator.place_forget()
         # ClearType is safe on a solid editor surface and remains crisp while
@@ -1625,7 +1668,7 @@ class NativeOverlay:
 
 
     def _leave_edit_mode(self, _event=None) -> None:
-        self.root.after(120, self._finish_edit_mode)
+        self.root.after(120, self.luna_inline.blur if self.luna else self._finish_edit_mode)
 
 
     def _finish_edit_mode(self) -> None:
@@ -1633,6 +1676,8 @@ class NativeOverlay:
             if self.root.focus_get() == self.translation:
                 return
             self.edit_mode = False
+            if self.luna:
+                self.luna_inline.editing(False)
             self._theme_configure(self.translation, bg=KEY_COLOR)
             if self.translation_container.winfo_ismapped():
                 self.translation_display.place(x=0, y=0, relwidth=1, relheight=1)
@@ -1712,7 +1757,7 @@ class NativeOverlay:
             target_width = max(1, self.translation_container.winfo_width())
             target_height = max(1, self.translation_container.winfo_height())
             target_result = _render_grayscale_text(
-                self.translation.get("1.0", "end-1c"),
+                self.luna_inline.text() if self.luna else self.text(),
                 target_width,
                 round(font_size * points_to_pixels),
                 self.translation_color_var.get(),
@@ -1882,8 +1927,12 @@ class NativeOverlay:
 
 
     def _shield_mousewheel(self, event) -> str:
-        self._enter_edit_mode()
-        self.translation.focus_force()
+        if self.luna and self.luna_inline.begin():
+            if not self.edit_mode:
+                return "break"
+        else:
+            self._enter_edit_mode()
+            self.translation.focus_force()
         self.translation.yview_scroll(-1 if event.delta > 0 else 1, "units")
         return "break"
 
@@ -1900,6 +1949,8 @@ class NativeOverlay:
 
     def _finish_drag(self, _event=None) -> None:
         self.drag_origin = None
+        if self.luna:
+            self.luna_inline.hide_region()
         self._invalidate_native_drag()
         if not self.drag_surfaces_suspended:
             return
@@ -1913,6 +1964,8 @@ class NativeOverlay:
         if not self.drag_origin:
             return
         if not self.drag_surfaces_suspended:
+            if self.luna:
+                self.luna_inline.show_region()
             # Hit zones cannot resize during an active move gesture. Moving
             # eight separate transparent HWNDs per motion was the main drag
             # cost; restore them once at the final position on release.
@@ -2012,13 +2065,18 @@ class NativeOverlay:
                 return
             pointer_x, pointer_y = self.root.winfo_pointerxy()
             self._update_source_copy_hover(pointer_x, pointer_y)
+            if self.luna:
+                self.luna_inline.pointer(pointer_x, pointer_y)
             if self.collapse_header_var.get() and not self.settings_visible:
+                over_caption = (self.luna and self.luna_inline.live
+                                and 0 <= pointer_x - self.root.winfo_rootx() < self.root.winfo_width()
+                                and 0 <= pointer_y - self.root.winfo_rooty() < self.root.winfo_height())
                 if self.header_expanded:
                     left = self.header_window.winfo_rootx()
                     top = self.header_window.winfo_rooty()
                     right = left + self.header_window.winfo_width()
                     bottom = top + self.header_window.winfo_height()
-                    if left <= pointer_x < right and top <= pointer_y < bottom:
+                    if over_caption or left <= pointer_x < right and top <= pointer_y < bottom:
                         self.header_pointer_left_at = None
                     elif self.header_pointer_left_at is None:
                         self.header_pointer_left_at = time.monotonic()
@@ -2029,7 +2087,7 @@ class NativeOverlay:
                     top = self.root.winfo_rooty() - self.HEADER_REVEAL_ABOVE
                     right = left + self.root.winfo_width()
                     bottom = self.root.winfo_rooty() + self.HEADER_REVEAL_INSIDE
-                    if left <= pointer_x < right and top <= pointer_y < bottom:
+                    if over_caption or left <= pointer_x < right and top <= pointer_y < bottom:
                         self._expand_header()
             else:
                 self.header_pointer_left_at = None
@@ -2043,6 +2101,10 @@ class NativeOverlay:
             return
         try:
             pointer_x, pointer_y = self.root.winfo_pointerxy()
+            if (self.luna and self.luna_inline.live
+                    and 0 <= pointer_x - self.root.winfo_rootx() < self.root.winfo_width()
+                    and 0 <= pointer_y - self.root.winfo_rooty() < self.root.winfo_height()):
+                return
             widget = self.root.winfo_containing(pointer_x, pointer_y)
             if widget and (widget == self.header or str(widget).startswith(str(self.header))):
                 return
@@ -2070,6 +2132,9 @@ class NativeOverlay:
 
 
     def toggle_settings(self) -> None:
+        if self.luna:
+            self.luna_inline.dismiss()
+            self.luna_inline.hide_tip()
         self._invalidate_native_drag()
         self.settings_visible = not self.settings_visible
         # Keep scrollable preferences usable in a small overlay, then restore the editor height.
@@ -2088,6 +2153,8 @@ class NativeOverlay:
             self.body.pack_forget()
         else:
             self.settings_frame.pack_forget()
+            if self.luna:
+                self.luna_panel.ocr.card.pack_forget()
             self.body.pack(
                 fill="both",
                 expand=True,
@@ -2109,6 +2176,8 @@ class NativeOverlay:
         return self.translation.get('1.0', 'end-1c')
 
     def replace_text(self, text, *, reset_undo=False):
+        if self.luna:
+            self.luna_inline.placeholder = None
         self.loading_text = True
         try:
             self.translation.configure(state='normal')
@@ -2150,6 +2219,12 @@ class NativeOverlay:
             + self.tr('native.conflictLocal') + draft['content'][:4000]
             + self.tr('native.conflictActions'), parent=self.root)
 
+    def _commit_translation(self, _event):
+        if self.luna:
+            self.controller.commit()
+            return 'break'
+        return self.save_now()
+
     def _text_modified(self, _event=None):
         if not self.translation.edit_modified():
             return
@@ -2159,6 +2234,12 @@ class NativeOverlay:
 
     def save_now(self):
         self.controller.save_now()
+
+    def _header_step(self, delta):
+        if self.luna and self.luna_inline.live and self.controller._history:
+            self.luna_panel.jump(delta)
+        else:
+            self.navigate(delta)
 
     def navigate(self, delta):
         self.controller.navigate(delta)
@@ -2175,6 +2256,13 @@ class NativeOverlay:
             if not draft.get('remote'):
                 self.controller.save_now()
         self._save_settings()
+        self._withdraw_layers()
+        self.hide_timer = self.root.after(self.WARM_IDLE_MS, self.close)
+
+    def _withdraw_layers(self):
+        if self.luna:
+            self.luna_inline.hide_tip()
+            self.luna_inline.hide_region()
         self.hidden = True
         self._layers_ready = False
         self.drag_origin = self.resize_origin = None
@@ -2184,14 +2272,14 @@ class NativeOverlay:
                        self.source_divider_window, *self.resize_windows.values(), self.backdrop):
             window.withdraw()
         self.root.withdraw()
-        self.hide_timer = self.root.after(self.WARM_IDLE_MS, self.close)
 
-    def reopen(self):
-        if self.controller.closed:
+    def reopen(self, *, focus=True):
+        if self.controller.closed or (self.luna and self.controller.ocr_selecting):
             return
         if not self.hidden:
             self._raise_layers()
-            self.root.focus_force()
+            if focus:
+                self.root.focus_force()
             return
         if self.hide_timer is not None:
             self.root.after_cancel(self.hide_timer)
@@ -2212,7 +2300,8 @@ class NativeOverlay:
         # State may have changed while all Tk surfaces were withdrawn; the
         # hidden render callback intentionally skipped painting those pixels.
         self._schedule_text_render()
-        self.root.focus_force()
+        if focus:
+            self.root.focus_force()
 
     def close(self):
         self.controller.close()

@@ -1071,7 +1071,7 @@ async function inspectRecipeTabularSource(offset = 0) {
     const key = JSON.stringify({config,offset});
     const request = {key};state.tabularInspectionRequest = request;
     const current = () => state === editorState && state.tabularInspectionRequest === request && recipeReadCurrent(version);
-    state.tabularInspectionLoading = true;renderRecipeTabularSource();
+    state.tabularInspectionLoading = true;renderRecipeTabularSource({inspection:true});
     try {
         let result = state.tabularInspectionCache?.get(key);
         if (!result) {
@@ -1088,11 +1088,11 @@ async function inspectRecipeTabularSource(offset = 0) {
         state.tabularInspection = result;
         state.tabularSettings = {...config,...(recipeIsWorkbook(state.fileType) ? {sheet_name:result.selected_sheet} : {})};
         state.structure = {...state.structure,headers:result.columns.map(column=>column.label),columns:result.columns};
-        state.tabularInspectionLoading = false;renderRecipeTabularSource();refreshRecipeColumnChoices(state.tabularRestoreMapping);
+        state.tabularInspectionLoading = false;renderRecipeTabularSource({inspection:true});refreshRecipeColumnChoices(state.tabularRestoreMapping);
         if(state.tabularRestoreMapping){for(const field of ['target_column','id_mode'])setTabularFieldValue(field,state.tabularRestoreMapping[field]);state.tabularRestoreMapping=null;updateRecipeIdMode();}
         setAlert('');return true;
     } catch (error) {
-        if (current()) {state.tabularInspectionLoading = false;renderRecipeTabularSource();setAlert(window.t('tpl.analyzeErrorPrefix') + error.message,'error');}
+        if (current()) {state.tabularInspectionLoading = false;renderRecipeTabularSource({inspection:true});setAlert(window.t('tpl.analyzeErrorPrefix') + error.message,'error');}
         return false;
     }
 }
@@ -1151,13 +1151,7 @@ function updateRecipeColumnExamples(control) {
     for (const value of values) {const chip=document.createElement('span');chip.textContent=value;chip.title=value;examples.append(chip);}
 }
 
-function renderRecipeTabularSource() {
-    const host = document.getElementById('recipe-tabular-settings'), tree = document.getElementById('file-structure-tree');
-    if (!host || !tree) return;
-    const tabular = recipeIsTabular();host.hidden = !tabular;
-    if (!tabular) {host.replaceChildren();tree.classList.remove('sn-format-grid-container');return;}
-    const state = editorState, snapshot = state.tabularInspection, workbook = recipeIsWorkbook();
-    const settings = state.tabularSettings || state.loadedConfig || {};
+function renderRecipeTabularControls(host, state, snapshot, workbook, settings) {
     const optionsOpen = document.getElementById('recipe-sheet-options')?.open || false;
     const focusedId = host.contains(document.activeElement) ? document.activeElement.id : '';
     host.replaceChildren();
@@ -1202,6 +1196,22 @@ function renderRecipeTabularSource() {
         encoding.onchange=()=>void reloadRecipeCsvEncoding(encoding.value);
         appendRecipeControl(controls,encoding,window.t('tpl.encoding'));host.append(controls);
     }
+    if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
+}
+
+function renderRecipeTabularSource({inspection=false} = {}) {
+    const host = document.getElementById('recipe-tabular-settings'), tree = document.getElementById('file-structure-tree');
+    if (!host || !tree) return;
+    const tabular = recipeIsTabular();host.hidden = !tabular;
+    if (!tabular) {host.replaceChildren();tree.classList.remove('sn-format-grid-container');return;}
+    const state = editorState, snapshot = state.tabularInspection, workbook = recipeIsWorkbook();
+    const settings = state.tabularSettings || state.loadedConfig || {};
+    // CSV inspection only changes the grid. Replacing the controls here would
+    // discard a custom delimiter, focus or selection entered during the request.
+    // Workbook controls also display sheet names returned by inspection.
+    if (!inspection || workbook || !host.querySelector('#recipe-delimiter-preset')) {
+        renderRecipeTabularControls(host,state,snapshot,workbook,settings);
+    }
     tree.replaceChildren();tree.classList.add('sn-format-grid-container');
     const heading=document.createElement('div');heading.className='sn-format-grid-heading';
     const title=document.createElement('h4');title.textContent=workbook?recipeEditorText('sheetPreview',{name:settings.sheet_name || ''}):recipeEditorText('dataPreview');
@@ -1225,7 +1235,6 @@ function renderRecipeTabularSource() {
         button.onclick=()=>void inspectRecipeTabularSource(Math.max(0,snapshot.offset+direction*snapshot.limit));pager.append(button);
     }
     tree.append(pager);document.getElementById('sample-navigation')?.remove();
-    if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
 }
 
 async function reloadRecipeCsvEncoding(encoding) {

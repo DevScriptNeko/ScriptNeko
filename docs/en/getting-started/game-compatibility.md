@@ -7,6 +7,8 @@ This list includes editions with confirmed support for at least one feature. Sea
 
 **Verified files** in the wizard refers to an actual match on your computer. An entry here cannot certify a different build, a modified installation or a successful in-game test.
 
+**Missing your game?** On the Windows PC running ScriptNeko, [scan the installation without a profile](../features/game-detection.md). The experimental scan tests the files it finds. A successful scan leaves the ratings in this list unchanged.
+
 **Check the Dialogue column before choosing a Partial game.** For example, CROSS†CHANNEL: Steam Edition has partial artwork coverage and no confirmed dialogue support. A dash in Videos leaves the dialogue rating unchanged.
 
 **After checking the table**, [select an installed game](first-translation.md#pick-an-installed-game) or [choose a standalone folder](first-project.md#choose-a-game-folder). For standalone editions, check [which files to keep together](#standalone-windows-editions).
@@ -192,7 +194,9 @@ been qualified. The listed rating reflects verification with the helper.
 1. In this directory, clear the search and filters. Try the numeric App ID by itself. A regional title or a trial can have a separate entry.
 2. In **New project → Game files → Installed games**, choose **All stores**, clear the search and select **Scan again**. Expand **Other games**. The Windows host also checks local GOG and Epic libraries.
 3. For a manually installed game or a portable trial, use **Game folder or files → Game folder**. Select one installation. Review the [recognition result](first-project.md#choose-a-game-folder).
-4. If the check fails, compare the edition, original language, expected filenames and [required plugins](../administration/plugins.md#check-a-game-edition). Preserve any existing work before trying a clean copy. If you have loose source documents, use [file formats](../features/formats-and-recipes.md#choose-the-right-workflow).
+4. If the edition check fails, compare the original language, expected filenames and [required plugins](../administration/plugins.md#check-a-game-edition). Preserve existing work before trying a clean copy.
+5. In **Installed games**, look for **Try VN formats · Experimental** below the results. For a folder, use **Scan VN folder · Experimental**. [Check what the scan found](../features/game-detection.md#read-the-scan-results) before importing.
+6. If the story is unavailable, you can still [import loose documents](../features/formats-and-recipes.md#choose-the-right-workflow), [read visible dialogue](../features/screen-ocr.md) or [record lines from LunaTranslator](../features/luna-and-overlay.md#record-directly-from-luna).
 
 ## Standalone Windows editions
 

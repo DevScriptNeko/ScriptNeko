@@ -62,6 +62,8 @@ class LinkedNativeDisplayNameDictionary(LinkedDisplayMarkerDictionary):
 
 
 class NativeDisplayNamePackage(DisplayMarkerNativePackage):
+    supports_picker = True
+
     def text_format(self, name):
         if name in UI_PATHS:
             return DisplayTable(),{'table':UI_PATHS[name]}
@@ -71,6 +73,8 @@ class NativeDisplayNamePackage(DisplayMarkerNativePackage):
 class LinkedNativeDisplayNamePackage(LinkedDisplayMarkerPackage):
     codec_id = PACKAGE
     native_class = NativeDisplayNamePackage
+    validate_config = NativeDisplayNamePackage.validate_config
+    validate_context = NativeDisplayNamePackage.validate_context
 
     def inspect(self, sources, config, *, context):
         indexed = super().inspect(sources,config,context=context)

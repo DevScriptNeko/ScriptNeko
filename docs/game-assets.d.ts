@@ -137,6 +137,7 @@ export interface GameAssetsWizard {
     /** Fresh canonical metadata only; reading it never fetches external data. */
     sourceCounts():{dialogue:number;image:number}|null;
     selectedProfileName():string;
+    needsVNRescan(targetLocale:string):boolean;
     selectedProfile():Pick<GameAssetProfile,'profile_id'|'version'|'vndb_id'|'source_locales'>|null;
     reset(value?:GameAssetDraft|null,options?:{import_kinds?:GameAssetImportKinds}):void;readDraft():GameAssetDraft;
     importFiles(values:{name:string;folder:string;source_locale:string;target_locale:string;import_kinds:GameAssetImportKinds;videos?:boolean}):Promise<GameAssetReceipt>;
@@ -153,7 +154,8 @@ export interface GameAssetsWizard {
     /** Only unique, fully fingerprint-confirmed recipes are selected automatically. */
     selectInputFiles(files:File[],options?:GameAssetInputOptions):Promise<GameAssetDetection>;
     /** Before a durable operation, the grant remains in memory like File handles.
-     * Reopening a pre-upload draft requires selecting the installation again. */
+     * Reopening a pre-upload draft requires selecting the installation again.
+     * An experimental VN description stays scoped to the opaque selection. */
     selectLibrarySelection(selection:GameLibrarySelection):Promise<void>;
     cancelDetection():void;
     /** Last automatic scan facts; manual recipe selection is read from readDraft(). */

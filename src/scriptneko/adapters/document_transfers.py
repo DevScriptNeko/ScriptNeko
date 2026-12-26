@@ -20,6 +20,23 @@ def recipe_digest(recipe):
     return digest(json.dumps(recipe, sort_keys=True, ensure_ascii=False).encode())
 
 
+def separate_plugin_target(recipe):
+    """Opt-in for plugin recipes whose missing translation must stay absent."""
+    return ":" in recipe["template_type"] and recipe["config"].get("write_target") is True
+
+
+def direct_ocr_recording(file_key, recipe):
+    """Recognize the recorder's v2 layout even if a transferred recipe was renamed."""
+    return (
+        file_key.lower().endswith(".ocr.json") and recipe["file_extension"].lower() == ".ocr.json"
+        and recipe["template_type"] == "json" and recipe["config"].get("mapping") == {
+            "records": ["entries", {"each": True}],
+            "id": {"mode": "field", "value": {"pointer": "/id"}},
+            "sources": [{"pointer": "/text"}], "targets": ["/translation"], "target_mode": "separate",
+        }
+    )
+
+
 def output_value(unit, recipe):
     """A missing separate translation field does not turn its source into a target."""
     if unit.target is not None:
@@ -30,7 +47,7 @@ def output_value(unit, recipe):
         mapping = config["mapping"]
         if mapping.get("targets") and mapping.get("target_mode") != "overwrite":
             return None
-    elif kind == "xml" and config.get("write_target"):
+    elif (kind == "xml" and config.get("write_target")) or separate_plugin_target(recipe):
         return None
     elif kind in ("csv", "xlsx", "xls", "ods") and config.get("target_column") not in (
         None, config.get("text_column", 0)
@@ -45,7 +62,7 @@ def _layout(recipe):
     return recipe.get("template_type"), recipe.get("config")
 
 
-def _projections(connection, document_id, output_hash, recipe):
+def _projections(connection, document_id, output_hash, recipe, *, local_only=False):
     """Follow the physical base of each sparse write, newest to oldest."""
     parent = output_hash
     before = (1 << 63) - 1
@@ -71,7 +88,7 @@ def _projections(connection, document_id, output_hash, recipe):
         header = next(iter(stamps.values()), None)
         if not isinstance(header, dict):
             return  # historical numeric entry ID -> revision map
-        if not parent and header.get("local") is False:
+        if (not parent or local_only) and header.get("local") is False:
             continue
         if _layout(json.loads(row["recipe"])) != _layout(recipe):
             break
@@ -138,7 +155,7 @@ def _flag_previous_sources(connection, document_id, changes):
                 break
 
 
-def merge_output(connection, document_id, units, candidates, entries, output_hash, recipe):
+def merge_output(connection, document_id, units, candidates, entries, output_hash, recipe, *, direct_ocr=False):
     """Only import output values that are not generated source placeholders."""
     existing = {entry["unit_id"]: entry for entry in entries}
     pending = {}
@@ -150,6 +167,11 @@ def merge_output(connection, document_id, units, candidates, entries, output_has
         if target is None or (target == unit.source and candidate.target is None):
             continue
         entry = existing.get(unit.key)
+        if direct_ocr and entry and entry["target_text"] == target:
+            # A local copy of the current translation must not mask a newer
+            # draft from the recorder. import_changes will compare the draft
+            # to the last reviewed recording and keep web edits by default.
+            continue
         if entry and entry["target_text"] != target:
             pending[unit.key] = (index, target)
         else:
@@ -157,12 +179,18 @@ def merge_output(connection, document_id, units, candidates, entries, output_has
     if not pending:
         return
     legacy = None
-    for _, stamps, exact, linked in _projections(connection, document_id, output_hash, recipe):
+    for _, stamps, exact, linked in _projections(connection, document_id, output_hash, recipe, local_only=direct_ocr):
         for key in pending.keys() & stamps.keys():
             index, target = pending[key]
             stamp = stamps[key]
             entry = existing[key]
             if isinstance(stamp, dict) and stamp.get("id") == entry["id"]:
+                if direct_ocr and exact and stamp.get("local") is True:
+                    # Import updates the DB, not the output file. A later sparse
+                    # save can still inherit a superseded local translation. Only
+                    # ignore that value along an exact, verified projection chain.
+                    del pending[key]
+                    continue
                 fallback = stamp.get("fallback")
                 if exact and "fallback" not in stamp and entry["target_text"] is None:
                     # In RC1 the state at revision r is the before-image of r+1.
@@ -313,11 +341,13 @@ class DocumentTransfers:
             baseline = work.connection.execute(
                 "SELECT * FROM document_baselines WHERE document_id=?", (identity,)
             ).fetchone()
+            direct_ocr = direct_ocr_recording(file_key, template.recipe)
             if output is not None:
                 if mutable:
                     candidates = _mutable_candidates(work.connection, identity, document, translated,
                                                      output_hash, template.recipe, baseline)
-                merge_output(work.connection, identity, units, candidates, entries, output_hash, template.recipe)
+                merge_output(work.connection, identity, units, candidates, entries, output_hash, template.recipe,
+                             direct_ocr=direct_ocr)
             previous = (
                 json.loads(baseline["snapshot"])
                 if baseline
@@ -339,7 +369,8 @@ class DocumentTransfers:
                 "units": [asdict(u) for u in units],
                 "revisions": {str(e["id"]): e["revision"] for e in entries},
                 "changes": import_changes(
-                    units, entries, previous, include_reviewed=include_reviewed
+                    units, entries, previous, include_reviewed=include_reviewed,
+                    ignore_accepted_targets=direct_ocr,
                 ),
                 "baseline": dict(baseline) if baseline else None,
                 "diagnostics": [asdict(d) for d in document.diagnostics],

@@ -56,6 +56,11 @@ class ExportArchive:
         except OSError as error:
             raise EditError("unavailable", "Export storage unavailable") from error
         try:
+            if kind == "ocr":
+                from .ocr_export import write_patch
+                write_patch(spool, canonical, self.max_files, self.max_file_bytes, self.max_bytes)
+                spool.seek(0)
+                return spool
             files = canonical if kind == "edited" else self.output_files(folder)
             if not files:
                 raise EditError("not_found", "No files to export")

@@ -79,6 +79,26 @@ def scan():
     return jsonify(service().scan(session.get('user_id')))
 
 
+@game_library_bp.post('/luna-overlay')
+@protected
+def luna_overlay():
+    """Local administrator session only. No project or device grant is issued."""
+    from scriptneko.services.edits import EditError
+    runtime = current_app.extensions['scriptneko']
+    if current_app.config.get('SCRIPTNEKO_PROFILE') != 'local':
+        raise GameAssetError('forbidden', 'The Luna overlay requires the local profile')
+    language = body(('language',))['language']
+    if type(language) is not str or language not in {
+        item['language'] for item in runtime.localization.snapshot()['languages']
+    }:
+        raise GameAssetError('invalid', 'UI language is not installed')
+    try:
+        runtime.native_launcher.start_luna(language, actor_id=session['user_id'])
+    except EditError as error:
+        raise GameAssetError(error.code, str(error)) from error
+    return jsonify(success=True)
+
+
 @game_library_bp.get('/installations/<identity>/cover')
 @protected
 def cover(identity):
@@ -95,6 +115,44 @@ def cover(identity):
 def detect():
     values = body(('installation_id',))
     return jsonify(service().detect(session.get('user_id'), values['installation_id'])), 202
+
+
+@game_library_bp.post('/vn-detections')
+@protected
+def vn_detect():
+    from scriptneko.languages import locale
+    values = body(optional=('installation_id', 'target_locale', 'source_locale', 'amaterasu_latin',
+                            'renpy_base', 'kag_unicode', 'kunado_shared_picker', 'wee3_music_metadata'))
+    source = values.get('source_locale')
+    target = values.get('target_locale', 'en')
+    latin = values.get('amaterasu_latin', False)
+    base = values.get('renpy_base', False)
+    kag = values.get('kag_unicode', False)
+    picker = values.get('kunado_shared_picker', False)
+    music = values.get('wee3_music_metadata', False)
+    try:
+        if (type(target) is not str or len(target) > 128 or locale(target) != target
+                or ('source_locale' in values and (type(source) is not str or len(source) > 128 or locale(source) != source))
+                or type(latin) is not bool or (latin and target.partition('-')[0] not in ('pl', 'tr'))
+                or type(base) is not bool or type(kag) is not bool or type(picker) is not bool
+                or type(music) is not bool or sum((latin, base, kag, picker, music)) > 1
+                or ('installation_id' in values and type(values['installation_id']) is not str)):
+            raise ValueError
+    except ValueError:
+        raise GameAssetError('invalid', 'Expected a local VN selection and a canonical language tag') from None
+    return jsonify(service().detect(session.get('user_id'), values.get('installation_id'),
+                                    vn_target=target, vn_source=source, amaterasu_latin=latin, renpy_base=base,
+                                    kag_unicode=kag, kunado_shared_picker=picker,
+                                    wee3_music_metadata=music)), 202
+
+
+@game_library_bp.post('/vn-activate')
+@protected
+def vn_activate():
+    from scriptneko.adapters.vn_intake import activate as activate_vn
+    values = body(('selection_id',))
+    identity = (session.get('user_id'), session.get('auth_stamp'), session.get('auth_session'))
+    return jsonify(activate_vn(service(), identity, values['selection_id']))
 
 
 @game_library_bp.get('/detections/<identity>')
@@ -147,3 +205,20 @@ def start_import():
                   optional=('videos',))
     result = service().start_import(session.get('user_id'), values)
     return jsonify(result), 200 if result['state'] == 'ready' else 202
+
+
+@game_library_bp.post('/projects/<project_id>/exports/<operation_id>/renpy-language')
+@protected
+def renpy_language(project_id, operation_id):
+    from ..renpy_language import language_export
+    runtime = current_app.extensions['scriptneko']
+    actor = session.get('user_id')
+    runtime.game_asset_exports._owned(actor, project_id, operation_id)
+    if request.get_data():
+        raise GameAssetError('invalid', 'No request body is accepted for language downloads.')
+    pack = language_export(runtime, actor, project_id, operation_id)
+    return Response(pack.data, mimetype='application/zip', headers={
+        'Cache-Control': 'private,no-store', 'X-Content-Type-Options': 'nosniff',
+        'Content-Disposition': f'attachment; filename="{pack.language}.zip"',
+        'X-ScriptNeko-Language': pack.language, 'X-ScriptNeko-Strings': str(pack.strings),
+    })

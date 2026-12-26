@@ -99,8 +99,8 @@
     /** @param {unknown} response @param {boolean} [offers] @returns {import('../docs/game-assets').GameAssetProfile[]} */
     function profileList(response,offers=false) {
         if(!object(response) || response.success===false || !Array.isArray(response.items) || response.items.length>10000
-            || !response.items.every(validProfile) || response.items.some(profile=>offers
-                ?profile.auto_enable!==available(profile):profile.auto_enable===true)
+            || !response.items.every(validProfile) || response.items.some(profile=>profile.profile_id.startsWith('vn_auto:') || (offers
+                ?profile.auto_enable!==available(profile):profile.auto_enable===true))
             || new Set(response.items.map(profile=>profile.profile_id)).size!==response.items.length)throw failure('gameAssets.invalidProfiles');
         return response.items;
     }
@@ -309,7 +309,7 @@
         }
         /** @param {import('../docs/game-assets').GameAssetPlan} plan @param {import('../docs/game-assets').GameAssetReadOptions} [options] */
         async function importFiles(plan,{onProgress=()=>{},signal}={}) {
-            if(!ID.test(plan.operation_id) || !validProfile(plan.profile) || !plan.profile.availability.read
+            if(!ID.test(plan.operation_id) || !validProfile(plan.profile) || plan.profile.profile_id.startsWith('vn_auto:') || !plan.profile.availability.read
                 || !plan.profile.availability.write || !Array.isArray(plan.files) || !plan.files.length || plan.files.length>MAX_GAME_SOURCES)throw failure('gameAssets.selectProfile');
             const languages={source_locale:plan.source_locale,target_locale:plan.target_locale};
             if(!languagePair(languages))throw failure('gameAssets.sameSelection');
@@ -566,7 +566,7 @@
      * @param {import('../docs/game-assets').GameAssetDetectionOptions} options @param {ReturnType<typeof inputIndex>} [index]
      * @returns {Promise<import('../docs/game-assets').GameAssetDetection>} */
     async function detectProfiles(files,profiles,{directory=false,signal,hashFile,onProgress=()=>{},resolve},index) {
-        if(profiles.some(profile=>!validProfile(profile)))throw failure('gameAssets.invalidProfiles');
+        if(profiles.some(profile=>!validProfile(profile) || profile.profile_id.startsWith('vn_auto:')))throw failure('gameAssets.invalidProfiles');
         if(signal?.aborted)throw signal.reason || failure('gameAssets.detectionCancelled');
         const candidates=recipeCandidates(index || inputIndex(files,directory),profiles);
         const complete=candidates.filter(candidate=>candidate.missing.length===0);
@@ -766,7 +766,11 @@
         const text=(key,values)=>translate(key,values);
         /** @param {import('../docs/game-assets').GameAssetProfile} profile */
         const sourceLocaleMessage=profile=>text('aiTeam.kind.dialogues')+' · '+text('graphics.sourceLanguage')+' — '+text('v3.formatEditor.required')+': '+(profile.source_locales || []).join(', ');
-        const selected=()=>profiles.find(profile=>profile.profile_id===draft.profile_id && profile.version===draft.profile_version);
+        const selected=()=>localSelection?.vn_profile?.profile_id===draft.profile_id && localSelection.vn_profile.version===draft.profile_version
+            ? localSelection.vn_profile : profiles.find(profile=>profile.profile_id===draft.profile_id && profile.version===draft.profile_version);
+        /** @param {string} target */
+        const needsVNRescan=target=>draft.enabled && !draft.operation_id && !!localSelection?.vn_profile
+            && localSelection.vn_target_locale!==target;
         /** @param {import('../docs/game-assets').GameAssetProfile|undefined} profile */
         const needsSourcePickers=profile=>!!profile && new Set(profileSources(profile).map(source=>portableName(basename(source.name)))).size!==profileSources(profile).length;
         /** @param {string} key @param {Record<string,string|number>} [values] @param {boolean} [floating] */
@@ -878,7 +882,12 @@
                 if(option.disabled)option.textContent+=' · '+text('gameAssets.unavailable');
                 control.append(option);
             }
-            if(draft.profile_id && !selected()) {
+            if(localSelection?.vn_profile && selected()===localSelection.vn_profile){
+                // Describe the current grant without exposing a reusable catalog option.
+                const current=document.createElement('option');current.value=draft.profile_id;current.disabled=true;
+                current.textContent=localSelection.vn_profile.name+' · '+text('gameLibrary.coverageUnknown');
+                control.append(current);
+            }else if(draft.profile_id && !selected()) {
                 const absent=document.createElement('option');absent.value=draft.profile_id;absent.disabled=true;
                 absent.textContent=text('gameAssets.profileUnavailable');control.append(absent);
             }
@@ -911,7 +920,8 @@
                 }
                 help.append(release);
                 const readiness=document.createElement('span');readiness.className='sn-game-import-readiness';
-                readiness.textContent=text(profile.availability.read && profile.availability.write?'gameAssets.roundtrip':'gameAssets.unavailable');help.append(readiness);
+                readiness.textContent=text(localSelection?.vn_profile?'gameLibrary.vnLimits':
+                    profile.availability.read && profile.availability.write?'gameAssets.roundtrip':'gameAssets.unavailable');help.append(readiness);
                 const description=document.createElement('p');description.className='form-help';description.textContent=profile.description || '';help.append(description);
                 if(profile.source_locales?.length) {
                     const languages=document.createElement('p');languages.className='form-help';
@@ -1302,17 +1312,24 @@
                 || !Array.isArray(selection.files) || !selection.files.length || selection.files.length>MAX_GAME_SOURCES)
                 throw failure('gameAssets.invalidReceipt');
             const chosen=structuredClone(selection);
+            const transient=chosen.vn_profile;
+            if(chosen.profile_id.startsWith('vn_auto:')?(
+                chosen.status!=='unverified' || !languageTag(chosen.vn_target_locale) || !validProfile(transient) || transient.auto_enable
+                || transient.profile_id!==chosen.profile_id || transient.version!==chosen.profile_version
+                || transient.sources.some(source=>source.rules!==undefined && (!Array.isArray(source.rules)
+                    || source.rules.some(rule=>!object(rule) || !['dialogue','image'].includes(rule.kind)))))
+                :transient!==undefined || chosen.vn_target_locale!==undefined)throw failure('gameAssets.invalidReceipt');
             cancelDetection();const version=inputVersion,controller=new AbortController();detectionRequest=controller;
             try {
                 // The wizard may have cached the catalog before Steam enabled the recipe.
                 if(loadPromise)await loadPromise;
                 if(controller.signal.aborted || version!==inputVersion)throw failure('gameAssets.detectionCancelled');
-                if(!profiles.some(entry=>entry.profile_id===chosen.profile_id && entry.version===chosen.profile_version
+                if(!transient && !profiles.some(entry=>entry.profile_id===chosen.profile_id && entry.version===chosen.profile_version
                     && entry.availability.read && entry.availability.write)){
                     await load(true);
                 }
                 if(controller.signal.aborted || version!==inputVersion)throw failure('gameAssets.detectionCancelled');
-                const profile=profiles.find(item=>item.profile_id===chosen.profile_id && item.version===chosen.profile_version);
+                const profile=transient || profiles.find(item=>item.profile_id===chosen.profile_id && item.version===chosen.profile_version);
                 if(!profile || !profile.availability.read || !profile.availability.write)throw failure('gameAssets.profileUnavailable');
                 const required=profileSources(profile),allowed=new Set(required.map(source=>source.name));
                 if(chosen.files.length!==required.length || chosen.files.some(file=>!object(file) || !sourceName(file.name) || !allowed.has(file.name)
@@ -1329,7 +1346,7 @@
                     candidates:[{profile_id:chosen.profile_id,version:chosen.profile_version,root:'',confirmed:chosen.status==='confirmed',missing:[],fingerprint_count:required.filter(source=>source.sha256).length}]};
                 node('np-game-files').value='';node('np-game-directory').value='';node('np-game-status').hidden=true;
                 node('np-game-assets').open=false;profileOptions();render();
-                detectionStatus(chosen.status==='confirmed'?'gameAssets.detected':'gameAssets.profileSelected',{name:profile.name,count:chosen.files.length});
+                detectionStatus(transient?'gameLibrary.vnSelected':chosen.status==='confirmed'?'gameAssets.detected':'gameAssets.profileSelected',{name:profile.name,count:chosen.files.length});
                 showScope(profile);
                 await persist();
                 if(controller.signal.aborted || version!==inputVersion)throw failure('gameAssets.detectionCancelled');
@@ -1397,6 +1414,7 @@
             importKinds=[...importKinds];
             if(loadPromise)await loadPromise;
             if(!sameImportKinds(draft.import_kinds,importKinds))throw failure('gameAssets.sameSelection');
+            if(needsVNRescan(target_locale))throw failure('gameAssets.vnRescan');
             if(draft.state==='cancelling') {
                 const cancelled=await cancelImport();
                 if(cancelled.state==='ready')return cancelled;
@@ -1578,12 +1596,21 @@
             if(!value.enabled)return true;
             if(!languagePair(languages) || value.source_locale!==languages.source_locale || value.target_locale!==languages.target_locale
                 || !validImportKinds(languages.import_kinds) || !sameImportKinds(value.import_kinds,languages.import_kinds))throw failure('gameAssets.sameSelection');
+            if(value.profile_id.startsWith('vn_auto:')){
+                // A finished local import has a durable server receipt. The
+                // short-lived scan itself is never restored or published.
+                if(value.state!=='ready' || !value.import_id)return false;
+                const receipt=await client.resume(value.import_id,{languages:value,import_kinds:value.import_kinds,source_transport:'library'});
+                if(receipt.state!=='ready' || receipt.inspection?.profile_id!==value.profile_id
+                    || receipt.inspection.profile_version!==value.profile_version)throw failure('gameAssets.invalidReceipt');
+                return true;
+            }
             await load();
             if(!profiles.some(item=>item.profile_id===value.profile_id && item.version===value.profile_version && item.availability.read && item.availability.write))throw failure('gameAssets.profileUnavailable');
             return value.state==='ready';
         });
         document.addEventListener('i18n:changed',()=>{profileOptions();render();});
-        return Object.freeze({isEnabled:()=>draft.enabled,hasPending:()=>!!draft.operation_id,
+        return Object.freeze({isEnabled:()=>draft.enabled,hasPending:()=>!!draft.operation_id,needsVNRescan,
             selectedProfileName:()=>draft.enabled?selected()?.name || '':'',
             selectedProfile:()=>{const profile=draft.enabled?selected():null;return profile
                 ?{profile_id:profile.profile_id,version:profile.version,...(profile.source_locales?{source_locales:[...profile.source_locales]}:{}),...(profile.vndb_id?{vndb_id:profile.vndb_id}:{})}:null;},

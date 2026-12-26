@@ -200,6 +200,12 @@ def _verify_export_members(registry, spec, source, index, exported, rebuilt, cha
                            stage, reserve_bytes, progress, cancel, *, context):
     """Verify every public member; retain bounded digest facts, not native bodies."""
     expected = {}
+    kunado = None
+    if (type(spec) is GamePackage and spec.archive.version == '1.0.0' and spec.archive.codec_id in {
+            'vn_kirikiri:kunado-linked-native-display-name-package',
+            'vn_kirikiri:kunado-zh-cn-stock-package', 'vn_kirikiri:kunado-zh-tw-stock-package'}):
+        from .kunado_export_verify import Expectations
+        kunado = Expectations(spec, index, changed, _CheckedInput(source[spec.name], cancel))
     if (spec.archive.codec_id, spec.archive.version) == (
             "vn_dal_segno_base_crm:mixed-shared-and-independent-archive", "1.0.0"):
         from .dal_segno_mixed_crm_verify import derived_members, native_expected
@@ -211,12 +217,19 @@ def _verify_export_members(registry, spec, source, index, exported, rebuilt, cha
         _space(stage, member.size, reserve_bytes)
     def remember(member, raw):
         _check(cancel)
+        if kunado is not None and kunado.projects(member.key):
+            expected[member.key] = kunado.digest(member, raw)
+            return
         expected[member.key] = (native_expected(member, raw, dependent, replacement_bases)
                                 if member.key in dependent else (sha256(raw).hexdigest(), len(raw)))
     unchanged = tuple(member.key for member in index.members if member.key not in changed)
     _read_container_members(registry, spec, source, index, unchanged, remember, before_member, context=context, cancel=cancel)
     for key, path in changed.items():
-        expected[key] = _file_digest(path, cancel)
+        if kunado is not None and kunado.derived(key):
+            _check(cancel)
+            expected[key] = kunado.replacement(index.member(key), path)
+        else:
+            expected[key] = _file_digest(path, cancel)
     position = 0
     def verify(member, raw):
         nonlocal position

@@ -976,7 +976,7 @@ wheels = [
 
 [[package]]
 name = "scriptneko"
-version = "1.0.1"
+version = "1.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "flask" },
@@ -996,6 +996,7 @@ dependencies = [
 [package.optional-dependencies]
 desktop = [
     { name = "waitress" },
+    { name = "websockets" },
 ]
 game-assets = [
     { name = "cryptography" },
@@ -1052,6 +1053,7 @@ requires-dist = [
     { name = "urllib3", specifier = ">=2.8,<3" },
     { name = "waitress", marker = "extra == 'desktop'", specifier = ">=3,<4" },
     { name = "waitress", marker = "extra == 'server'", specifier = ">=3,<4" },
+    { name = "websockets", marker = "extra == 'desktop'", specifier = ">=16.1.1,<17" },
     { name = "werkzeug", specifier = ">=3.1.9,<4" },
 ]
 provides-extras = ["server", "desktop", "gemini", "mcp", "game-assets"]

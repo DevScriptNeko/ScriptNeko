@@ -39,7 +39,13 @@ def main() -> int:
     parser.add_argument("reference", type=Path)
     args = parser.parse_args()
     reference = json.loads(args.reference.read_text(encoding="utf-8"))
-    if reference.get("schema_version") != 1 or len(reference.get("files", {})) != 236:
+    required = {
+        "index.html", "features/screen-ocr.html", "features/game-detection.html",
+        "features/luna-and-overlay.html", "features/export-and-patch.html",
+        "examples/moon-archive.ocr.json", "assets/screens/luna-tooltip.png",
+    }
+    if (reference.get("schema_version") != 1 or len(reference.get("files", {})) != 259
+            or not required.issubset(reference["files"])):
         raise ValueError("Unexpected candidate site reference manifest")
     expected = reference["files"]
     for label, directory in (("fresh", args.fresh), ("committed", args.committed)):

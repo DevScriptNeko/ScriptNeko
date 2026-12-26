@@ -2,7 +2,7 @@
 (()=>{'use strict';
 // Preserve the regular relative link for hosted and script-free readers.
 if(location.protocol==='file:'){
- for(const link of document.querySelectorAll('a[download="moon-archive.json"][data-sample]')){
+ for(const link of document.querySelectorAll('a[download][data-sample]')){
   const bytes=Uint8Array.from(atob(link.dataset.sample),char=>char.charCodeAt(0));
   link.href=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));
  }
@@ -25,6 +25,30 @@ document.querySelector('[data-search-open]').addEventListener('click',event=>ope
 document.addEventListener('keydown',event=>{if(event.key==='Tab'&&document.body.classList.contains('menu-open')){const available=[menu,...sidebar.querySelectorAll('a,summary')].filter(node=>node.getClientRects().length);const at=available.indexOf(document.activeElement),next=event.shiftKey?(at<=0?available.length-1:at-1):(at+1)%available.length;event.preventDefault();available[next]?.focus();}const editing=event.target instanceof HTMLElement&&event.target.matches('input,textarea,[contenteditable=true]');if((event.key==='/'&&!editing)||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k')){event.preventDefault();openSearch();}if(event.key==='Escape'&&document.body.classList.contains('menu-open')){closeMenu();menu.focus();}});
 // Match user questions only to sections actually present in this edition.
 const guideIntents=[
+ ['features/game-detection.html#scan-your-game',
+  ['vn scan','scan vn folder','try vn formats','without a profile','no profile','scan a game','unverified game','game detection']],
+ ['features/game-detection.html#read-the-scan-results',
+  ['detected','unverified','skipped','use detected files','scan results']],
+ ['features/game-detection.html#check-an-xp3-archive',
+  ['xp3','kirikiri','kiri kiri','xp3 archive','xp3 index']],
+ ['features/export-and-patch.html#add-a-language-in-renpy',
+  ['renpy','ren py','renpy language','add a language in ren py','add a language in renpy','switch languages','language selector']],
+ ['features/screen-ocr.html#start-translating',
+  ['ocr','screen ocr','translate on screen','capture dialogue','select dialogue','ocr overlay']],
+ ['features/screen-ocr.html#install-tesseract-and-add-a-language',
+  ['tesseract','install tesseract','get installer','add language','add ocr language','ocr languages','ocr models']],
+ ['features/screen-ocr.html#read-japanese-text',
+  ['vertical japanese','ignore furigana','furigana','japanese ocr']],
+ ['features/screen-ocr.html#add-a-choice-area',
+  ['add area','next area','save layout','load saved areas','ocr choices']],
+ ['features/screen-ocr.html#try-a-recording-without-a-game',
+  ['sample recording','ocr sample','moon archive ocr']],
+ ['features/screen-ocr.html#continue-in-scriptneko-and-share-a-zip',
+  ['ocr json','import recording','ocr player patch','use ocr format']],
+ ['features/screen-ocr.html#play-a-translation',
+  ['snocr','translation snocr','ocr player','scriptnekoocr exe','play with subtitles']],
+ ['features/luna-and-overlay.html#record-directly-from-luna',
+  ['record from luna','connect to luna','luna recording','luna overlay','luna websocket']],
  ['getting-started/first-project.html#choose-the-right-source',
   ['i have a folder','i have a folder or files','game folder','import a game folder','import a folder','choose a folder','manually','manual import','folder or files']],
  ['getting-started/first-project.html#choose-files-or-a-zip',

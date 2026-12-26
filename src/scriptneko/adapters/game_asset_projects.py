@@ -529,7 +529,8 @@ class GameAssetProjects:
         try:
             self._guard(job)()
             self.authorize(job['actor_id'], job['project']['id'])
-            profile = self.runtime.game_assets.get_profile(job['intent']['profile_id'], job['intent']['profile_version'])
+            from .vn_intake import job_profile
+            profile = job_profile(self.runtime, job)
             if profile_to_dict(profile) != job['profile']:
                 raise GameAssetError('version', 'Game profile changed before import; do not resume with a different profile')
             selected = job['intent']['sources']

@@ -1,4 +1,4 @@
-"""Windows composition root; authenticate before constructing any UI."""
+"""Authenticate project sessions or open an isolated local Luna recorder."""
 import argparse
 import json
 import os
@@ -21,7 +21,9 @@ def main(argv=None):
     require_supported_runtime()
     parser = argparse.ArgumentParser(description='ScriptNeko native translation overlay')
     parser.add_argument('--base', default='http://127.0.0.1:20134')
-    parser.add_argument('--project-id', required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--project-id')
+    mode.add_argument('--luna', action='store_true', help='Record local LunaTranslator text without a project')
     parser.add_argument('--language', default='en', help='Installed UI locale catalog code; English is the per-message fallback')
     parser.add_argument('--import-preferences', help='Recover old settings and drafts; recovered text requires comparison before save')
     parser.add_argument('--startup-report', help='Write startup stage timings to this JSON file; excludes credentials and dialogue content')
@@ -44,12 +46,18 @@ def main(argv=None):
     warm_stream = getattr(sys.stdin, 'buffer', None) if warm_pipe else None
     if args.start_hidden and warm_stream is None:
         parser.error('Hidden startup requires an owned local process')
-    try:
-        transport = NativeTransport(args.base, args.project_id, token)
-        identity = transport.handshake()
-        startup.mark('authenticated')
-    except (OSError, ValueError, KeyError):
-        parser.error('Cannot connect. Reconnect from the editor; verify server version and preferences.')
+    if args.luna:
+        if token or args.start_hidden or args.import_preferences:
+            parser.error('Luna recording cannot use project credentials, hidden mode or legacy preferences.')
+        transport = None
+        identity = dict(server_id='local', project_id='luna', actor_id=0, project_name='Luna')
+    else:
+        try:
+            transport = NativeTransport(args.base, args.project_id, token)
+            identity = transport.handshake()
+            startup.mark('authenticated')
+        except (OSError, ValueError, KeyError):
+            parser.error('Cannot connect. Reconnect from the editor; verify server version and preferences.')
     from . import windows
     windows._enable_dpi_awareness()
     title = f"GTR Native Overlay [{identity['server_id']}:{identity['project_id']}:{identity['actor_id']}]"
@@ -72,9 +80,10 @@ def main(argv=None):
         parser.error('Preferences import is incomplete or unavailable. Repeat --import-preferences with the unchanged source; existing files were not overwritten.')
     from .renderer import NativeOverlay
     startup.mark('renderer_imported')
-    overlay = NativeOverlay(args.base, args.project_id, transport=transport, language=args.language,
+    overlay = NativeOverlay('' if args.luna else args.base, args.project_id or 'luna',
+                            transport=transport, language=args.language, luna=args.luna,
                             identity=identity, localizations=localizations, startup=startup,
-                            warm_reopen=warm_stream is not None, start_hidden=args.start_hidden)
+                            warm_reopen=warm_stream is not None and not args.luna, start_hidden=args.start_hidden)
     if warm_stream is not None:
         from .warm_control import watch
         watch(warm_stream, overlay.controller.dispatch, overlay.reopen, overlay.close)

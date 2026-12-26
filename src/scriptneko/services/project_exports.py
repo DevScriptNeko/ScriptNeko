@@ -1,6 +1,7 @@
 """Build an export outside SQLite and recheck authority before delivery."""
 
 from .edits import Actor, EditError
+from .ocr_patch import translation_table
 
 
 class ProjectExports:
@@ -15,7 +16,7 @@ class ProjectExports:
         return project
 
     def build(self, actor, project_id, kind):
-        if kind not in ("edited", "output"):
+        if kind not in ("edited", "output", "ocr"):
             raise EditError("invalid", "Unknown export kind")
         if not isinstance(actor, Actor) or (
             actor.user_id is not None
@@ -31,7 +32,14 @@ class ProjectExports:
                 raise EditError("invalid", "Invalid Unicode identity") from error
         with self.work() as work:
             project = self.authorized(work, actor, project_id, kind)
-            files = work.exports.files(project_id)
+            if kind == "ocr":
+                # Read a single committed snapshot. Never use projected files
+                # where an untranslated line can contain a source fallback.
+                if project.metadata.get("_game_assets_import"):
+                    raise EditError("not_found", "No screen OCR documents in this project")
+                files = translation_table(work.exports.ocr_entries(project_id), screen_keys=True)
+            else:
+                files = work.exports.files(project_id)
         result = self.archive.build(project, kind, files)
         try:
             with self.work() as work:

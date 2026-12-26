@@ -129,6 +129,12 @@ def check_listener(host, port):
     This is an advisory startup check. make_server still performs the final
     authoritative bind, since another process can claim the port afterwards.
     """
+    for listener in _bind_listeners(host, port):
+        listener.close()
+
+
+def _bind_listeners(host, port):
+    """Reserve every address before Waitress starts its dispatcher and trigger."""
     listeners = []
     try:
         addresses = socket.getaddrinfo(None if host == '*' else host, port, socket.AF_UNSPEC,
@@ -140,14 +146,20 @@ def check_listener(host, port):
             seen.add((family, address))
             listener = socket.socket(family, kind, protocol)
             listeners.append(listener)
+            # Windows SO_REUSEADDR permits two listeners on the same live port.
+            # On POSIX allow a clean restart while old connections are in TIME_WAIT.
             listener.setsockopt(socket.SOL_SOCKET,
                 socket.SO_EXCLUSIVEADDRUSE if os.name == 'nt' else socket.SO_REUSEADDR, 1)
             if family == socket.AF_INET6:
                 listener.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
             listener.bind(address)
-    finally:
+        if not listeners:
+            raise OSError('No listening addresses resolved')
+        return listeners
+    except BaseException:
         for listener in listeners:
             listener.close()
+        raise
 
 
 def make_server(app, *, threads=32):
@@ -158,28 +170,14 @@ def make_server(app, *, threads=32):
     options = dict(threads=threads, clear_untrusted_proxy_headers=False,
                    max_request_body_size=app.config['MAX_CONTENT_LENGTH'],
                    expose_tracebacks=False, ident='ScriptNeko')
-    if os.name != 'nt':
-        return ServerLifecycle(create_server(app, host=runtime.settings.host, port=runtime.settings.port, **options))
-
-    # Windows SO_REUSEADDR permits multiple listeners on the SAME live port.
-    # Reserve each address exclusively before giving Waitress pre-bound sockets.
-    # Binding first also avoids starting its worker pool on a port conflict.
-    listeners = []
+    listeners = _bind_listeners(runtime.settings.host, runtime.settings.port)
     try:
-        host = None if runtime.settings.host == '*' else runtime.settings.host
-        addresses = socket.getaddrinfo(host, runtime.settings.port, socket.AF_UNSPEC,
-                                       socket.SOCK_STREAM, socket.IPPROTO_TCP, socket.AI_PASSIVE)
-        seen = set()
-        for family, kind, protocol, _, address in addresses:
-            if (family, address) in seen:
-                continue
-            seen.add((family, address))
-            listener = socket.socket(family, kind, protocol)
-            listeners.append(listener)
-            listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            if family == socket.AF_INET6:
-                listener.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
-            listener.bind(address)
+        if os.name != 'nt':
+            # Two POSIX processes using SO_REUSEADDR may both bind before
+            # either calls listen(). Resolve that race before creating workers.
+            # Waitress sets its configured backlog when it adopts the sockets.
+            for listener in listeners:
+                listener.listen()
         return ServerLifecycle(create_server(app, sockets=listeners, **options))
     except BaseException:
         for listener in listeners:

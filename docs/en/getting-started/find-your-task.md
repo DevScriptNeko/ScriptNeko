@@ -6,6 +6,8 @@ Start with the item in front of you. Follow one row to its guide. You can return
 
 **Received a ZIP with ScriptNekoPatcher.exe?** [Install the translation](../features/export-and-patch.md#install-a-player-patch) or [restore the original files](../features/export-and-patch.md#remove-a-player-patch). You can do this without opening ScriptNeko.
 
+**Received ScriptNekoOCR.exe and translation.snocr?** [Play the subtitles](../features/screen-ocr.md#play-a-translation). Keep them in the same folder and select the dialogue on screen.
+
 ## Start with a file, game or invitation
 
 | I have… | Open this guide | My first checkpoint |
@@ -14,6 +16,10 @@ Start with the item in front of you. Follow one row to its guide. You can return
 | A Steam game | [Choose an installed game](first-translation.md) | I can see the game and check the matching files. |
 | A folder outside the library | [Choose a game folder](first-project.md#choose-a-game-folder) | The title, edition and selected resources match my copy. |
 | A game I cannot find | [Look up a title or App ID](game-compatibility.md) | I know which features have been verified. |
+| A game without a matching profile | [Try the experimental scan](../features/game-detection.md#scan-your-game) | I can review how many lines the scanner found and what it skipped. |
+| Dialogue I can only see on screen | [Use Screen OCR](../features/screen-ocr.md#start-translating) | I can click a recognized line to translate it. |
+| Text already captured by LunaTranslator | [Connect Luna to the overlay](../features/luna-and-overlay.md#record-directly-from-luna) | My line and its translation are saved in a recording. |
+| A recording ending in `.ocr.json` | [Use OCR format](../features/screen-ocr.md#continue-in-scriptneko-and-share-a-zip) | The editor shows the original and the saved translation. |
 | A script, spreadsheet or ZIP | [Choose a file format](../features/formats-and-recipes.md#choose-the-right-workflow) | A sample shows one row per line of dialogue. |
 | No game yet | [Try Moon Archive](../features/import-json.md) | I can compare three exported lines with the example. |
 | A link from a teammate | [Join a shared project](shared-project.md) | My account or guest session opens the intended project. |
@@ -43,12 +49,14 @@ Start with the item in front of you. Follow one row to its guide. You can return
 | --- | --- |
 | Me, to test my installed game | [Apply translation → Run game → Apply](../features/export-and-patch.md#apply-translation-to-your-game) on the local Windows PC |
 | A player with a matching game edition | [Create a patch](../features/export-and-patch.md#create-a-patch-for-players) |
+| A player who wants to switch languages in Ren’Py | [Check eligibility for a language add-on](../features/export-and-patch.md#add-a-language-in-renpy) |
+| A Windows player who wants subtitles over the game | [Share the OCR player ZIP](../features/screen-ocr.md#continue-in-scriptneko-and-share-a-zip) |
 | Me, to inspect a rebuilt document or archive | [Download files](../features/export-and-patch.md#download-files) |
 | Another editor on the same server | [A project invitation](../administration/users-and-sharing.md#share-a-project-link) |
 | Another ScriptNeko installation | [A project package](../features/export-and-patch.md#portable-project-packages) |
 | The operator recovering the entire installation | [A verified backup](../operations/backups-and-updates.md) |
 
-**Check the ZIP before sending it.** A player needs ScriptNekoPatcher.exe and README.txt. A project package opens in ScriptNeko and can contain editing history and comments. A download of rebuilt files contains the actual assets.
+**Check the ZIP before sending it.** A native installer uses `ScriptNekoPatcher.exe`. The subtitle player uses `ScriptNekoOCR.exe`. A Ren’Py language add-on contains a `game` folder. A project package can include editing history and comments. Share it only with people who should have the editable project.
 
 ## Pick an optional AI tool
 

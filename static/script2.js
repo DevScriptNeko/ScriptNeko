@@ -7,6 +7,8 @@ let wizardTransferPhase="";
 let wizardInputReading=false,wizardInputDragDepth=0,wizardInputDirectory=true;
 let wizardLibraryPicker=null,wizardLibraryBusy=false,wizardLibraryCheck=0,wizardLibraryAvailable=false;
 let wizardFileSource='library';
+const wizardFileSources=['library','manual','ocr','luna'];
+let wizardLunaOpening=false;
 // Keep validation visible even when the middle of the wizard is scrolled.
 function wizardFeedback(message = '', kind = 'error') {
     const target = document.getElementById('np-feedback');
@@ -80,8 +82,11 @@ function wizardAutomationReview() {
 
 function changeWizardFileSource(source) {
     wizardFeedback();
-    if(!['library','manual'].includes(source) || !wizardCanChooseInput())return;
-    wizardFileSource=source;renderWizardFileSource();
+    if(!wizardFileSources.includes(source) || !wizardCanChooseInput())return;
+    wizardFileSource=source;updateWizardUI();
+}
+function wizardRecordingSource(source=wizardFileSource) {
+    return source==='ocr' || source==='luna';
 }
 function renderWizardFileSource() {
     const library=document.getElementById('np-game-library'),manual=document.getElementById('np-manual-source');
@@ -90,7 +95,22 @@ function renderWizardFileSource() {
     const pending=!!window.ScriptNekoGameAssets?.hasPending() && !currentWizardFolder;
     document.getElementById('np-game-assets')?.toggleAttribute('data-resume',pending);
     library.hidden=wizardFileSource!=='library' || (pending && !window.ScriptNekoGameAssets?.isBusy());manual.hidden=wizardFileSource!=='manual';
-    for(const source of ['library','manual'])document.getElementById('np-source-'+source)?.setAttribute('aria-pressed',String(wizardFileSource===source));
+    for(const source of wizardFileSources){
+        const active=wizardFileSource===source;
+        document.getElementById('np-source-'+source)?.setAttribute('aria-pressed',String(active));
+        if(!wizardRecordingSource(source))continue;
+        document.getElementById('np-'+source+'-source').hidden=!active;
+        const recording=document.getElementById('np-'+source+'-selection');
+        const selected=active && (currentWizardFolder || wizardOCRSelection());
+        recording.hidden=!selected;
+        if(selected && currentWizardFolder){
+            recording.textContent=t('wizard.uploadedFound').replace('{n}',uploadedProjectFiles.length);
+        }else if(selected){
+            const files=wizardInputSelection.files;
+            const progress=wizardTransferPhase?t(wizardTransferPhase):'';
+            recording.textContent=progress || (files.length===1 ? files[0].file.name : t('wizard.intake.selected',{count:files.length,ignored:0}));
+        }else recording.textContent='';
+    }
 }
 let wizardImportKinds=['dialogue','image'],wizardImportedGraphics=0,wizardImportedDialogueFiles=0,wizardScopeBusy=false;
 function wizardCanChooseInput() {
@@ -100,6 +120,16 @@ function mountWizardGameLibrary() {
     if(wizardLibraryPicker || !window.ScriptNekoGameLibraryModule || !document.getElementById('np-game-library'))return;
     wizardLibraryPicker=window.ScriptNekoGameLibraryModule.mount({document,api:scriptNekoApi,EventSource:window.EventSource,
         translate:(key,values)=>t(key,values),onSelect:selectWizardLibraryGame,
+        onVNLanguage:source=>{
+            if(!wizardCanChooseInput() || wizardUploadIntent)throw new Error('gameAssets.selectionLocked');
+            setWizardLanguagePair({source_locale:source,target_locale:document.getElementById('np-target-locale').value});
+            saveWizardLanguageChoice();
+        },
+        onVNStart:()=>{
+            if(wizardInputSelection || wizardInputSource || window.ScriptNekoGameAssets?.isEnabled())void clearWizardInputs();
+            wizardFeedback();
+            wizardFileSource='library';renderWizardFileSource();
+        },
         onVerified:async()=>{
             if(!wizardCanChooseInput() || wizardMediaError || !window.ScriptNekoGameAssets.isEnabled())return;
             // Videos can only be deselected after the installation scan.
@@ -133,6 +163,10 @@ function openWizardGameLibrary() {
     if(!wizardCanChooseInput() || !wizardLibraryPicker)return;
     closeWizardInputPicker(true);
     Promise.resolve(wizardLibraryPicker.open()).catch(()=>wizardFeedback(t('gameLibrary.scanFailed')));
+}
+function openWizardVNFolder() {
+    if(!wizardCanChooseInput() || wizardUploadIntent || !wizardLibraryAvailable || !wizardLibraryPicker)return;
+    void wizardLibraryPicker.scanVNFolder();
 }
 async function selectWizardLibraryGame(selection) {
     if(!wizardCanChooseInput())throw Object.assign(new Error('gameAssets.selectionLocked'),{code:'gameAssets.selectionLocked'});
@@ -197,6 +231,60 @@ function chooseWizardInput(directory) {
     closeWizardInputPicker(true);
     const input=document.getElementById(directory?'np-import-directory':'np-import-files');
     input.value='';input.click();
+}
+async function openWizardLunaOverlay() {
+    if(!['ocr','luna'].includes(wizardFileSource) || wizardLunaOpening || !wizardCanChooseInput())return;
+    const opening=wizardFoldersVersion;
+    const source=wizardFileSource,status=document.getElementById('np-'+source+'-status');
+    wizardLunaOpening=true;
+    for(const id of ['np-ocr-open','np-luna-open'])document.getElementById(id).disabled=true;
+    status.hidden=false;status.textContent=t('lunaWizard.opening');
+    let message;
+    try {
+        const result=await scriptNekoApi.request('/api/v1/local-game-library/luna-overlay',{json:{language:I18N.getLang()}});
+        message=result?.success===true?t(source==='ocr'?'ocr.opened':'lunaWizard.opened'):t('lunaWizard.failed');
+    }catch(error){
+        // The local launcher may return device-specific diagnostics. Show only
+        // actionable messages and never retry a launch on the user's behalf.
+        switch(error.status){
+            case 401:case 403:message=t('lunaWizard.forbidden');break;
+            case 409:message=t('lunaWizard.conflict');break;
+            case 429:message=t('lunaWizard.limit');break;
+            case 503:message=t('lunaWizard.unavailable');break;
+            default:message=t('lunaWizard.failed');
+        }
+    }finally{
+        if(opening===wizardFoldersVersion){
+            wizardLunaOpening=false;
+            for(const id of ['np-ocr-open','np-luna-open'])document.getElementById(id).disabled=!wizardCanChooseInput();
+            status.textContent=message;
+        }
+    }
+}
+function chooseWizardOCR() {
+    if(!wizardCanChooseInput() || !wizardRecordingSource())return;
+    const input=document.getElementById('np-import-ocr');
+    input.value='';input.click();
+}
+function wizardOCRSelection() {
+    return !!wizardInputSelection?.files.length && !wizardInputSelection.ignored &&
+        wizardInputSelection.files.every(item=>/\.ocr\.json$/i.test(item.file.name)) &&
+        !wizardInputNeedsChoice && !window.ScriptNekoGameAssets?.isEnabled();
+}
+async function selectWizardOCR(input) {
+    const files=Array.from(input.files || []);
+    input.value='';
+    if(!files.length || !wizardCanChooseInput() || !wizardRecordingSource())return;
+    if(!files.every(file=>/\.ocr\.json$/i.test(file.name))){
+        wizardFeedback(t('ocr.wrongFile'));return;
+    }
+    // Both recorders use the ordinary document preview and the same frozen upload.
+    const opening=wizardFoldersVersion,source=wizardFileSource;
+    await selectWizardInputs({files},false,source);
+    if(opening===wizardFoldersVersion && source===wizardFileSource && wizardCanChooseInput() && wizardOCRSelection()){
+        document.getElementById('np-'+source+'-choose').focus({preventScroll:true});
+        revealWizardSection(document.getElementById('np-'+source+'-selection'));
+    }
 }
 function renderWizardInputMode() {
     for(const directory of [true,false])document.getElementById(directory?'np-input-pick-directory':'np-input-pick-files')?.setAttribute('aria-pressed',String(directory===wizardInputDirectory));
@@ -451,12 +539,12 @@ async function changeWizardImportKinds() {
         wizardFeedback(t(error.code || 'wizard.draft.storage'));
     } finally {wizardScopeBusy=false;updateWizardUI();}
 }
-async function selectWizardInputs(input,directory) {
+async function selectWizardInputs(input,directory,source='manual') {
     if(wizardStage!=='files' || wizardOperationBusy() || currentWizardFolder || wizardFinalization)return;
     const files=Array.from(input.files || []);if(!files.length)return;
     if(window.ScriptNekoGameAssets?.hasPending()){wizardFeedback(t('gameAssets.selectionLocked'));return;}
     wizardFeedback();
-    wizardFileSource='manual';renderWizardFileSource();
+    wizardFileSource=source;renderWizardFileSource();
     wizardLibraryPicker?.cancelPending();wizardLibraryPicker?.clearSelection();wizardInputDirectory=directory;renderWizardInputMode();
     const opening=wizardFoldersVersion,version=++wizardInputVersion;
     closeWizardInputPicker();resetWizardInputDrag();
@@ -487,6 +575,8 @@ async function selectWizardInputs(input,directory) {
                 if(videos.length && error.code!=='wizard.intake.empty')throw error;}
         }
         await applyWizardContent(counts,false,!!result.matched,videos);
+        // Keep the full picker visible if this selection needs a manual choice.
+        if(wizardRecordingSource(source) && version===wizardInputVersion && !wizardOCRSelection())wizardFileSource='manual';
         // Retain only local handles. A resumed draft must reselect the same bytes;
         // its frozen content digest is checked before any retry is sent.
     } catch(error) {
@@ -593,7 +683,12 @@ function saveWizardLanguageChoice() {
     const native=window.ScriptNekoGameAssets?.readDraft();
     if(native?.operation_id)setWizardLanguagePair(native);
     else if(wizardUploadIntent && !currentWizardFolder)setWizardLanguagePair(wizardUploadIntent);
+    if(wizardVNRescanNeeded())wizardFeedback(t('gameAssets.vnRescan'));
+    else if(document.getElementById('np-feedback')?.textContent===t('gameAssets.vnRescan'))wizardFeedback();
     if (!wizardOperationBusy() && !wizardFinalization && document.getElementById('new-project-wizard')?.classList.contains('active')) void saveWizardDraft();
+}
+function wizardVNRescanNeeded() {
+    return !currentWizardFolder && window.ScriptNekoGameAssets?.needsVNRescan?.(document.getElementById('np-target-locale').value);
 }
 
 // Plugins contribute to this same account-scoped wizard draft. The host owns
@@ -1022,6 +1117,11 @@ async function openNewProjectModal(forceResume = false, projectDraft = null) {
     document.getElementById('np-folder').value = '';
     document.getElementById('np-folder').dataset.generatedName = '';
     document.getElementById('np-prompt').value = '';
+    wizardLunaOpening=false;
+    const lunaStatus=document.getElementById('np-luna-status');
+    lunaStatus.hidden=true;lunaStatus.textContent='';
+    const ocrStatus=document.getElementById('np-ocr-status');
+    ocrStatus.hidden=true;ocrStatus.textContent='';
     wizardFileSource='library';renderWizardFileSource();
     const presetSel = document.getElementById('np-preset-select');
     if (presetSel) presetSel.value = '';
@@ -1603,7 +1703,18 @@ function updateWizardUI() {
     renderWizardImportKinds(wizardStage!=='files' || busy || !!currentWizardFolder || !!wizardFinalization || !!wizardUploadIntent || !!window.ScriptNekoGameAssets?.hasPending());
     window.ScriptNekoGameAssets?.sync({busy,projectExists:!!currentWizardFolder,finalizing:!!wizardFinalization,sourceLocked:wizardStage!=='files' || !!wizardUploadIntent});
     for(const id of ['np-choose-input','np-input-pick-library','np-input-pick-files','np-input-pick-directory','np-import-files','np-import-directory'])document.getElementById(id).disabled=!wizardCanChooseInput();
-    for(const source of ['library','manual']){const button=document.getElementById('np-source-'+source);if(button)button.disabled=!wizardCanChooseInput();}
+    const vnFolder=document.getElementById('np-manual-vn-folder');
+    if(vnFolder){
+        vnFolder.hidden=!wizardLibraryAvailable;
+        vnFolder.disabled=!wizardCanChooseInput() || !!wizardUploadIntent;
+    }
+    for(const source of wizardFileSources){
+        const button=document.getElementById('np-source-'+source);if(button)button.disabled=!wizardCanChooseInput();
+        if(wizardRecordingSource(source))document.getElementById('np-'+source+'-choose').disabled=!wizardCanChooseInput();
+    }
+    document.getElementById('np-luna-open').disabled=wizardLunaOpening || !wizardCanChooseInput();
+    document.getElementById('np-ocr-open').disabled=wizardLunaOpening || !wizardCanChooseInput();
+    document.getElementById('np-ocr-format').hidden=!wizardOCRFiles();
     renderWizardFileSource();
     document.getElementById('np-input-clear').disabled=!wizardCanChooseInput();
     document.getElementById('np-input-clear').hidden=!wizardInputSelection && !wizardInputSource && !window.ScriptNekoGameAssets?.isEnabled();
@@ -1646,6 +1757,11 @@ function updateWizardUI() {
     btnBack.disabled = btnNext.disabled = btnFinish.disabled = busy;
     btnBack.disabled ||= !!wizardFinalization; btnNext.disabled ||= !!wizardFinalization;
     if(wizardStage==='files' && !currentWizardFolder){
+        if(wizardRecordingSource() && !wizardOCRSelection())btnNext.disabled=true;
+        if(wizardVNRescanNeeded()){
+            btnNext.disabled=true;
+            wizardFeedback(t('gameAssets.vnRescan'));
+        }
         btnNext.disabled ||= document.getElementById('np-game-new-attempt')?.hidden===false
             || document.getElementById('np-archive-progress')?.hidden===false;
         btnNext.disabled ||= !!wizardInputSource?.issue && !window.ScriptNekoGameAssets?.isEnabled() || wizardNoImportableFiles()===true;
@@ -1662,7 +1778,8 @@ function updateWizardUI() {
     if (wizardStep === maxStep) { btnNext.style.display = 'none'; btnFinish.style.display = 'block'; }
     else { btnNext.style.display = 'block'; btnFinish.style.display = 'none'; }
     if(!busy && !wizardFinalization){
-        const nextLabel=wizardStage==='formats' && !allTemplates.length?'v3.design.wizard.createFormat':'wizard.next';
+        const nextLabel=wizardStage==='formats' && !allTemplates.length
+            ?wizardOCRFiles()?'ocr.use':'v3.design.wizard.createFormat':'wizard.next';
         btnNext.setAttribute('data-i18n',nextLabel);
         btnNext.textContent=t(nextLabel);
     }
@@ -1707,6 +1824,8 @@ async function wizardNext() {
     }
 
     if (wizardStage === 'files') {
+        if(wizardRecordingSource() && !currentWizardFolder && !wizardOCRSelection())return;
+        if(wizardVNRescanNeeded()){wizardFeedback(t('gameAssets.vnRescan'));return;}
         autoFillProjectFolder();
         const name = document.getElementById('np-name').value.trim();
         const folder = document.getElementById('np-folder').value;
@@ -1844,6 +1963,11 @@ async function wizardNext() {
     if (wizardStage === 'formats') {
         if (!(await runWizardSetup())) {wizardStage='files';updateWizardUI();await saveWizardDraft();return;}
         if(!getSelectedTemplateNames('np-template').length) {
+            if(wizardOCRFiles()){
+                if(!allTemplates.length)await useWizardOCRFormat();
+                else {wizardFeedback(t('ocr.formatHelp'));document.getElementById('np-ocr-use').focus();}
+                return;
+            }
             if(!allTemplates.length){
                 await openTemplateEditorWithServerFiles();
                 return;
@@ -1874,6 +1998,57 @@ async function wizardPrev() {
     if (index>0) {
         if (wizardStage==='review') {const password=document.getElementById('np-new-user-password');if(password)password.value='';}
         wizardStage=wizardStages[ids[index-1]];updateWizardUI();await saveWizardDraft();
+    }
+}
+
+function wizardOCRFiles() {
+    return wizardStage==='formats' && !!wizardProjectId && uploadedProjectFiles.length>0 &&
+        uploadedProjectFiles.every(name=>typeof name==='string' && /\.ocr\.json$/i.test(name));
+}
+async function useWizardOCRFormat() {
+    if(!wizardOCRFiles() || wizardOperationBusy() || wizardFinalization)return;
+    // Keep v1 projects on their original source-only recipe. The separate
+    // target also accepts older recordings that have no translation field.
+    const recipe={
+        name:'ScriptNeko OCR v2',description:'ScriptNeko OCR',file_extension:'.ocr.json',
+        schema_version:2,template_type:'json',config:{mapping:{
+            records:['entries',{each:true}],id:{mode:'field',value:{pointer:'/id'}},
+            sources:[{pointer:'/text'}],targets:['/translation'],target_mode:'separate'
+        }}
+    };
+    const project=wizardProjectId,opening=wizardFoldersVersion;
+    const current=()=>project===wizardProjectId && opening===wizardFoldersVersion && wizardOCRFiles() &&
+        document.getElementById('new-project-wizard').classList.contains('active');
+    wizardBusy=true;wizardFeedback();updateWizardUI();
+    try {
+        const base='/api/v1/recipes';
+        const read=()=>scriptNekoApi.request(base+'/item?name='+encodeURIComponent(recipe.name));
+        let item;
+        try {item=await read();}
+        catch(error) {
+            if(error.status!==404 || error.code!=='not_found')throw error;
+            if(!current())return;
+            // Only the explicit button can create a format. A null revision
+            // keeps another administrator's recipe safe on concurrent writes.
+            await scriptNekoApi.request(base,{json:{operation_id:scriptNekoApi.operationId(),revision:null,recipe}});
+            if(!current())return;
+            item=await read();
+        }
+        if(!current())return;
+        const catalog=await scriptNekoApi.request(base);
+        if(!current())return;
+        if(!['name','file_extension','schema_version','template_type','config'].every(
+            key=>wizardValuesEqual(item.template?.[key],recipe[key])) ||
+            !catalog.templates.some(entry=>entry.name===recipe.name && entry.revision===item.revision)){
+            wizardFeedback(t('ocr.differentFormat'));return;
+        }
+        allTemplates=catalog.templates;
+        renderTemplateChecklist('np-template',[recipe.name]);
+        if(await saveWizardDraft() && current())wizardFeedback(t('ocr.selected'),'success');
+    } catch(error) {
+        if(current())wizardFeedback(error.code==='conflict'?t('ocr.differentFormat'):error.message || t('wizard.editorError'));
+    } finally {
+        if(opening===wizardFoldersVersion){wizardBusy=false;updateWizardUI();}
     }
 }
 

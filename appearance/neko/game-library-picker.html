@@ -36,5 +36,10 @@
         <div id="np-library-candidates" class="sn-game-library-candidates" hidden role="list" aria-label="Game profiles" data-i18n-aria-label="gameLibrary.profiles"></div>
         <details id="np-library-notes" class="sn-game-library-notes" hidden><summary data-i18n="gameLibrary.scanNotes">Library scan notes</summary><ul id="np-library-diagnostics"></ul></details>
     </div>
-    <footer class="sn-game-library-footer"><span id="np-library-count"></span><button id="np-library-back" type="button" class="btn btn-secondary" hidden data-i18n="gameLibrary.back">Back to games</button><button id="np-library-cancel" type="button" class="btn btn-secondary"{% if inline_library %} hidden{% endif %} data-i18n="common.cancel">Cancel</button></footer>
+    <footer class="sn-game-library-footer">
+        <span id="np-library-count"></span>
+        <button id="np-library-vn-folder" type="button" class="btn btn-secondary" hidden data-i18n="gameLibrary.vnFolder">Scan VN folder · Experimental</button>
+        <button id="np-library-back" type="button" class="btn btn-secondary" hidden data-i18n="gameLibrary.back">Back to games</button>
+        <button id="np-library-cancel" type="button" class="btn btn-secondary"{% if inline_library %} hidden{% endif %} data-i18n="common.cancel">Cancel</button>
+    </footer>
 </dialog>

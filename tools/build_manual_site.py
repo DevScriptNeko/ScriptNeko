@@ -33,8 +33,12 @@ GUIDE_METADATA = frozenset({'docs/en/navigation.json', 'docs/en/navigation.user.
 CURRENT_TECHNICAL_DOCUMENTS = frozenset({'docs/plugin-sdk.d.ts', 'docs/frontend-sdk.d.ts'})
 TECHNICAL_SOURCE_SUFFIXES = frozenset({'.py', '.js', '.cjs', '.mjs', '.ts', '.json', '.toml', '.yaml', '.yml',
     '.ps1', '.sh', '.bat', '.cmd', '.html', '.htm', '.css', '.svg', '.txt', '.c', '.h', '.cpp', '.hpp', '.cs', '.rs', '.go', '.java'})
-USER_DOWNLOADS = {
+PRACTICE_FILES = {
     'docs/en/examples/moon-archive.json': 'examples/moon-archive.json',
+    'docs/en/examples/moon-archive.ocr.json': 'examples/moon-archive.ocr.json',
+}
+USER_DOWNLOADS = {
+    **PRACTICE_FILES,
     'LICENSE': 'notices/LICENSE.txt',
     'docs/licenses/a2wsgi-1.10.10.md': 'notices/a2wsgi-1.10.10.md',
     'docs/licenses/mcp-2.2.0.md': 'notices/mcp-2.2.0.md',
@@ -422,11 +426,13 @@ class ManualSite:
                             '<path fill="#fff" d="M10 7.5 17 12l-7 4.5z"/></svg>')
                     return '<a' + self.render_attrs(attrs) + '>' + icon + text + '</a>'
                 if urlsplit(resolved).scheme: attrs['rel'] = 'noreferrer noopener'
-                elif resolved.endswith('/examples/moon-archive.json') or '/downloads/source/' in '/' + resolved or resolved.startswith('downloads/source/'):
-                    attrs['download'] = PurePosixPath(urlsplit(resolved).path).name
-                    if resolved.endswith('/examples/moon-archive.json'):
+                else:
+                    sample = next((name for name, output in PRACTICE_FILES.items()
+                                   if resolved == relative_url(page['output'], output)), None)
+                    if sample or '/downloads/source/' in '/' + resolved:
+                        attrs['download'] = PurePosixPath(urlsplit(resolved).path).name
+                    if sample:
                         # Local file origins cannot reliably download a neighbouring JSON file.
-                        sample = 'docs/en/examples/moon-archive.json'
                         site.read(site.root / sample)
                         attrs['data-sample'] = b64encode(site.preferred_sources[sample]).decode('ascii')
                 if title: attrs['title'] = title
@@ -479,10 +485,20 @@ class ManualSite:
 
     has_gallery = False
 
+    def live_preview(self):
+        """The illustrated edition links a native window to its gallery entry."""
+        return ''
+
     def overview(self, body):
         """Compose the handbook cover from rendered Markdown and the current edition."""
         intro, start, directory, questions = re.split(
             r'(?=<h2 id="(?:start-here|explore-the-guides|common-questions)">)', body)
+        intro, heading, live = intro.partition('<h2 id="translate-as-you-play">')
+        spotlight = ''
+        if heading:
+            spotlight = ('<section class="live-guide" aria-labelledby="translate-as-you-play">'
+                         '<div><span class="live-platform">Windows preview</span>' +
+                         heading + live + '</div>' + self.live_preview() + '</section>')
         _, lead = intro.split('</h1>', 1)
         title = ('<h1 class="cover-title" id="scriptneko-documentation">Game localization.<br>'
                  '<em>Beautifully <span>simple.</span></em></h1>')
@@ -523,8 +539,8 @@ class ManualSite:
                      else 'https://github.com/DevScriptNeko/ScriptNeko')
         paths = (
             ('I’m new to ScriptNeko', 'Select a game in my Steam library', 'getting-started/first-translation.html'),
-            ('I have a folder or files', 'Import a game, a ZIP or individual files', 'getting-started/first-project.html#choose-the-right-source'),
-            ('I want to practice', 'Translate three sample lines without a game', 'features/import-json.html'),
+            ('I have a folder or files', 'Import a game folder, ZIP or script', 'getting-started/first-project.html#choose-the-right-source'),
+            ('My game has no profile', 'Try the experimental VN scan', 'features/game-detection.html'),
             ('Play my translation', 'Apply saved changes and launch the game', 'features/export-and-patch.html#apply-translation-to-your-game'),
             ('Create a patch for players', 'Build a Windows installer to share', 'features/export-and-patch.html#create-a-patch-for-players'),
             ('Install a patch', 'Use the player ZIP or restore the original', 'features/export-and-patch.html#install-a-player-patch'),
@@ -540,6 +556,7 @@ class ManualSite:
                                   routes + '</nav><nav class="task-help" aria-label="Guide shortcuts">'
                                   '<a href="getting-started/find-your-task.html">Find a feature</a>'
                                   '<a href="getting-started/game-compatibility.html">Game compatibility</a>'
+                                  '<a href="features/import-json.html">Practice without a game</a>'
                                   '<a href="features/projects.html">Manage my projects</a>'
                                   '<a href="features/collaboration.html#human-chat">Chat with a teammate</a>'
                                   '<a href="operations/quick-fixes.html">Fix a problem</a></nav><ul>', 1)
@@ -552,7 +569,7 @@ class ManualSite:
             groups.append(f'<section{anchor}><h3>{escape(section["title"])}</h3><div>{links}</div></section>')
         index = '<nav aria-label="All guides" class="guide-index">' + ''.join(groups) + '</nav>'
         # Keep previous public fragments useful after replacing the two long tables.
-        return (cover + '<div class="cover-content">' + start +
+        return (cover + '<div class="cover-content">' + spotlight + start +
                 '<span id="work-on-a-project"></span>' + directory + index +
                 '<span id="common-distinctions"></span><div class="answers">' + questions + '</div></div>')
 
@@ -571,6 +588,7 @@ class ManualSite:
         home_page = output == 'index.html' and body.startswith('<div class="cover">')
         home_navigation = ('<nav class="home-nav" aria-label="On this page">'
                            '<a href="#main-content" aria-current="page">Overview</a>'
+                           '<a href="#translate-as-you-play">Overlay</a>'
                            '<a href="#explore-the-guides">Guides</a>'
                            '<a href="#common-questions">FAQ</a>'
                            '<a href="https://discord.gg/YjjMU93gKR" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav>') if home_page else ''

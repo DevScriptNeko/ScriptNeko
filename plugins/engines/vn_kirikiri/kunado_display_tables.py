@@ -7,13 +7,14 @@ import unicodedata
 
 from scriptneko.sdk import Document, FormatError, Unit
 from .kunado_dictionary import PUNCTUATION, Scanner
-from .kunado_punctuation import MARKERS
+from .kunado_punctuation import LOCAL_PUNCTUATION, MARKERS
+from . import kunado_language_picker as picker
 
 
 FORMAT = 'vn_kirikiri:kunado-display-table'
 TABLES = ('_nameLang','_selectLang','_systemLang','_musicLang','_titleLang')
 LIMIT = 128*1024
-ALPHABET = PUNCTUATION+MARKERS+'&【】'
+ALPHABET = PUNCTUATION+MARKERS+'&【】'+LOCAL_PUNCTUATION
 KEY = re.compile(r'[A-Za-z0-9_-]{1,110}\Z')
 PINNED_PUNCTUATION = MARKERS+'&【】'
 
@@ -78,13 +79,17 @@ class DisplayTable:
     format_id = FORMAT
     version = '1.0.0'
 
-    @staticmethod
-    def validate_config(config):
-        require(isinstance(config,Mapping) and set(config)=={'table'} and config['table'] in TABLES,
+    @classmethod
+    def validate_config(cls, config):
+        allowed = (*TABLES, picker.TABLE) if cls is DisplayTable else TABLES
+        require(isinstance(config,Mapping) and set(config)=={'table'}
+                and type(config['table']) is str and config['table'] in allowed,
                 'config','Select the exact Kunado UI table')
 
     def parse(self, raw, config):
         self.validate_config(config)
+        if config['table'] == picker.TABLE:
+            return picker.parse(raw, FORMAT)
         source,fields = parse_table(raw,config['table'])
         values = [(key,visible(field)) for key,field in fields.items()]
         items = [(key,text) for key,text in values if text is not None]
@@ -93,6 +98,8 @@ class DisplayTable:
 
     def render(self, document, translations, config):
         self.validate_config(config)
+        if config['table'] == picker.TABLE:
+            return picker.render(document, translations, FORMAT)
         require(type(document) is Document and isinstance(translations,Mapping) and len(translations)<=400,
                 'contract','Expected a Kunado UI dictionary snapshot and bounded translations')
         original = self.parse(document.raw,config)
@@ -111,6 +118,7 @@ class DisplayTable:
             value = changes[key]
             delimiter = field['delimiter']
             require(type(value) is str and 0<len(value)<=12000 and delimiter not in value
+                    and (config['table'] != '_nameLang' or len(value) <= 128 and value.isprintable())
                     and visible({'value':value,'escaped':False})==value and marks(value)==marks(known[key])
                     and edges(value)==edges(known[key]),
                     'unsafe_text','Keep the native display controls and literal delimiter')

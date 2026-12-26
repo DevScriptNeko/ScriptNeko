@@ -17,8 +17,11 @@ licenses, attribution and required notices when redistributing dependencies.
 | Translation language catalogue | `static/data/translation-languages.json` | CC0-1.0 per source package; [provenance and reproduction](development/LANGUAGES.md) |
 | Reduced VNDB factual test snapshots | `tests/fixtures/vndb/*.json` | [ODbL/DbCL provenance](../tests/fixtures/vndb/README.md); no image bytes or nonempty descriptions; separate from the GPL code |
 | Standalone Windows patcher | `static/runtime/game-patcher/` | ScriptNeko GPL plus Python, Tcl/Tk, PyInstaller bootloader exception, OpenSSL, libffi and zlib-ng notices; exact build receipt and combined notice live beside the EXE |
+| ScriptNeko OCR recorder and player | `static/runtime/ocr-player/` | GPL-3.0-only executable with corresponding source, [build instructions](../tools/ocr-player/README.md) and icon provenance. The optional Tesseract executable and installer are supplied separately. |
+| Japanese OCR data | `static/runtime/ocr-player/tessdata/` | Unmodified horizontal and vertical Japanese models from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd). Preserve the [Apache-2.0 license](../static/runtime/ocr-player/tessdata/LICENSE) and [notice](../static/runtime/ocr-player/tessdata/NOTICE) in both the recorder and subtitle packages. |
 | Optional Unity Crunch helper source | `tools/native_crunch_bridge.cpp`, `tools/scriptneko_crunch_blocks.inl`, `tools/vendor/native-crunch/` | ScriptNeko GPL bridge and pinned Unity Crunch commit `8708900eca8ec609d279270e72936258f81ddfb7` under retained ZLIB notice; [source capsule](../tools/vendor/native-crunch/README.md) and [helper limits](../plugins/engines/vn_unity_container/native/README.md). Source only; no public DLL approval. |
 | Native offline Python runtimes | `tools/vendor/python-runtime/` and each runtime's `build-notices/` | Exact upstream metadata, notices and binary bindings; [scope and reproduction](../tools/vendor/python-runtime/README.md) |
+| Muv-Luv tools | `plugins/engines/vn_rugp/` | [GPL-3.0-only plugin](../plugins/engines/vn_rugp/LICENSE) with image modules adapted from [AgeReVerse](https://github.com/RepressedAlliance/AgeReVerse/tree/a632c8ede6a54991fa34ed200a1cf19d206a36bc/rUGP). Retain the [MIT notice for Yi Shen and contributors](../plugins/engines/vn_rugp/REFERENCE-MIT.txt). |
 | Linux NumPy GNU compiler runtimes | `tools/vendor/numpy-gnu-runtime/` | Identified AlmaLinux GCC source RPM, full sources, downstream patches, spec and applicable GPL/LGPL notices; [platform-specific evidence](../tools/vendor/numpy-gnu-runtime/README.md) |
 | Original independent game codecs and profiles with component `LICENSE` | Active `plugins/engines/`, `plugins/resources/`, `plugins/games/` and synthetic game-plugin examples | Existing MIT component exceptions retained; each component's README and format-facts documents qualify its scope |
 
@@ -168,6 +171,6 @@ notice gaps for the exact reviewed DLL. The verified Rtools payload and code
 matches replace earlier candidate-only version evidence. Windows uses the
 evidenced GCC exception for combined independent modules; Linux's separately
 shipped GNU libraries retain their exact source-delivery route. The
-[1.0.1 offline ledger](licenses/OFFLINE_DEPENDENCY_REVIEW_1.0.1.json) and
+[1.1.0 offline ledger](licenses/OFFLINE_DEPENDENCY_REVIEW_1.1.0.json) and
 offline build guard bind materials, runtime inventories and package versions.
 They do not grant rights to game payloads or imply a legal guarantee for changes.

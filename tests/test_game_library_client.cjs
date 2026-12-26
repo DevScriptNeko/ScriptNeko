@@ -7,6 +7,147 @@ const detecting=()=>({success:true,detection_id:id,installation_id:installationI
 const candidate=()=>({profile_id:'fixture:synthetic',version:'1.0.0',name:'Synthetic profile',edition:'Test edition',confirmed:true,selection_id:selectionId,
  files:[{name:'data/scene.int',size:10,last_modified:123456789}]});
 const ready=()=>({...detecting(),state:'ready',revision:3,status:'confirmed',matched:true,candidates:[candidate()],progress:{phase:'hashing',done:10,total:10}});
+const experimental=()=>({...ready(),status:'unverified',matched:false,
+ vn:{engine:'KiriKiri',lines:8,speaker_lines:4,images:1,skipped:2,issues:['limit','encoding']},
+ candidates:[{...candidate(),profile_id:'vn_auto:local-test',confirmed:false}]});
+test('VN scan uses an opaque installation or the native picker and activates only an explicit selection',async()=>{
+ const requests=[],result=experimental(),choice=result.candidates[0];
+ const profile={profile_id:choice.profile_id,version:choice.version,sources:[{name:'data/scene.int'}],availability:{read:true,write:true}};
+ const client=Library.createClient({delay:async()=>{},api:{request:async(path,options)=>{
+  requests.push([path,options?.json]);
+  if(path.endsWith('/vn-detections'))return detecting();
+  if(path.endsWith('/vn-activate'))return {success:true,items:[profile]};
+  if(path.endsWith('/detections/'+id))return result;
+  assert.fail('Unexpected call '+path);
+ }}});
+ const initial=await client.beginVN({...installation(),root:'not sent'},'pl');
+ assert.deepEqual(await client.watch(initial),result);
+ assert.deepEqual(requests,[[BASE+'/vn-detections',{installation_id:installationId,target_locale:'pl'}],[BASE+'/detections/'+id,undefined]]);
+ await client.beginVN();assert.deepEqual(requests.at(-1),[BASE+'/vn-detections',{}]);
+ assert.deepEqual(await client.activateVN(choice),profile);
+ assert.deepEqual(requests.at(-1),[BASE+'/vn-activate',{selection_id:selectionId}]);
+});
+test('only an explicit RenPy retry selects the base script without changing the source language',async()=>{
+ const requests=[];
+ const client=Library.createClient({api:{request:async(path,options)=>{
+  assert.equal(path,BASE+'/vn-detections');requests.push(options.json);return detecting();
+ }}});
+ await client.beginVN(undefined,'pl',false,'ja',true);
+ await client.beginVN(installation(),'pl',false,'ja',true);
+ await client.beginVN(undefined,'pl',false,'ja');
+ await assert.rejects(client.beginVN(undefined,'pl',true,'ja',true),{code:'gameLibrary.invalidResponse'});
+ await assert.rejects(client.beginVN(undefined,'pl',false,'ja','true'),{code:'gameLibrary.invalidResponse'});
+ assert.deepEqual(requests,[{target_locale:'pl',source_locale:'ja',renpy_base:true},
+  {installation_id:installationId,target_locale:'pl',source_locale:'ja',renpy_base:true},{target_locale:'pl',source_locale:'ja'}]);
+});
+test('only an explicit Polish or Turkish VN rescan requests the Amaterasu map',async()=>{
+ const requests=[];
+ const client=Library.createClient({api:{request:async(path,options)=>{
+  assert.equal(path,BASE+'/vn-detections');requests.push(options.json);return detecting();
+ }}});
+ await client.beginVN(undefined,'pl',false);
+ await client.beginVN(undefined,'pl-PL',true);
+ await client.beginVN(installation(),'tr-TR',true);
+ await client.beginVN(undefined,'tr');
+ for(const [target,flag] of [['fr',true],['plx',true],[undefined,true],['tr','true'],['pl',1]])
+  await assert.rejects(client.beginVN(undefined,target,flag),{code:'gameLibrary.invalidResponse'});
+ assert.deepEqual(requests,[{target_locale:'pl'},{target_locale:'pl-PL',amaterasu_latin:true},
+  {installation_id:installationId,target_locale:'tr-TR',amaterasu_latin:true},{target_locale:'tr'}]);
+});
+test('KiriKiri retries preserve the pair and never send a disabled or mixed option',async()=>{
+ const requests=[];
+ const client=Library.createClient({api:{request:async(path,options)=>{
+  assert.equal(path,BASE+'/vn-detections');requests.push(options.json);return detecting();
+ }}});
+ for(const item of [undefined,installation()]){
+  const expected={...(item?{installation_id:installationId}:{}),target_locale:'pl',source_locale:'en'};
+  await client.beginVN(item,'pl',false,'en',false,true,false);
+  await client.beginVN(item,'pl',false,'en',false,false,true);
+  await client.beginVN(item,'pl',false,'en',false,false,false,true);
+  await client.beginVN(item,'pl',false,'en',false,false,false);
+  assert.deepEqual(requests.splice(0),[{...expected,kag_unicode:true},{...expected,kunado_shared_picker:true},{...expected,wee3_music_metadata:true},expected]);
+ }
+ for(let bits=0;bits<32;bits++){
+  const flags=[1,2,4,8,16].map(mask=>Boolean(mask&bits));
+  if(flags.filter(Boolean).length<2)continue;
+  const [latin,base,kag,picker,music]=flags;
+  await assert.rejects(client.beginVN(undefined,'pl',latin,'en',base,kag,picker,music),{code:'gameLibrary.invalidResponse'});
+ }
+ for(const flag of [null,'false','true',0,1,{},[]]){
+  await assert.rejects(client.beginVN(undefined,'pl',false,'en',false,flag),{code:'gameLibrary.invalidResponse'});
+  await assert.rejects(client.beginVN(undefined,'pl',false,'en',false,false,false,flag),{code:'gameLibrary.invalidResponse'});
+  await assert.rejects(client.beginVN(undefined,'pl',false,'en',false,false,flag),{code:'gameLibrary.invalidResponse'});
+ }
+ assert.deepEqual(requests,[]);
+});
+test('KiriKiri summaries accept only a single known opt-in state for the matching engine',async()=>{
+ const client=Library.createClient({api:{request:async()=>assert.fail('Validation must not start an import')}});
+ const sample=experimental();
+ for(const key of ['kag_unicode','kunado_shared_picker','wee3_music_metadata']){
+  for(const state of ['available','selected']){
+   const vn={...sample.vn,[key]:state};
+   assert.deepEqual((await client.watch({...sample,vn})).vn,vn);
+   if(key!=='wee3_music_metadata')
+    await assert.rejects(client.watch({...sample,vn:{...vn,wee3_music_metadata:'available'}}),{code:'gameLibrary.invalidResponse'});
+   await assert.rejects(client.watch({...sample,vn:{...vn,engine:"Ren'Py"}}),{code:'gameLibrary.invalidResponse'});
+   await assert.rejects(client.watch({...sample,vn:{...vn,kag_unicode:'available',kunado_shared_picker:state}}),
+    {code:'gameLibrary.invalidResponse'});
+  }
+  for(const bad of ['','enabled',false,true,null,{},['available'],1])
+   await assert.rejects(client.watch({...sample,vn:{...sample.vn,[key]:bad}}),{code:'gameLibrary.invalidResponse'});
+ }
+});
+test('experimental results cannot be promoted or mixed with catalog candidates',async()=>{
+ const client=Library.createClient({api:{request:async()=>assert.fail('Invalid request reached transport')}});
+ const result=experimental(),choice=result.candidates[0],verified={...choice,confirmed:true,auto_enable:true};
+ for(const change of [{matched:true},{status:'confirmed'},{vn:undefined},{candidates:[candidate()]},{candidates:[verified]},
+  {vn:{...result.vn,lines:0}},{vn:{...result.vn,images:-1}},{vn:{...result.vn,speaker_lines:9}},{vn:{...result.vn,issues:['<unsafe>']}}])
+  await assert.rejects(client.watch({...result,...change}),{code:'gameLibrary.invalidResponse'});
+ for(const item of [verified,candidate(),{...choice,selection_id:undefined}])
+  await assert.rejects(client.activateVN(item),{code:'gameLibrary.invalidResponse'});
+ await assert.rejects(client.activate(verified),{code:'gameLibrary.invalidResponse'});
+ await assert.rejects(client.beginVN(undefined,'../../en'),{code:'gameLibrary.invalidResponse'});
+});
+test('VN evidence preserves private summaries, validates counts and rejects paths',async()=>{
+ const client=Library.createClient({api:{request:async()=>assert.fail('Validation should not perform an import')}});
+ const report=experimental();
+ const vn={...report.vn,issue_counts:{limit:1,encoding:1},languages:['ja','en','zh-Hans','pt-BR'],
+  fonts:{found:4,checked:3,covered:0},nested:true,conflicts:1,candidates_engines:['RPG Maker MV/MZ','Tyrano/Electron']};
+ assert.deepEqual((await client.watch({...report,vn})).vn,vn);
+ const annotated={...vn,engine:'KiriKiri',xp3_notes:['names','sizes','integrity','zero_header']};
+ assert.deepEqual((await client.watch({...report,vn:annotated})).vn,annotated);
+ for(const xp3_notes of [['notice'],[...annotated.xp3_notes,'notice'],[...annotated.xp3_notes,'notice','patch_unknown']]){
+  const withNotice={...annotated,xp3_notes};
+  assert.deepEqual((await client.watch({...report,vn:withNotice})).vn,withNotice);
+ }
+ const knownIndexes=['Hxv4','hnfn','sen:','yuzu','eliF','File'];
+ for(const xp3_indexes of [[],['File'],['hnfn','eliF'],knownIndexes]){
+  const withIndexes={...annotated,xp3_indexes};
+  assert.deepEqual((await client.watch({...report,vn:withIndexes})).vn,withIndexes);
+ }
+ for(const change of [{issue_counts:{limit:2}},{issue_counts:{limit:1,encoding:2}},
+  {xp3_indexes:['File','File']},{xp3_indexes:[...knownIndexes,'File']},{xp3_indexes:null},{xp3_indexes:'File'},
+  {xp3_indexes:['file']},{xp3_indexes:['sen']},{xp3_indexes:['hnfn','patch.xp3']},{xp3_indexes:['C:/Games']},
+  {xp3_indexes:[['Hxv4']]},{xp3_indexes:[false]},{xp3_indexes:['<script>']},
+  {xp3_notes:['notice','notice']},{xp3_notes:['notice',...annotated.xp3_notes,'other']},{xp3_notes:['notice.txt']},
+  {xp3_notes:['names','names']},{xp3_notes:['C:/My game']},{xp3_notes:'sizes'},{xp3_notes:null},
+  {issue_counts:{limit:1,other:1}},{issue_counts:{limit:0,encoding:2}},
+  {issue_counts:{limit:1,encoding:1,other:1}},{issue_counts:null},{issues:['limit','limit']},
+  {languages:['JA']},{languages:['zh-hans']},{languages:['ja','ja']},{languages:['../ja']},
+  {fonts:{found:1,checked:2,covered:2}},{fonts:{found:2,checked:1,covered:2}},{fonts:{found:4,checked:2}},
+  {nested:1},{conflicts:-1},{candidates_engines:['D:\\Games']},{candidates_engines:['/home/user']},
+  {candidates_engines:['KiriKiri','KiriKiri']},{engine:'C:/Private/Game'}]){
+  await assert.rejects(client.watch({...report,vn:{...vn,...change}}),{code:'gameLibrary.invalidResponse'});
+ }
+});
+test('VN activation rejects changed profile identities or unavailable codecs',async()=>{
+ const choice=experimental().candidates[0],profile={profile_id:choice.profile_id,version:choice.version,sources:[{}],availability:{read:true,write:true}};
+ for(const items of [[],[profile,profile],[{...profile,version:'2.0.0'}],[{...profile,profile_id:'other:name'}],
+  [{...profile,auto_enable:true}],[{...profile,availability:{read:true,write:false}}]]){
+  const client=Library.createClient({api:{request:async()=>({success:true,items})}});
+  await assert.rejects(client.activateVN(choice),{code:'gameLibrary.invalidResponse'});
+ }
+});
 function events(){let instance;class Events{constructor(url){instance=this;this.url=url;this.readyState=1;this.listeners=new Map();this.closed=false;}
  addEventListener(kind,callback){this.listeners.set(kind,callback);}close(){this.closed=true;}emit(kind,value){this.listeners.get(kind)?.({data:typeof value==='string'?value:JSON.stringify(value)});}}
  return {Events,get stream(){return instance;}};}

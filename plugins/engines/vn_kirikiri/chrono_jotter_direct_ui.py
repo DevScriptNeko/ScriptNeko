@@ -14,7 +14,9 @@ from scriptneko.sdk import Document,FormatError,Unit
 
 DIALECT='chrono-direct-interface-literals-v1'
 ENCODINGS=frozenset(('utf-16-le','utf-16-be','utf-8','utf-8-sig'))
-MODES=frozenset(('script','selection-menu','system-string','education'))
+SCOPED_LANGUAGES={'system-string-en':'english','system-string-zh-cn':'schinese'}
+SCRIPTS=frozenset(('script','script-effects','script-flags','chapter'))
+MODES=frozenset((*SCRIPTS,'nameplates','selection-menu','system-string',*SCOPED_LANGUAGES,'education'))
 SYSTEM_KEYS=frozenset(('关闭游戏','返回标题','保存存档','读取存档'))
 LANGUAGES=frozenset(('schinese','tchinese','english','japanese'))
 K_BACKENDS={'adjacent':(ChronoJotterKag,adjacent),'anonymous':(ExtendedChronoJotterKag,anonymous),
@@ -86,19 +88,30 @@ def tjs_fields(text,mode):
         for match in MENU.finditer(clean):
             if (value:=unescape(match['value'])) and value.strip():
                 yield Span(*match.span('value'),value,'"','tjs')
-    elif mode=='system-string':
+    elif mode=='system-string' or mode in SCOPED_LANGUAGES:
+        scoped=SCOPED_LANGUAGES.get(mode)
+        seen=set()
         for entry in DICT.finditer(clean):
             if entry['key'] not in SYSTEM_KEYS:
                 continue
+            if scoped and (entry['key'] in seen or
+                           not re.fullmatch(r'[ \t]*x(?:[ \t]*,[ \t]*x){3}[ \t]*',
+                                            LOCALE.sub('x',entry['record']))):
+                raise FormatError('syntax','Expected distinct literal system prompt rows')
+            seen.add(entry['key'])
             row=list(LOCALE.finditer(entry['record']))
             if len(row)!=4 or {field['lang'] for field in row}!=LANGUAGES:
                 raise FormatError('syntax','Unexpected system prompt language dictionary shape')
             for field in row:
+                if scoped and field['lang']!=scoped:
+                    continue
                 value=unescape(field['value'])
-                if value is None:
+                if value is None or scoped and not value.strip():
                     raise FormatError('syntax','Unsupported escape in system prompt')
                 start=entry.start('record')+field.start('value')
                 yield Span(start,start+len(field['value']),value,'"','tjs')
+        if scoped and seen!=SYSTEM_KEYS:
+            raise FormatError('syntax','Incomplete system prompt table')
     elif mode=='education':
         for record in EDU.finditer(clean):
             fields=list(FIELDS.finditer(record['record']))
@@ -117,6 +130,9 @@ def tjs_fields(text,mode):
 
 
 def encoded_span(span,target):
+    if span.kind=='chapter':
+        from .chrono_chapters import literal
+        return literal(target)
     if not target.strip() or '\x00' in target or Counter(SLOT.findall(target))!=Counter(SLOT.findall(span.value)):
         raise FormatError('text','Preserve the visible literal and its substitution, shortcut and line markers')
     if span.kind=='kag':
@@ -136,7 +152,15 @@ class ChronoInterface:
     def validate_config(self,config):
         if (not isinstance(config,Mapping) or set(config)!={'variant','encoding','mode','body'}
                 or config['variant']!=DIALECT or config['encoding'] not in ENCODINGS or config['mode'] not in MODES
-                or config['body'] not in K_BACKENDS.keys()|{'none'} or config['body']!='none' and config['mode']!='script'):
+                or config['body'] not in K_BACKENDS.keys()|{'none'} or config['body']!='none' and config['mode'] not in SCRIPTS
+                or config['mode']=='chapter' and (not self.format_id.endswith('-role-extras')
+                    or config['encoding']!='utf-16-le' or config['body']!='anonymous')
+                or config['mode']=='script-flags' and (not self.format_id.endswith('-role-extras')
+                    or config['encoding']!='utf-16-le' or config['body']!='adjacent')
+                or config['mode']=='script-effects' and (not self.format_id.endswith('-role-extras')
+                    or config['body'] not in ('adjacent','anonymous'))
+                or config['mode']=='nameplates' and self.format_id!='vn_kirikiri:chrono-jotter-direct-ui'
+                or config['mode'] in ('script-effects','nameplates') and config['encoding']!='utf-16-le'):
             raise FormatError('config','Select an explicit qualified Chrono interface source recipe')
 
     def parse(self,raw,config):
@@ -144,8 +168,19 @@ class ChronoInterface:
         if type(raw) is not bytes or len(raw)>4*1024**2:
             raise FormatError('limit','Chrono interface source exceeds its exact local bound')
         text,encoding,bom=KagScenario._decode(raw,config['encoding'])
-        resolver=kag_fields(text) if config['mode']=='script' else tjs_fields(text,config['mode'])
-        spans=tuple((f'ui-{index:04}',span) for index,span in enumerate(resolver,1))
+        if config['mode']=='nameplates':
+            from .chrono_nameplates import fields
+            if bom!=b'\xff\xfe':
+                raise FormatError('encoding','Expected the native nameplate BOM')
+            spans=fields(text)
+        else:
+            resolver=kag_fields(text) if config['mode'] in SCRIPTS else tjs_fields(text,config['mode'])
+            spans=tuple((f'ui-{index:04}',span) for index,span in enumerate(resolver,1))
+            if config['mode']=='chapter':
+                from .chrono_chapters import caption
+                if bom!=b'\xff\xfe':
+                    raise FormatError('encoding','Expected the native chapter BOM')
+                spans+=(('ui-page-caption',Span(*caption(text),'','chapter')),)
         body=None
         if config['body']!='none':
             impl, dialect=K_BACKENDS[config['body']]
@@ -168,9 +203,20 @@ class ChronoInterface:
             _cfg,encoding,bom,text,spans,_body=self.parse(revised,config).state
         patches=[(span.start,span.end,encoded_span(span,targets[key])) for key,span in spans
                  if key in targets and targets[key]!=span.value]
-        for start,end,value in reversed(patches):
+        # Chapter keys follow the existing UI keys for stable ordering,
+        # although their source span precedes every choice in the file.
+        for start,end,value in sorted(patches,reverse=True):
             text=text[:start]+value+text[end:]
-        rendered=bom+text.encode(encoding,errors='strict')
+        if config['mode']=='selection-menu':
+            for key,span in spans:
+                target=targets.get(key,span.value)
+                if (span.value.partition('\t')[1:]!=target.partition('\t')[1:]
+                        or span.value.count('&')!=target.count('&')):
+                    raise FormatError('text','Preserve menu access keys and shortcut labels')
+        try:
+            rendered=bom+text.encode(encoding,errors='strict')
+        except UnicodeError as error:
+            raise FormatError('encoding','Invalid character in interface text') from error
         result=self.parse(rendered,config)
         expected=[(unit.key,targets.get(unit.key,unit.source),unit.speaker) for unit in checked.units]
         if [(unit.key,unit.source,unit.speaker) for unit in result.units]!=expected:

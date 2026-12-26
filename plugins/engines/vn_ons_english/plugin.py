@@ -2,6 +2,7 @@
 """Plain English ONS scripts, physical lines and quoted choice payloads only."""
 from collections.abc import Mapping
 from dataclasses import dataclass
+from io import BytesIO
 import re
 from scriptneko.sdk import Document, Unit, FormatError
 
@@ -45,6 +46,81 @@ class Span:
     option: bool
 
 
+# Independent, edition-neutral subset. Format references (GPL-2.0-or-later):
+# github.com/insani-org/onscripter-insani at c64bd7dfbc6501e23560599240b906ba806f3705
+# ScriptHandler.cpp (single-byte tokens, clicks), Encoding.cpp (0.txt default)
+# and ONScripter_text.cpp (controls). No engine code is loaded or translated.
+_PLAIN = {'variant': 'ons-backtick-cp932-v1', 'encoding': 'cp932'}
+_PLAIN_CONTROL = re.compile(r'[\x60^$%@\\~#{}[\]_/<>]|![dsw]', re.I)
+_CLICKSTR = re.compile(rb'clickstr[ \t]+"([^"]*)"[ \t]*,[ \t]*[0-9]+', re.I)
+_SPECIAL = re.compile(rb'\b(?:clickstr|defsub[ \t]+game)\b', re.I)
+_PLAIN_LIMIT = 1024
+
+
+def _plain(raw, format_id):
+    """Project only complete backtick lines. Preserve all other bytes."""
+    if re.search(rb'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)', raw):
+        raise FormatError('format', 'Binary or unsupported ONS line delimiters')
+    try:
+        if raw.decode('cp932').encode('cp932') != raw:
+            raise FormatError('encoding', 'ONS source is not reversible Windows-932')
+    except UnicodeError as exc:
+        raise FormatError('encoding', 'Expected a plain Windows-932 ONS script') from exc
+    if not raw.isascii():
+        try:
+            raw.decode('utf-8')
+        except UnicodeDecodeError:
+            pass
+        else:
+            raise FormatError('encoding', 'Ambiguous UTF-8 and Windows-932 source')
+
+    units, spans, offset, stage = [], [], 0, 0
+    markers = (b'*define', b'game', b'*start')
+    click_chars = None
+    for number, line in enumerate(BytesIO(raw), 1):
+        content = line.strip(b' \t\r\n')
+        begin = offset + len(line) - len(line.lstrip(b' \t'))
+        offset += len(line)
+        if not content or content.startswith(b';'):
+            continue
+        token = content.lower()
+        if token in markers:
+            if stage == len(markers) or token != markers[stage]:
+                raise FormatError('structure', 'Expected unique ordered ONS entry points')
+            stage += 1
+            continue
+        if _SPECIAL.search(content) and not content.startswith(b'\x60'):
+            # Dynamic click bindings are opaque. The native @ click stays
+            # outside editable text even when declared again explicitly.
+            match = _CLICKSTR.fullmatch(content)
+            if not match or stage != 1 or click_chars is not None:
+                raise FormatError('structure', 'Unqualified ONS command or click binding')
+            click_chars = set(match[1].decode('cp932'))
+            if any(c.isascii() and c != '@' for c in click_chars):
+                raise FormatError('structure', 'Unsupported single-byte click string')
+            continue
+        if stage != 3 or not content.startswith(b'\x60') or len(content) > _PLAIN_LIMIT:
+            continue
+        # A CP932 trail byte may equal 0x40 or 0x5c. Strip controls only
+        # after decoding the physical line, then return to byte offsets.
+        body = content[1:].decode('cp932').rstrip('\\@/').encode('cp932')
+        start = begin + 1 + len(body) - len(body.lstrip(b' \t'))
+        payload = body.strip(b' \t')
+        if not payload:
+            continue
+        value = payload.decode('cp932')
+        if (_PLAIN_CONTROL.search(value) or '\t' in value
+                or click_chars and not click_chars.isdisjoint(value)):
+            continue
+        if len(units) >= 50000:
+            raise FormatError('limit', 'Too many plain ONS text lines')
+        spans.append(Span(len(units), start, start + len(payload), False))
+        units.append(Unit(f'backtick-{number}', value, order=len(units)))
+    if not units:
+        raise FormatError('format', 'No simple ONS text after the start label')
+    return Document(format_id, raw, tuple(units), (_PLAIN['variant'], tuple(spans)))
+
+
 class FestivalScript:
     api_version = 1
     format_id = 'vn_ons_english:plain-story'
@@ -52,6 +128,8 @@ class FestivalScript:
 
     @staticmethod
     def validate_config(config):
+        if isinstance(config, Mapping) and dict(config) == _PLAIN:
+            return
         if not isinstance(config, Mapping) or set(config) != {'edition'} or config['edition'] not in SCRIPTS:
             raise FormatError('config', 'Select a supported standalone English edition')
 
@@ -59,6 +137,8 @@ class FestivalScript:
         self.validate_config(config)
         if type(raw) is not bytes or not 0 < len(raw) <= MAX or b'\x00' in raw:
             raise FormatError('format', 'Expected a bounded uncompressed English script')
+        if 'variant' in config:
+            return _plain(raw, self.format_id)
         game = config['edition']
         units, spans, names = [], [], {}
         pending = None
@@ -193,7 +273,7 @@ class FestivalScript:
             return doc.raw
         output.extend(doc.raw[previous:])
         result = bytes(output)
-        if config['edition'] in ('flood-of-tears','visions-other-side'):
+        if config.get('edition') in ('flood-of-tears','visions-other-side'):
             from datetime import datetime, timezone
             if not result.startswith(b'*define'):
                 raise FormatError('structure', 'Edit the original script instead of a previously exported copy')

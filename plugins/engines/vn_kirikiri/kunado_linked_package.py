@@ -13,6 +13,7 @@ from .archive import MAX_MEMBERS, _aliases, _write
 from .kunado_dictionary import MAX_BYTES as MAX_DICTIONARY
 from .kunado_linked_dictionary import META_MAX, assignments, encode_links, envelope, identities, split
 from .kunado_package import KunadoEnglishPackage, fail, kind, mapping, unchanged_mapping
+from .kunado_package import Snapshot as NativeSnapshot
 
 from .kunado_punctuation import PunctuationDictionary, VARIANT as PUNCTUATION_VARIANT
 from .tlg5 import ADDITIVE_VARIANT, Tlg5OpaqueAdditive, Tlg5Rgba, VARIANT as TLG_VARIANT
@@ -107,6 +108,8 @@ class LinkedKunadoPackage:
     def checked(self, sources, index, config, context):
         fresh = self.inspect(sources, config, context=context)
         if (type(index) is not ArchiveIndex or type(index.state) is not Snapshot
+                or type(index.state.base) is not ArchiveIndex or type(index.state.base.state) is not NativeSnapshot
+                or index.state.base.state.variant != fresh.state.base.state.variant
                 or fresh != index or fresh.state.metadata != index.state.metadata):
             fail('conflict', 'Kunado speaker projection changed')
         return fresh

@@ -27,6 +27,7 @@ Select the title once. Keep the wizard open while it checks the files. **Possibl
 - **Import starts** — let it finish. A recognized game can skip **File formats** entirely.
 - **Game files stays open** — check the language and edition. Choose the correct edition if several match, review optional **Videos**, then click **Next**.
 - **Files differ** — [check your edition](../administration/plugins.md#check-a-game-edition) before continuing. A list of unrelated text files is a reason to go back and check the folder.
+- **No confirmed edition** — if **Try VN formats · Experimental** appears, [scan the game without a profile](../features/game-detection.md). Check the results before continuing. The scan does not guarantee that the installer in this walkthrough will work.
 - **Connection lost** — [resume the same draft](first-project.md#resume-a-draft).
 
 ## Skip the optional details
@@ -46,6 +47,8 @@ On **Access and creation**, check the title and imported file counts. Keep **Pri
 **Saved!** means ScriptNeko has your edit. Your installed game still has its original text. Choose your next step in the project header.
 
 ## Play the translated scene
+
+Want players to switch languages in **Preferences**? Some Ren’Py games can use a [separate language add-on](../features/export-and-patch.md#add-a-language-in-renpy). Check the requirements before applying changes to the game.
 
 1. With the game closed, choose **Apply translation**. Confirm the game folder or use **Choose folder**. Leave **Create a backup** checked.
 2. Expand **Game executable**, click **Choose EXE** and select the game’s local executable. If the correct one is already saved, keep it.

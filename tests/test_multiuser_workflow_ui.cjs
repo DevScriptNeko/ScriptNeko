@@ -1,5 +1,5 @@
-const {continueWizardCollections,applyWizardPeople,enterWizardFiles,selectWizardArchive}=require('./wizard_context_helpers.cjs');
-const {handleDialogs,clearDialogHandlers}=require('./confirmation_ui_helpers.cjs');
+const {continueWizardCollections,applyWizardPeople,enterWizardFiles,selectWizardArchive,reloadAndResumeDraft}=require('./wizard_context_helpers.cjs');
+const {handleDialogs}=require('./confirmation_ui_helpers.cjs');
 /* A real GUI work session: every mutation below is submitted through a form.
  * HTTP and SQLite are used only to inspect the resulting canonical data. */
 const {test,expect,installTransport}=require('./editor_ui_transport.cjs');
@@ -142,7 +142,7 @@ test('manual creation keeps private access and retries selected collaborator rol
     expect(pending.finalization).toMatchObject({stage:'access',members:[{id:accountId,roles:['proofreader','editor']}],configuration:{engine:'',prompt:''}});
     expect(writes.filter(write=>write.path===teamBase+'/configuration')).toHaveLength(1);
     expect(writes.filter(write=>write.path===teamBase+'/finalize')).toHaveLength(0);
-    await page.reload();await page.locator('#v3-projects-panel .btn-new-project').click();
+    await reloadAndResumeDraft(page,page.locator('#v3-projects-panel .btn-new-project'));
     await expect(page.locator('#np-step-4')).toBeVisible();
     await expect(page.locator('#np-access-team')).toBeChecked();await expect(page.locator('#np-access-team')).toBeDisabled();
     await page.locator('#np-btn-finish').click();await expect(page.locator('#new-project-wizard')).not.toHaveClass(/active/);

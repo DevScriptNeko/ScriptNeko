@@ -140,6 +140,15 @@ class Illustrated(manual.ManualSite):
                 f'alt="{title}. {note}" loading="lazy" decoding="async">'
                 f'{overlay}<span aria-hidden="true">Enlarge &#x2922;</span></a>{caption}</figure>\n')
 
+    def live_preview(self):
+        key = 'luna-tooltip'
+        shot = self.shots[key]
+        asset = 'assets/screens/' + key + '.png'
+        return (f'<a class="live-preview" data-shot="{key}" href="{asset}" '
+                f'aria-label="Enlarge the overlay showing a translation and its original">'
+                f'<img src="{asset}" width="{shot["w"]}" height="{shot["h"]}" '
+                f'alt="{escape(shot["title"])}" decoding="sync"></a>')
+
     def overview(self, body):
         body = super().overview(body)
         body = body.replace('>ScriptNeko documentation<a', '>ScriptNeko illustrated guide<a')

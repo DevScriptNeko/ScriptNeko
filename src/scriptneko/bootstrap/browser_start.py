@@ -25,23 +25,37 @@ def ready(origin):
 
 
 def open_when_ready(runtime, destination, *, probe=ready, opener=None, timeout=30):
-    """Owned daemon thread; no UI action after shutdown or readiness timeout."""
-    if opener is None:
-        import webbrowser
-        opener = webbrowser.open
+    """Best-effort UI startup independent of the runtime's shutdown barrier."""
+    closing, logger = runtime.closing, runtime.error_logger
     origin = local_origin(runtime.settings.host, runtime.settings.port)
+
     def run():
         deadline = time.monotonic() + timeout
-        while not runtime.closing.is_set() and time.monotonic() < deadline:
+        def active():
+            return not closing.is_set() and time.monotonic() < deadline
+
+        while active():
             if probe(origin):
-                if not runtime.closing.is_set():
-                    try:
-                        opener(destination, new=2)
-                    except Exception:
-                        runtime.error_logger.error('default_browser_open_failed')
+                if not active():
+                    return
+                try:
+                    launch = opener
+                    if launch is None:
+                        import webbrowser
+                        # Discover browsers first. PATH lookups can stall on
+                        # mounted drives. Keep open()'s fallback controllers.
+                        webbrowser.get()
+                        launch = webbrowser.open
+                    if active():
+                        launch(destination, new=2)
+                except Exception:
+                    if not closing.is_set():
+                        logger.error('default_browser_open_failed')
                 return
-            runtime.closing.wait(0.1)
+            closing.wait(0.1)
+
+    # This thread owns no project, listener or worker resources. A platform
+    # browser lookup must never hold runtime.close() or a restart hostage.
     thread = threading.Thread(target=run, name='scriptneko-browser-start', daemon=True)
-    runtime.threads.append(thread)
     thread.start()
     return thread

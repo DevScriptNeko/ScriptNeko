@@ -205,6 +205,58 @@ class BrowserLaunchTests(unittest.TestCase):
         open_when_ready(runtime,'http://127.0.0.1:20134/',probe=lambda origin:False,opener=opener,timeout=.01).join(2)
         opener.assert_not_called()
 
+    def test_browser_discovery_cannot_hold_restart_or_launch_after_close(self):
+        from scriptneko.bootstrap.browser_start import open_when_ready
+        runtime = self.runtime()
+        discovering, release = threading.Event(), threading.Event()
+
+        def delayed_lookup():
+            discovering.set()
+            release.wait(5)
+
+        with patch('webbrowser.get', side_effect=delayed_lookup), patch('webbrowser.open') as browser:
+            worker = open_when_ready(runtime, 'http://127.0.0.1:20134/', probe=lambda _: True)
+            try:
+                self.assertTrue(discovering.wait(2))
+                runtime.closing.set()
+                for thread in runtime.threads:
+                    thread.join(0.2)
+                    self.assertFalse(thread.is_alive(), 'Browser discovery blocked runtime shutdown')
+            finally:
+                release.set()
+                worker.join(2)
+            self.assertFalse(worker.is_alive())
+            browser.assert_not_called()
+            runtime.error_logger.error.assert_not_called()
+
+    def test_browser_respects_deadline_after_probe_and_after_discovery(self):
+        from scriptneko.bootstrap.browser_start import open_when_ready
+        for slow_step in ('probe', 'discovery'):
+            runtime = self.runtime()
+            now = [0]
+            def finish(step):
+                if step == slow_step:
+                    now[0] = 31
+                return True
+            with self.subTest(step=slow_step), \
+                    patch('scriptneko.bootstrap.browser_start.time', monotonic=lambda: now[0]), \
+                    patch('webbrowser.get', side_effect=lambda: finish('discovery')) as discover, \
+                    patch('webbrowser.open') as browser:
+                open_when_ready(runtime, 'http://127.0.0.1:20134/', probe=lambda _: finish('probe')).join(2)
+                self.assertEqual(discover.call_count, int(slow_step == 'discovery'))
+                browser.assert_not_called()
+
+    def test_normal_browser_launch_keeps_system_fallbacks(self):
+        from scriptneko.bootstrap.browser_start import open_when_ready
+        runtime = self.runtime()
+        url = 'http://127.0.0.1:20134/'
+        with patch('webbrowser.get') as discover, patch('webbrowser.open') as browser:
+            open_when_ready(runtime, url, probe=lambda _: True).join(2)
+            discover.assert_called_once_with()
+            browser.assert_called_once_with(url, new=2)
+            discover.return_value.open.assert_not_called()
+            runtime.error_logger.error.assert_not_called()
+
     def test_cli_headless_and_team_suppress_browser(self):
         from scriptneko.bootstrap.cli import main
         runtime=self.runtime();runtime.close=Mock();runtime.start=Mock()

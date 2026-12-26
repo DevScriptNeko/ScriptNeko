@@ -4,10 +4,12 @@ from collections import deque
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import threading
 import time
+from scriptneko.localization import LOCALE_PATTERN
 from scriptneko.services.edits import EditError
 
 _PROCESS_TYPE = subprocess.Popen
@@ -76,6 +78,52 @@ class NativeLauncher:
         self.closing, self.lock, self.processes = closing, lock, processes
         self.server_id, self.authorize, self.active = server_id, authorize, {}
         self.standby = None
+        self._luna_child = None
+        self._luna_actor = None
+        self._luna_next = 0.0
+
+    def start_luna(self, language, *, actor_id):
+        """One project-free local overlay, separate from all paired children."""
+        from .local_game_native import child_environment
+        if type(language) is not str or not re.fullmatch(LOCALE_PATTERN, language):
+            raise EditError('invalid', 'Invalid overlay language')
+        with self.lock:
+            if self.closing.is_set() or os.name != 'nt' or not self.helper.is_file():
+                raise EditError('unavailable', 'The Windows native overlay is unavailable')
+            now = time.monotonic()
+            child = self._luna_child
+            if child is not None and child.process.poll() is None:
+                if self._luna_actor != actor_id or child.language != language:
+                    raise EditError('conflict', 'Close the existing Luna overlay before opening another')
+                # Coalesce repeated clicks, including while Tk is starting.
+                if now >= self._luna_next:
+                    if not _signal_child(child, b'SHOW\n'):
+                        raise EditError('unavailable', 'Close the Luna overlay and open it again')
+                    self._luna_next = now + 1
+                return
+            if child is not None:
+                self.processes.remove(child.process)
+                self._luna_child = self._luna_actor = None
+            if now < self._luna_next:
+                raise EditError('limit', 'Please wait before starting the Luna overlay again')
+            self._luna_next = now + 1
+            # Use only OS paths and the server's own data directory. In
+            # particular, do not inherit device credentials or provider keys.
+            environment = child_environment()
+            environment.update(SCRIPTNEKO_DATA_DIR=str(self.data_root),
+                               SCRIPTNEKO_NATIVE_WARM_PIPE='1', PYTHONDONTWRITEBYTECODE='1')
+            try:
+                process = subprocess.Popen(
+                    [sys.executable, str(self.helper), '--luna', '--language', language],
+                    cwd=str(self.helper.parent), close_fds=True, stdin=subprocess.PIPE,
+                    env=environment, creationflags=subprocess.CREATE_NO_WINDOW)
+            except OSError as error:
+                raise EditError('unavailable', 'Could not start the Luna overlay') from error
+            self.processes.append(process)
+            self._luna_actor = actor_id
+            self._luna_child = NativeChild(process, '', language)
+            if isinstance(process, _PROCESS_TYPE):
+                threading.Thread(target=_reap_control_pipe, args=(process,), daemon=True).start()
 
     def prewarm(self):
         """Prepare an unbound local worker; it has no project credentials."""

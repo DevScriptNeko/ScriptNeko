@@ -1,5 +1,19 @@
 'use strict';
 const {expect}=require('@playwright/test');
+const {clearDialogHandlers,handleDialogs}=require('./confirmation_ui_helpers.cjs');
+
+// Keep the resume prompt and the subsequent draft restore as separate UI
+// actions. A background accept can still be clicking when the step is checked.
+async function reloadAndResumeDraft(page,newProject) {
+    clearDialogHandlers(page);
+    await page.reload();
+    await newProject.click();
+    const prompt=page.getByRole('dialog',{name:'Resume this project?',exact:true});
+    await expect(prompt).toBeVisible();
+    await prompt.getByRole('button',{name:'Resume',exact:true}).click();
+    await expect(prompt).toBeHidden();
+    await handleDialogs(page,dialog=>dialog.accept());
+}
 // Seed approved enrichment through the canonical configuration API. The
 // removed manual-context form is never recreated by test fixtures.
 async function seedWizardContext(page,context) {
@@ -79,4 +93,4 @@ async function applyWizardPeople(page) {
         await page.locator('#np-members-dialog').waitFor({state:'hidden'});
     }
 }
-module.exports={seedWizardContext,continueWizardCollections,applyWizardPeople,enterWizardFiles,selectWizardArchive,submitWizardArchive};
+module.exports={seedWizardContext,continueWizardCollections,applyWizardPeople,enterWizardFiles,selectWizardArchive,submitWizardArchive,reloadAndResumeDraft};

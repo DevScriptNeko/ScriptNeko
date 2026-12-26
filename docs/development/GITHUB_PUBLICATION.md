@@ -13,13 +13,12 @@ Use the source allowlist in `source-manifest.json` and
 keep a fresh `PUBLICATION_MANIFEST.json` and a prepublication report with exact
 hashes, candidate-only changes and remaining gates; these review artifacts are
 local handoff files and are intentionally not committed to this repository.
-The generated user guide
-has two control files: `build.json` and `.assetsignore`. The latter excludes
-both from Cloudflare's public assets. `docs/public-site-hashes.json` pins the
-236 files expected from this candidate; the read-only documentation workflow
-rebuilds them and checks every byte. The current live site predates the Crunch
-support note and differs in 34 public files. These expected hashes describe a
-future deployment, not current live parity. Source, license texts and notices travel
+The generated user guide has two control files. `.assetsignore` excludes both
+itself and `build.json` from Cloudflare’s public assets.
+`docs/public-site-hashes.json` pins the expected public files for this candidate.
+The read-only documentation workflow rebuilds them and checks every byte.
+Verify the live site separately after an approved deployment.
+Source, license texts and notices travel
 with the application; game files, personal projects, secrets and caches do not.
 The owner's later GPL-3.0 publication confirmation for Sakura and loading
 artwork is recorded in [the asset attestation](../licenses/ASSET_PUBLICATION_ATTESTATION.md)

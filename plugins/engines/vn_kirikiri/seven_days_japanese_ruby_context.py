@@ -150,6 +150,16 @@ class SevenDaysJapaneseRubyContextExactAnchors(SevenDaysJapaneseRubyContextIdeog
     format_id = 'vn_kirikiri:seven-days-ja-paired-ruby-context-exact-anchors'
     exact_anchors = True
 
+    native_config = {'variant': 'seven-days-stock-ja-stories-v1'}
+    marks_config = {'variant': 'seven-days-stock-ja-marks-v1'}
+
     def validate_config(self, config):
-        if not isinstance(config, Mapping) or dict(config) != ANCHOR_CONFIG:
+        if not isinstance(config, Mapping) or dict(config) not in (ANCHOR_CONFIG, self.native_config, self.marks_config):
             raise FormatError('config', 'Select the exact Seven Days Japanese ruby attachment variant')
+
+    def parse(self, raw, config):
+        self.validate_config(config)
+        if dict(config) in (self.native_config, self.marks_config):
+            from .seven_days_native_story import parse
+            return parse(raw, 'ja', self.format_id, marks=dict(config) == self.marks_config)
+        return super().parse(raw, config)

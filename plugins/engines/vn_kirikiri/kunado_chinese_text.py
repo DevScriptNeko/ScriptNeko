@@ -11,7 +11,7 @@ from .kunado_display_tables import ALPHABET, TABLES, DisplayTable, parse_table
 from .kunado_linked_package import LinkedNativeKunado
 from .kunado_named_display import LinkedNativeDisplayNameDictionary
 from .kunado_package import fail as package_fail
-from .kunado_punctuation import MARKERS, PunctuationDictionary
+from .kunado_punctuation import LOCAL_PUNCTUATION, MARKERS, PunctuationDictionary
 
 
 LOCALES = {'zh-CN':'zhcn','zh-TW':'zhtw'}
@@ -38,7 +38,7 @@ def boundary(value):
 
 
 def story_value(value):
-    return qualify(value,PUNCTUATION+MARKERS+CJK) and all(
+    return qualify(value,PUNCTUATION+MARKERS+CJK+LOCAL_PUNCTUATION) and all(
         index+1<len(value) and value[index+1]==' ' for index,char in enumerate(value) if char in '/%')
 
 
@@ -46,8 +46,27 @@ def interface_boundary(value):
     return boundary(value),tuple(char for char in value if char in '&【】*[]')
 
 
+# Both upstream TJS lexers pass a non-special escaped character
+# through literally. Limit that rule to two reviewed source literals.
+# krkrz/krkrz fd5c4baa6a2ef5978db1bd043634351f48667daf
+# tjs2/tjsLex.cpp lines 131-144 and 250-294. No generic unescaping.
+_SN1160_VALUES = frozenset({
+    '7dcff813c5007cc304e636cd78e695f21fbed9bda4a5571404c5b537d5a12f75',
+    '3c08b99613d5242ab3505fa9961f1ea5496e9c37a99df5baf24519877a650055',
+})
+
+
 class ChineseStory(PunctuationDictionary):
     variant = 'stock-kunado-chinese-story-v1'
+
+    def project_row(self, scenario, key, original, escaped):
+        if (escaped and scenario == 'sn1160' and key == '27305' and len(original) == 28
+                and original[18:20] == '\\\u5c31'
+                and sha256(original.encode('utf-8')).hexdigest() in _SN1160_VALUES):
+            # Keep the original escaped bytes in the parser snapshot.
+            # The normal writer already reuses them on every no-op.
+            return self.project_value(original[:18] + original[19:], False)
+        return self.project_value(original, escaped)
 
     def project_value(self, original, escaped):
         source = decode_literal(original,escaped)
@@ -67,13 +86,17 @@ class LinkedChineseStory(LinkedNativeDisplayNameDictionary):
     native_variant = ChineseStory.variant
 
 
+def _label(value):
+    return (qualify(value, ALPHABET+CJK) and value.isprintable()
+            and len(value) <= 128 and value == value.strip())
+
+
 def chinese_names(raw):
     _,fields = parse_table(raw,'_nameLang')
     names = {}
     for key,field in fields.items():
         value = decode_literal(field['value'],field['escaped'])
-        if value is None or value and (not qualify(value,ALPHABET+CJK) or not value.isprintable()
-                                       or len(value)>128 or value!=value.strip()):
+        if value is None or value and not _label(value):
             fail('names','Unexpected stock Chinese display label')
         names[key] = value
     return names
@@ -110,6 +133,7 @@ class ChineseDisplayTable(DisplayTable):
                 continue
             value = changes[key]
             if (not qualify(value,ALPHABET+CJK+UI_PUNCTUATION) or field['delimiter'] in value
+                    or (config['table'] == '_nameLang' and not _label(value))
                     or interface_boundary(value)!=interface_boundary(known[key])):
                 fail('unsafe_text','Preserve Chinese UI controls, whitespace and literal delimiter')
             edited.extend((source[cursor:field['start']],value.replace('\n','\\n')))
@@ -126,6 +150,7 @@ class ChineseDisplayTable(DisplayTable):
 
 
 class ChineseNativePackage(LinkedNativeKunado):
+    supports_picker = True
     dictionary_type = ChineseStory
     text_config = {'variant':ChineseStory.variant}
     language = None

@@ -58,12 +58,12 @@
         391
       ],
       [
-        402,
-        515
+          399,
+          534
       ],
       [
-        1046,
-        596
+          1020,
+          651
       ]
     ]
   },
@@ -184,16 +184,16 @@
     "afterText": "Confirm the target before choosing Next",
     "points": [
       [
-        260,
-        347
+          471,
+          460
       ],
       [
-        393,
-        536
+          401,
+          584
       ],
       [
-        1031,
-        641
+          1020,
+          731
       ]
     ]
   },
@@ -310,6 +310,30 @@
     "title": "Find one game by name or App ID",
     "note": "App ID 1688580 finds A YEAR OF SPRINGS. The three green checks confirm dialogue, graphics and speakers. A dash in Videos means preview support is unconfirmed.",
     "afterText": "trial can have a separate entry."
+  },
+  {
+    "id": "vn-choice",
+    "chapter": "game-detection",
+    "section": "scan-your-game",
+    "title": "Try the installed game first",
+    "note": "When the edition check finds no matching recipe, select Try VN formats to test this copy.",
+    "afterText": "For Ren’Py, choose the parent"
+  },
+  {
+    "id": "vn-result",
+    "chapter": "game-detection",
+    "section": "read-the-scan-results",
+    "title": "Check what the scan actually found",
+    "note": "Moon Archive has three lines, no speaker links and one skipped file. Use detected files selects the readable part of this test game.",
+    "afterText": "A successful result stays Unverified"
+  },
+  {
+    "id": "vn-selected",
+    "chapter": "game-detection",
+    "section": "import-and-test-one-line",
+    "title": "Review the selected resources",
+    "note": "The three lines come from one dialogue file. Unverified stays visible when you select it.",
+    "afterText": "The scan itself does not start the import."
   },
   {
     "id": "player-dashboard",
@@ -1081,6 +1105,28 @@
     "afterText": "Select Revoke access"
   },
   {
+    "id": "luna-wizard",
+    "chapter": "luna-and-overlay",
+    "section": "record-directly-from-luna",
+    "title": "Connect first, import later",
+    "note": "Open native overlay starts a recording session. Choose .ocr.json brings saved lines into the project.",
+    "afterText": "This mode does not install a translator plugin."
+  },
+  {
+    "id": "luna-tooltip",
+    "chapter": "luna-and-overlay",
+    "section": "return-to-an-earlier-line",
+    "title": "Read the original while reviewing a translation",
+    "note": "The overlay shows the French line on hover. The counter shows the second of three recent lines."
+  },
+  {
+    "id": "luna-session-card",
+    "chapter": "luna-and-overlay",
+    "section": "keep-the-recording-or-share-subtitles",
+    "title": "Keep the editable file and export subtitles",
+    "note": "Copy file path locates the recording. Export .snocr creates a separate file for the player."
+  },
+  {
     "id": "luna-toolbar",
     "chapter": "luna-and-overlay",
     "section": "connect-a-local-luna-installation",
@@ -1152,6 +1198,108 @@
     "section": "manual-setup-and-disconnection",
     "title": "Manage the local client",
     "note": "Download selfbuild.py for manual installation. Disconnect local integrations revokes the current credentials."
+  },
+  {
+    "id": "ocr-wizard",
+    "chapter": "screen-ocr",
+    "section": "start-translating",
+    "title": "Open Screen OCR from Game files",
+    "note": "Open native overlay starts the shared window. Download ScriptNeko OCR gives you a separate Windows recorder.",
+    "afterText": "go to Game files"
+  },
+  {
+    "id": "ocr-welcome",
+    "chapter": "screen-ocr",
+    "section": "start-translating",
+    "title": "Choose the source of the dialogue",
+    "note": "Choose Screen OCR for visible words or Connect to Luna for text supplied by LunaTranslator.",
+    "afterText": "connect Luna instead."
+  },
+  {
+    "id": "ocr-overlay-edit",
+    "chapter": "screen-ocr",
+    "section": "start-translating",
+    "title": "Translate in place",
+    "note": "Saved confirms that the new wording is on disk. Press Enter or click Done to finish the line.",
+    "afterText": "Shift + Enter inserts a line break."
+  },
+  {
+    "id": "ocr-areas-card",
+    "chapter": "screen-ocr",
+    "section": "add-a-choice-area",
+    "title": "Switch between two areas",
+    "note": "Next area shows which box is active. Use Save layout to keep both boxes for this game.",
+    "afterText": "Draw around just one answer."
+  },
+  {
+    "id": "ocr-install",
+    "chapter": "screen-ocr",
+    "section": "install-tesseract-and-add-a-language",
+    "title": "Get the Tesseract engine",
+    "note": "Use Get installer to download the Windows installer or From file to verify a local copy.",
+    "afterText": "Windows may ask for administrator approval."
+  },
+  {
+    "id": "ocr-language",
+    "chapter": "screen-ocr",
+    "section": "install-tesseract-and-add-a-language",
+    "title": "Choose the model for the text on screen",
+    "note": "Download and use installs the selected model. Choose the vertical variant for Japanese columns.",
+    "afterText": "check the language list."
+  },
+  {
+    "id": "ocr-screen-card",
+    "chapter": "screen-ocr",
+    "section": "read-japanese-text",
+    "title": "Try a Japanese dialogue box with small readings",
+    "note": "This setup uses Light letters for a dark text box. Compare one line with and without Ignore furigana."
+  },
+  {
+    "id": "ocr-standalone",
+    "chapter": "screen-ocr",
+    "section": "use-the-standalone-recorder",
+    "title": "Start a separate recording",
+    "note": "Use Open recording for the practice file. To read a game, check Game language and click Select dialogue."
+  },
+  {
+    "id": "ocr-v2",
+    "chapter": "screen-ocr",
+    "section": "continue-in-scriptneko-and-share-a-zip",
+    "title": "Import both sides of the translation",
+    "note": "Use OCR format selects ScriptNeko OCR v2. Check the selection before clicking Next.",
+    "afterText": "Existing projects on v1 still read only the originals."
+  },
+  {
+    "id": "editor-ja",
+    "chapter": "screen-ocr",
+    "section": "continue-in-scriptneko-and-share-a-zip",
+    "title": "Check an imported Japanese line",
+    "note": "The English translation is on the left. The workflow stage above it is tracked separately. The download icon is next to Focus.",
+    "afterText": "Editing there leaves your local recording unchanged."
+  },
+  {
+    "id": "ocr-patch",
+    "chapter": "screen-ocr",
+    "section": "continue-in-scriptneko-and-share-a-zip",
+    "title": "Give players the subtitle ZIP",
+    "note": "Choose OCR player patch to include the player and saved subtitles. The other downloads serve different purposes.",
+    "afterText": "Tell the player which reader, language, filters and area to use."
+  },
+  {
+    "id": "ocr-player",
+    "chapter": "screen-ocr",
+    "section": "play-a-translation",
+    "title": "Select the original dialogue for playback",
+    "note": "French is the language on screen in this example. The player supplies the saved English translation.",
+    "afterText": "Clicks pass through to the game."
+  },
+  {
+    "id": "ocr-player-history",
+    "chapter": "screen-ocr",
+    "section": "check-a-missing-subtitle",
+    "title": "Compare the last read with the saved subtitle",
+    "note": "View & history shows what the player recognized, including lines with no match.",
+    "afterText": "The player never guesses the closest translation."
   },
   {
     "id": "player-exe",
@@ -1233,6 +1381,14 @@
     "title": "Download the original-format files",
     "note": "Game files (original format) downloads rebuilt assets for inspection. This ZIP does not apply the translation or create a player installer.",
     "chapter": "export-and-patch"
+  },
+  {
+    "id": "renpy-language",
+    "chapter": "export-and-patch",
+    "section": "download-and-test-the-add-on",
+    "title": "Download a switchable Ren’Py translation",
+    "note": "Choose Add a language in Ren’Py for the add-on. Download all files gives you replacement files.",
+    "afterText": "button exports replacement files."
   },
   {
     "id": "project-packages",

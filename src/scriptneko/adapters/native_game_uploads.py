@@ -259,9 +259,10 @@ class NativeGameUploads:
                 'total_bytes': sum(source['size'] for source in sources),
                 'received_bytes': sum(source['received_bytes'] for source in sources)}
 
-    def begin(self, actor_id, values, *, local_source=None):
+    def begin(self, actor_id, values, *, local_source=None, local_profile=None):
+        from .vn_intake import import_profile
         directory, intent = self._metadata(actor_id, values)
-        profile = self.owner.runtime.game_assets.get_profile(intent['profile_id'], intent['profile_version'])
+        profile = import_profile(self.owner.runtime, intent, local=local_source is not None, snapshot=local_profile)
         # Pure, before disk admission, job allocation, upload or source I/O.
         validate_profile_context(profile, self.owner.runtime.game_assets, native_context(intent),
                                  selected_sources=intent['sources'], import_kinds=list(native_import_kinds(intent)))
@@ -279,7 +280,7 @@ class NativeGameUploads:
                     raise GameAssetError('conflict', 'Operation ID belongs to different native input declarations')
                 self._state(job)
                 if job['state'] not in ('preparing', 'ready'):
-                    profile = self.owner.runtime.game_assets.get_profile(intent['profile_id'], intent['profile_version'])
+                    profile = import_profile(self.owner.runtime, intent, local=local_source is not None, snapshot=local_profile)
                     if profile_to_dict(profile) != job['profile']:
                         raise GameAssetError('version', 'Pinned game profile changed before native upload resume')
                 if job['state'] == 'failed' and not job.get('project'):
@@ -674,7 +675,8 @@ class NativeGameUploads:
                 GameLibrary.validate_source(job)
             guard = self.owner._guard(job)
             guard()
-            profile = self.owner.runtime.game_assets.get_profile(job['intent']['profile_id'], job['intent']['profile_version'])
+            from .vn_intake import job_profile
+            profile = job_profile(self.owner.runtime, job)
             if profile_to_dict(profile) != job['profile']:
                 raise GameAssetError('version', 'Pinned game profile changed before native sealing')
             if not self._inputs_ready(job, guard):

@@ -173,6 +173,10 @@
             <p id="editor-download-status" role="status" aria-live="polite"></p>
             <div class="download-choice-list">
                 {% if can_download_output %}
+                <button type="button" class="btn btn-secondary download-choice-option" data-editor-export-kind="ocr" hidden>
+                    <span class="download-choice-title" data-i18n="ocr.patch">OCR player patch</span>
+                    <span class="download-choice-desc" data-i18n="ocr.patchDesc">Export saved translations and the Windows player. Unzip and open ScriptNekoOCR.exe to show translations over the game.</span>
+                </button>
                 <button type="button" class="btn btn-secondary download-choice-option" data-editor-export-kind="output">
                     <span class="download-choice-title" data-i18n="download.aiTitle">🤖 AI-translated</span>
                     <span class="download-choice-desc" data-i18n="download.aiDesc">What the AI translation pipeline last produced.</span>

@@ -18,6 +18,8 @@ appearance template changes the interface. These are separate extension types.
 | XLSX, XLS or ODS | The spreadsheet adapter, a sheet and column mapping |
 | SC messages or Unity text dumps | The matching structured-text adapter |
 | A native game archive or script | [Check the game profile and engine](#native-game-recipes) |
+| An installation with no matching profile | [Scan one complete game folder](game-detection.md#scan-your-game) to test supported formats locally on Windows |
+| A `.ocr.json` recording from Screen OCR or Luna | Choose **Use OCR format** to [import the original lines and saved translations](screen-ocr.md#continue-in-scriptneko-and-share-a-zip) |
 | PNG or JPEG | The [Graphics](graphics.md) module |
 | MP4, WebM, MKV or Theora OGV | Add alongside dialogue or graphics for [subtitle editing](videos.md) |
 
@@ -157,6 +159,8 @@ two;Bye;Bob;Goodbye
 3. Enter `3` for the translation column. Leaving it empty replaces the source column in the exported copy. CSV can add a missing mapped target column during export.
 4. Validate and check for two dialogue rows. The first must read *Hello; friend*. Keep **Values from the ID column** to preserve `one` and `two`.
 
+For your own file, choose the separator used between fields. The presets include comma, semicolon, tab and pipe. Choose **Custom** for another single character. Wait for the preview to refresh, then check the headers and column numbers again.
+
 Keep the translation column separate from the ID, speaker and gender
 columns. If a translation exceeds the CSV reader’s field limit, check
 the row and limit shown in the export error before trying again.
@@ -208,6 +212,8 @@ as supported BIFF8 XLS or XLSX first.
 ## Native game recipes
 
 Start with [the game folder](../getting-started/first-project.md#choose-a-game-folder) or an installed game. On an exact match, ScriptNeko can activate the bundled profile and required engines and choose the native formats automatically. A title, storefront or VNDB ID can cover several builds. Inspect the suggested edition and required files.
+
+If your installation has no matching profile, [try the experimental scan](game-detection.md) before writing a recipe. The scan checks whether the existing readers and writers can handle this combination of files. If you see only menu text or skipped archives, [review the warnings](game-detection.md#when-the-story-is-missing) before starting a project.
 
 If a required plugin was explicitly disabled or comes from a separate package, consult [Plugins and profiles](../administration/plugins.md#check-a-game-edition). If a file-format plugin provides a configuration field, enter the JSON object its guide specifies and verify the preview. A text recipe cannot supply a missing native codec.
 

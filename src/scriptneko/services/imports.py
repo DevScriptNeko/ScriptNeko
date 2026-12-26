@@ -3,7 +3,7 @@
 from dataclasses import asdict
 
 
-def import_changes(units, entries, baseline=None, *, include_reviewed=False):
+def import_changes(units, entries, baseline=None, *, include_reviewed=False, ignore_accepted_targets=False):
     existing = {entry["unit_id"]: entry for entry in entries}
     incoming = {unit.key: unit for unit in units}
     previous = {unit["key"]: unit for unit in (baseline or {}).get("units", [])}
@@ -39,10 +39,14 @@ def import_changes(units, entries, baseline=None, *, include_reviewed=False):
                 old is None or old["order"] != unit.order
             )
             source_changed = text_changed or speaker_changed or order_changed
+            # A resumed recording still contains drafts accepted before later
+            # edits in the web editor. Only a new draft or an explicit "keep"
+            # decision needs another look during a manual review.
+            old_target = last if ignore_accepted_targets and reviewed.get(unit.key) == "import" else old
             target_changed = (
                 unit.target is not None
                 and entry["target_text"] != unit.target
-                and (old is None or old["target"] != unit.target)
+                and (old_target is None or old_target["target"] != unit.target)
             )
             if source_changed or target_changed:
                 proposed = asdict(unit) | {

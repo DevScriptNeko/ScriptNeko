@@ -132,11 +132,40 @@
             return path(value.project.id)+'/exports/'+value.import_id;
         }
         function bundle(value){return ready(value)+'/bundle';}
+        async function renpyLanguage(value,signal){
+            ready(value);
+            if(!isRenpySource(value))throw fail('gameAssets.renpyUnsupported');
+            const url='/api/v1/local-game-library/projects/'+value.project.id+'/exports/'+value.import_id+'/renpy-language';
+            const response=await api.raw(url,{method:'POST',redirect:'error',signal});
+            if(!response.ok){
+                const error=await response.json().catch(()=>null);
+                switch(error?.code){
+                case 'renpy_repeated':throw fail('gameAssets.renpyRepeated');
+                case 'renpy_empty':throw fail('gameAssets.renpyEmpty');
+                case 'renpy_conflict':throw fail('gameAssets.renpyConflict');
+                case 'renpy_mixed':throw fail('gameAssets.renpyMixed');
+                case 'renpy_unsupported':case 'forbidden':throw fail('gameAssets.renpyUnsupported');
+                case 'source_changed':case 'lineage':case 'output_changed':throw fail('gameAssets.renpyChanged');
+                default:throw fail('gameAssets.exportFailed');
+                }
+            }
+            const language=response.headers.get('X-ScriptNeko-Language');
+            if(!/^application\/zip(?:;|$)/i.test(response.headers.get('Content-Type')||'')
+                    ||!/^scriptneko_[a-z]{2,3}(?:_[a-z0-9]{2,8}){0,2}$/.test(language||''))
+                throw fail('gameAssets.invalidReceipt');
+            const blob=await response.blob();
+            if(!blob.size||blob.size>17*1024**2)throw fail('gameAssets.invalidReceipt');
+            return {blob,name:language+'.zip'};
+        }
         function downloads(value){
             const endpoint=ready(value);
             return value.outputs.map(item=>({...item,url:endpoint+'/files/'+item.name.split('/').map(encodeURIComponent).join('/')}));
         }
-        return Object.freeze({available,prepare,cancel,wait,bundle,downloads});
+        return Object.freeze({available,prepare,cancel,wait,bundle,downloads,renpyLanguage});
+    }
+    function isRenpySource(value){
+        return value.outputs.some(item=>/^game\/(?!tl\/).+\.rpy$/i.test(item.name))
+            &&!value.outputs.some(item=>/\.rpa$|^game\/tl\/.*\.rpyc?$/i.test(item.name));
     }
     function mount({document,window,api,projectId,actorId,isAdmin,translate,EventSource}){
         const button=document.getElementById('native-game-export-button');
@@ -145,7 +174,7 @@
         const progress=document.getElementById('native-game-export-progress');
         const cancelButton=document.getElementById('native-game-export-cancel');
         const estimate=typeof createGameProgress==='function'?createGameProgress(document.documentElement.lang):null;
-        let cancelling=false;
+        let cancelling=false,languageDownload=null;
         const files=document.getElementById('native-game-export-files');
         if(!button||!modal||!status||!progress||!files||!api||!isAdmin||!validId(projectId))return null;
         const client=createClient({api,EventSource});
@@ -156,6 +185,39 @@
         const opened=()=>modal.classList.contains('active')&&modal.style.display!=='none'&&!document.hidden;
         const remember=()=>{try{if(operation)window.sessionStorage.setItem(storageKey,operation);else window.sessionStorage.removeItem(storageKey);}catch{}};
         function message(key){status.hidden=false;status.textContent=translate(key);status.dataset.i18n=key;}
+        function renpyChoice(value){
+            const group=document.createElement('div'),action=document.createElement('button'),note=document.createElement('p');
+            action.type='button';action.className='btn btn-secondary native-game-export-toggle native-game-export-file';
+            note.className='download-choice-desc';
+            action.textContent=translate('gameAssets.renpyDownload');action.dataset.i18n='gameAssets.renpyDownload';
+            note.setAttribute('role','status');
+            function explain(key){note.textContent=translate(key);note.dataset.i18n=key;}
+            explain('gameAssets.renpyHint');
+            action.addEventListener('click',async()=>{
+                if(disposed||languageDownload||!opened()||renderedReady!==value)return;
+                const request=new window.AbortController();
+                languageDownload=request;action.disabled=true;
+                explain('gameAssets.exporting');
+                try{
+                    const {blob,name}=await client.renpyLanguage(value,request.signal);
+                    if(disposed||!opened()||request.signal.aborted||renderedReady!==value)return;
+                    const link=document.createElement('a'),url=window.URL.createObjectURL(blob);
+                    link.href=url;link.download=name;link.hidden=true;
+                    document.body.append(link);
+                    try{link.click();}finally{link.remove();window.setTimeout(()=>window.URL.revokeObjectURL(url),60000);}
+                    explain('gameAssets.renpyInstall');
+                }catch(error){
+                    if(!disposed&&!request.signal.aborted&&renderedReady===value)
+                        explain(typeof error?.code==='string'&&error.code.startsWith('gameAssets.')?error.code:'gameAssets.exportFailed');
+                }finally{
+                    if(request.signal.aborted)explain('gameAssets.renpyHint');
+                    if(languageDownload===request)languageDownload=null;
+                    action.disabled=false;
+                }
+            });
+            group.append(action,note);
+            return group;
+        }
         function readyFiles(value){
             if(renderedReady===value)return;
             const bundle=document.createElement('a');bundle.className='btn btn-primary native-game-export-bundle';bundle.href=client.bundle(value);
@@ -179,7 +241,8 @@
                 });
                 list.replaceChildren(...links);built=true;
             });
-            files.replaceChildren(bundle,details);files.hidden=false;renderedReady=value;
+            const options=isRenpySource(value)&&typeof api.raw==='function'?[renpyChoice(value)]:[];
+            files.replaceChildren(bundle,...options,details);files.hidden=false;renderedReady=value;
         }
         function paint(value){
             if(last?.import_id===value.import_id&&last.revision>value.revision)return;
@@ -245,6 +308,7 @@
         }
         async function start(){
             if(starting||pending||disposed||!loaded||cancelling)return;
+            languageDownload?.abort();
             starting=true;
             button.disabled=true;files.hidden=true;files.replaceChildren();renderedReady=null;message('gameAssets.exporting');
             if(!operation||last?.state==='ready'){
@@ -265,7 +329,7 @@
                 if(!disposed&&opened())message('gameAssets.exportInterrupted');
             }finally{starting=false;if(!disposed)button.disabled=false;}
         }
-        function stop(){controller?.abort();}
+        function stop(){controller?.abort();languageDownload?.abort();}
         async function checkAvailability(){
             if(checking||disposed||availabilityKnown)return;
             checking=true;

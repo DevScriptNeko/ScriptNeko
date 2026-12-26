@@ -39,12 +39,18 @@ def voiced_line(lines, opener):
 class SevenDaysVoicedGameplayLines(SevenDaysGameplayLines):
     format_id = ID
 
+    native_config = {'variant': 'seven-days-stock-en-stories-v1'}
+    marks_config = {'variant': 'seven-days-stock-en-marks-v1'}
+
     def validate_config(self, config):
-        if not isinstance(config, Mapping) or dict(config) != CONFIG:
+        if not isinstance(config, Mapping) or dict(config) not in (CONFIG, self.native_config, self.marks_config):
             raise FormatError('config', 'Select the exact Seven Days voiced gameplay projection')
 
     def parse(self, raw, config):
         self.validate_config(config)
+        if dict(config) in (self.native_config, self.marks_config):
+            from .seven_days_native_story import parse
+            return parse(raw, 'en', self.format_id, marks=dict(config) == self.marks_config)
         baseline = SevenDaysGameplayLines().parse(raw, GAMEPLAY_CONFIG)
         lines = raw[2:].decode('utf-16-le').splitlines(keepends=True)
         proven = [value for opener in available_guard_lines(lines)

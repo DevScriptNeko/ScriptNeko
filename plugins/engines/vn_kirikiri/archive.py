@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT AND GPL-3.0-only
 # Pre-existing component: MIT. Original 2026-10-29 guard contributions: GPL-3.0-only.
-"""Independent standard XP3 codec; no extraction filters or protected variants.
+"""Independent XP3 codec for standard raw and zlib data without filters.
 
 Format facts were checked against the original engine's XP3Archive.cpp/.h:
 https://github.com/krkrz/krkrz/tree/master/base
@@ -11,6 +11,7 @@ exercise this Python implementation. Unknown chunks survive a no-op only.
 from collections.abc import Mapping
 from dataclasses import dataclass
 from hashlib import sha256
+from io import BytesIO
 import os
 import struct
 import sys
@@ -18,11 +19,24 @@ from threading import RLock
 from types import MappingProxyType
 import zlib
 
-from scriptneko.sdk import ArchiveIndex, ArchiveMember, GameAssetError
+from scriptneko.sdk import ArchiveIndex, ArchiveMember, FormatError, GameAssetError
+
+from .plain_members import PLAIN_MEMBER_LIMIT, check_plain_member, check_plain_shape, check_plain_size
+from . import locale_xp3 as localized
+from . import chrono_revision
 
 MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"
 VARIANT = "standard-unprotected-v1"
 CHAIN_VARIANT = "standard-unprotected-chain-v1"
+PLAIN_VARIANT = "standard-flagged-plain-v1"
+NUL_VARIANT = "standard-nul-terminated-v1"
+NUL_PLAIN_VARIANT = "standard-flagged-plain-nul-v1"
+NOTICE_VARIANT = "standard-notice-plain-v1"
+NUL_VARIANTS = (NUL_VARIANT, NUL_PLAIN_VARIANT, NOTICE_VARIANT)
+MARKED_VARIANTS = (PLAIN_VARIANT, NUL_PLAIN_VARIANT, NOTICE_VARIANT)
+SEVEN_REVISIONS = ('seven-days-local-en-v1', 'seven-days-local-ja-v1')
+CHAIN_VARIANTS = (CHAIN_VARIANT, PLAIN_VARIANT, *NUL_VARIANTS, *localized.VARIANTS, *SEVEN_REVISIONS)
+PROTECTED = 0x80000000
 CHUNK = 65536
 MAX_INDEX = 32 * 1024**2
 MAX_ARCHIVE = 16 * 1024**3
@@ -172,6 +186,23 @@ class XP3ArchiveCodec:
         self._proof_cache = ()
         self._proof_cache_bytes = 0
         self._proof_cache_lock = RLock()
+        self._marco_proofs = frozenset()
+
+    def _verify_marco_revision(self, original, edited, language):
+        # A fresh decoded checksum and both strong digests are mandatory even
+        # on a hit. Retain at most 99 immutable pairs, no script bodies.
+        from . import marco_revision
+        self._check()
+        pair = (language, sha256(original).digest(), sha256(edited).digest())
+        with self._proof_cache_lock:
+            if pair in self._marco_proofs:
+                return
+        marco_revision.verify(original, edited, language)
+        self._check()
+        with self._proof_cache_lock:
+            if len(self._marco_proofs) >= 99:
+                self._marco_proofs = frozenset()
+            self._marco_proofs = self._marco_proofs.union((pair,))
 
     def _check(self):
         if self.cancellation is not None:
@@ -246,7 +277,7 @@ class XP3ArchiveCodec:
             self._check()
             record = self._record_from_facts(row)
             records.append(record)
-            if self._projects_member(record.name):
+            if self._visible(record.name, variant):
                 members.append(ArchiveMember(f"member-{ordinal:06d}", record.name, record.original, record))
         member_tuple = tuple(members)
         state = _Snapshot(size, offset, end, method, signature, top, tuple(records), member_tuple,
@@ -267,8 +298,8 @@ class XP3ArchiveCodec:
     @staticmethod
     def validate_config(config):
         if (not isinstance(config, Mapping) or set(config) != {"variant"}
-                or type(config["variant"]) is not str or config["variant"] not in (VARIANT, CHAIN_VARIANT)):
-            _fail("config", "XP3 requires an explicit supported standard-unprotected variant")
+                or type(config["variant"]) is not str or config["variant"] not in (VARIANT, *CHAIN_VARIANTS, *chrono_revision.VARIANTS)):
+            _fail("config", "XP3 requires an explicit supported standard variant")
 
     def _configuration(self, config):
         if not isinstance(config, Mapping):
@@ -370,7 +401,7 @@ class XP3ArchiveCodec:
             flag = self._read(source, next_offset, 1)[0]
             if flag not in (0, 1, 0x80, 0x81):
                 _fail("variant", "Unknown XP3 index flags or encoding")
-            if flag & 0x80 and variant != CHAIN_VARIANT:
+            if flag & 0x80 and variant not in CHAIN_VARIANTS:
                 _fail("variant", "Chained XP3 indexes require the explicit chain variant")
             method = flag & 1
             prefix = 17 if method else 9
@@ -397,12 +428,21 @@ class XP3ArchiveCodec:
             if not flag & 0x80:
                 break
             next_offset, = struct.unpack("<Q", encoded[-8:])
+        if variant == NOTICE_VARIANT:
+            # The literal lives outside the index. Check it even on a cache hit.
+            if (size < 950 or any(start < 950 and end > 40 for start, end, *_ in native_blocks)
+                    or sha256(self._read(source, 40, 910)).hexdigest() != localized.MARKER):
+                _fail('index', 'Unrecognized XP3 author metadata')
         key = (variant, size, header, tuple((block[0], block[-1]) for block in native_blocks))
         return size, index_offset, metadata_digest.digest(), tuple(native_blocks), key
 
     @staticmethod
     def _projects_member(name):
         return True
+
+    def _visible(self, name, variant):
+        slot = localized.VARIANTS.get(variant)
+        return localized.projected(name, slot) if slot else self._projects_member(name)
 
     @staticmethod
     def _allows_large_opaque_member(name, raw):
@@ -411,6 +451,8 @@ class XP3ArchiveCodec:
     def _parse(self, source, *, metadata_only=False, variant=VARIANT, native=None):
         native = self._native_metadata(source, variant=variant) if native is None else native
         size, index_offset, signature, native_blocks, _ = native
+        slot = localized.VARIANTS.get(variant)
+        timed_slot = slot is not None and slot.title in ('marco', 'nora')
         raw_blocks = []
         for start, end, flag, stored, expanded, prefix, encoded in native_blocks:
             self._check()
@@ -420,11 +462,22 @@ class XP3ArchiveCodec:
             raw_blocks.append((start, end, flag, data))
         records, top_chunks, members = [], [], []
         unsafe_names = []
-        unknown, segment_total = False, 0
+        unknown, segment_total, timed_count = False, 0, 0
         per_block_chunks = [[] for _ in raw_blocks]
         all_chunks = ((block_number, chunk) for block_number, (_, _, _, data) in enumerate(raw_blocks)
                       for chunk in self._chunks(data))
         for block_number, (tag, payload, raw) in all_chunks:
+            if variant == NOTICE_VARIANT:
+                # Retain this exact record in its native block. It has no SDK
+                # ordinal, path, data stream or replacement key.
+                if not top_chunks:
+                    if tag != b'File' or sha256(raw).hexdigest() not in localized.AUTHOR_NOTICES:
+                        _fail('index', 'Expected the fixed XP3 author record')
+                    top_chunks.append((tag, raw, None))
+                    per_block_chunks[block_number].append((tag, raw, None))
+                    continue
+                if tag != b'File':
+                    _fail('variant', 'Unknown XP3 directory extensions cannot be rewritten')
             if tag != b"File":
                 unknown = True
                 top_chunks.append((tag, raw, None))
@@ -448,21 +501,41 @@ class XP3ArchiveCodec:
             if len(info) < 22 or len(adlr) != 4 or len(segm) % 28:
                 _fail("index", "XP3 member metadata has an invalid length")
             flags, original, archived, name_units = struct.unpack_from("<IQQH", info)
-            if flags and not metadata_only:
-                _fail("protected" if flags & 0x80000000 else "variant", "Protected or custom-filter XP3 members are unsupported")
+            if flags and not metadata_only and not ((variant in MARKED_VARIANTS or slot) and flags == PROTECTED):
+                _fail("protected" if flags & PROTECTED else "variant", "Protected or custom-filter XP3 members are unsupported")
             name_end = 22 + name_units * 2
-            if len(info) != name_end:
-                # Inventory only: the engine reads exactly the declared UTF-16
-                # name units. Recognize one literal terminal NUL so protection
-                # flags are still visible; no editable variant is admitted.
-                if not (metadata_only and len(info) == name_end + 2 and info[name_end:] == b"\0\0"):
-                    _fail("variant", "XP3 info has an unknown name or extension layout")
+            # Never strip data within the declared name. Inventory may observe
+            # mixed framing. Each editable configuration requires a single form.
+            terminated = len(info) == name_end + 2 and info[name_end:] == b"\0\0"
+            # A plain producer stores an eight-byte creation time. Preserve
+            # it as metadata, never as an offset or a filesystem instruction.
+            # A fixed-width time is independent of name termination. Only
+            # accept the exact producer order in a uniform plain directory.
+            if (record_unknown
+                    and ((not flags and (metadata_only or (terminated and variant in (NUL_VARIANT, NOTICE_VARIANT))
+                                         or (not terminated and variant in (VARIANT, CHAIN_VARIANT))))
+                         or (terminated and (timed_slot or variant == NOTICE_VARIANT) and flags == PROTECTED))
+                    and len(chunks) == 4 and len(chunks[0][1]) == 8
+                    and tuple(c[0] for c in chunks) == (b"time", b"adlr", b"segm", b"info")):
+                record_unknown = False
+                timed_count += 1
+            if not metadata_only and (variant in NUL_VARIANTS or timed_slot):
+                if not terminated:
+                    _fail("variant", "XP3 requires exactly one NUL after each declared name")
+            elif len(info) != name_end and not (metadata_only and terminated):
+                _fail("variant", "XP3 info has an unknown name or extension layout")
             try:
                 name = info[22:name_end].decode("utf-16-le", errors="strict")
             except UnicodeError as error:
                 raise GameAssetError("name", "XP3 member name is not valid UTF-16LE") from error
-            projects_member = self._projects_member(name)
-            if original > MAX_MEMBER and (projects_member or not self._allows_large_opaque_member(name, raw)):
+            projects_member = self._visible(name, variant)
+            if variant == NOTICE_VARIANT:
+                order = tuple(c[0] for c in chunks)
+                if (order not in ((b'adlr', b'segm', b'info'), (b'time', b'adlr', b'segm', b'info'))
+                        or len(segm) != 28 or not original or not archived):
+                    _fail('variant', 'Unexpected file layout after XP3 notice')
+            if original > MAX_MEMBER and (projects_member or not (
+                    localized.opaque_movie(variant, name, raw) or self._allows_large_opaque_member(name, raw))):
                 _fail("limit", "XP3 member exceeds the 256 MiB budget")
             segments = []
             for method, offset, segment_original, segment_stored in struct.iter_unpack("<IQQQ", segm):
@@ -471,14 +544,22 @@ class XP3ArchiveCodec:
                     _fail("limit", "XP3 has too many segments")
                 if method not in (0, 1):
                     _fail("variant", "Unknown XP3 segment flags or encoding")
-                if (offset < 19 or offset > size or segment_stored > size - offset
+                if (offset < (950 if variant == NOTICE_VARIANT else 19)
+                        or offset > size or segment_stored > size - offset
                         or any(offset < end and start < offset + segment_stored for start, end, _, _ in raw_blocks)):
                     _fail("bounds", "XP3 segment overlaps metadata or lies outside its archive")
                 if method == 0 and segment_original != segment_stored:
                     _fail("index", "Raw XP3 segment sizes disagree")
                 segments.append(_Segment(method, offset, segment_original, segment_stored))
             if sum(s.original for s in segments) != original or sum(s.stored for s in segments) != archived:
-                _fail("index", "XP3 segment totals disagree with member metadata")
+                # The original writer's informational record points into a
+                # fixed 910-byte literal. Do not treat it as a member or relax
+                # size checks on other entries, even for this exact edition.
+                if not (not records and not projects_member and timed_slot
+                        and sha256(raw).hexdigest() == localized.LONG_NOTICE
+                        and size >= 950 and sha256(self._read(source, 40, 910)).hexdigest() == localized.MARKER):
+                    raise GameAssetError("index", "XP3 segment totals disagree with member metadata",
+                                         "xp3_segment_totals")
             checksum, = struct.unpack("<I", adlr)
             record = _Record(name, flags, original, archived, checksum, tuple(segments), chunks, raw, record_unknown)
             ordinal = len(records)
@@ -492,6 +573,13 @@ class XP3ArchiveCodec:
             except GameAssetError as error:
                 if error.code != "member_name":
                     raise
+                if (slot and ordinal == 0 and not projects_member
+                        and sha256(raw).hexdigest() == localized.notice_digest(slot)):
+                    # Preserve the fixed notice as opaque native metadata.
+                    # It is never a virtual path, extraction target or edit key.
+                    top_chunks.append((tag, raw, ordinal))
+                    per_block_chunks[block_number].append((tag, raw, ordinal))
+                    continue
                 # Inventory only: report structural categories without member
                 # names. Such an index cannot be used to read or rebuild.
                 parts = name.split("/")
@@ -512,6 +600,12 @@ class XP3ArchiveCodec:
             unknown = unknown or record_unknown
         if unsafe_names and not metadata_only:
             _fail("member_name", "XP3 member names violate the portable SDK path policy")
+        if slot:
+            localized.validate_directory(records, slot, unknown)
+        if timed_count and timed_count != len(records) and not timed_slot:
+            unknown = True
+        if variant in NUL_VARIANTS and (not records or unknown):
+            _fail("variant", "Terminated XP3 requires a complete known directory")
         member_tuple = tuple(members)
         # Metadata-only binding intentionally avoids reading payload at inspect.
         index_blocks = tuple(_IndexBlock(start, end, flag, tuple(chunks))
@@ -522,14 +616,169 @@ class XP3ArchiveCodec:
 
     def inspect(self, source, config):
         config = self._configuration(config)
-        return self._index_from_facts(self._proof(source, config["variant"]))
+        index = self._index_from_facts(self._proof(source, config["variant"]))
+        if slot := localized.VARIANTS.get(config['variant']):
+            localized.verify_stock(self, source, index, slot)
+        if config['variant'] in SEVEN_REVISIONS:
+            from . import seven_days_revision
+            seven_days_revision.verify(self, source, index)
+        if config["variant"] in chrono_revision.VARIANTS:
+            chrono_revision.verify(self, source, index)
+        if config["variant"] in MARKED_VARIANTS:
+            # Cached metadata never attests to the contents of the current file.
+            self._verify_plain(source, index, {})
+        return index
+
+    @staticmethod
+    def locale_inventory():
+        return tuple(localized.SLOTS)
+
+    @staticmethod
+    def excluded_locale_keys(config):
+        return localized.shared_keys(config['variant'])
+
+    def locale_context(self, stream, index, config, locale=None):
+        proof = self._checked(stream, index, config)
+        slot = localized.VARIANTS[proof[9]]
+        return localized.language_config(self, stream, self._index_from_facts(proof).state, slot, locale)
+
+    @staticmethod
+    def locale_script(name, raw, settings):
+        provider = localized.hashihime if settings['variant'] == localized.hashihime.VARIANT else localized.morgana
+        if provider is localized.morgana and name == provider.morgana_names.PATH:
+            if settings.get('dialect') not in provider._BOOKMARK_DIALECTS:
+                return False
+            try:
+                provider.parse(raw, dict(settings, dialect=provider.morgana_names.DIALECT))
+            except FormatError:
+                return False
+            return True
+        return provider.candidate(name, raw)
+
+    def _verify_plain(self, source, index, replacements):
+        notice = index.state.variant == NOTICE_VARIANT
+        try:
+            check_plain_shape(index, {key: value[1] for key, value in replacements.items()},
+                              all_entries=notice)
+        except GameAssetError as fault:
+            # On an otherwise unsupported directory, report a more specific
+            # checksum error if a bounded native KAG read establishes one.
+            if (notice and not replacements and len(index.members) <= PLAIN_MEMBER_LIMIT
+                    and fault.code in ('protected', 'limit')):
+                self._check_notice_scripts(source, index)
+            raise
+        pixels = 0
+        for member in index.members:
+            self._check()
+            record = member.state
+            if not record.flags and not notice:
+                # Ordinary members keep their native representation.
+                for _ in self._decoded_blocks(source, record):
+                    pass
+                continue
+            raw = b"".join(self._decoded_blocks(source, record))
+            area = check_plain_member(record.name, raw)
+            if member.key in replacements:
+                stream, length, _, expected = replacements[member.key]
+                raw = self._read(stream, 0, length)
+                if sha256(raw).digest() != expected:
+                    _fail("conflict", "XP3 replacement changed during format validation")
+                area = max(area, check_plain_member(record.name, raw))
+            pixels += area
+            if pixels > 32 * 1024**2:
+                _fail("limit", "Marked XP3 images exceed the aggregate pixel budget")
+
+    def _check_notice_scripts(self, source, index):
+        remaining = 128 * 1024**2
+        for member in index.members:
+            self._check()
+            if not member.name.casefold().endswith('.ks'):
+                continue
+            check_plain_size(member.name, member.size)
+            remaining -= max(member.size, member.state.stored)
+            if remaining < 0:
+                _fail('limit', 'XP3 scenario validation exceeds the byte budget')
+            for _ in self._decoded_blocks(source, member.state):
+                pass
+
+    def author_directory(self, source):
+        """Census only. Never return member paths, offsets or custom payloads."""
+        size, _, _, blocks, _ = self._native_metadata(source, variant=CHAIN_VARIANT)
+        if (size < 950 or sha256(self._read(source, 40, 910)).hexdigest() != localized.MARKER
+                or any(start < 950 and end > 40 for start, end, *_ in blocks)):
+            return None
+        family = None
+        files = timed = tags = 0
+        notice = False
+        empty_offset = None
+        for _, _, flag, stored, expanded, prefix, encoded in blocks:
+            self._check()
+            payload = encoded[prefix:prefix + stored]
+            if flag & 1:
+                pieces = (payload[i:i + CHUNK] for i in range(0, stored, CHUNK))
+                payload = b''.join(self._inflate(pieces, expanded))
+            for tag, body, raw in self._chunks(payload):
+                if tag != b'File':
+                    if family is not None and tag != family:
+                        return None
+                    family = tag
+                    tags += 1
+                    if tags > MAX_MEMBERS or not localized.index_field(tag, len(body)):
+                        return None
+                    continue
+                if not notice:
+                    if sha256(raw).hexdigest() not in localized.AUTHOR_NOTICES:
+                        return None
+                    notice = True
+                    continue
+                files += 1
+                if files >= MAX_MEMBERS or len(body) > 132000:
+                    return None
+                fields = tuple(self._chunks(body))
+                if len(fields) == 4 and fields[0][0] == b'time' and len(fields[0][1]) == 8:
+                    timed += 1
+                    fields = fields[1:]
+                if tuple(c[0] for c in fields) != (b'adlr', b'segm', b'info'):
+                    return None
+                adlr, segm, info = (c[1] for c in fields)
+                if len(adlr) != 4 or len(segm) != 28 or len(info) < 24:
+                    return None
+                flags, original, stored_size, n = struct.unpack_from('<IQQH', info)
+                method, offset, length, packed = struct.unpack('<IQQQ', segm)
+                if (flags not in (0, PROTECTED) or not n or len(info) != 24 + n * 2 or info[-2:] != b'\0\0'
+                        or method not in (0, 1) or not packed
+                        or (original, stored_size) != (length, packed) or not method and length != packed
+                        or offset < 950 or offset + packed > size
+                        or any(offset < end and start < offset + packed for start, end, *_ in blocks)):
+                    return None
+                if not length:
+                    # Permit one exact empty zlib envelope for census only.
+                    if (empty_offset is not None or (method, packed) != (1, 8)
+                            or adlr != struct.pack('<I', zlib.adler32(b''))):
+                        return None
+                    empty_offset = offset
+        if (not files or (family in (b'Hxv4', b'sen:') and tags != 1)
+                or (family in (b'hnfn', b'eliF', b'yuzu') and abs(tags - files) > 1)):
+            return None
+        if empty_offset is not None:
+            if family != b'Hxv4' or files < 2:
+                return None
+            envelope = self._read(source, empty_offset, 8)
+            try:
+                if tuple(self._inflate((envelope,), 0)):
+                    return None
+            except GameAssetError as error:
+                if error.code not in ('compression', 'limit'):
+                    raise
+                return None
+        return dict(family=(family or b'File').decode('ascii'), members=files, timed=timed, fields=tags)
 
     def metadata_summary(self, source):
         """Read only index metadata, including protection flags; never payloads.
 
         This is an inventory diagnostic, not permission to read a protected
-        member. One optional terminal UTF-16 NUL after the declared name is
-        recognized only here. Names/content are absent from the returned value.
+        member. Inventory counts terminated names even in mixed directories.
+        Names and content are absent from the returned value.
         """
         state = self._parse(source, metadata_only=True, variant=CHAIN_VARIANT)
         flags = {}
@@ -581,7 +830,7 @@ class XP3ArchiveCodec:
                 or not _primitive_equal(getattr(state, 'unsafe_names', None), proof[10])):
             _fail('index', 'XP3 snapshot fields differ from canonical metadata')
         records, blocks, lookup = getattr(state, 'records', None), getattr(state, 'blocks', None), getattr(index, '_members_by_key', None)
-        projected = tuple(n for n, facts in enumerate(proof[6]) if self._projects_member(facts[0]))
+        projected = tuple(n for n, facts in enumerate(proof[6]) if self._visible(facts[0], proof[9]))
         if (type(records) is not tuple or len(records) != len(proof[6]) or len(records) > MAX_MEMBERS
                 or type(index.members) is not tuple or len(index.members) != len(projected)
                 or type(blocks) is not tuple or len(blocks) != len(proof[8])
@@ -592,7 +841,8 @@ class XP3ArchiveCodec:
             self._check()
             expanded_total += facts[2]
             segment_total += len(facts[5])
-            if ((facts[2] > MAX_MEMBER and not self._allows_large_opaque_member(facts[0], facts[7]))
+            if ((facts[2] > MAX_MEMBER and not self._allows_large_opaque_member(facts[0], facts[7])
+                 and not localized.opaque_movie(proof[9], facts[0], facts[7]))
                     or expanded_total > MAX_ARCHIVE or segment_total > MAX_SEGMENTS):
                 _fail('limit', 'XP3 canonical directory exceeds native member/segment budgets')
             if not self._record_matches(record, facts):
@@ -642,11 +892,32 @@ class XP3ArchiveCodec:
                 or not key[7:].isascii() or not key[7:].isdecimal()):
             _fail('unknown_member', 'XP3 requires a canonical bounded member key')
         ordinal = int(key[7:])
-        if ordinal >= len(proof[6]) or not self._projects_member(proof[6][ordinal][0]):
+        if ordinal >= len(proof[6]) or not self._visible(proof[6][ordinal][0], proof[9]):
             _fail('unknown_member', 'XP3 member key is absent from the canonical directory')
         return self._record_from_facts(proof[6][ordinal])
 
-    def _member_blocks(self, source, record):
+    def _member_blocks(self, source, record, variant=None):
+        if variant in localized.VARIANTS:
+            # Only exact pinned plaintext archives qualify. Buffer and
+            # verify the entire member before handing it to the caller.
+            raw = b"".join(self._decoded_blocks(source, record))
+            for start in range(0, len(raw), CHUNK):
+                self._check()
+                yield raw[start:start + CHUNK]
+            return
+        if record.flags or variant == NOTICE_VARIANT:
+            # Do not expose even a prefix until the complete current body
+            # passes the native checksum and its own format reader.
+            check_plain_size(record.name, record.original)
+            raw = b"".join(self._decoded_blocks(source, record))
+            check_plain_member(record.name, raw)
+            for start in range(0, len(raw), CHUNK):
+                self._check()
+                yield raw[start:start + CHUNK]
+            return
+        yield from self._decoded_blocks(source, record)
+
+    def _decoded_blocks(self, source, record):
         checksum, produced = 1, 0
         for segment in record.segments:
             blocks = self._blocks(source, segment.offset, segment.stored)
@@ -660,11 +931,18 @@ class XP3ArchiveCodec:
 
     def read_member(self, source, index, member_key, output, config):
         proof = self._checked(source, index, config)
+        if slot := localized.VARIANTS.get(proof[9]):
+            localized.verify_stock(self, source, self._index_from_facts(proof), slot)
+        if proof[9] in SEVEN_REVISIONS:
+            from . import seven_days_revision
+            seven_days_revision.verify(self, source, self._index_from_facts(proof))
+        if proof[9] in chrono_revision.VARIANTS:
+            chrono_revision.verify(self, source, self._index_from_facts(proof))
         record = self._selected_record(proof, member_key)
         _empty_output(source, output)
         self._checked(source, index, config)
         written = _write(output, b"", 0)
-        for block in self._member_blocks(source, record):
+        for block in self._member_blocks(source, record, proof[9]):
             written = _write(output, block, written)
         self._checked(source, index, config)
 
@@ -691,15 +969,32 @@ class XP3ArchiveCodec:
         """
         captured_config = self._configuration(config)
         proof = self._checked(source, index, captured_config)
+        if slot := localized.VARIANTS.get(proof[9]):
+            localized.verify_stock(self, source, self._index_from_facts(proof), slot)
+        if proof[9] in SEVEN_REVISIONS:
+            from . import seven_days_revision
+            seven_days_revision.verify(self, source, self._index_from_facts(proof))
+        if proof[9] in chrono_revision.VARIANTS:
+            chrono_revision.verify(self, source, self._index_from_facts(proof))
         if (type(member_keys) is not tuple or len(member_keys) > MAX_MEMBERS
                 or any(type(key) is not str for key in member_keys)
                 or len(set(member_keys)) != len(member_keys) or not callable(open_output)):
             _fail('contract', 'XP3 batch needs bounded unique keys and an output factory')
         facts = tuple((key, self._selected_record(proof, key)) for key in member_keys)
+        def measure_payload(record):
+            if not slot:
+                return self._batch_payload_digest(source, record)
+            # The exact localized stock was checked above. These records
+            # are admitted with native size and checksum checks as well.
+            digest = sha256()
+            for block in self._decoded_blocks(source, record):
+                digest.update(block)
+            return digest.digest()
+
         primary = None
         try:
             expected = tuple((self._batch_native_digest(source, record),
-                              self._batch_payload_digest(source, record)) for _, record in facts)
+                              measure_payload(record)) for _, record in facts)
             for (_, record), (native_digest, _) in zip(facts, expected, strict=True):
                 if self._batch_native_digest(source, record) != native_digest:
                     _fail('conflict', 'XP3 native member changed during batch admission')
@@ -711,14 +1006,14 @@ class XP3ArchiveCodec:
                     _empty_output(source, output)
                     written = _write(output, b'', 0)
                     actual = sha256()
-                    for block in self._member_blocks(source, record):
+                    for block in self._member_blocks(source, record, proof[9]):
                         actual.update(block)
                         written = _write(output, block, written)
                     if actual.digest() != payload_digest:
                         _fail('conflict', 'XP3 member changed during batch output')
             for (_, record), (native_digest, payload_digest) in zip(facts, expected, strict=True):
                 if (self._batch_native_digest(source, record) != native_digest
-                        or self._batch_payload_digest(source, record) != payload_digest):
+                        or measure_payload(record) != payload_digest):
                     _fail('conflict', 'XP3 native member changed during batch callbacks')
         except BaseException as error:
             primary = error
@@ -741,7 +1036,52 @@ class XP3ArchiveCodec:
             if digest.digest() != expected or _size(stream) != length:
                 _fail("conflict", "XP3 replacement bytes changed after measurement")
 
+    def _replay_local(self, source, index, captured, output, slot):
+        """Flatten a verified local revision back onto its exact stock.
+
+        Calling the ordinary stock writer rechecks each old and new edit
+        against its original record. A second generation never becomes
+        part of the authenticated prefix or a new source of permissions.
+        """
+        state = index.state
+        large = localized.large_revision(slot)
+        ceiling = localized.large_revision_limit(slot) if large else localized.revision_limit(slot, state.variant)
+        localized.require(localized.reeditable(slot, state.variant)
+                          and slot.size < state.size <= ceiling)
+        stock = localized._Stock(source, slot.size, localized._POINTER.get(slot.title, 23))
+        config = {'variant': slot.variant}
+        base = self.inspect(stock, config)
+        pending = {}
+        for member in index.members:
+            original = base.member(member.key)
+            if member.key not in captured and original.state.raw != member.state.raw:
+                if large:
+                    # The verified contiguous tail can exceed the old RAM budget.
+                    # Keep one seekable view per stored replacement, not a byte copy.
+                    from .kunado_revision import _Slice
+                    segment, = member.state.segments
+                    localized.require(segment.method == 0 and member.state.stored == member.size)
+                    pending[member.key] = _Slice(source, segment.offset, member.size, None)
+                else:
+                    pending[member.key] = BytesIO(b''.join(self._decoded_blocks(source, member.state)))
+        pending.update(captured)
+        limited = state.variant in localized.REVISIONS or state.variant in localized.BASE_REVISIONS
+        limit = localized.revision_limit(slot, state.variant) if limited else MAX_ARCHIVE
+        self._rebuild(stock, base, pending, output, config, limit)
+
     def rebuild(self, source, index, replacements, output, config):
+        # Select by the inspected variant. Keep the original config object
+        # live for _checked() before and after each caller-supplied callback.
+        variant = (index.state.variant if type(index) is ArchiveIndex
+                   and type(index.state) is _Snapshot and type(index.state.variant) is str else None)
+        if variant in SEVEN_REVISIONS:
+            from . import seven_days_revision
+            return seven_days_revision.rebuild(self, source, index, replacements, output, config)
+        if variant in chrono_revision.VARIANTS:
+            return chrono_revision.rebuild(self, source, index, replacements, output, config)
+        self._rebuild(source, index, replacements, output, config, MAX_ARCHIVE)
+
+    def _rebuild(self, source, index, replacements, output, config, limit):
         original_index = index
         self._checked(source, original_index, config)
         if not isinstance(replacements, Mapping):
@@ -758,19 +1098,31 @@ class XP3ArchiveCodec:
         index = self._index_from_facts(self._checked(source, original_index, config))
         state = index.state
         _empty_output(source, output)
+        slot = localized.VARIANTS.get(state.variant)
+        if slot:
+            localized.verify_stock(self, source, index, slot)
+            localized.require(state.size == slot.size or not captured
+                              or localized.reeditable(slot, state.variant))
+            if state.variant in localized.REVISIONS or state.variant in localized.BASE_REVISIONS:
+                localized.require(not localized.shared_keys(state.variant).intersection(captured))
         for key, stream in captured.items():
             index.member(key)
             if _aliases(stream, source) or _aliases(stream, output):
                 _fail("stream", "XP3 replacement streams must be separate from source and output")
         self._checked(source, original_index, config)
         changed, plans = {}, {}
+        if state.variant in MARKED_VARIANTS:
+            lengths = {key: _size(stream) for key, stream in captured.items()}
+            check_plain_shape(index, lengths, all_entries=state.variant == NOTICE_VARIANT)
         for key, stream in captured.items():
             member = index.member(key)
             length = _size(stream)
+            if state.variant in MARKED_VARIANTS and length != lengths[key]:
+                _fail("conflict", "XP3 replacement changed after the aggregate size check")
             if length > MAX_MEMBER:
                 _fail("limit", "XP3 replacement exceeds the 256 MiB member budget")
             original_digest = sha256()
-            for block in self._member_blocks(source, member.state):
+            for block in self._member_blocks(source, member.state, state.variant):
                 original_digest.update(block)
             checksum, digest = 1, sha256()
             for block in self._blocks(stream, 0, length):
@@ -780,9 +1132,16 @@ class XP3ArchiveCodec:
             plans[key] = (stream, length, measured)
             equal = length == member.size and measured == original_digest.digest()
             if not equal:
+                if slot and state.size == slot.size:
+                    localized.require(length <= 32 * 1024**2)
+                    candidate = self._read(stream, 0, length)
+                    localized.require(sha256(candidate).digest() == measured)
+                    localized.verify_edit(self, source, state, member.state, candidate, slot)
                 changed[key] = (stream, length, checksum, measured)
         if changed and state.unknown:
             _fail("variant", "XP3 unknown chunks may depend on offsets; edited rebuilding is unsupported")
+        if state.variant in MARKED_VARIANTS:
+            self._verify_plain(source, index, changed)
         self._verify_replacements(plans)
         self._checked(source, original_index, config)
         written = _write(output, b"", 0)
@@ -791,6 +1150,12 @@ class XP3ArchiveCodec:
                 written = _write(output, block, written)
             self._verify_replacements(plans)
             self._checked(source, original_index, config)
+            return
+        if slot and state.size != slot.size:
+            self._replay_local(source, index, captured, output, slot)
+            self._verify_replacements(plans)
+            self._checked(source, original_index, config)
+            localized.verify_stock(self, source, index, slot)
             return
         offsets = {}
         position = state.size
@@ -808,7 +1173,7 @@ class XP3ArchiveCodec:
             children = []
             for tag, payload, raw in member.state.chunks:
                 if tag == b"info":
-                    payload = struct.pack("<IQQ", 0, length, length) + payload[20:]
+                    payload = struct.pack("<IQQ", member.state.flags, length, length) + payload[20:]
                 elif tag == b"segm":
                     payload = struct.pack("<IQQQ", 0, offsets[member.key], length, length)
                 elif tag == b"adlr":
@@ -833,7 +1198,12 @@ class XP3ArchiveCodec:
             rebuilt_blocks.append(index_bytes)
         chain_size = sum(len(raw) + (8 if block.flag & 0x80 else 0)
                          for raw, block in zip(rebuilt_blocks, state.blocks))
-        if position + chain_size > MAX_ARCHIVE:
+        if (slot in localized._MARCO_LOCAL or state.variant in localized.REVISIONS
+                or state.variant in localized.BASE_REVISIONS):
+            localized.require(position + chain_size <= localized.revision_limit(slot, state.variant))
+        if localized.large_revision(slot):
+            localized.require(position + chain_size <= localized.large_revision_limit(slot))
+        if position + chain_size > limit:
             _fail("limit", "XP3 rebuilt archive exceeds its budget")
         # Only the original 8-byte index pointer changes. Existing payload,
         # padding and former index stay at their original byte offsets.

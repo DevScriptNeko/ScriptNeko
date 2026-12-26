@@ -1,19 +1,92 @@
 # LunaTranslator and overlays
 
-[Manual index](../README.md) · [Connect Luna](#connect-a-local-luna-installation) · [Choose an overlay](#choose-an-overlay) · [Create a launcher](#optional-one-click-luna-launcher)
+[Record without a project](#record-directly-from-luna) · [Connect an existing project](#connect-a-local-luna-installation) · [Choose an overlay](#choose-an-overlay) · [Create a launcher](#optional-one-click-luna-launcher)
 
-LunaTranslator captures a line from the game. ScriptNeko looks for the same
-line in your project and opens it in the editor. An overlay lets you read
-or edit the translation in a separate window.
+LunaTranslator supplies the original dialogue. You type your translation in ScriptNeko. **Starting with no script?** Record the lines in a local file. **Already imported the game?** Connect Luna inside the project to follow the current line and save edits to the project.
 
 | What you want to do | Start here |
 | --- | --- |
+| Translate as I play without importing files | [Record directly from Luna](#record-directly-from-luna) or use [Screen OCR](screen-ocr.md) if you can see the words but Luna misses them. |
 | Play the version I translated | [Apply translation and start the game](export-and-patch.md#apply-translation-to-your-game). You can do this without Luna. |
 | Read or edit one line at a time in a separate window | [Choose an overlay](#choose-an-overlay). You can navigate manually without Luna. |
 | Follow the game automatically | [Connect Luna](#connect-a-local-luna-installation), then [test a captured line](#follow-captured-text). |
 | Start the same game and overlay together next time | Test the connection first, then [create a launcher](#optional-one-click-luna-launcher). |
 
+## Record directly from Luna
+
+On Windows, start a new project and select **Luna** on the game files step.
+Use **Open native overlay** as an administrator on the PC running the local
+edition of ScriptNeko. You can record without a game profile or an existing
+project. This mode does not install a translator plugin.
+
+1. Enable the local API in LunaTranslator. Check that Luna sees the original
+   dialogue. The overlay reads Luna’s [original text WebSocket](https://github.com/HIllya51/LunaTranslator/blob/main/docs/en/apiservice.md)
+   at `ws://127.0.0.1:2333/api/ws/text/origin`. Match the port if you changed it.
+2. Click **Connect to Luna** in the ScriptNeko overlay. Luna supplies the original text. You edit in ScriptNeko. The first session creates a new `.ocr.json` file in
+   `%LOCALAPPDATA%\ScriptNeko\OCR\Recordings`. Use **Resume** to continue a
+   recording, or **New recording** before switching games. Only start when
+   Luna is capturing the text you want to keep. Every distinct line is saved
+   locally, including lines you skip. Identical originals share a translation.
+3. Click the line in the ScriptNeko window and type in the same place. Edits save automatically.
+   Press **Enter** to finish or **Shift+Enter** for a line break.
+   Hover over a translation to see the original. New lines
+   keep recording while you work. Use the arrows to review earlier lines
+   and **Ctrl+Enter** to return to the latest one. During live capture, the
+   header arrows and **Alt+Left** and **Alt+Right** in the translation
+   field follow the order you heard the lines, including repetitions.
+   The last 256 occurrences stay in memory for this recording. Opening
+   another file, resuming or saving a copy starts a fresh history. Press
+   **Ctrl+Down** to find the next untranslated line, wrapping at the end.
+4. Open settings and click **Pause** before closing Luna. Use **Copy file path**
+   to locate the recording. If a file changed elsewhere, use **Save copy**
+   with a new name to preserve your edits.
+5. To continue in ScriptNeko, select the recording in the **Luna** tab and
+   choose **Use OCR format**. The importer reads originals and translations.
+   Alternatively, **Export .snocr** saves a subtitle patch for the
+   [screen reader](screen-ocr.md). Test it first. Playback matches visible text
+   after whitespace normalization. Extra names, tags or different punctuation
+   in Luna’s output can prevent a match. This patch leaves game files untouched.
+
+### Return to an earlier line
+
+Use the arrows above the text. **History 2/3** means you are looking at the second of three recent lines. New lines can still arrive while you edit. Hover to check the original. Press **Ctrl + Enter** to follow the newest line again.
+
+### Keep the recording or share subtitles
+
+The gear menu shows which recording is open. **Resume** reopens an editable file. **Export .snocr** produces subtitles for someone who already has the player. To send a complete ZIP, [import your recording and export the player](screen-ocr.md#continue-in-scriptneko-and-share-a-zip). Players can use it without LunaTranslator.
+
+### Read dialogue from the screen
+
+Click **OCR**, select a reader and choose **Select dialogue on screen**.
+Drag around the dialogue, then return to the game. **OCR → Add area**
+adds a choice box in the same window. After two empty reads the overlay
+checks the other boxes. Use **Next area** if dialogue stays visible.
+**Save layout** and **Load saved areas** let you reuse the boxes for each game.
+Continuous reading
+pauses while the game is in the background or the selection is covered.
+Moving or resizing the game ends that selection. **OCR → Stop continuous OCR**
+stops only screen reading. Luna and OCR can share a recording. Each
+confirmed line is saved before display. If **Compare** appears, review the
+two originals and decide whether to reuse the translation. No proposed
+translation is saved automatically.
+
+### Add a choice that Luna missed
+
+While recording, click **OCR** in the native Luna overlay. Choose a reader
+and the original language, then **Read one choice from the screen**.
+Drag around a single option. Keep the game visible and active until the overlay
+returns. **Esc** cancels. The reader runs once. It sends the recognized text
+directly to the same recording without using the clipboard. You can translate
+it in the overlay. If you were already editing a line, finish it first.
+The reader and language are remembered for this session.
+
+Check the result against what a player will see. Repeated original text uses
+one translation. If the export reports two lines that OCR cannot distinguish,
+review both before distributing the patch. See [playback and matching](screen-ocr.md#play-a-translation).
+
 ## Connect a local Luna installation
+
+Use this route if the project already contains the script. It matches incoming text to existing lines. To keep newly encountered dialogue, use [direct recording](#record-directly-from-luna).
 
 On the Windows computer running ScriptNeko, sign in with an account that can
 use local integrations. Start LunaTranslator once to create its `userconfig`

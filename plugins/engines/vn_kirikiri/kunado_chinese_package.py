@@ -16,6 +16,10 @@ from .kunado_chinese_text import LOCALES, SimplifiedChineseNativePackage, Tradit
 
 
 class LinkedStockChinesePackage(LinkedKunadoPackage):
+    @classmethod
+    def validate_config(cls, config):
+        cls.native_class.validate_config(config)
+
     def validate_context(self,config,*,context):
         self.base.validate_context(config,context=context)
 

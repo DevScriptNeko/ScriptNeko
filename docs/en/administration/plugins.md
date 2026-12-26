@@ -22,7 +22,7 @@ Try this before changing any plugin settings.
 | If the wizard reports… | What to do |
 | --- | --- |
 | Several matches or duplicate archive names | Choose the exact game and edition, or select a folder containing just one installation. Use separate source selectors where requested. |
-| No matching edition | Compare the game build and original files with [Game compatibility](../getting-started/game-compatibility.md). A standard import can still work for supported ordinary documents. |
+| No matching edition | Compare the build and files with [Game compatibility](../getting-started/game-compatibility.md). On local Windows, [try known VN formats](../features/game-detection.md). You can also import [ordinary documents](../features/formats-and-recipes.md). |
 | Required plugins cannot be enabled | Check the profile and engine in **Global settings → Plugins**. Look for an explicitly disabled dependency, missing provider or plugin error. Enable only the trusted components you need and select the folder again. |
 | A profile can read but cannot rebuild | Check the advertised features of this exact edition before planning a native patch. |
 

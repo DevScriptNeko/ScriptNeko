@@ -1013,6 +1013,48 @@ test('SC and Unity previews use format adapters and reopen custom extensions', a
     await expect(row).toHaveCount(0);
   }
 });
+for (const draft of ['', '~']) {
+  test('CSV custom delimiter survives a pending header inspection with ' + (draft ? 'typed text' : 'an empty draft'), async ({page}) => {
+    await start(page, 360);
+    await openSampleEditor(page);
+    await page.locator('#sample-file-input').setInputFiles({
+      name: 'delayed.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('one;Hello;Alice\ntwo;Bye;Bob')
+    });
+    const header = await recipeField(page, '#recipe-has_header');
+    const grid = page.locator('.sn-format-source-grid-wrap');
+    await expect(grid).toHaveAttribute('aria-busy', 'false');
+    await expect(header).toBeChecked();
+    // Delay only the next real inspection so the user can edit its still-visible controls.
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    const url = '**/api/v1/recipes/samples/inspect';
+    await page.route(url, async route => {
+      await pending;
+      await route.continue();
+    }, {times: 1});
+    const delimiter = page.locator('#recipe-delimiter');
+    const preset = page.locator('#recipe-delimiter-preset');
+    try {
+      const requested = page.waitForRequest(url);
+      await header.uncheck();
+      expect((await requested).postDataJSON().config.has_header).toBe(false);
+      await expect(grid).toHaveAttribute('aria-busy', 'true');
+      await preset.selectOption('');
+      await delimiter.fill(draft);
+      await expect(delimiter).toBeFocused();
+    } finally {
+      release();
+    }
+    await expect(grid).toHaveAttribute('aria-busy', 'false');
+    await expect(header).not.toBeChecked();
+    await expect(preset).toHaveValue('');
+    await expect(delimiter).toBeVisible();
+    await expect(delimiter).toHaveValue(draft);
+    await expect(delimiter).toBeFocused();
+  });
+}
+
 test('CSV preview respects header mode, duplicate headers and an explicit delimiter', async ({
   page
 }, testInfo) => {

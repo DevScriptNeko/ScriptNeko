@@ -1,12 +1,15 @@
 # Create and import a project
 
-Choose a route by what you have. All three start on **Projects → New project**. You can try your first line before deciding whether to [apply the translation](../features/export-and-patch.md#apply-translation-to-your-game).
+Choose a route by what you have. Start on **Projects → New project**. You can try your first line before deciding whether to [apply the translation](../features/export-and-patch.md#apply-translation-to-your-game).
 
 | Source | Start here | What happens next |
 | --- | --- | --- |
 | Steam, GOG or Epic installation on this Windows PC | [Installed games](#check-the-detected-game) | Select your title. A match can start the import immediately. |
 | A standalone game, trial or a game missing from the list | [Game folder](#choose-a-game-folder) | Choose the installation once and wait for recognition. |
+| A game without a matching profile | [Experimental scan](../features/game-detection.md) | Check which files you can edit and export from this installation. |
 | Documents, a spreadsheet, images or an archive of loose files | [Files or ZIP](#choose-files-or-a-zip) | Import the documents and choose a text format if prompted. |
+| Dialogue visible in a Windows game without a supported file format | [Screen OCR](../features/screen-ocr.md) | Record lines from a selected region, translate them and export a subtitle player. |
+| Original lines already available in LunaTranslator | [Luna](../features/luna-and-overlay.md#record-directly-from-luna) | Connect the native overlay, click a line to translate it and import the saved recording. |
 
 **Already started?** [Resume a draft](#resume-a-draft). To open an existing editable project ZIP, choose [Import project](../features/export-and-patch.md#portable-project-packages) on **Projects**. A [teammate’s invitation](shared-project.md) opens their project. A ZIP with ScriptNekoPatcher.exe is a [player patch](../features/export-and-patch.md#install-a-player-patch).
 
@@ -29,6 +32,14 @@ Read these indicators separately.
 Review your language and content choices before selecting the game. A confirmed selection can start importing immediately. If the wizard remains on **Game files**, check the edition, language and video options, then choose **Next**. For several matches, use **Choose this edition** beside the correct one. If the selection expires or the installation changes, scan again.
 
 After import, [finish setup](#set-up-the-project). For a complete walkthrough from choosing a Steam game to testing your first translation, see [Translate a game from your Steam library](first-translation.md).
+
+## Try a visual novel without a game profile
+
+If **Installed games** cannot confirm your edition, choose **Try VN formats · Experimental** below the results. For a folder, select **Game folder or files → Scan VN folder · Experimental** on the Windows PC running ScriptNeko. Select one installation and keep its subfolders and patches together.
+
+Read the [scan results](../features/game-detection.md#read-the-scan-results) before you choose **Use detected files**. Check the counts and warnings, then choose **Next** to import. This check applies to your files and language pair. The wizard labels the result **Unverified**.
+
+If you cannot import the story, [capture visible lines with Screen OCR](../features/screen-ocr.md) or [record dialogue from Luna](../features/luna-and-overlay.md#record-directly-from-luna). Both let you translate in the overlay and save your work for a subtitle patch.
 
 ## Choose a game folder
 
@@ -139,6 +150,7 @@ Unknown or ambiguous formats should be rejected or configured, never guessed.
 | Missing file or mismatched file | Check the named file and the selected folder level. Compare with clean files from the same build. Keep your modified copy separately. |
 | A plugin cannot be enabled | A manually disabled plugin stays disabled. Review [Plugins](../administration/plugins.md#check-a-game-edition), enable the matching dependency if appropriate, then select the folder again. |
 | Read-only profile or import unavailable | This import needs support for both reading and rebuilding the files. Check the installed profile and codec versions. |
+| No matching edition | On the Windows host, [scan this installation for known formats](../features/game-detection.md#scan-your-game). A successful scan covers only the files and languages it checked. |
 | Standard import offered | For ordinary text or images, continue with [file formats](#when-the-wizard-asks-for-a-format). For an installed game, make sure the selection contains the actual game resources before continuing. |
 
 ### Choose an edition in Expert mode

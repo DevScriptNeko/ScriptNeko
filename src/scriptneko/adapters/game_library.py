@@ -193,6 +193,8 @@ class GameLibrary:
         with self.changed:
             for value in self.detections.values():
                 value['cancel'].set()
+                if value.get('picker'):
+                    value['picker'].cancel()
             self.changed.notify_all()
 
     def _prune(self):
@@ -205,6 +207,8 @@ class GameLibrary:
             value = self.detections[key]
             if value['expires'] <= now:
                 value['cancel'].set()
+                if value.get('picker'):
+                    value['picker'].cancel()
                 self.detections.pop(key, None)
 
     def _owned(self, records, actor_id, identity):
@@ -356,10 +360,22 @@ class GameLibrary:
     def _public(value):
         return {'success': True, **json.loads(json.dumps(value['snapshot']))}
 
-    def detect(self, actor_id, installation_id):
+    def detect(self, actor_id, installation_id, *, vn_target=None, vn_source=None, amaterasu_latin=False,
+               renpy_base=False, kag_unicode=False, kunado_shared_picker=False, wee3_music_metadata=False):
         self.authorize(actor_id)
         with self.changed:
-            installation = self._owned(self.installations, actor_id, installation_id)['installation']
+            self._prune()
+            picker = None
+            if vn_target is not None and installation_id is None:
+                from .local_game_native import WindowsDirectoryPicker
+                if not self.available() or any(v.get('picker') and v['snapshot']['state'] == 'detecting'
+                                               for v in self.detections.values()):
+                    raise _error('unavailable')
+                picker = WindowsDirectoryPicker()
+                installation = None
+                installation_id = secrets.token_hex(16)
+            else:
+                installation = self._owned(self.installations, actor_id, installation_id)['installation']
             if sum(value['snapshot']['state'] == 'detecting' for value in self.detections.values()) >= 2:
                 raise _error('limit')
             if len(self.detections) >= 64:
@@ -368,8 +384,18 @@ class GameLibrary:
             value = {'actor_id': actor_id, 'expires': monotonic() + _TTL, 'cancel': Event(),
                      'installation': installation, 'selection_ids': [],
                      'snapshot': {'detection_id': identity, 'installation_id': installation_id,
-                                  'name': installation.name, 'state': 'detecting', 'revision': 1,
+                                  'name': installation.name if installation else 'VN folder', 'state': 'detecting', 'revision': 1,
                                   'progress': {'phase': 'matching', 'done': 0, 'total': 0}}}
+            if vn_target is not None:
+                value['vn_target'] = vn_target
+                value['vn_source'] = vn_source
+                value['renpy_base'] = renpy_base
+                value['kag_unicode'] = kag_unicode
+                value['kunado_shared_picker'] = kunado_shared_picker
+                value['wee3_music_metadata'] = wee3_music_metadata
+                value['amaterasu_latin'] = amaterasu_latin
+            if picker:
+                value.update(picker=picker, picker_context=picker.capture_context())
             self.detections[identity] = value
             self.pool.submit(self._detect, identity)
             return self._public(value)
@@ -402,6 +428,9 @@ class GameLibrary:
             return
         try:
             self._check(value)
+            if 'vn_target' in value:
+                from .vn_intake import detect
+                return detect(self, value)
             root = validated_local_root(value['installation'].root)
             inventory = list_relative_files(root, check=lambda: self._check(value))
             index = {}
@@ -689,6 +718,8 @@ class GameLibrary:
         with self.changed:
             value = self._owned(self.detections, actor_id, identity)
             value['cancel'].set()
+            if value.get('picker'):
+                value['picker'].cancel()
             for key in value['selection_ids']:
                 self.selections.pop(key, None)
             self._update(value, state='cancelled', candidates=[], matched=False)
@@ -814,7 +845,8 @@ class GameLibrary:
                             # Only explicit replay retries a transient failure.
                             # Canonical begin preserves immutable part receipts;
                             # status/SSE never reopen a failed operation.
-                            owner.uploads.begin(actor_id, manifest | {'operation_id': identity}, local_source=source)
+                            owner.uploads.begin(actor_id, manifest | {'operation_id': identity}, local_source=source,
+                                                local_profile=job['profile'])
                             if not existing:
                                 self.copy_pool.submit(self._copy, identity)
                         except BaseException:
@@ -827,7 +859,8 @@ class GameLibrary:
         with self.lock:
             selected = self._owned(self.selections, actor_id, values['selection_id'])
             source, profile = selected['source'], selected['profile']
-        current = self.runtime.game_assets.get_profile(profile['profile_id'], profile['version'])
+        from .vn_intake import selected_profile
+        current = selected_profile(self.runtime, selected, values['target_locale'])
         if profile_to_dict(current) != profile:
             raise _error('profile_changed')
         if values.get('videos'):
@@ -855,7 +888,7 @@ class GameLibrary:
                 raise _error('limit')
             self.copying.add(identity)
         try:
-            owner.uploads.begin(actor_id, manifest, local_source=source)
+            owner.uploads.begin(actor_id, manifest, local_source=source, local_profile=profile)
             self.copy_pool.submit(self._copy, identity)
         except BaseException:
             with self.lock:
@@ -866,14 +899,49 @@ class GameLibrary:
     @staticmethod
     def validate_source(job):
         source = job.get('local_source')
+        vn = str(job.get('intent', {}).get('profile_id', '')).startswith('vn_auto:')
+        fields = {'api_version', 'selection_id', 'root', 'store', 'store_id', 'files'}
+        if vn:
+            fields.update(('vn_dependencies', 'vn_target', 'vn_layout'))
+            if isinstance(source, dict) and 'vn_subroot' in source:
+                fields.add('vn_subroot')
         if (job.get('source_transport') != 'library' or type(source) is not dict
-                or set(source) - {'video_files'} != {'api_version', 'selection_id', 'root', 'store', 'store_id', 'files'}
+                or set(source) - {'video_files'} != fields
                 or source['api_version'] != 1 or type(source['root']) is not str
                 or not Path(source['root']).is_absolute() or type(source['selection_id']) is not str
-                or not _TOKEN.fullmatch(source['selection_id']) or source['store'] not in ('steam', 'gog', 'epic')
+                or not _TOKEN.fullmatch(source['selection_id']) or source['store'] not in ('steam', 'gog', 'epic', 'folder')
+                or (source['store'] == 'folder' and not vn)
                 or type(source['store_id']) is not str or not 1 <= len(source['store_id']) <= 500
                 or type(source['files']) is not list or not 1 <= len(source['files']) <= MAX_GAME_SOURCES):
             raise GameAssetError('lineage', 'Local source evidence is unavailable')
+        if vn:
+            from scriptneko.vn_auto import catalogue, roots
+            from scriptneko.vn_auto.scan import ENGINES, renpy
+            prefix = ''
+            if 'vn_subroot' in source:
+                prefix = _canonical_name(source['vn_subroot']) + '/'
+                if prefix.count('/') > roots.MAX_DEPTH:
+                    raise GameAssetError('lineage', 'Invalid local VN scan scope')
+            dependencies = source['vn_dependencies']
+            profile = job.get('profile')
+            if type(profile) is not dict:
+                raise GameAssetError('lineage', 'Invalid local VN scan evidence')
+            metadata = next((getattr(engine, 'METADATA', ()) for engine in ENGINES
+                             if engine.ENGINE == profile.get('engine')), ())
+            renpy_source = profile.get('engine') == renpy.ENGINE
+            native = str(profile.get('engine')).startswith('Native · ')
+            extra = catalogue.MAX_SECONDARY_FILES + 2 if native else roots.MAX_PROBES
+            if (source['vn_target'] != job['intent']['target_locale'] or type(dependencies) is not dict
+                    or type(source['vn_layout']) is not str or not _HASH.fullmatch(source['vn_layout'])
+                    or len(dependencies) > len(metadata) + extra + (renpy.MAX_TRACK_FILES if renpy_source else 0)
+                    or any(type(k) is not str or type(v) is not dict
+                           or not (k.casefold() in metadata or renpy_source and renpy.dependency_path(k)
+                                   or native and catalogue.dependency_path(k)
+                                   or roots.competitor(k))
+                           for k, v in dependencies.items())):
+                raise GameAssetError('lineage', 'Invalid local VN scan evidence')
+            for name in dependencies:
+                _canonical_name(prefix + name)
         validate_video_files(source, job['intent'])
         names = set()
         for item in source['files']:
@@ -885,6 +953,8 @@ class GameLibrary:
                 raise GameAssetError('lineage', 'Local source evidence is invalid')
             _canonical_name(item['name'])
             _canonical_name(item['relative_path'])
+            if vn and item['relative_path'] != prefix + item['name']:
+                raise GameAssetError('lineage', 'Invalid local VN file scope')
             if item['name'].casefold() in names:
                 raise GameAssetError('lineage', 'Local source names are ambiguous')
             names.add(item['name'].casefold())
@@ -951,7 +1021,8 @@ class GameLibrary:
             source = self.validate_source(job)
             guard = owner._guard(job)
             guard()
-            current = self.runtime.game_assets.get_profile(job['intent']['profile_id'], job['intent']['profile_version'])
+            from .vn_intake import job_profile
+            current = job_profile(self.runtime, job)
             if profile_to_dict(current) != job['profile']:
                 raise _error('profile_changed')
             if owner.uploads.can_resume_seal(job):
@@ -961,18 +1032,23 @@ class GameLibrary:
                 self._seal(job)
                 return
             root = validated_local_root(source['root'])
+            local_vn = 'vn_dependencies' in source
+            if local_vn:
+                from .vn_intake import check_dependencies
+                check_dependencies(source, check=guard)
             batch = owner.uploads.library_batch(job, guard, sequential=True)
             with ExitStack() as handles:
                 handles.callback(batch.close)
                 streams = {}
-                for item in source['files']:
-                    guard()
-                    stream = handles.enter_context(open_readonly(root, item['relative_path']))
-                    if _witness(file_identity(stream)) != item['identity']:
-                        raise _error('source_changed')
-                    streams[item['name']] = stream
-                for item in source['files']:
-                    stream = streams[item['name']]
+                if not local_vn:
+                    for item in source['files']:
+                        guard()
+                        stream = handles.enter_context(open_readonly(root, item['relative_path']))
+                        if _witness(file_identity(stream)) != item['identity']:
+                            raise _error('source_changed')
+                        streams[item['name']] = stream
+
+                def copy_one(item, stream):
                     digest, received = sha256(), 0
                     for position in range(0, item['size'], PART_SIZE):
                         guard()
@@ -988,6 +1064,24 @@ class GameLibrary:
                     if _witness(file_identity(stream)) != item['identity']:
                         raise _error('source_changed')
                     assert_unchanged(root, item['relative_path'], item['identity'])
+
+                for item in source['files']:
+                    if local_vn:
+                        # Loose VN projects may contain thousands of files.
+                        # Preserve the frozen digest and both identity checks
+                        # without retaining a Windows handle per source.
+                        guard()
+                        with open_readonly(root, item['relative_path']) as stream:
+                            if _witness(file_identity(stream)) != item['identity']:
+                                raise _error('source_changed')
+                            copy_one(item, stream)
+                    else:
+                        copy_one(item, streams[item['name']])
+                if local_vn:
+                    check_dependencies(source, check=guard)
+                    for item in source['files']:
+                        guard()
+                        assert_unchanged(root, item['relative_path'], item['identity'])
             # Close every live game handle before accepting the durable seal.
             # A close failure cannot race already-started native publication.
             # Every copied source has matched its frozen selection digest.
@@ -1034,4 +1128,3 @@ class GameLibrary:
                     latest = owner._settle_cancel(latest)
             if latest is not None:
                 owner._cleanup_cancelled(latest)
-

@@ -52,9 +52,71 @@
                 <div class="sn-wizard-source-switch" role="group" aria-label="Game files" data-i18n-aria-label="v3.design.wizard.gameFiles">
                     <button id="np-source-library" type="button" aria-pressed="true" aria-controls="np-game-library" onclick="changeWizardFileSource('library')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l4 11-3 2-4-5h-4l-4 5-3-2zM7 10v4m-2-2h4m6-1h.01m3 3h.01"/></svg><span data-i18n="gameLibrary.title">Installed games</span></button>
                     <button id="np-source-manual" type="button" aria-pressed="false" aria-controls="np-manual-source" onclick="changeWizardFileSource('manual')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 12v5m-2-2 2 2 2-2"/></svg><span data-i18n="wizard.intake.manualTitle">Add files manually</span></button>
+                    <button id="np-source-ocr" type="button" aria-pressed="false" aria-controls="np-ocr-source" onclick="changeWizardFileSource('ocr')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M7 10V8h10v2m-5-2v8m-2 0h4"/></svg><span data-i18n="ocr.tab">Screen OCR</span></button>
+                    <button id="np-source-luna" type="button" aria-pressed="false" aria-controls="np-luna-source" onclick="changeWizardFileSource('luna')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/><path d="M17 3v6m-3-3h6"/></svg><span data-i18n="lunaWizard.tab">Luna</span></button>
                 </div>
                 <div class="sn-wizard-source-grid">
                 {% with game_library_inline=true %}{% include 'game-library-picker.html' %}{% endwith %}
+                <section id="np-ocr-source" class="sn-wizard-manual-panel sn-wizard-recording" aria-labelledby="np-ocr-title" hidden>
+                    <div class="sn-ocr-intro">
+                        <h4 id="np-ocr-title" data-i18n="ocr.title">Capture dialogue from the screen</h4>
+                        <p data-i18n="ocr.intro">On Windows, ScriptNeko automatically saves the original dialogue and your translations. Game files stay untouched.</p>
+                    </div>
+                    <div class="sn-ocr-steps">
+                        <div>
+                            <strong data-i18n="ocr.record">1. Select the dialogue</strong>
+                            <p data-i18n="ocr.instructions">Choose the game’s language, click Select dialogue and drag around the text. Click the caption to type your translation. Press Enter to finish. Hover over the translation to see the original.</p>
+                            <div class="sn-ocr-actions">
+                                <button type="button" class="btn btn-primary" id="np-ocr-open" onclick="openWizardLunaOverlay()" data-i18n="lunaWizard.open">Open native overlay</button>
+                            </div>
+                            <p id="np-ocr-status" role="status" hidden></p>
+                            <div class="sn-ocr-actions">
+                                <a class="btn btn-primary" id="np-ocr-download" href="{{ url_for('static', filename='runtime/ocr-player/ScriptNekoOCR.exe') }}" download="ScriptNekoOCR.exe" data-i18n="ocr.download">Download ScriptNeko OCR</a>
+                                <a href="{{ url_for('static', filename='runtime/ocr-player/ScriptNekoOCR-source.zip') }}" download="ScriptNekoOCR-source.zip" data-i18n="ocr.source">Source code</a>
+                            </div>
+                            <div class="sn-ocr-japanese">
+                                <a href="{{ url_for('static', filename='runtime/ocr-player/ScriptNekoOCR.zip') }}" download="ScriptNekoOCR.zip" data-i18n="ocr.japanese">Japanese OCR bundle (.zip)</a>
+                                <p data-i18n="ocr.japaneseHelp">Includes horizontal and vertical Japanese models. Install Tesseract 5 separately, then unzip and open the app.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <strong data-i18n="ocr.import">2. Import your recording</strong>
+                            <p data-i18n="ocr.importHelp">Pause recording and choose the saved .ocr.json file here or under Files or ZIP. On the next screen, choose Use OCR format.</p>
+                            <div class="sn-ocr-actions">
+                                <button type="button" class="btn btn-secondary" id="np-ocr-choose" onclick="chooseWizardOCR()" data-i18n="ocr.choose">Choose .ocr.json</button>
+                            </div>
+                            <p id="np-ocr-selection" class="sn-recording-selection" role="status" aria-live="polite" hidden></p>
+                            <p class="sn-ocr-export" data-i18n="ocr.exportHelp">After translating, open Download files in the dialogue editor and choose OCR player patch.</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="np-luna-source" class="sn-wizard-manual-panel sn-wizard-recording" aria-labelledby="np-luna-title" hidden>
+                    <div class="sn-ocr-intro">
+                        <h4 id="np-luna-title" data-i18n="lunaWizard.title">Translate dialogue from LunaTranslator</h4>
+                        <p data-i18n="lunaWizard.intro">Start the game and LunaTranslator on this Windows PC. Luna sends the dialogue to ScriptNeko, where you translate it.</p>
+                    </div>
+                    <div class="sn-ocr-steps">
+                        <div>
+                            <strong data-i18n="lunaWizard.connect">1. Connect the overlay</strong>
+                            <p data-i18n="lunaWizard.instructions">Enable LunaTranslator’s local WebSocket API (default port 2333). Open the overlay and click Connect to Luna.</p>
+                            <div class="sn-ocr-actions">
+                                <button type="button" class="btn btn-primary" id="np-luna-open" onclick="openWizardLunaOverlay()" data-i18n="lunaWizard.open">Open native overlay</button>
+                            </div>
+                            <p id="np-luna-status" role="status" aria-live="polite" hidden></p>
+                            <p class="sn-ocr-export" data-i18n="lunaWizard.translate">Click the dialogue to type. Hover over your translation to see the original. Ctrl+Enter returns to the latest line.</p>
+                        </div>
+                        <div>
+                            <strong data-i18n="lunaWizard.import">2. Import your translations</strong>
+                            <p data-i18n="lunaWizard.importHelp">Choose the .ocr.json recording saved by the overlay. On the next screen, choose Use OCR format. ScriptNeko OCR v2 reads both the original dialogue and your translations.</p>
+                            <div class="sn-ocr-actions">
+                                <button type="button" class="btn btn-secondary" id="np-luna-choose" onclick="chooseWizardOCR()" data-i18n="ocr.choose">Choose .ocr.json</button>
+                            </div>
+                            <p id="np-luna-selection" class="sn-recording-selection" role="status" aria-live="polite" hidden></p>
+                            <p class="sn-ocr-export" data-i18n="lunaWizard.pathHelp">In the overlay settings, click Copy file path. Paste it into the file name field.</p>
+                        </div>
+                    </div>
+                </section>
+                <input type="file" id="np-import-ocr" accept=".json" multiple hidden onchange="selectWizardOCR(this)">
                 <section id="np-manual-source" class="sn-wizard-manual-panel" aria-labelledby="np-manual-title" hidden>
                 <header class="sn-wizard-source-heading"><span class="sn-wizard-source-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z"/></svg></span><div><h4 id="np-manual-title" data-i18n="wizard.intake.manualTitle">Add files manually</h4><p data-i18n="wizard.intake.help">Drop a folder, files or ZIP here, or choose them from your device.</p></div></header>
                 <div id="np-input-controls" class="sn-wizard-upload sn-wizard-intake">
@@ -63,6 +125,7 @@
                         <button id="np-input-pick-directory" type="button" aria-pressed="true" onclick="chooseWizardInput(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg><span data-i18n="wizard.intake.chooseDirectory">Folder</span></button>
                         <button id="np-input-pick-files" type="button" aria-pressed="false" onclick="chooseWizardInput(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span data-i18n="wizard.intake.chooseFiles">Files or ZIP</span></button>
                     </div>
+                    <button id="np-manual-vn-folder" type="button" class="btn btn-secondary" hidden aria-controls="np-game-library" onclick="openWizardVNFolder()" data-i18n="gameLibrary.vnFolder">Scan VN folder · Experimental</button>
                     <div class="sn-wizard-drop-area">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
                     <div class="sn-wizard-intake-copy"><h4 data-i18n="v3.design.wizard.gameFiles">Game files</h4><p class="form-help" data-i18n="wizard.intake.help">Choose a game folder, source files or ZIP archive.</p></div>
@@ -122,6 +185,10 @@
             </div>
             <div id="np-step-2" class="editor-step" style="display:none" aria-labelledby="np-formats-title">
                 <div class="sn-wizard-intro"><h3 id="np-formats-title" data-i18n="v3.design.wizard.formatsTitle">Choose file formats</h3><p data-i18n="wizard.templateMultiHelp">You can select several recipes — one for each file type in your project.</p></div>
+                <div id="np-ocr-format" hidden>
+                    <p id="np-ocr-format-help" data-i18n="ocr.formatHelp">Use ScriptNeko OCR v2 to import dialogue and any saved translations, including from older recordings. This adds the format to your library if missing.</p>
+                    <button type="button" class="btn btn-primary" id="np-ocr-use" aria-describedby="np-ocr-format-help" onclick="useWizardOCRFormat()" data-i18n="ocr.use">Use OCR format</button>
+                </div>
                 <div class="template-checklist sn-wizard-recipes" id="np-template" aria-label="Project recipes" data-i18n-aria-label="wizard.projectTemplates"></div>
                 <div class="sn-wizard-format-source"><div><div class="alert alert-success" id="np-files-info" style="display:none" data-i18n="wizard.filesUploaded">Files uploaded. You can create a recipe from one of them.</div><p class="form-help" data-i18n="v3.design.wizard.formatHelp">Create a new file format using an example file from this project.</p></div><button type="button" id="np-create-format" class="btn btn-secondary" onclick="openTemplateEditorWithServerFiles()" data-i18n="v3.design.wizard.createFormat">Create format</button></div>
                 <div data-plugin-slot="wizard.context" class="plugin-slot"></div>

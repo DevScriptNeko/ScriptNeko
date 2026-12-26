@@ -28,6 +28,7 @@
     /** @param {unknown} value @param {number} [max] @returns {value is number} */
     const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value) && /** @type {number} */(value)>=0 && /** @type {number} */(value)<=max;
     /** @param {string} code */const failure=code=>Object.assign(new Error(code),{code});
+    /** @param {string} [locale] */const latinTarget=locale=>/^(pl|tr)(-|$)/i.test(locale || '');
     /** @returns {never} */const invalid=()=>{throw failure('gameLibrary.invalidResponse');};
     /** @param {AbortSignal} [signal] */
     const active=signal=>{if(signal?.aborted)throw signal.reason || new DOMException('Aborted','AbortError');};
@@ -66,6 +67,50 @@
         && value.files.every(file=>object(file) && path(file.name) && integer(file.size,MAX_BYTES) && file.size>0 && integer(file.last_modified))
         && value.files.reduce((total,file)=>total+file.size,0)<=MAX_BYTES
         && new Set(value.files.map(file=>file.name.normalize('NFC').toLocaleLowerCase('en-US'))).size===value.files.length;}
+    /** @param {unknown} tag */
+    function languageTag(tag){
+        if(!text(tag,128) || !/^[a-z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(tag))return false;
+        return tag.split('-').slice(1).every(part=>part===(part.length===2?part.toUpperCase():part.length===4
+            ?part.replace(/[a-z]+/gi,s=>s[0].toUpperCase()+s.slice(1).toLowerCase()):part.toLowerCase()));
+    }
+    /** @param {unknown} label */
+    const engineLabel=label=>text(label,100) && !!label.trim() && !/[\\:\x00-\x1f\x7f<>]|\.\./.test(label)
+        && (!label.includes('/') || ['Tyrano/Electron','RPG Maker MV/MZ','Entis (NOA / XScript)','Circus (MES / CRXG)'].includes(label));
+    /** @param {unknown} state */
+    const optInState=state=>state==='available' || state==='selected';
+    /** @param {unknown} value */
+    function vnEvidence(value){return object(value) && (value.engine==='' || engineLabel(value.engine))
+        && (value.kag_unicode===undefined || value.engine==='KiriKiri' && optInState(value.kag_unicode))
+        && (value.kunado_shared_picker===undefined || value.engine==='KiriKiri'
+            && value.kag_unicode===undefined && optInState(value.kunado_shared_picker))
+        && (value.wee3_music_metadata===undefined || value.engine==='KiriKiri'
+            && value.kag_unicode===undefined && value.kunado_shared_picker===undefined && optInState(value.wee3_music_metadata))
+        && integer(value.lines) && integer(value.images) && integer(value.speaker_lines,value.lines)
+        && integer(value.skipped) && Array.isArray(value.issues) && value.issues.length<=100
+        && value.issues.every(code=>text(code,64) && /^[a-z][a-z0-9_]*$/.test(code))
+        && new Set(value.issues).size===value.issues.length
+        && (value.xp3_notes===undefined || Array.isArray(value.xp3_notes)
+            && value.xp3_notes.length<=6 && value.xp3_notes.every(note=>
+                note==='sizes' || note==='names' || note==='integrity' || note==='zero_header' || note==='notice'
+                || note==='patch_unknown')
+            && new Set(value.xp3_notes).size===value.xp3_notes.length)
+        && (value.xp3_indexes===undefined || Array.isArray(value.xp3_indexes)
+            && value.xp3_indexes.length<=6 && value.xp3_indexes.every(tag=>
+                tag==='Hxv4' || tag==='hnfn' || tag==='sen:' || tag==='yuzu' || tag==='eliF' || tag==='File')
+            && new Set(value.xp3_indexes).size===value.xp3_indexes.length)
+        && (value.issue_counts===undefined || object(value.issue_counts)
+            && Object.keys(value.issue_counts).length===value.issues.length
+            && value.issues.every(code=>Object.hasOwn(value.issue_counts,code)
+                && integer(value.issue_counts[code],value.skipped) && value.issue_counts[code]>0)
+            && value.issues.reduce((total,code)=>total+value.issue_counts[code],0)===value.skipped)
+        && (value.languages===undefined || Array.isArray(value.languages) && value.languages.length<=64
+            && value.languages.every(languageTag) && new Set(value.languages).size===value.languages.length)
+        && (value.fonts===undefined || object(value.fonts) && integer(value.fonts.found)
+            && integer(value.fonts.checked,value.fonts.found) && integer(value.fonts.covered,value.fonts.checked))
+        && (value.nested===undefined || typeof value.nested==='boolean')
+        && (value.conflicts===undefined || integer(value.conflicts))
+        && (value.candidates_engines===undefined || Array.isArray(value.candidates_engines) && value.candidates_engines.length<=128
+            && value.candidates_engines.every(engineLabel) && new Set(value.candidates_engines).size===value.candidates_engines.length);}
     /** @param {unknown} value @param {{detection_id?:string;installation_id:string;name:string}} expected @returns {import('../docs/game-library').GameLibraryDetection} */
     function snapshot(value,expected){
         if(!object(value) || value.success!==true || typeof value.detection_id!=='string' || !ID.test(value.detection_id)
@@ -79,6 +124,12 @@
                 || new Set(value.candidates.filter(item=>item.selection_id).map(item=>item.selection_id)).size!==value.candidates.filter(item=>item.selection_id).length)
             || value.state==='ready' && (!STATUSES.includes(value.status) || !Array.isArray(value.candidates))
             || value.status==='no_match' && value.candidates?.some(/** @param {import('../docs/game-library').GameLibraryCandidate} item */item=>item.selection_id)
+            || value.vn!==undefined && (!vnEvidence(value.vn) || value.matched
+                || value.state==='ready' && (!['no_match','unverified'].includes(value.status)
+                    || value.status==='unverified' && !value.candidates.length))
+            || value.candidates?.some(/** @param {import('../docs/game-library').GameLibraryCandidate} choice */choice=>
+                choice.profile_id.startsWith('vn_auto:')?(choice.confirmed || choice.auto_enable || !choice.selection_id
+                    || value.status!=='unverified' || !value.vn?.lines || !value.vn.engine.trim()):value.vn!==undefined)
             || value.error!==undefined && (!object(value.error) || !text(value.error.code,100) || !value.error.code
                 || value.error.message!==undefined && !text(value.error.message,500)))invalid();
         return /** @type {import('../docs/game-library').GameLibraryDetection} */(structuredClone(value));
@@ -126,10 +177,29 @@
             /** @param {import('../docs/game-library').GameLibraryInstallation} item */
             async begin(item){if(!installation(item))invalid();const expected={installation_id:item.installation_id,name:item.name};
                 return snapshot(await api.request(BASE+'/detections',{method:'POST',json:{installation_id:expected.installation_id}}),expected);},
+            /** @param {import('../docs/game-library').GameLibraryInstallation} [item] @param {string} [targetLocale]
+             * @param {boolean} [amaterasuLatin] @param {string} [sourceLocale] @param {boolean} [renpyBase]
+             * @param {boolean} [kagUnicode] @param {boolean} [kunadoSharedPicker] @param {boolean} [wee3MusicMetadata] */
+            async beginVN(item,targetLocale,amaterasuLatin=false,sourceLocale,renpyBase=false,kagUnicode=false,kunadoSharedPicker=false,wee3MusicMetadata=false){
+                if(item!==undefined && !installation(item))invalid();
+                if(targetLocale!==undefined && (!text(targetLocale,128) || !/^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(targetLocale)))invalid();
+                if(sourceLocale!==undefined && (!text(sourceLocale,128) || !/^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(sourceLocale)))invalid();
+                const flags=[amaterasuLatin,renpyBase,kagUnicode,kunadoSharedPicker,wee3MusicMetadata];
+                if(flags.some(flag=>typeof flag!=='boolean') || flags.filter(Boolean).length>1
+                    || amaterasuLatin && !latinTarget(targetLocale))invalid();
+                const expected=item?{installation_id:item.installation_id,name:item.name}:null;
+                const json={...(expected?{installation_id:expected.installation_id}:{}),...(targetLocale?{target_locale:targetLocale}:{}),
+                    ...(sourceLocale?{source_locale:sourceLocale}:{}),...(amaterasuLatin?{amaterasu_latin:true}:{}),
+                    ...(renpyBase?{renpy_base:true}:{}),...(kagUnicode?{kag_unicode:true}:{}),
+                    ...(kunadoSharedPicker?{kunado_shared_picker:true}:{}),...(wee3MusicMetadata?{wee3_music_metadata:true}:{})};
+                const result=await api.request(BASE+'/vn-detections',{method:'POST',timeoutMs:0,json});
+                if(!object(result))invalid();
+                return snapshot(result,expected || {installation_id:result.installation_id,name:result.name});
+            },
             watch,
             /** @param {import('../docs/game-library').GameLibraryCandidate} choice */
             async activate(choice){
-                if(!candidate(choice) || !choice.auto_enable || !choice.confirmed || !choice.selection_id)invalid();
+                if(!candidate(choice) || choice.profile_id.startsWith('vn_auto:') || !choice.auto_enable || !choice.confirmed || !choice.selection_id)invalid();
                 const selection_id=choice.selection_id;
                 let result;
                 try{
@@ -140,6 +210,25 @@
                 }
                 if(!object(result) || result.success!==true || result.selection_id!==selection_id)invalid();
             },
+            /** @param {import('../docs/game-library').GameLibraryCandidate} choice */
+            async activateVN(choice){
+                if(!candidate(choice) || !choice.profile_id.startsWith('vn_auto:') || !choice.selection_id || choice.confirmed || choice.auto_enable)invalid();
+                const {selection_id,profile_id,version}=choice;
+                let result;
+                try{result=await api.request(BASE+'/vn-activate',{method:'POST',timeoutMs:120000,json:{selection_id}});}
+                catch(error){
+                    const cause=problem(error);
+                    throw failure(cause.status===404?'gameLibrary.selectionExpired':
+                        cause.code==='source_changed'?'gameLibrary.sourceChanged':'gameAssets.activationFailed');
+                }
+                if(!object(result) || result.success!==true || !Array.isArray(result.items) || result.items.length!==1)invalid();
+                const profile=result.items[0];
+                // Full native profile and selected-file validation happens again at handoff.
+                if(!object(profile) || profile.profile_id!==profile_id || profile.version!==version || profile.auto_enable
+                    || !Array.isArray(profile.sources) || !profile.sources.length || profile.sources.length>8192
+                    || profile.availability?.read!==true || profile.availability?.write!==true)invalid();
+                return /** @type {import('../docs/game-assets').GameAssetProfile} */(structuredClone(profile));
+            },
             /** @param {import('../docs/game-library').GameLibraryDetection} value */
             async cancel(value){const expected={detection_id:value.detection_id,installation_id:value.installation_id,name:value.name};snapshot(value,expected);
                 const result=snapshot(await api.request(BASE+'/detections/'+expected.detection_id,{method:'DELETE',json:{}}),expected);
@@ -147,7 +236,7 @@
         });
     }
     /** @param {import('../docs/game-library').GameLibraryMountPorts} ports @returns {import('../docs/game-library').GameLibraryPicker} */
-    function mount({document,api,EventSource,delay,translate,onSelect,onVerified,onBusy=()=>{}}){
+    function mount({document,api,EventSource,delay,translate,onSelect,onVerified,onVNStart,onVNLanguage,onBusy=()=>{}}){
         const client=createClient({api,EventSource,delay});
         /** @template {HTMLElement} T @param {string} id @returns {T} */
         const node=id=>/** @type {T} */(document.getElementById(id));
@@ -155,7 +244,7 @@
         const inline=dialog.dataset.inline==='true';
         const search=/** @type {HTMLInputElement} */(node('np-library-search')),store=/** @type {HTMLSelectElement} */(node('np-library-store'));
         let opened=false,disposed=false,generation=0,busy=false,handoff=false,limit=60,view='list';
-        let externallyDisabled=false,unavailable=false,selectedInstallation='',selectedVerified=false;
+        let externallyDisabled=false,unavailable=false,selectedInstallation='',selectedVerified=false,selectedVN='';
         /** @type {AbortController|null} */let controller=null;
         /** @type {import('../docs/game-library').GameLibraryDetection|null} */let detection=null;
         /** @type {import('../docs/game-library').GameLibraryScan} */let library={success:true,items:[],diagnostics:[]};
@@ -190,6 +279,9 @@
         /** @param {boolean} value */function controls(value){
             const refreshDisabled=value || externallyDisabled;
             value ||= externallyDisabled || unavailable;
+            const vnFolder=/** @type {HTMLButtonElement} */(node('np-library-vn-folder'));
+            vnFolder.hidden=view!=='list' || unavailable;
+            vnFolder.disabled=value;
             search.disabled=store.disabled=value;/** @type {HTMLButtonElement} */(node('np-library-refresh')).disabled=refreshDisabled;
             for(const button of node('np-library-list').querySelectorAll('button'))button.disabled=value;
         }
@@ -197,6 +289,7 @@
             value ||= externallyDisabled;
             for(const id of ['np-library-close','np-library-cancel','np-library-back'])/** @type {HTMLButtonElement} */(node(id)).disabled=value;
             for(const button of node('np-library-candidates').querySelectorAll('button'))button.disabled=value || button.dataset.selectable!=='true';
+            for(const select of node('np-library-candidates').querySelectorAll('select'))select.disabled=value;
         }
         function cancelCurrent(){++generation;controller?.abort();controller=null;const abandoned=detection;detection=null;
             if(abandoned && !handoff)void client.cancel(abandoned).catch(()=>{});
@@ -255,6 +348,7 @@
                 title.append(name,coverageBadge(item,button));copy.append(title,meta);button.append(icon,copy);
                 if(inline){const badge=document.createElement('span');badge.className='sn-game-library-recipe-badge';
                     badge.textContent=translate(item.installation_id===selectedInstallation && selectedVerified?'gameLibrary.verified'
+                        :item.installation_id===selectedInstallation && selectedVN?'gameLibrary.coverageUnknown'
                         :suggested(item)?'wizard.feedback.verify':item.recipe_hint==='none'?'gameLibrary.otherGames':'gameLibrary.recipeUnchecked',{count:1});
                     button.append(badge);}
                 button.addEventListener('click',()=>void detect(item));row.append(button);
@@ -270,8 +364,10 @@
                 list.append(clear);
             }
             node('np-library-more').hidden=possibleMatches.length<=limit && otherMatches.length<=limit;
-            node('np-library-count').textContent=translate('gameLibrary.count',{shown:possible.length+other.length,total:matches.length});
-            status(selectedInstallation?(selectedVerified?'gameLibrary.confirmed':'gameLibrary.unverified'):library.items.length?(matches.some(item=>item.store==='steam')?'gameLibrary.coverageHint':'gameLibrary.choose'):'gameLibrary.empty');if(library.items.length && !matches.length)status('gameLibrary.noResults');
+            node('np-library-count').textContent=selectedVN && !library.items.length?'':translate('gameLibrary.count',{shown:possible.length+other.length,total:matches.length});
+            if(selectedVN)node('np-library-status').textContent=selectedVN+' · '+translate('gameLibrary.coverageUnknown');
+            else status(selectedInstallation?(selectedVerified?'gameLibrary.confirmed':'gameLibrary.unverified'):library.items.length?(matches.some(item=>item.store==='steam')?'gameLibrary.coverageHint':'gameLibrary.choose'):'gameLibrary.empty');
+            if(library.items.length && !matches.length)status('gameLibrary.noResults');
             const notices=library.diagnostics.filter(notice=>notice.code!=='store_not_found'&&!notice.code.startsWith('ignored_'));
             const notes=node('np-library-notes');notes.hidden=!notices.length;
             const diagnostics=node('np-library-diagnostics');diagnostics.replaceChildren();for(const notice of notices){
@@ -280,19 +376,22 @@
             }
             controls(false);
         }
-        /** @param {import('../docs/game-library').GameLibraryDetection} value */
-        function progress(value){
-            detection=value;status(value.progress.phase==='hashing'?'gameLibrary.hashing':'gameLibrary.matching');
+        /** @param {import('../docs/game-library').GameLibraryDetection} value @param {boolean} vn */
+        function progress(value,vn){
+            detection=value;status(vn?'gameLibrary.vnChecking':value.progress.phase==='hashing'?'gameLibrary.hashing':'gameLibrary.matching');
             const {done,total,phase}=value.progress;
-            updateMeter(done,phase==='hashing'?total:0);
+            updateMeter(done,vn || phase==='hashing'?total:0);
         }
-        /** @param {import('../docs/game-library').GameLibraryCandidate} candidate @param {import('../docs/game-library').GameLibraryDetection} value */
-        async function choose(candidate,value){
+        const targetLocale=()=>/** @type {HTMLSelectElement|null} */(document.getElementById('np-target-locale'))?.value || 'en';
+        const sourceLocale=()=>/** @type {HTMLSelectElement|null} */(document.getElementById('np-source-locale'))?.value;
+        /** @param {import('../docs/game-library').GameLibraryCandidate} candidate @param {import('../docs/game-library').GameLibraryDetection} value @param {string} [vnTarget] */
+        async function choose(candidate,value,vnTarget){
             if(!candidate.selection_id || !value.status || value.status==='no_match' || handoff || !opened)return;
+            if(value.vn && vnTarget!==targetLocale()){error('gameAssets.vnRescan');return;}
             const version=generation;handoff=true;controls(true);handoffControls(true);error(null);parentBusy(false);
             // Disabled buttons lose focus. Keep Escape inside the inline picker during handoff.
             if(inline)dialog.focus({preventScroll:true});
-            node('np-library-candidates').hidden=true;loading(value.name);
+            node('np-library-candidates').hidden=true;loading(value.vn?candidate.name:value.name);
             try{
                 if(candidate.auto_enable){
                     status('gameAssets.activating',{name:candidate.name});
@@ -301,10 +400,14 @@
                     if(!current(version))return;
                 }
                 status('editor.loadingFiles');stage(translate('editor.loadingFiles'));
-                await onSelect(structuredClone({selection_id:candidate.selection_id,installation_id:value.installation_id,name:value.name,
-                    profile_id:candidate.profile_id,profile_version:candidate.version,files:candidate.files,status:value.status}));
+                const vnProfile=value.vn?await client.activateVN(candidate):null;
+                if(!current(version))return;
+                await onSelect(structuredClone({selection_id:candidate.selection_id,installation_id:value.installation_id,name:vnProfile?candidate.name:value.name,
+                    profile_id:candidate.profile_id,profile_version:candidate.version,files:candidate.files,status:value.status,
+                    ...(vnProfile?{vn_profile:vnProfile,vn_target_locale:vnTarget}:{})}));
                 if(current(version)){
                     detection=null;handoff=false;selectedInstallation=value.installation_id;selectedVerified=candidate.confirmed;
+                    selectedVN=vnProfile?vnProfile.name+' · '+vnProfile.engine:'';
                     if(inline && selectedVerified && onVerified){
                         status('gameAssets.importing');
                         await onVerified();
@@ -318,7 +421,7 @@
                 const code=problem(reason).code;
                 const known=['gameAssets.selectionLocked','gameAssets.profileUnavailable','gameAssets.profilesFailed',
                     'gameAssets.invalidReceipt','gameAssets.detectionCancelled','gameAssets.activationFailed',
-                    'gameLibrary.detectionFailed','gameLibrary.invalidResponse'];
+                    'gameLibrary.detectionFailed','gameLibrary.invalidResponse','gameLibrary.sourceChanged','gameLibrary.selectionExpired'];
                 error(typeof code==='string' && known.includes(code)?code:'gameLibrary.selectionFailed');
                 if(typeof code==='string' && /^[a-zA-Z0-9._-]{1,90}$/.test(code)){
                     const detail=document.createElement('code');detail.textContent=' · '+candidate.name+' · '+code;
@@ -326,17 +429,179 @@
                 }
             }
         }
-        /** @param {import('../docs/game-library').GameLibraryDetection} value */
-        function results(value){
+        /** @param {HTMLElement} list @param {NonNullable<import('../docs/game-library').GameLibraryDetection['vn']>} vn */
+        function evidence(list,vn){
+            const row=document.createElement('div');row.setAttribute('role','listitem');
+            const summary=document.createElement('strong');
+            const amiEncoding=vn.engine==='Amaterasu AMI' && !vn.lines && vn.issues.includes('encoding');
+            if(amiEncoding)summary.textContent=vn.engine+' · data.ami';
+            else if(vn.issues.includes('muvluv_patch'))summary.textContent="Muv-Luv Director's Cut · "+vn.engine;
+            else if(vn.issues.includes('muvluv_dvd'))summary.textContent='Muv-Luv DVD · '+vn.engine;
+            else if(vn.issues.includes('muvluv_rio'))summary.textContent='Muv-Luv · '+vn.engine;
+            else summary.textContent=translate('gameLibrary.vnCounts',{engine:vn.engine,lines:vn.lines,images:vn.images,
+                speakers:vn.speaker_lines,skipped:vn.skipped});
+            if(vn.engine)row.append(summary);
+            /** @param {string} label */
+            function detail(label){
+                const message=document.createElement('p');message.textContent=label;row.append(message);
+            }
+            if(vn.nested)detail(translate('gameLibrary.vnNested'));
+            if(vn.candidates_engines?.length)detail(translate('gameLibrary.vnEngines',{engines:vn.candidates_engines.join(' · ')}));
+            if(vn.conflicts)detail(translate('gameLibrary.vnConflicts',{count:vn.conflicts}));
+            if(vn.xp3_notes?.includes('sizes'))detail(translate('gameLibrary.vnXp3Sizes'));
+            if(vn.xp3_notes?.includes('names'))detail(translate('gameLibrary.vnXp3Names'));
+            if(vn.xp3_notes?.includes('integrity'))detail(translate('gameLibrary.vnXp3Integrity'));
+            if(vn.xp3_notes?.includes('zero_header'))detail(translate('gameLibrary.vnXp3Header'));
+            if(vn.xp3_notes?.includes('notice'))detail(translate('gameLibrary.vnXp3Notice'));
+            if(vn.xp3_notes?.includes('patch_unknown'))detail(translate('gameLibrary.vnXp3PatchUnknown'));
+            if(vn.xp3_indexes?.length)detail(translate('gameLibrary.vnXp3Indexes',{indexes:vn.xp3_indexes.join(' · ')}));
+            if(vn.fonts?.found){
+                const {found,checked,covered}=vn.fonts;
+                detail(checked?translate('gameLibrary.vnFontSample',{found,checked,covered})
+                    :translate('gameLibrary.vnFontUnknown',{found}));
+            }
+            /** @type {Record<string,string>} */
+            const issues={unrecognized:'gameLibrary.vnUnknown',ambiguous:'gameLibrary.vnAmbiguous',
+                unsupported:'gameLibrary.vnUnsupported',limit:'gameLibrary.vnLimit',no_dialogue:'native.noDialogues',
+                source_language:'gameLibrary.vnSourceLanguage',profile_hint:'gameLibrary.vnProfileHint',
+                ui_only:'gameLibrary.vnUiOnly',character_conflict:'gameLibrary.vnCharacterConflict',
+                nested_roots:'gameLibrary.vnNestedRoots',track_unavailable:'gameLibrary.vnTrackUnavailable',
+                source_changed:'gameLibrary.sourceChanged',codec_unavailable:'gameAssets.unavailable',
+                rio_unsupported:'gameLibrary.vnRioUnsupported',muvluv_rio:'gameLibrary.vnMuvLuvRio',
+                muvluv_patch:'gameLibrary.vnMuvLuvPatch',muvluv_dvd:'gameLibrary.vnMuvLuvDvd',xp3_protected:'gameLibrary.vnXp3Protected',
+                language_variant:'gameLibrary.vnLanguageVariant',roundtrip:'gameLibrary.vnRoundtrip',encoding:'gameLibrary.vnEncoding'};
+            for(const issue of new Set(vn.issues)){
+                if(amiEncoding && issue==='no_dialogue')continue;
+                const label=translate(Object.hasOwn(issues,issue)?issues[issue]:'gameLibrary.vnUnsupported');
+                detail(vn.issue_counts?label+' (×'+vn.issue_counts[issue]+')':label);
+            }
+            list.append(row);
+            return row;
+        }
+        /** @param {HTMLElement} list @param {NonNullable<import('../docs/game-library').GameLibraryDetection['vn']>} vn @param {import('../docs/game-library').GameLibraryInstallation} [item] @param {boolean} [renpyBase] */
+        function languageOptions(list,vn,item,renpyBase=false){
+            const languages=vn.languages || [];
+            const baseCandidate=!vn.engine && vn.candidates_engines?.length===1
+                && vn.candidates_engines[0]==="Ren'Py" && vn.issues.includes('track_unavailable');
+            const renpy=(vn.engine==="Ren'Py" || baseCandidate)
+                && (languages.length>0 || vn.issues.some(issue=>issue==='language_variant' || issue==='track_unavailable'));
+            if(!languages.length && !renpy)return;
+            const row=document.createElement('div');row.className='form-group';row.setAttribute('role','listitem');
+            const hint=document.createElement('small');hint.id='np-library-vn-tracks';hint.className='form-help';
+            if(languages.length)hint.textContent=translate('gameLibrary.vnTracks',{languages:languages.join(' · ')});
+            row.append(hint);list.append(row);
+            const alternatives=languages.filter(tag=>renpyBase || tag!==sourceLocale());
+            const version=generation;
+            if(!item && (onVNLanguage && alternatives.length || renpy && !renpyBase))hint.textContent+=' '+translate('gameLibrary.vnLatinFolder');
+            if(renpy){
+                const note=document.createElement('small');note.id='np-library-renpy-warning';note.className='form-help';
+                note.textContent=translate('gameLibrary.vnBaseWarning');row.append(note);
+                if(!renpyBase){
+                    const base=document.createElement('button');base.type='button';base.className='btn btn-secondary';
+                    base.dataset.selectable='true';base.textContent=translate('gameLibrary.vnBaseRetry');
+                    base.setAttribute('aria-describedby',hint.id+' '+note.id);
+                    base.addEventListener('click',()=>{
+                        if(current(version) && view==='results')void detect(item,true,false,true);
+                    });
+                    row.append(base);
+                }
+            }
+            if(!onVNLanguage || !alternatives.length)return;
+            const select=document.createElement('select');select.id='np-library-vn-source';select.className='form-select';
+            select.setAttribute('aria-label',translate('v3.config.sourceLocale'));
+            select.setAttribute('aria-describedby',hint.id);
+            let names;
+            try{names=new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'language',fallback:'none'});}catch{}
+            for(const tag of alternatives){
+                const option=document.createElement('option');option.value=tag;
+                let name;
+                try{name=names?.of(tag);}catch{}
+                option.textContent=name?name+' · '+tag:tag;select.append(option);
+            }
+            const retry=document.createElement('button');retry.type='button';retry.className='btn btn-secondary';
+            retry.dataset.selectable='true';retry.textContent=translate('gameLibrary.vnRescanSource');
+            retry.setAttribute('aria-describedby',hint.id);
+            retry.addEventListener('click',()=>{
+                if(!current(version) || view!=='results' || handoff || externallyDisabled || !alternatives.includes(select.value))return;
+                try{onVNLanguage(select.value);}
+                catch{error('gameAssets.selectionLocked');return;}
+                if(sourceLocale()!==select.value){error('gameLibrary.vnSourceLanguage');return;}
+                void detect(item,true);
+            });
+            row.append(select,retry);
+        }
+        /** @param {HTMLElement} row @param {NonNullable<import('../docs/game-library').GameLibraryDetection['vn']>} vn
+         * @param {import('../docs/game-library').GameLibraryInstallation} [item] @param {string} [source] @param {string} [target] */
+        function kiriOption(row,vn,item,source,target){
+            const state=vn.kag_unicode || vn.kunado_shared_picker || vn.wee3_music_metadata;
+            if(!state)return;
+            const unicode=vn.kag_unicode!==undefined,music=vn.wee3_music_metadata!==undefined;
+            const warning=document.createElement('p');warning.id='np-library-kiri-warning';
+            const selected=state==='selected';
+            warning.textContent=music
+                ?translate(selected?'gameLibrary.vnWee3MusicSelected':'gameLibrary.vnWee3MusicWarning')
+                :unicode
+                ?translate(selected?'gameLibrary.vnKagUnicodeSelected':'gameLibrary.vnKagUnicodeWarning')
+                :translate(selected?'gameLibrary.vnKunadoPickerSelected':'gameLibrary.vnKunadoPickerWarning');
+            row.append(warning);
+            if(selected)return;
+            if(!item)warning.textContent+=' '+translate('gameLibrary.vnLatinFolder');
+            const version=generation;
+            const retry=document.createElement('button');retry.type='button';retry.className='btn btn-secondary';
+            retry.dataset.selectable='true';
+            retry.textContent=translate(music?'gameLibrary.vnWee3MusicRetry':unicode?'gameLibrary.vnKagUnicodeRetry':'gameLibrary.vnKunadoPickerRetry');
+            retry.setAttribute('aria-describedby',warning.id);
+            retry.addEventListener('click',()=>{
+                if(!current(version) || view!=='results' || handoff || externallyDisabled)return;
+                if(source!==sourceLocale() || target!==targetLocale()){error('gameAssets.vnRescan');return;}
+                void detect(item,true,false,false,unicode,!unicode && !music,music);
+            });
+            row.append(retry);
+        }
+        /** @param {import('../docs/game-library').GameLibraryDetection} value @param {import('../docs/game-library').GameLibraryInstallation} [item] @param {string} [vnTarget] @param {boolean} [amaterasuLatin] @param {boolean} [renpyBase] @param {string} [vnSource] */
+        function results(value,item,vnTarget,amaterasuLatin=false,renpyBase=false,vnSource){
             view='results';controls(false);node('np-library-progress').hidden=true;node('np-library-candidates').hidden=false;
             const list=node('np-library-candidates');list.replaceChildren();
-            status(value.status==='no_match'?'gameLibrary.noMatch':value.status==='ambiguous'?'gameLibrary.ambiguous':value.status==='unverified'?'gameLibrary.unverified':'gameLibrary.confirmed');
+            if(value.vn){
+                const ami=value.vn.engine==='Amaterasu AMI';
+                if(ami)status('gameLibrary.vnAmaterasu');
+                else if(value.status==='no_match' && value.vn.issues.some(issue=>['muvluv_rio','muvluv_patch','muvluv_dvd'].includes(issue)))status('gameLibrary.vnDialogueUnavailable');
+                else status(value.status==='no_match'?'gameLibrary.vnNoMatch':'gameLibrary.vnLimits');
+                const row=evidence(list,value.vn);
+                kiriOption(row,value.vn,item,vnSource,vnTarget);
+                const offerLatin=ami && !amaterasuLatin && latinTarget(vnTarget) && value.status==='no_match'
+                    && !value.candidates?.length && value.vn.issues.includes('encoding');
+                if(offerLatin || ami && amaterasuLatin){
+                    const warning=document.createElement('p');warning.id='np-library-ami-warning';
+                    warning.textContent=translate('gameLibrary.vnLatinWarning');
+                    if(offerLatin && !item)warning.textContent+=' '+translate('gameLibrary.vnLatinFolder');
+                    row.append(warning);
+                    if(offerLatin){
+                        const retry=document.createElement('button');retry.type='button';retry.className='btn btn-secondary';
+                        retry.dataset.selectable='true';retry.textContent=translate('gameLibrary.vnLatinRetry');
+                        retry.setAttribute('aria-describedby',warning.id);
+                        retry.addEventListener('click',()=>{
+                            if(vnTarget!==targetLocale()){error('gameAssets.vnRescan');return;}
+                            void detect(item,true,true);
+                        });
+                        row.append(retry);
+                    }
+                }
+            }else status(value.status==='no_match'?'gameLibrary.noMatch':value.status==='ambiguous'?'gameLibrary.ambiguous':value.status==='unverified'?'gameLibrary.unverified':'gameLibrary.confirmed');
             for(const candidate of value.candidates || []){
                 const row=document.createElement('div');row.setAttribute('role','listitem');const button=document.createElement('button');button.type='button';button.className='sn-game-library-candidate';button.disabled=!candidate.selection_id;
                 button.dataset.selectable=String(!!candidate.selection_id);
-                const name=document.createElement('strong'),edition=document.createElement('small'),state=document.createElement('span');name.textContent=candidate.name;edition.textContent=candidate.edition;
-                state.textContent=translate(!candidate.selection_id?'gameLibrary.sourceMismatch':candidate.confirmed?'gameLibrary.verified':'gameLibrary.manual');button.append(name,edition,state);
-                button.addEventListener('click',()=>void choose(candidate,value));row.append(button);list.append(row);
+                const name=document.createElement('strong'),edition=document.createElement('small'),state=document.createElement('span');name.textContent=candidate.name;
+                edition.textContent=value.vn?value.vn.engine+' · '+translate('gameLibrary.coverageUnknown'):candidate.edition;
+                state.textContent=translate(!candidate.selection_id?'gameLibrary.sourceMismatch':candidate.confirmed?'gameLibrary.verified':value.vn?'gameLibrary.vnUse':'gameLibrary.manual');button.append(name,edition,state);
+                button.addEventListener('click',()=>void choose(candidate,value,vnTarget));row.append(button);list.append(row);
+            }
+            if(value.vn)languageOptions(list,value.vn,item,renpyBase);
+            if(item && !value.vn && (value.status==='unverified' || value.status==='no_match' || value.status==='ambiguous')){
+                const row=document.createElement('div');row.setAttribute('role','listitem');
+                const retry=document.createElement('button');retry.type='button';retry.className='btn btn-secondary';
+                retry.dataset.selectable='true';retry.textContent=translate('gameLibrary.vnTry');
+                retry.addEventListener('click',()=>void detect(item,true));row.append(retry);list.append(row);
             }
         }
         /** @param {string} title */
@@ -351,24 +616,43 @@
             node('np-library-status').textContent='';
             controls(false);error('gameLibrary.detectionFailed');
         }
-        /** @param {import('../docs/game-library').GameLibraryInstallation} item */
-        async function detect(item){
+        /** @param {import('../docs/game-library').GameLibraryInstallation} [item] @param {boolean} [vn]
+         * @param {boolean} [amaterasuLatin] @param {boolean} [renpyBase] @param {boolean} [kagUnicode] @param {boolean} [kunadoSharedPicker] @param {boolean} [wee3MusicMetadata] */
+        async function detect(item,vn=false,amaterasuLatin=false,renpyBase=false,kagUnicode=false,kunadoSharedPicker=false,wee3MusicMetadata=false){
+            if(!opened || handoff || externallyDisabled || unavailable || (!item && !vn))return;
+            if(vn)onVNStart?.();
             cancelCurrent();const version=generation;controller=new AbortController();const signal=controller.signal;
             if(inline)parentBusy(true);
             node('np-library-steps').replaceChildren();
             view='detection';error(null);controls(true);node('np-library-list').hidden=true;node('np-library-more').hidden=true;node('np-library-notes').hidden=true;
-            node('np-library-candidates').hidden=true;node('np-library-platform').textContent=STORE_NAMES[item.store];loading(item.name);node('np-library-back').hidden=false;/** @type {HTMLButtonElement} */(node('np-library-back')).disabled=false;
+            node('np-library-candidates').hidden=true;node('np-library-platform').textContent=item?STORE_NAMES[item.store]:'VN';
+            loading(item?.name || translate('gameLibrary.vnFolder'));node('np-library-back').hidden=false;/** @type {HTMLButtonElement} */(node('np-library-back')).disabled=false;
             if(inline)node('np-library-back').focus();
-            node('np-library-count').textContent='';status('gameLibrary.matching');
+            node('np-library-count').textContent='';status(vn?'gameLibrary.vnChecking':'gameLibrary.matching');
             try{
                 // Observe the begin ACK even after close, then delete its owned
                 // job. Aborting this POST could otherwise orphan accepted work.
-                const begun=await client.begin(item);if(!current(version)){void client.cancel(begun).catch(()=>{});return;}
-                detection=begun;const value=await client.watch(begun,{signal,onProgress:value=>{if(current(version))progress(value);}});
+                const target=targetLocale();
+                const source=sourceLocale();
+                const begun=vn || !item?await client.beginVN(item,target,amaterasuLatin,source || undefined,
+                    renpyBase,kagUnicode,kunadoSharedPicker,wee3MusicMetadata):await client.begin(item);
+                if(!current(version)){void client.cancel(begun).catch(()=>{});return;}
+                detection=begun;const value=await client.watch(begun,{signal,onProgress:value=>{if(current(version))progress(value,vn);}});
                 if(!current(version))return;
+                if(vn && value.state==='cancelled'){detection=null;showGames();node('np-library-vn-folder').focus();return;}
                 if(value.state!=='ready'){detectionFailed();return;}
-                if(value.status==='confirmed')item.recipe_hint='candidate';
-                results(value);
+                if(vn!==!!value.vn){detectionFailed();return;}
+                if(vn){
+                    results(value,item,target,amaterasuLatin,renpyBase,source);
+                    if(inline){
+                        const list=node('np-library-candidates');
+                        const first=/** @type {HTMLElement|null} */(list.querySelector('button,select'));
+                        first?.focus({preventScroll:true});list.scrollTop=0;
+                    }
+                    return;
+                }
+                if(value.status==='confirmed' && item)item.recipe_hint='candidate';
+                results(value,item);
                 const verified=(value.candidates || []).filter(candidate=>candidate.confirmed && candidate.selection_id);
                 if(value.status==='confirmed' && verified.length===1)await choose(verified[0],value);
             }catch{if(current(version))detectionFailed();}
@@ -416,10 +700,12 @@
         for(const target of [search,store])listen(target,target===search?'input':'change',()=>{if(view==='list'){limit=60;showGames();}});
         listen(node('np-library-refresh'),'click',()=>{if(inline && (unavailable || !opened)){close();void open();}else void scanLibrary();});
         listen(node('np-library-back'),'click',()=>{cancelPending();error(null);});
+        const scanVNFolder=()=>detect(undefined,true);
+        listen(node('np-library-vn-folder'),'click',()=>{if(view==='list')void scanVNFolder();});
         listen(node('np-library-more'),'click',()=>{limit+=60;showGames();});
         listen(document,'i18n:changed',()=>{if(opened && view==='list')showGames();});
-        return Object.freeze({available,open,close,cancelPending,
-            clearSelection(){selectedInstallation='';selectedVerified=false;if(opened && view==='list')showGames();},
+        return Object.freeze({available,open,close,cancelPending,scanVNFolder,
+            clearSelection(){selectedInstallation='';selectedVerified=false;selectedVN='';if(opened && view==='list')showGames();},
             sync(/** @type {boolean} */value){externallyDisabled=value;controls(view==='scan' || view==='detection' || handoff);handoffControls(handoff);},
             isOpen:()=>opened,dispose(){if(disposed)return;
             // An explicitly committed selection belongs to the parent now.

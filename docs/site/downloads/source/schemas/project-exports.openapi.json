@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ScriptNeko project ZIP exports",
-    "version": "1.0.0",
-    "description": "Edited exports permit current editor guests if enabled. Output exports require current member/admin. Rechecks authority after building. 10000 files, 64 MiB/file, 1 GiB total uncompressed. Per-document revisions, not a project-wide snapshot. Canonical artifact provenance is persisted. No query parameters, no partial ZIP on failure."
+    "version": "1.1.0",
+    "description": "Edited exports permit current editor guests if enabled. Output and OCR exports require a current member or admin. Authority is rechecked after building. Limits are 10000 files, 64 MiB/file and 1 GiB uncompressed. Edited and output ZIPs use per-document revisions and persist canonical artifact provenance. OCR patches check up to 100000 active .ocr.json rows in one committed database snapshot, including untranslated rows. Up to 100000 lookup keys including CJK spacing variants fit within a 32 MiB translation.snocr, with 16 KiB per text. The ZIP includes the Windows player, its source, Japanese OCR models and licenses. No query parameters or partial ZIP on failure."
   },
   "security": [
     {
@@ -31,7 +31,8 @@
               "type": "string",
               "enum": [
                 "edited",
-                "output"
+                "output",
+                "ocr"
               ]
             }
           }
@@ -89,7 +90,7 @@
             }
           },
           "409": {
-            "description": "Source, recipe or output changed; review or retry",
+            "description": "Source, recipe or output changed, invalid OCR identity or conflicting OCR translations. For ocr_spacing, first and second are one-based positions across active recordings in file and entry ID order.",
             "content": {
               "application/json": {
                 "schema": {
@@ -147,6 +148,17 @@
           },
           "error": {
             "type": "string"
+          },
+          "current": {
+            "type": "object",
+            "required": ["reason"],
+            "properties": {
+              "reason": {"enum": ["ocr_text", "ocr_id", "ocr_duplicate", "ocr_spacing"]},
+              "first": {"type": "integer", "minimum": 1, "maximum": 100000},
+              "second": {"type": "integer", "minimum": 1, "maximum": 100000},
+              "id": {"type": "string", "pattern": "^[0-9a-f]{12}$"}
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false

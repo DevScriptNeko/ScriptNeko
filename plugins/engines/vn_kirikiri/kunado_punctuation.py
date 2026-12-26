@@ -10,11 +10,15 @@ from .kunado_dictionary import MAX_TEXT, PUNCTUATION, StaticDictionary, fail
 
 VARIANT = 'static-en-dictionary-punctuation-v1'
 MARKERS = '«»♪=/%\n'
+# Only literal, non-operator punctuation in a quoted TJS value. Do not
+# normalize width or admit arbitrary Unicode symbols, escapes or bidi marks.
+LOCAL_PUNCTUATION = '„‚“”‘’。、「」『』，：；（）！？؟،؛۔।॥'
 
 
 def admissible(value):
     return (type(value) is str and 0 < len(value) <= MAX_TEXT and value == value.strip()
-            and all(c in PUNCTUATION + MARKERS or unicodedata.category(c)[0] in ('L', 'M', 'N') for c in value)
+            and all(c in PUNCTUATION + MARKERS + LOCAL_PUNCTUATION
+                    or unicodedata.category(c)[0] in ('L', 'M', 'N') for c in value)
             and all(i + 1 < len(value) and value[i + 1] == ' '
                     for i, char in enumerate(value) if char in '/%'))
 

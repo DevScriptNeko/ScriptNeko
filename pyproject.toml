@@ -1,6 +1,6 @@
 [project]
 name = "scriptneko"
-version = "1.0.1"
+version = "1.1.0"
 description = "Local translation workspace with optional team editing"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "LICENSING.md", "THIRD_PARTY.md"]
@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 server = ["waitress>=3,<4"]
-desktop = ["waitress>=3,<4"]
+desktop = ["waitress>=3,<4", "websockets>=16.1.1,<17"]
 gemini = ["google-genai>=1,<2"]
 mcp = ["mcp==2.2.0", "a2wsgi==1.10.10"]
 game-assets = ["numpy==2.5.4", "cryptography==50.0.2", "numba==0.68.0", "llvmlite==0.50.0", "PyYAML==6.0.3", "lz4==4.4.5", "siglus-ssu==0.5.10"]
@@ -46,6 +46,9 @@ namespaces = false
 [tool.setuptools]
 package-dir = {"" = ".", "scriptneko" = "src/scriptneko"}
 py-modules = ["app", "access_policy", "appearance", "auth", "config", "editor_bp", "http_security", "native_overlay", "native_overlay_theme", "plugin_manager", "plugin_manifest", "plugin_web", "project_storage", "translator_bp"]
+
+[tool.setuptools.package-data]
+"scriptneko.vn_auto" = ["catalog.json"]
 
 [tool.pytest.ini_options]
 consider_namespace_packages = true

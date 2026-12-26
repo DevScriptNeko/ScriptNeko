@@ -317,6 +317,11 @@ def _png_rebuild(raw, pixels=None, *, image=None, atlas=False):
         (after if seen_idat else before).append(encoded)
     parts = [PNG_SIGNATURE]
     for kind, _, encoded in rebuilt:
+        # The encoder may inherit ICC or EXIF metadata from
+        # the display image. Only the original supplies native metadata.
+        # Otherwise every round trip appends another color profile.
+        if kind in (b"iCCP", b"eXIf"):
+            continue
         if kind == b"IDAT":
             parts.extend(before)
             before.clear()

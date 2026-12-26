@@ -43,6 +43,12 @@ async function setup(browser,viewport,theme,{offline=false}={}){
  return{context,page,errors,external,capture};
 }
 async function noOverflow(page){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();}
+async function checkGuideImage(img){
+ await img.scrollIntoViewIfNeeded();
+ // Scrolling can finish before Firefox starts the lazy image request.
+ await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+ await img.evaluate(i=>i.decode());
+}
 for(const [size,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]])for(const theme of ['light','dark']){
  test(`${size} ${theme}: navigation, search, theme and TOC`,async({browser})=>{
   const{context,page,errors,external,capture}=await setup(browser,viewport,theme);
@@ -183,9 +189,8 @@ test('offline cover links the complete edition and search reaches the end of the
 });
 
 test('offline game compatibility filters, deep links and reset', async ({browser}) => {
- const ctx = await browser.newContext({offline:true});
+ const {context:ctx,page,errors,external}=await setup(browser,{width:1280,height:720},'light',{offline:true});
  try {
-  const page = await ctx.newPage();
   const games = page.locator('#game-list tbody tr');
   const current = page.locator('#game-list tbody tr:visible');
   for(const directory of ['site','user-site']){
@@ -257,6 +262,7 @@ test('offline game compatibility filters, deep links and reset', async ({browser
    await page.locator('#search-results a[href$="#steam-'+id+'"]').first().click();
    await expect(page.locator('tr:target')).toHaveAttribute('id','steam-'+id);
   }
+  expect(errors).toEqual([]);expect(external).toEqual([]);
  } finally {await ctx.close();}
 });
 
@@ -273,16 +279,14 @@ test('offline library and translator paths, illustrated zoom and separate practi
    await expect(page.locator('#screen-library-ready')).toHaveCount(0);
    for(const shot of ['harbor-create','harbor-check','harbor-line','player-actions','player-apply','player-ready']){
     const img=page.locator('#screen-'+shot+' img');
-    await img.scrollIntoViewIfNeeded();
-    await img.evaluate(i=>i.decode());
+    await checkGuideImage(img);
    }
    await noOverflow(page);
    await page.goto(url('index.html'));
    await route.filter({hasText:'a translator'}).click();
    for(const shot of ['shared-sign-in','shared-editor','shared-guest']){
     const img=page.locator('#screen-'+shot+' img');
-    await img.scrollIntoViewIfNeeded();
-    await img.evaluate(i=>i.decode());
+    await checkGuideImage(img);
    }
    if(edition==='user-site'){
     await page.locator('#screen-shared-editor a').click();
@@ -310,9 +314,8 @@ test('offline library and translator paths, illustrated zoom and separate practi
 });
 
 test('the full guide links every screenshot and technical overview offline',async({browser})=>{
- const context=await browser.newContext({offline:true,viewport:{width:390,height:844}});
+ const {context,page,errors,external}=await setup(browser,{width:390,height:844},'light',{offline:true});
  try{
-  const page=await context.newPage();
   const url=file=>pathToFileURL(path.join(SITE,file)).href;
   const shots=JSON.parse(fs.readFileSync(path.join(ROOT,'illustrated/shots.json'),'utf8'));
   const manifest=JSON.parse(fs.readFileSync(path.join(SITE,'build.json'),'utf8'));
@@ -342,6 +345,38 @@ test('the full guide links every screenshot and technical overview offline',asyn
   await page.locator('.chapter-map a').last().click();
   await expect(page.locator('h2:target')).toHaveText(/Restore safely/);
   await noOverflow(page);
+  expect(errors).toEqual([]);expect(external).toEqual([]);
+ }finally{await context.close();}
+});
+
+test('offline live translation preview, guide and editable recording in both editions',async({browser})=>{
+ const {context,page,errors,external}=await setup(browser,{width:390,height:844},'light',{offline:true});
+ try{
+  for(const edition of ['site','user-site']){
+   const url=file=>pathToFileURL(path.join(ROOT,'docs',edition,file)).href;
+   await page.goto(url('index.html'));
+   await page.locator('.live-preview').click();
+   const live=page.locator('#screen-viewer');
+   await expect(live.locator('img')).toHaveAttribute('src',/luna-tooltip[.]png$/);
+   await live.locator('.picture-text a').click();
+   await expect(page.locator('#screen-luna-tooltip')).toBeVisible();
+   await noOverflow(page);
+   await page.goto(url('features/screen-ocr.html'));
+   const download=page.waitForEvent('download');
+   await page.locator('a[download="moon-archive.ocr.json"]').click();
+   const file=await download;
+   expect(file.suggestedFilename()).toBe('moon-archive.ocr.json');
+   expect(fs.readFileSync(await file.path())).toEqual(fs.readFileSync(path.join(ROOT,'docs/en/examples/moon-archive.ocr.json')));
+   expect(page.url()).toBe(url('features/screen-ocr.html'));
+   await noOverflow(page);
+   for(const [chapter,shot] of [['game-detection','vn-result'],['export-and-patch','renpy-language']]){
+    await page.goto(url('features/'+chapter+'.html'));
+    const img=page.locator('#screen-'+shot+' img');
+    await checkGuideImage(img);
+    await noOverflow(page);
+   }
+  }
+  expect(errors).toEqual([]);expect(external).toEqual([]);
  }finally{await context.close();}
 });
 
@@ -370,6 +405,11 @@ test('complete animated ScriptNeko logo and task search in both editions',async(
     ['play my translation','apply-translation-to-your-game'],['run game','apply-translation-to-your-game'],
     ['launch game','apply-translation-to-your-game'],['create patch','create-a-patch-for-players'],
     ['patch','choose-the-right-output'],['share my translation','choose-the-right-output'],
+    ['OCR','start-translating'],['Install Tesseract','install-tesseract-and-add-a-language'],
+    ['Add area','add-a-choice-area'],['Japanese OCR','read-japanese-text'],
+    ['connect to Luna','record-directly-from-luna'],['.snocr','play-a-translation'],
+    ['without a profile','scan-your-game'],['XP3','check-an-xp3-archive'],
+    ['Ren’Py','add-a-language-in-renpy'],['ocr.json','continue-in-scriptneko-and-share-a-zip'],
     ['install patch','install-a-player-patch'],['uninstall patch','remove-a-player-patch']
    ]){
     await page.locator('#search-input').fill(phrase);
@@ -381,8 +421,7 @@ test('complete animated ScriptNeko logo and task search in both editions',async(
    await expect(page.locator('h2:target')).toHaveText(/Human chat/);
    for(const id of ['team-conversation','team-jump']){
     const image=page.locator('#screen-'+id+' img');
-    await image.scrollIntoViewIfNeeded();
-    await image.evaluate(el=>el.decode());
+    await checkGuideImage(image);
    }
    await page.goto(pathToFileURL(path.join(base,'features/export-and-patch.html')).href);
    expect(await page.locator('#screen-library-ready').evaluate(e=>{

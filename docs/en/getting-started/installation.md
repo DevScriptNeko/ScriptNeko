@@ -16,6 +16,10 @@ Use the offline ZIP for your operating system. **Download** opens the [ScriptNek
 
 The extracted package includes an offline copy of the user instructions at `system/app/docs/site/index.html`.
 
+**Using Screen OCR?** Check whether the game's language is already available in the [native overlay](../features/screen-ocr.md#start-translating). You can use Windows OCR or [add Tesseract and language models](../features/screen-ocr.md#install-tesseract-and-add-a-language). The Japanese bundle contains models and requires a separate reader. For an offline PC, bring the installer and model files with you.
+
+**Only playing a subtitle patch?** [Open the supplied Windows player](../features/screen-ocr.md#play-a-translation). You can skip the workspace setup.
+
 ### Start on Linux
 
 Use the package that includes **Linux x86-64**. Extract it to a new directory, open a terminal there and run `sh Start.sh`. The included runtime requires glibc 2.34 or newer. ARM and musl-based distributions need a different runtime. A Windows-only ZIP cannot start on Linux.

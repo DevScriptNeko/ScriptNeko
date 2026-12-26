@@ -1,8 +1,14 @@
 # ScriptNeko documentation
 
-Learn how to translate a game, from importing the first line of dialogue to building a patch for players.
+Translate a game from your library or capture dialogue as you play. Edit with friends and share a patch with players.
 
 [Download](https://github.com/DevScriptNeko/ScriptNeko) [Get started](getting-started/installation.md) [Game compatibility](getting-started/game-compatibility.md) [Join Discord](https://discord.gg/YjjMU93gKR) [Watch video](https://www.youtube.com/watch?v=ycCpbX0tPII)
+
+## Translate as you play
+
+Draw a box around the dialogue or connect LunaTranslator. Click a line to translate it, then hover to see the original. ScriptNeko saves both versions on your PC.
+
+[Use Screen OCR](features/screen-ocr.md#start-translating) [Connect Luna](features/luna-and-overlay.md#record-directly-from-luna) [Play subtitles](features/screen-ocr.md#play-a-translation)
 
 ## Start here
 
@@ -18,7 +24,7 @@ Look up a task by its name or press **/** to search for a button, feature or gam
 
 ### Can I try ScriptNeko without a game?
 
-[Download the Moon Archive exercise](features/import-json.md). The guide takes you from three sample lines through a checked export. You can work offline without provider credentials.
+[Try the Moon Archive exercise](features/import-json.md) to translate three lines and check the exported file. On Windows, you can also [open a sample recording](features/screen-ocr.md#try-a-recording-without-a-game) and edit a subtitle in the overlay. Both exercises work offline.
 
 ### Where can I download ScriptNeko?
 
@@ -30,7 +36,15 @@ Yes. Select **Manually** in [New project](getting-started/first-project.md#choos
 
 ### Why does a game appear in my library without a matching profile?
 
-Library discovery finds installations. An engine reads a file format, and a [game profile](administration/plugins.md#check-a-game-edition) selects resources for a specific edition. Check the game language, build and required plugins.
+The library lists installed games. A [profile](administration/plugins.md#check-a-game-edition) identifies a particular edition and its resources. Check the game language and build first. On Windows, the [experimental scan](features/game-detection.md) can try known formats in an unlisted game. Check which lines it found before starting a full translation.
+
+### Can I translate a game if its files do not open?
+
+On Windows, [Screen OCR](features/screen-ocr.md#start-translating) reads the dialogue you mark on screen. If [LunaTranslator](features/luna-and-overlay.md#record-directly-from-luna) already captures the text, connect it to the same overlay. Click a line to translate it. You can share [subtitles for the Windows player](features/screen-ocr.md#play-a-translation) without changing the game files.
+
+### Can players switch back to the original language?
+
+For certain Ren’Py games with loose scripts, you can [add a language to Preferences](features/export-and-patch.md#add-a-language-in-renpy). Check the engine version and menu requirements first. For screen subtitles, close the player to return to the original display.
 
 ### How do I give someone my translation?
 
@@ -40,7 +54,7 @@ To work on the same project, [invite a teammate](administration/users-and-sharin
 
 ### Why is my game still showing the original line?
 
-**Saved!** confirms the project edit. Close the game and [apply your translation](features/export-and-patch.md#apply-translation-to-your-game). On local Windows, select the executable and check **Run game** before choosing **Apply**. **Run** by itself starts the existing game files. [Check an unexpected result](operations/quick-fixes.md#the-game-still-shows-the-original-text).
+**Saved!** confirms the project edit. For a supported native project, close the game and [apply your translation](features/export-and-patch.md#apply-translation-to-your-game). For an OCR recording, [open the subtitle player](features/screen-ocr.md#play-a-translation). [Check an unexpected result](operations/quick-fixes.md#the-game-still-shows-the-original-text).
 
 ### What should I save before updating?
 

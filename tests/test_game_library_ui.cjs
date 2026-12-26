@@ -26,6 +26,394 @@ async function openLibrary(page){
 }
 async function loaded(page){await expect(page.locator('#np-library-list .sn-game-library-game')).toHaveCount(3);}
 
+test('experimental folder scan needs a separate choice and Next before any import',async({page},info)=>{
+ const {errors,commands}=await start(page);
+ const selection_id='d'.repeat(32),profile_id='vn_auto:local-test',name='Synthetic VN',edition='Experimental';
+ const file={name:'data.xp3',size:123,last_modified:0},version='1.0.0',engine='KiriKiri';
+ const report={success:true,detection_id:'e'.repeat(32),installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+  state:'ready',status:'unverified',matched:false,progress:{phase:'matching',done:1,total:1},
+  candidates:[{selection_id,profile_id,name,edition,version,confirmed:false,files:[file]}],
+  vn:{engine,lines:18,speaker_lines:6,images:3,skipped:2,issues:['encoding','language_variant']}};
+ const posts=[];
+ await page.route('**'+BASE+'/vn-detections',route=>{posts.push(route.request().postDataJSON());return route.fulfill({status:202,json:report});});
+ await page.route('**'+BASE+'/vn-activate',route=>{posts.push(route.request().postDataJSON());return route.fulfill({json:{
+  success:true,items:[{profile_id,name,edition,version,engine,sources:[{name:file.name,rules:[{kind:'dialogue'},{kind:'image'}]}],
+   availability:{read:true,write:true},import_kinds:['dialogue','image']}]}});});
+ await page.route('**'+BASE+'/content',route=>route.fulfill({json:{success:true,counts:{dialogue:1,image:1,video:0}}}));
+ await openLibrary(page);
+ await page.locator('#np-library-vn-folder').click();
+ await expect(page.locator('#np-library-status')).toContainText('game was not run');
+ await expect(page.locator('#np-library-candidates')).toContainText('Lines 18');
+ await expect(page.locator('#np-library-candidates')).toContainText('test translation');
+ await expect(page.locator('#np-library-candidates')).toContainText('Separate language packs');
+ const source_locale=await page.locator('#np-source-locale').inputValue();
+ expect(source_locale).toBeTruthy();
+ expect(posts).toEqual([{source_locale,target_locale:await page.locator('#np-target-locale').inputValue()}]);
+ const choose=page.getByRole('button',{name:/Use detected files/});
+ await expect(choose).toBeVisible();
+ await page.locator('#np-game-library').screenshot({path:info.outputPath('vn-detection.png'),animations:'disabled'});
+ await choose.click();
+ await expect(page.locator('#np-library-status')).toHaveText('Synthetic VN · KiriKiri · Unverified');
+ await expect(page.locator('#np-game-detection-status')).toContainText('Experimental files selected');
+ await expect(page.locator('#np-game-enabled')).toBeChecked();
+ await expect(page.locator('#np-btn-next')).toBeEnabled();
+ expect(posts.at(-1)).toEqual({selection_id});
+ expect(commands.some(item=>item.path===BASE+'/imports')).toBe(false);
+ await expect(page.locator('#np-game-profile option:checked')).toHaveJSProperty('disabled',true);
+ await expect(page.locator('#np-game-profile option:checked')).toContainText('Unverified');
+ const next=page.locator('#np-btn-next'),back=page.locator('#np-btn-back'),notice=page.locator('#np-feedback');
+ const target=page.locator('[data-language-for="np-target-locale"]');
+ async function changeTarget(tag){
+  await target.getByRole('combobox').fill(tag);
+  await target.locator('[role="option"][data-language-tag="'+tag+'"]').click();
+  await expect(page.locator('#np-target-locale')).toHaveValue(tag);
+ }
+ await back.click();await changeTarget('fr');
+ await expect(notice).toContainText('Scan the VN again');
+ await changeTarget(posts[0].target_locale);
+ await expect(notice).toBeHidden();
+ await changeTarget('fr');await next.click();
+ await expect(notice).toContainText('Scan the VN again');
+ await expect(next).toBeDisabled();
+ await page.screenshot({path:info.outputPath('vn-target-rescan.png')});
+ await page.locator('#np-library-vn-folder').click();
+ await choose.click();
+ await expect(page.locator('#np-library-status')).toHaveText('Synthetic VN · KiriKiri · Unverified');
+ await expect(notice).toBeHidden();
+ await expect(next).toBeEnabled();
+ expect(posts.slice(-2)).toEqual([{source_locale,target_locale:'fr'},{selection_id}]);
+ expect(commands.some(item=>item.path===BASE+'/imports')).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+test('empty library allows a keyboard VN folder scan from manual input and clears the previous choice on cancellation',async({page},info)=>{
+ const {errors,commands}=await start(page);
+ const name='Synthetic VN',engine='KiriKiri',edition='Experimental',selection_id='a'.repeat(32),profile_id='vn_auto:local-manual',version='1.0.0';
+ const file={name:'data.xp3',size:128,last_modified:0},scans=[];
+ const base={success:true,name:'VN folder',installation_id:'b'.repeat(32),revision:1,progress:{phase:'matching',done:0,total:0}};
+ await page.route('**'+BASE+'/scan',route=>route.fulfill({json:{success:true,items:[],diagnostics:[]}}));
+ await page.route('**'+BASE+'/vn-detections',route=>{
+  scans.push(route.request().postDataJSON());
+  return route.fulfill({status:202,json:scans.length===1
+   ?{...base,state:'ready',detection_id:'c'.repeat(32),status:'unverified',matched:false,
+     candidates:[{name,edition,selection_id,profile_id,version,confirmed:false,files:[file]}],
+     vn:{engine,lines:1,speaker_lines:0,images:1,skipped:0,issues:[]}}
+   :{...base,state:'cancelled',detection_id:'d'.repeat(32)}});
+ });
+ await page.route('**'+BASE+'/vn-activate',route=>route.fulfill({json:{success:true,
+  items:[{name,edition,engine,version,profile_id,sources:[{name:file.name}],availability:{read:true,write:true}}]}}));
+ await page.route('**'+BASE+'/content',route=>route.fulfill({json:{success:true,counts:{dialogue:1,image:1,video:0}}}));
+ await openLibrary(page);
+ await expect(page.locator('#np-library-status')).toContainText('No installed games');
+ await page.locator('#np-source-manual').click();
+ const scan=page.locator('#np-manual-vn-folder');
+ await expect(scan).toBeVisible();
+ await page.screenshot({path:info.outputPath('vn-manual.png'),animations:'disabled'});
+ for(const width of [320,390,640]){
+  await page.setViewportSize({width,height:520});
+  await scan.scrollIntoViewIfNeeded();
+  await expect(scan).toBeInViewport({ratio:0.98});
+  expect(await page.locator('.sn-project-wizard-body').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+ }
+ await scan.focus();await page.keyboard.press('Enter');
+ const choice=page.getByRole('button',{name:/Use detected files/});
+ await expect(choice).toBeFocused();
+ await page.keyboard.press('Enter');
+ await expect(page.locator('#np-library-status')).toHaveText(name+' · '+engine+' · Unverified');
+ await expect(page.locator('#np-btn-next')).toBeEnabled();
+ await page.locator('#np-source-manual').click();
+ await scan.click();
+ await expect(page.locator('#np-library-status')).toContainText('No installed games');
+ await expect(page.locator('#np-library-vn-folder')).toBeFocused();
+ await expect(page.locator('#np-input-clear')).toBeHidden();
+ await expect(page.locator('#np-game-enabled')).not.toBeChecked();
+ await expect(page.locator('#np-game-profile option[value^="vn_auto:"]')).toHaveCount(0);
+ const target_locale=await page.locator('#np-target-locale').inputValue();
+ const source_locale=await page.locator('#np-source-locale').inputValue();
+ expect(scans).toEqual([{source_locale,target_locale},{source_locale,target_locale}]);
+ expect(commands.some(item=>item.path===BASE+'/imports')).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+test('unmatched Steam files offer VN detection by ID only and an empty scan grants nothing',async({page})=>{
+ const {errors,commands}=await start(page);
+ const installation_id='1'.repeat(32),name='Unknown VN',payloads=[];
+ const item={installation_id,store:'steam',store_id:'111888777',name,directory_name:'Unknown',recipe_hint:'none'};
+ const reply={success:true,detection_id:'2'.repeat(32),installation_id,name,revision:1,state:'ready',status:'no_match',
+  matched:false,progress:{phase:'matching',done:0,total:0},candidates:[]};
+ await page.route('**'+BASE+'/scan',route=>route.fulfill({json:{success:true,items:[item],diagnostics:[]}}));
+ await page.route('**'+BASE+'/detections',route=>route.fulfill({json:reply}));
+ await page.route('**'+BASE+'/detections/'+reply.detection_id,route=>route.fulfill({json:{...reply,state:'cancelled',revision:2}}));
+ await page.route('**'+BASE+'/vn-detections',route=>{
+  payloads.push(route.request().postDataJSON());
+  return route.fulfill({json:{...reply,detection_id:'3'.repeat(32),
+   vn:{engine:'',lines:0,speaker_lines:0,images:0,skipped:1,issues:['unrecognized']}}});
+ });
+ await openLibrary(page);
+ await page.locator('#np-library-list').getByRole('button',{name:/Unknown VN/}).click();
+ const retry=page.getByRole('button',{name:/Try VN formats/});
+ await expect(retry).toBeVisible();expect(payloads).toEqual([]);
+ await retry.click();
+ await expect(page.locator('#np-library-candidates')).toContainText('No supported VN format');
+ await expect(retry).toHaveCount(0);
+ await expect(page.locator('#np-library-candidates button')).toHaveCount(0);
+ expect(payloads).toEqual([{installation_id,source_locale:await page.locator('#np-source-locale').inputValue(),
+  target_locale:await page.locator('#np-target-locale').inputValue()}]);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+for(const originKind of ['folder','steam']){
+ test('VN '+originKind+' language retry rechecks the selected source and retains the target',async({page},info)=>{
+  const {errors,commands}=await start(page);
+  const installation_id='1'.repeat(32),name='Language sample',requests=[];
+  const item={installation_id,store:'steam',store_id:'111888777',name,directory_name:'Unknown',recipe_hint:'none'};
+  const reply={success:true,detection_id:'2'.repeat(32),installation_id,name,revision:1,state:'ready',status:'no_match',
+   matched:false,progress:{phase:'matching',done:0,total:0},candidates:[]};
+  await page.route('**'+BASE+'/scan',route=>route.fulfill({json:{success:true,items:[item],diagnostics:[]}}));
+  await page.route('**'+BASE+'/detections',route=>route.fulfill({json:reply}));
+  await page.route('**'+BASE+'/detections/*',route=>route.fulfill({json:{...reply,state:'cancelled',revision:2,
+   detection_id:route.request().url().split('/').at(-1)}}));
+  await page.route('**'+BASE+'/vn-detections',route=>{
+   requests.push(route.request().postDataJSON());
+   const first=requests.length<3;
+   return route.fulfill({json:{...reply,detection_id:String(requests.length+2).repeat(32),
+    vn:{engine:requests.length===1?'':'Ren\'Py',lines:0,speaker_lines:0,images:0,skipped:first?5:1,
+     ...(requests.length===1?{candidates_engines:["Ren'Py"]}:{}),
+     issues:first?['track_unavailable','language_variant','character_conflict']:['nested_roots'],
+     issue_counts:first?{track_unavailable:1,language_variant:3,character_conflict:1}:{nested_roots:1},
+     ...(first?{nested:true,conflicts:2,fonts:{found:4,checked:3,covered:0},languages:['ja','ko','zh-Hant']}:
+      {candidates_engines:['KiriKiri','Tyrano/Electron'],fonts:{found:1,checked:0,covered:0}})}}});
+  });
+  await openLibrary(page);
+  const target_locale=await page.locator('#np-target-locale').inputValue();
+  const source_locale=await page.locator('#np-source-locale').inputValue();
+  const expected=originKind==='steam'?{installation_id,target_locale}:{target_locale};
+  if(originKind==='steam'){
+   await page.locator('#np-library-list').getByRole('button',{name:/Language sample/}).click();
+   await page.getByRole('button',{name:/Try VN formats/}).click();
+  }else await page.locator('#np-library-vn-folder').click();
+  const list=page.locator('#np-library-candidates');
+  await expect(list).toContainText('detected in a subfolder');
+  await expect(list).toContainText('3 checked, 0 cover the target sample');
+  await expect(list).toContainText('Duplicate names in archives · 2');
+  await expect(list).toContainText('Some character definitions conflict');
+  await expect(list).toContainText('(×3)');
+  if(originKind==='folder')await expect(list).toContainText('Select the same folder');
+  else await expect(list).not.toContainText('Select the same folder');
+  const base=list.getByRole('button',{name:'Rescan the base script'});
+  await expect(list).toContainText('Check the language of the base script');
+  expect(requests).toEqual([{...expected,source_locale}]);
+  await base.click();
+  await expect(list).toContainText('Check the language of the base script');
+  await expect(base).toHaveCount(0);
+  const retried={...expected,source_locale,renpy_base:true};
+  expect(requests).toEqual([{...expected,source_locale},retried]);
+  const select=list.getByRole('combobox',{name:'Source language'});
+  const selected=source_locale==='zh-Hant'?'ja':'zh-Hant';
+  await select.selectOption(selected);
+  expect(requests).toEqual([{...expected,source_locale},retried]);
+  await expect(page.locator('#np-source-locale')).toHaveValue(source_locale);
+  await page.locator('#np-game-library').screenshot({path:info.outputPath('vn-tracks-'+originKind+'.png'),animations:'disabled'});
+  await list.getByRole('button',{name:'Rescan using this source language'}).click();
+  await expect(list).toContainText('Several game folders');
+  await expect(list).toContainText('KiriKiri · Tyrano/Electron');
+  await expect(list).toContainText('Character coverage is unknown');
+  await expect(page.locator('#np-source-locale')).toHaveValue(selected);
+  await expect(page.locator('#np-target-locale')).toHaveValue(target_locale);
+  expect(requests).toEqual([{...expected,source_locale},retried,{...expected,source_locale:selected}]);
+  expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+  expect(errors).toEqual([]);
+ });
+}
+
+test('Amaterasu folder offers a single explicit glyph map retry and keeps its font warning',async({page},info)=>{
+ const {errors,commands}=await start(page);
+ const requests=[],report={success:true,installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+  state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:0,total:0},candidates:[],
+  vn:{engine:'Amaterasu AMI',lines:0,speaker_lines:0,images:0,skipped:2,issues:['encoding','no_dialogue']}};
+ await page.route('**'+BASE+'/vn-detections',route=>{
+  requests.push(route.request().postDataJSON());
+  return route.fulfill({status:202,json:{...report,detection_id:String(requests.length).repeat(32)}});
+ });
+ await page.route('**'+BASE+'/detections/'+'1'.repeat(32),route=>route.fulfill({json:{
+  ...report,detection_id:'1'.repeat(32),state:'cancelled',revision:2}}));
+ await openLibrary(page);
+ await expect(page.locator('#np-target-locale')).toHaveValue('pl');
+ await page.locator('#np-library-vn-folder').click();
+ const results=page.locator('#np-library-candidates'),retry=results.getByRole('button',{name:'Rescan with Neko Latin Bridge v1'});
+ await expect(page.locator('#np-library-status')).toContainText('only data.ami');
+ await expect(results.locator('strong')).toHaveText('Amaterasu AMI · data.ami');
+ await expect(results).not.toContainText('No dialogues');
+ await expect(results).toContainText('cannot store the test translation');
+ await expect(retry).toHaveAccessibleDescription(/original data\.ami.*matching font.*In-game rendering is unverified.*same folder/);
+ const source_locale=await page.locator('#np-source-locale').inputValue();
+ expect(requests).toEqual([{source_locale,target_locale:'pl'}]);
+ await page.locator('#np-game-library').screenshot({path:info.outputPath('ami-rescan.png'),animations:'disabled'});
+ await retry.click();
+ await expect(results).toBeVisible();
+ await expect(results.locator('button')).toHaveCount(0);
+ await expect(results).toContainText('matching font');
+ await expect(results).not.toContainText('same folder');
+ expect(requests).toEqual([{source_locale,target_locale:'pl'},{source_locale,target_locale:'pl',amaterasu_latin:true}]);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+for(const originKind of ['folder','steam']){
+ for(const [flag,label,warning,selected] of [
+  ['kag_unicode','Rescan with Unicode',/CP932.*UTF-16LE.*BOM.*font support are unverified/,/Unicode fallback enabled/],
+  ['wee3_music_metadata','Rescan music titles',/35 track titles.*Japanese/,/35 track titles are editable/],
+  ['kunado_shared_picker','Rescan language menu',/five labels.*English and both Chinese versions/,/five language menu labels are editable/],
+ ]){
+  test('KiriKiri '+originKind+' retries only the offered '+flag+' option',async({page})=>{
+   const {errors,commands}=await start(page);
+   const installation_id='1'.repeat(32),name='KiriKiri sample',requests=[];
+   const item={installation_id,store:'steam',store_id:'111888777',name,directory_name:'Unknown',recipe_hint:'none'};
+   const reply={success:true,detection_id:'2'.repeat(32),installation_id,name,revision:1,state:'ready',status:'no_match',
+    matched:false,progress:{phase:'matching',done:0,total:0},candidates:[]};
+   const candidate={selection_id:'f'.repeat(32),profile_id:'vn_auto:local-test',version:'1.0.0',name,edition:'Experimental',
+    confirmed:false,files:[{name:'data.xp3',size:128,last_modified:0}]};
+   await page.route('**'+BASE+'/scan',route=>route.fulfill({json:{success:true,items:[item],diagnostics:[]}}));
+   await page.route('**'+BASE+'/detections',route=>route.fulfill({json:reply}));
+   await page.route('**'+BASE+'/detections/*',route=>route.fulfill({json:{...reply,state:'cancelled',revision:2,
+    detection_id:route.request().url().split('/').at(-1)}}));
+   await page.route('**'+BASE+'/vn-detections',route=>{
+    requests.push(route.request().postDataJSON());
+    const first=requests.length===1,blocked=first && flag==='kag_unicode';
+    return route.fulfill({json:{...reply,detection_id:String(requests.length+2).repeat(32),
+     status:blocked?'no_match':'unverified',candidates:blocked?[]:[candidate],
+     vn:{engine:'KiriKiri',lines:blocked?0:15,speaker_lines:0,images:0,skipped:blocked?1:0,
+      issues:blocked?['encoding']:[],[flag]:first?'available':'selected'}}});
+   });
+   await openLibrary(page);
+   const target_locale=await page.locator('#np-target-locale').inputValue();
+   const source_locale=await page.locator('#np-source-locale').inputValue();
+   const body={source_locale,target_locale,...(originKind==='steam'?{installation_id}:{})};
+   if(originKind==='steam'){
+    await page.locator('#np-library-list').getByRole('button',{name:/KiriKiri sample/}).click();
+    await page.getByRole('button',{name:/Try VN formats/}).click();
+   }else await page.locator('#np-library-vn-folder').click();
+   const list=page.locator('#np-library-candidates'),retry=list.getByRole('button',{name:label});
+   await expect(retry).toHaveAccessibleDescription(warning);
+   if(originKind==='folder')await expect(retry).toHaveAccessibleDescription(/same folder/);
+   else await expect(list).not.toContainText('same folder');
+   expect(requests).toEqual([body]);
+   await retry.click();
+   await expect(list).toContainText(selected);
+   await expect(retry).toHaveCount(0);
+   await expect(list).not.toContainText('same folder');
+   await expect(list.getByRole('button',{name:/Use detected files/})).toBeVisible();
+   expect(requests).toEqual([body,{...body,[flag]:true}]);
+   expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+   expect(errors).toEqual([]);
+  });
+ }
+}
+
+test('XP3 directory issues explain size and path checks without exposing member names',async({page})=>{
+ const {errors,commands}=await start(page);
+ const report={success:true,detection_id:'e'.repeat(32),installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+  state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:1,total:1},candidates:[],
+  vn:{engine:'KiriKiri',lines:0,speaker_lines:0,images:0,skipped:2,issues:['xp3_protected'],
+   issue_counts:{xp3_protected:2},xp3_notes:['sizes','names','integrity','zero_header']}};
+ await page.route('**'+BASE+'/vn-detections',route=>route.fulfill({json:report}));
+ await openLibrary(page);
+ await page.locator('#np-library-vn-folder').click();
+ const candidates=page.locator('#np-library-candidates');
+ await expect(candidates.locator('p')).toHaveText([
+  'An XP3 entry reports a different size from the sum of its segments.',
+  'An XP3 entry has a name that cannot be used safely as a file path.',
+  'An XP3 checksum does not match the index. The scanner could not verify the file contents.',
+  'A file with the .xp3 extension starts with 19 zero bytes. The standard XP3 header is missing.',
+  'The scan skipped an XP3 archive marked as protected. (×2)']);
+ await expect(candidates.locator('button')).toHaveCount(0);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+test('a valid XP3 notice alone cannot qualify the rest of an edition',async({page})=>{
+ const {errors,commands}=await start(page);
+ const report={success:true,detection_id:'e'.repeat(32),installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+  state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:1,total:1},candidates:[],
+  vn:{engine:'KiriKiri',lines:0,speaker_lines:0,images:0,skipped:1,issues:['unsupported'],
+   issue_counts:{unsupported:1},xp3_notes:['notice']}};
+ await page.route('**'+BASE+'/vn-detections',route=>route.fulfill({json:report}));
+ await openLibrary(page);
+ await page.locator('#np-library-vn-folder').click();
+ const candidates=page.locator('#np-library-candidates');
+ await expect(candidates.getByText('The standard notice in the XP3 archive is valid. The scanner could not confirm support for the rest of this edition’s data.',{exact:true})).toBeVisible();
+ await expect(candidates.locator('button')).toHaveCount(0);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+test('XP3 index types follow the notice and never authorize import',async({page})=>{
+ const {errors,commands}=await start(page);
+ const report={success:true,detection_id:'e'.repeat(32),installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+  state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:1,total:1},candidates:[],
+  vn:{engine:'KiriKiri',lines:0,speaker_lines:0,images:0,skipped:1,issues:['unsupported'],
+   issue_counts:{unsupported:1},xp3_notes:['notice'],xp3_indexes:['hnfn','File','sen:']}};
+ await page.route('**'+BASE+'/vn-detections',route=>route.fulfill({json:report}));
+ await openLibrary(page);
+ await page.locator('#np-library-vn-folder').click();
+ const candidates=page.locator('#np-library-candidates');
+ await expect(candidates.locator('p').nth(0)).toHaveText('The standard notice in the XP3 archive is valid. The scanner could not confirm support for the rest of this edition’s data.');
+ await expect(candidates.locator('p').nth(1)).toHaveText('Detected XP3 index · hnfn · File · sen:');
+ await expect(candidates.locator('button')).toHaveCount(0);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
+for(const [engine,issue,message] of [
+ ['RIO','rio_unsupported','RIO archives detected. ScriptNeko cannot read or write the scenario for this edition of the game.'],
+ ['rUGP (RIO)','muvluv_rio','The dialogue is stored in protected RIO archives. ScriptNeko cannot import it or build a patch, even if you select the files manually.'],
+ ['rUGP (RIO)','muvluv_dvd','ScriptNeko cannot read the DVD’s RIO archives. Scan a folder with the separate data.ami file from the Amaterasu patch.'],
+ ['rUGP (RIO)','muvluv_patch',"This folder contains the Director's Cut patch. ScriptNeko cannot import dialogue from this patch or the base game's RIO archives."],
+ ['KiriKiri','encoding','Some files cannot store the test translation in the target language.'],
+ ['KiriKiri','xp3_protected','The scan skipped an XP3 archive marked as protected.'],
+]){
+ test('VN folder explains '+issue+' without offering an import',async({page})=>{
+  const {errors,commands}=await start(page);
+  const report={success:true,detection_id:'e'.repeat(32),installation_id:'f'.repeat(32),name:'VN folder',revision:1,
+   state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:0,total:0},candidates:[],
+   vn:{engine,lines:0,speaker_lines:0,images:0,skipped:1,issues:[issue]}};
+  await page.route('**'+BASE+'/vn-detections',route=>route.fulfill({json:report}));
+  await openLibrary(page);
+  await page.locator('#np-library-vn-folder').click();
+  const candidates=page.locator('#np-library-candidates');
+  await expect(candidates.locator('p')).toHaveText(message);
+  if(issue==='muvluv_rio' || issue==='muvluv_patch' || issue==='muvluv_dvd'){
+   await expect(page.locator('#np-library-status')).toHaveText('Dialogue import is unavailable for this edition.');
+   await expect(candidates.locator('strong')).toHaveText(issue==='muvluv_patch'?"Muv-Luv Director's Cut · rUGP (RIO)":
+    issue==='muvluv_dvd'?'Muv-Luv DVD · rUGP (RIO)':'Muv-Luv · rUGP (RIO)');
+  }else await expect(candidates.locator('strong')).toContainText(engine+' · Lines 0');
+  await expect(candidates.locator('button')).toHaveCount(0);
+  await expect(page.locator('#np-game-enabled')).not.toBeChecked();
+  expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+  expect(errors).toEqual([]);
+ });
+}
+
+test('multiple matching editions keep verified choices and offer a separate VN scan',async({page})=>{
+ const {commands,errors}=await start(page);
+ const installation_id='a'.repeat(32),name='Two editions';
+ const item={installation_id,store:'steam',store_id:'209370',name,directory_name:'Two',recipe_hint:'candidate'};
+ const candidates=['a','b'].map(id=>({profile_id:'fixture:edition-'+id,name:'Edition '+id,edition:'Windows',
+  version:'1.0.0',selection_id:id.repeat(32),confirmed:true,files:[{name:'game.rpa',size:10,last_modified:0}]}));
+ const report={success:true,detection_id:'d'.repeat(32),installation_id,name,revision:1,state:'ready',status:'ambiguous',
+  matched:false,progress:{phase:'matching',done:0,total:0},candidates};
+ await page.route('**'+BASE+'/scan',route=>route.fulfill({json:{success:true,items:[item],diagnostics:[]}}));
+ await page.route('**'+BASE+'/detections',route=>route.fulfill({json:report}));
+ await openLibrary(page);
+ await page.locator('#np-library-list').getByRole('button',{name:/Two editions/}).click();
+ const results=page.locator('#np-library-candidates');
+ await expect(results.locator('.sn-game-library-candidate:enabled')).toHaveCount(2);
+ await expect(results.getByRole('button').last()).toContainText('Try VN formats');
+ expect(commands.some(item=>[BASE+'/vn-detections',BASE+'/imports',BASE+'/activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
+});
+
 test('scan notes explain skipped entries without treating absent stores and runtime entries as errors',async({page},info)=>{
  await start(page);
  await page.route('**'+BASE+'/scan',async route=>{const response=await route.fetch(),json=await response.json();
@@ -185,6 +573,7 @@ test('unavailable libraries hide the choice and scan failures have a retryable e
  await page.route('**'+BASE+'/capabilities',route=>route.fulfill({json:{success:true,available:false,stores:[]}}));
  await page.evaluate(()=>closeNewProjectWizard());await expect(page.locator('#new-project-wizard')).not.toHaveClass(/active/);await page.locator('.btn-new-project').first().click();
  await expect(page.locator('#np-library-status')).toContainText('unavailable');await expect(page.locator('#np-choose-input')).toBeEnabled();
+ await expect(page.locator('#np-manual-vn-folder')).toBeHidden();
  await page.unroute('**'+BASE+'/capabilities');let fail=true;
  await page.route('**'+BASE+'/scan',route=>fail?route.fulfill({status:503,json:{success:false,code:'unavailable',error:'Synthetic failure'}}):route.fulfill({json:{success:true,items:[],diagnostics:[]}}));
  await page.locator('#np-source-library').click();
@@ -349,4 +738,36 @@ test('short windows keep wizard actions and both ends of the library reachable',
  await page.locator('#np-btn-back').click();
  await expect(page.locator('#np-step-1')).toBeVisible();
  await expect(page.locator('#np-btn-next')).toBeInViewport({ratio:0.98});
+});
+
+test('VN folder distinguishes competing engines from multiple installations without claiming a match',async({page},info)=>{
+ const {errors,commands}=await start(page);
+ const reports=[
+  {issue:'ambiguous',message:'Multiple formats or file versions match.',candidates_engines:['KiriKiri','Tyrano/Electron']},
+  {issue:'nested_roots',message:'Several game folders were found. Select one installation and scan again.'}
+ ];
+ let scans=0;
+ await page.route('**'+BASE+'/detections/*',route=>route.fulfill({json:{success:true,installation_id:'f'.repeat(32),
+  detection_id:route.request().url().split('/').at(-1),name:'VN folder',state:'cancelled',revision:2,
+  progress:{phase:'matching',done:0,total:0}}}));
+ await page.route('**'+BASE+'/vn-detections',route=>{
+  const {issue,candidates_engines}=reports[scans++];
+  return route.fulfill({json:{success:true,detection_id:String(scans).repeat(32),installation_id:'f'.repeat(32),name:'VN folder',
+   revision:1,state:'ready',status:'no_match',matched:false,progress:{phase:'matching',done:0,total:0},candidates:[],
+   vn:{engine:'',lines:0,speaker_lines:0,images:0,skipped:1,issues:[issue],issue_counts:{[issue]:1},candidates_engines}}});
+ });
+ await openLibrary(page);
+ const list=page.locator('#np-library-candidates');
+ for(const [index,report] of reports.entries()){
+  if(index)await page.locator('#np-library-back').click();
+  await page.locator('#np-library-vn-folder').click();
+  await expect(list).toContainText(report.message);
+  await expect(list).not.toContainText(reports[1-index].message);
+  await expect(list.locator('strong,button,select')).toHaveCount(0);
+  if(report.candidates_engines)await expect(list).toContainText(report.candidates_engines.join(' · '));
+  await page.locator('#np-game-library').screenshot({path:info.outputPath('vn-'+report.issue+'.png'),animations:'disabled'});
+ }
+ expect(scans).toBe(2);
+ expect(commands.some(item=>[BASE+'/imports',BASE+'/vn-activate'].includes(item.path))).toBe(false);
+ expect(errors).toEqual([]);
 });

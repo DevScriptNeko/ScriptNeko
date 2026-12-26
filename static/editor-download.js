@@ -9,7 +9,7 @@
         const status=document.getElementById('editor-download-status');
         const choices=Array.from(modal?.querySelectorAll('button[data-editor-export-kind]')||[]);
         /** @typedef {{blob:Blob,error?:never}|{error:string,blob?:never}} Result */
-        /** @typedef {{kind:'output'|'edited',generation:number,choice:HTMLButtonElement,controller:AbortController,promise:Promise<Result>,result?:Result,button:HTMLButtonElement|null,html:string,labelKey:string|null,disabled:boolean,focusHost:HTMLElement|null,tabIndex:string|null,heldFocus:boolean}} Read */
+        /** @typedef {{kind:'output'|'edited'|'ocr',generation:number,choice:HTMLButtonElement,controller:AbortController,promise:Promise<Result>,result?:Result,button:HTMLButtonElement|null,html:string,labelKey:string|null,disabled:boolean,focusHost:HTMLElement|null,tabIndex:string|null,heldFocus:boolean}} Read */
         /** @type {Read|null} */ let pending=null;
         /** @type {Read|null} */ let outcome=null;
         let disposed=false, choiceOpen=false, generation=0;
@@ -56,7 +56,7 @@
                 if(read.tabIndex===null)read.focusHost.removeAttribute('tabindex');else read.focusHost.setAttribute('tabindex',read.tabIndex);
             }
         }
-        /** @param {AbortController} controller @param {'output'|'edited'} kind @returns {Promise<Result>} */
+        /** @param {AbortController} controller @param {Read['kind']} kind @returns {Promise<Result>} */
         async function fetchZip(controller,kind) {
             try {
                 const response=await ports.request(`/api/v1/projects/${encodeURIComponent(ports.projectId)}/exports/${kind}`,{
@@ -64,7 +64,27 @@
                 });
                 if(!response.ok){
                     const value=/** @type {unknown} */ (await response.json().catch(()=>null));
-                    const failure=value&&typeof value==='object'?/** @type {{error?:unknown}} */ (value):null;
+                    const failure=value&&typeof value==='object'?/** @type {{error?:unknown,current?:{reason?:unknown,id?:unknown,first?:unknown,second?:unknown}}} */ (value):null;
+                    if(kind==='ocr'){
+                        if(response.status===404)return {error:t('ocr.noTranslations')};
+                        if(response.status===409){
+                            const reason=failure?.current?.reason;
+                            if(reason==='ocr_id')return {error:t('ocr.invalidId')};
+                            if(reason==='ocr_text')return {error:t('ocr.invalidText')};
+                            if(reason==='ocr_spacing'){
+                                const {first,second}=failure?.current??{};
+                                const valid=[first,second].every(n=>typeof n==='number'&&Number.isInteger(n)&&n>=1&&n<=100000);
+                                return {error:t('ocr.spacing')+(valid?' ('+first+', '+second+')':'')};
+                            }
+                            if(reason==='ocr_duplicate'){
+                                const id=failure?.current?.id;
+                                const suffix=typeof id==='string' && /^[a-f0-9]{12}$/.test(id)?' ('+id+')':'';
+                                return {error:t('ocr.conflict')+suffix};
+                            }
+                        }
+                        if(response.status===413)return {error:t('ocr.large')};
+                        if(response.status===503)return {error:t('ocr.unavailable')};
+                    }
                     return {error:typeof failure?.error==='string'?failure.error:t(response.status===404?'editor.downloadEmpty':'editor.downloadFailed')};
                 }
                 if(!(response.headers.get('Content-Type')||'').includes('application/zip'))return {error:t('editor.downloadFailed')};
@@ -108,7 +128,8 @@
         async function choose(choice) {
             if(!lifetime.current()||!choiceOpen||pending||outcome||!choices.includes(choice))return;
             const kind=choice.dataset.editorExportKind;
-            if(kind!=='output'&&kind!=='edited')return;
+            if(kind!=='output'&&kind!=='edited'&&kind!=='ocr')return;
+            if(choice.hidden || (kind==='ocr'&&!ports.hasOcrFiles()))return;
             const button=document.getElementById('download-files-btn');
             const control=button instanceof window.HTMLButtonElement?button:null, focusHost=control?.parentElement||null;
             const controller=new window.AbortController(), current=lifetime.ticket();
@@ -125,6 +146,8 @@
         }
         async function download() {
             if(!lifetime.current()||pending||outcome||!modal||!choices.length)return;
+            const ocr=modal.querySelector('[data-editor-export-kind="ocr"]');
+            if(ocr instanceof window.HTMLButtonElement)ocr.hidden=!ports.hasOcrFiles();
             if(status)status.textContent='';generation++;choiceOpen=true;
             modal.removeAttribute('aria-busy');modal.setAttribute('aria-hidden','false');modal.classList.add('active');
             modal.style.display='flex';

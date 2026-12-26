@@ -74,6 +74,48 @@
 #new-project-wizard .sn-wizard-context-step [id$="-import-status"]:empty {display: none;}
 #new-project-wizard .sn-wizard-context-step .sn-wizard-collection-empty {padding: 20px 10px;}
 #new-project-wizard .sn-wizard-format-source {gap: 12px;}
+#new-project-wizard .sn-wizard-source-switch { max-width: 100%; }
+#new-project-wizard .sn-wizard-source-switch button { min-width: 0; overflow-wrap: anywhere; }
+#new-project-wizard .sn-wizard-recording { display:grid; gap:16px; overflow-wrap:anywhere; }
+#new-project-wizard .sn-wizard-recording h4 { margin:0; font-size:17px; }
+#new-project-wizard .sn-wizard-recording p, #np-ocr-format p { margin:5px 0 0; font-size:13px; color:var(--text-soft); line-height:1.55; }
+#new-project-wizard .sn-ocr-steps { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+#new-project-wizard .sn-ocr-steps > div {
+    display:flex; flex-direction:column; padding:16px; border-radius:12px; min-width:0;
+    background:var(--surface); border:1px solid var(--border); overflow-wrap:anywhere; font-size:14px;
+}
+#new-project-wizard .sn-ocr-actions, #np-ocr-format { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+#new-project-wizard .sn-ocr-actions { padding-top:14px; }
+#np-ocr-source a:not(.btn) { color:var(--primary); font-size:13px; }
+#new-project-wizard .sn-ocr-japanese, #new-project-wizard .sn-wizard-recording .sn-ocr-export { border-top:1px solid var(--border); margin-top:12px; padding-top:12px; }
+#new-project-wizard .sn-wizard-recording .sn-ocr-japanese p { font-size:12px; }
+#new-project-wizard .sn-wizard-recording .sn-recording-selection { margin-top:10px; font-weight:600; color:var(--primary); unicode-bidi:plaintext; }
+#new-project-wizard .sn-wizard-recording .btn, #np-ocr-format .btn { max-width:100%; white-space:normal; overflow-wrap:anywhere; text-decoration:none; }
+#new-project-wizard #np-luna-status { margin-top:10px; color:var(--text); font-weight:600; }
+#np-ocr-format { background:var(--primary-soft); border:1px solid var(--primary-line); border-radius:12px; padding:14px; }
+#np-ocr-format p { flex:1 1 270px; margin:0; color:var(--text); }
+#np-step-2:has(#np-ocr-format:not([hidden])) #np-template [data-empty-format] { display:none; }
+#new-project-wizard .sn-project-wizard:is([data-file-source=ocr],[data-file-source=luna]) .sn-wizard-intake-summary { display:none; }
+/* Keep the folder instructions and the expert section above the footer.
+   The compact state after choosing files has its own layout. */
+@media (max-width:680px), (max-height:850px) {
+    #np-step-10:has(#np-input-clear[hidden]) .sn-wizard-drop-area {
+        min-height: 0;
+        padding-block: 8px;
+        gap: 8px;
+    }
+}
+@media (max-width:680px) {
+    #np-step-10:has(#np-input-clear[hidden]) .sn-wizard-drop-area > svg[aria-hidden="true"] { display: none; }
+}
+@media (max-width:560px) {
+    #new-project-wizard #np-game-detection-status:not([hidden]):not(#np-detection-progress *):not([data-issue]) {
+        padding-block: 7px;
+    }
+    #new-project-wizard .sn-wizard-source-switch { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #new-project-wizard .sn-wizard-source-switch button { padding-inline:5px; }
+    #new-project-wizard .sn-wizard-source-switch svg { display:none; }
+}
 #np-step-2:has(#np-template [data-empty-format]) .sn-wizard-format-source button {
     background: var(--primary);color: white;min-height: 42px;
 }
@@ -136,7 +178,10 @@
 #new-project-wizard .sn-game-library-inline .sn-game-library-toolbar :is(input,select,.btn) {font-size:13px;}
 #np-library-list .sn-clear-library-filters {display:block;margin:10px auto;}
 #np-library-list {scrollbar-gutter:stable;}
-#new-project-wizard #np-library-status {font-size:14px;}
+#new-project-wizard #np-library-status {font-size:14px;overflow-wrap:anywhere;}
+#new-project-wizard :is(#np-manual-vn-folder,#np-library-vn-folder) {white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+#new-project-wizard #np-manual-vn-folder {align-self:center;}
+#new-project-wizard #np-library-list:empty {min-height:4px;}
 #new-project-wizard .sn-wizard-glossary-entry textarea:not(:focus) {height:46px !important;min-height:44px !important;}
 #np-glossary-pages,#np-characters-pages {order:initial;}
 .sn-gender-provider-warning:not(:empty) {font-size:15px;line-height:1.5;padding:12px;background:var(--primary-soft);border-inline-start:4px solid var(--primary);color:var(--text);border-radius:8px;}
