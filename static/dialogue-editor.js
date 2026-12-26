@@ -55,6 +55,7 @@ let finishForegroundStartup = () => {};
 /** @type {Promise<void>} */
 let foregroundStartup = new Promise(resolve => { finishForegroundStartup = resolve; });
 let editorLanguageReady = false, editorCoreInitialized = false, startupSyncScheduled = false;
+let initialFileRefresh = null;
 /** @type {number | null} */
 let startupSelectionGeneration = null;
 let startupSelectionSuperseded = false;
@@ -344,11 +345,11 @@ async function startEditor() {
     // zawartości pliku przez przeglądarkę.
     if(!startupSyncScheduled && moduleAllowed('dialogues')) {
         startupSyncScheduled = true;
-        void imports.startupSync().then(async () => {
-        // A successful background catalogue read can recover the initial read.
-        // The selection generation inside resumeFileStartup still owns this retry.
-        if (startupCurrent() && resumeFileStartup && fileCatalogue.available()) await resumeFileStartup();
-        }).catch(() => {});
+        initialFileRefresh = imports.startupSync().then(async () => {
+            // A successful background catalogue read can recover the initial read.
+            // The selection generation inside resumeFileStartup still owns this retry.
+            if (startupCurrent() && resumeFileStartup && fileCatalogue.available()) await resumeFileStartup();
+        }).catch(() => {}).finally(() => { initialFileRefresh = null; });
     }
     try {
         const resourceReads = Promise.all([
@@ -507,7 +508,19 @@ async function selectFile(file, {loaded = null} = {}) {
     if (!dialogue.entries.length) {
         document.getElementById('dialogue-view').style.display = 'none';
         document.getElementById('placeholder-area').style.display = 'block';
-        document.getElementById('placeholder-area').textContent = t('editor.noEntries');
+        const placeholder = document.getElementById('placeholder-area');
+        // A newly created project can have a file before its first sync has
+        // populated the rows. Never block startup here: sync waits for it.
+        if (!loaded && initialFileRefresh) {
+            const active = editorBackground.ticket();
+            placeholder.textContent = t('editor.fileOpening');
+            void initialFileRefresh.then(() => {
+                // A completed refresh selects the populated (or genuinely
+                // empty) file itself. Only a failed refresh leaves us here.
+                if (active() && loadGeneration === dialogue.generation && !queueMode && !dialogue.entries.length)
+                    placeholder.textContent = t('editor.fileRefreshFailed');
+            });
+        } else placeholder.textContent = t('editor.noEntries');
         return true;
     }
     document.getElementById('placeholder-area').style.display = 'none';
@@ -1030,6 +1043,7 @@ editorPageBoundary.listen(window, 'pagehide', event => {
     captureDraft(); if(moduleAllowed('dialogues'))flushSave();
     dialogue.dispose();
     if (event.persisted) {
+        initialFileRefresh = null;
         editorBackground.suspend();
         notificationPanel.suspend();
         imports.suspend();

@@ -201,6 +201,8 @@ test('OCR recording goes through Formats, saved dialogue edits and the Windows p
   await next();await expect(page.locator('#np-glossary-add')).toBeVisible();await next();
   await page.locator('#np-btn-finish').click();await page.locator('#np-result-open').click();
   const target=page.locator('#tgt-ta');
+  await expect(page.locator('#dlg-counter')).toHaveText('1 / 2');
+  await expect(page.locator('#src-ta')).toContainText('Turn left.');
   await expect(target).toHaveValue('');
   await page.locator('#download-files-btn').click();
   const patch=exportChoice(page,'ocr');
@@ -279,8 +281,27 @@ test('OCR v2 keeps direct translations separate, omits untranslated lines and le
   expect(after.revision).toBe(old.revision);
   expect(after.template).toEqual(old.template);
   await next();await expect(page.locator('#np-glossary-add')).toBeVisible();await next();
-  await page.locator('#np-btn-finish').click();await page.locator('#np-result-open').click();
-  await page.evaluate(()=>scriptNekoTestDOM.ready());
+  // The first GET can legitimately precede the import. Hold the real POST
+  // until that empty snapshot is visible, then verify the background refresh.
+  await page.locator('#np-btn-finish').click();
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/document-sync',async route=>{
+    await gate;
+    await route.fallback();
+  },{times:1});
+  const synced=page.waitForResponse('**/document-sync');
+  try {
+    await page.locator('#np-result-open').click();
+    await page.evaluate(()=>scriptNekoTestDOM.ready());
+    await expect(page.locator('#sync-btn')).toHaveAttribute('aria-busy','true');
+    await expect(page.locator('#dlg-counter')).toHaveText('0 / 0');
+    await expect(page.locator('#placeholder-area')).toHaveText('Loading dialogues…');
+  } finally {release();}
+  const receipt=await synced;
+  expect(receipt.status()).toBe(200);
+  expect(await receipt.json()).toMatchObject({success:true,partial:false,results:[{status:'synchronized',count:2}]});
+  await expect(page.locator('#dlg-counter')).toHaveText('1 / 2');
   await page.evaluate(()=>scriptNekoTestDOM.selectIndex(0));
   await expect(page.locator('#src-ta')).toContainText(entries[0].text);
   await expect(page.locator('#tgt-ta')).toHaveValue(entries[0].translation);
@@ -407,6 +428,7 @@ test('Luna recording imports the overlay translation and exports only translated
   await next();await expect(page.locator('#np-glossary-add')).toBeVisible();await next();
   await page.locator('#np-btn-finish').click();await page.locator('#np-result-open').click();
   await page.evaluate(()=>scriptNekoTestDOM.ready());
+  await expect(page.locator('#dlg-counter')).toHaveText('1 / 2');
   await page.evaluate(()=>scriptNekoTestDOM.selectIndex(0));
   await expect(page.locator('#src-ta')).toContainText(entries[0].text);
   await expect(page.locator('#tgt-ta')).toHaveValue(entries[0].translation);
